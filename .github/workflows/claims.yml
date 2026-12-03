@@ -40,7 +40,7 @@ concurrency:
 
 jobs:
   reconcile:
-    if: ${{ github.repository == 'leanprover-community/riemann-hypothesis' }}
+    if: ${{ github.repository == 'leanprover-community/riemann-hypothesis' || github.repository == 'rohanarun/riemann-hypothesis' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
