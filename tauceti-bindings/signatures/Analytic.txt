@@ -1,0 +1,83 @@
+New.entireL_eq
+New.entireL_eq : ∀ {N : ℕ} [inst : NeZero N] (χ : DirichletCharacter ℂ N), New.entireL χ = χ.entireLFunction
+
+New.IsPolar
+New.IsPolar : (ℝ → ℝ) → (ℂ → ℂ) → Prop
+
+New.isPolar_of_tendsto
+New.isPolar_of_tendsto : ∀ {E : ℝ → ℝ} {r Φ : ℂ → ℂ},
+  MeromorphicOn Φ {s | 0 < s.re} →
+    (∀ (s : ℂ), 2 < s.re → TauCeti.HasLaplace (fun v => ↑(E v)) (s - 1) (Φ s)) →
+      (∀ (ρ : ℂ), 0 < ρ.re → Tendsto (fun z => (z - ρ) * Φ z) (𝓝[≠] ρ) (𝓝 (r ρ))) → New.IsPolar E r
+
+New.IsPolar.landau
+New.IsPolar.landau : ∀ {E : ℝ → ℝ} {r : ℂ → ℂ},
+  New.IsPolar E r →
+    ∀ {A β : ℝ},
+      0 < β →
+        (∀ (x : ℝ), β < x → 0 ≤ (r ↑x).re) →
+          (∀ᶠ (v : ℝ) in atTop, E v ≤ A * Real.exp ((β - 1) * v)) → ∀ {ρ : ℂ}, β < ρ.re → r ρ = 0
+
+New.tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt
+New.tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt : ∀ {N : ℕ} (χ : DirichletCharacter ℂ N) [inst : NeZero N]
+  (s : ℂ), Tendsto (fun z => (z - s) * logDeriv (New.entireL χ) z) (𝓝[≠] s) (𝓝 ↑(analyticOrderNatAt (New.entireL χ) s))
+
+New.analyticAt_entireL
+New.analyticAt_entireL : ∀ {N : ℕ} (χ : DirichletCharacter ℂ N) [inst : NeZero N] (s : ℂ),
+  AnalyticAt ℂ (New.entireL χ) s
+
+New.LSeriesHasSum_mul_vonMangoldt
+New.LSeriesHasSum_mul_vonMangoldt : ∀ {N : ℕ} (χ : DirichletCharacter ℂ N) [inst : NeZero N] {s : ℂ},
+  1 < s.re → LSeriesHasSum (fun n => χ ↑n * ↑(Λ n)) s ((if χ = 1 then 1 else 0) / (s - 1) - logDeriv (New.entireL χ) s)
+
+New.eventually_norm_logDeriv_entireL_le
+New.eventually_norm_logDeriv_entireL_le : ∀ {N : ℕ} [inst : NeZero N] (χ : DirichletCharacter ℂ N),
+  ∀ᶠ (l : ℝ) in atTop,
+    ∀ (s : ℂ),
+      1 - 1 / l ^ 25 ≤ s.re → ‖s‖ ≤ Real.exp l → New.entireL χ s ≠ 0 ∧ ‖logDeriv (New.entireL χ) s‖ ≤ 2 * l ^ 25
+
+New.exists_prime_modEq_one_log_mem
+New.exists_prime_modEq_one_log_mem : ∀ (M A : ℕ) [NeZero M],
+  ∀ᶠ (W : ℝ) in atTop,
+    ∀ (k : ℕ),
+      1 < k → ↑M ^ k ≤ W ^ A → ∀ U ∈ Icc W (W ^ A), ∃ p, Nat.Prime p ∧ p ≡ 1 [MOD M ^ k] ∧ Real.log ↑p ∈ Icc U (U + W)
+
+New.entireL_ne_zero
+New.entireL_ne_zero : ∀ {N : ℕ} (χ : DirichletCharacter ℂ N) [inst : NeZero N] {s : ℂ}, 1 ≤ s.re → New.entireL χ s ≠ 0
+
+New.abs_sub_le_of_unit_steps
+New.abs_sub_le_of_unit_steps : ∀ {R : ℝ → ℝ} {L : ℝ},
+  (∀ (u v : ℝ), 0 ≤ u → u ≤ v → v ≤ u + 1 → |R v - R u| ≤ L * (v - u)) →
+    ∀ {u v : ℝ}, 0 ≤ u → 0 ≤ v → |R v - R u| ≤ L * |v - u|
+
+New.eventually_abs_le_inv_pow_of_transform
+New.eventually_abs_le_inv_pow_of_transform : ∀ {R : ℝ → ℝ} {F : ℂ → ℂ} {L : ℝ},
+  Measurable R →
+    (∀ (u v : ℝ), 0 ≤ u → u ≤ v → v ≤ u + 1 → |R v - R u| ≤ L * (v - u)) →
+      (∀ (s : ℂ), 2 < s.re → (F s - F 1) / (s - 1) = ∫ (v : ℝ) in Ioi 0, ↑(R v) * Complex.exp ((1 - s) * ↑v)) →
+        ∀ {A : ℕ},
+          (∀ᶠ (l : ℝ) in atTop,
+              ∀ (s : ℂ), 1 - 1 / l ^ A ≤ s.re → ‖s‖ ≤ Real.exp l → DifferentiableAt ℂ F s ∧ ‖F s‖ ≤ l ^ A) →
+            ∀ (B : ℕ), ∀ᶠ (u : ℝ) in atTop, |R u| ≤ 1 / u ^ B
+
+New.norm_sum_dirichletCharacter_sub_one_div_totient_le
+New.norm_sum_dirichletCharacter_sub_one_div_totient_le : ∀ {q : ℕ} [NeZero q] {f : DirichletCharacter ℂ q → ℂ} {C : ℝ},
+  (∀ (χ : DirichletCharacter ℂ q), ‖f χ‖ ≤ C) → ‖(∑ χ, f χ - 1) / ↑q.totient‖ ≤ C + 1
+
+New.entireL_ne_zero_iff
+New.entireL_ne_zero_iff : ∀ {N : ℕ} (χ : DirichletCharacter ℂ N) [inst : NeZero N] {s : ℂ},
+  s ≠ 1 → (New.entireL χ s ≠ 0 ↔ DirichletCharacter.LFunction χ s ≠ 0)
+
+New.analyticOrderNatAt_entireL_eq_zero_iff
+New.analyticOrderNatAt_entireL_eq_zero_iff : ∀ {N : ℕ} (χ : DirichletCharacter ℂ N) [inst : NeZero N] (s : ℂ),
+  analyticOrderNatAt (New.entireL χ) s = 0 ↔ New.entireL χ s ≠ 0
+
+New.exists_entireL_legendreTwist_ne_zero
+New.exists_entireL_legendreTwist_ne_zero : ∀ {N : ℕ} [inst : NeZero N] {β : ℝ} (H : ℝ) {a : ZMod N},
+  1 / 2 < β →
+    IsUnit a →
+      (∀ (d : Nat.Primes), ↑↑d = a → ↑d % 8 = 7 ∧ N.Coprime ↑d) →
+        ∃ d,
+          ↑↑d = a ∧
+            ∀ (ξ : DirichletCharacter ℂ N) (s : ℂ), β ≤ s.re → |s.im| ≤ H → New.entireL (ξ.legendreTwist ↑d) s ≠ 0
+

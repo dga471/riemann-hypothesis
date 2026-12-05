@@ -81,12 +81,13 @@ def signatures_for(binding: Path, names):
         line = raw.rstrip()
         hit = None
         for n in names:
-            if line.startswith(n + " ") or line.startswith(n + ":"):
+            if line.startswith(n + " ") or line.startswith(n + ":") \
+                    or line.startswith("@" + n + " ") or line.startswith("@" + n + ":"):
                 hit = n
                 break
         if hit:
             current = hit
-            out[current] = line
+            out[current] = line[1:] if line.startswith("@") else line
         elif current and line.strip():
             out[current] += "\n" + line
     return out
