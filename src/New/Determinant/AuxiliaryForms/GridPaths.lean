@@ -1,28 +1,13 @@
 module
 
 public import Lib.Speed
+import TauCeti.Combinatorics.GridPath.TwoGrid
 
 /-!
 # Monotone paths through two square grids, and their turns
 
-The combinatorics of the paths along which forms are moved through the two grids of unitary groups,
-the grid of the `Y^i_j` and the grid of the `Ỹ^i_j`. Here only the indices occur.
-
-A path goes from `(m, 0)` to `(0, m)` by steps up (`j` grows) or left (`i` falls) and meets the
-diagonal once, at some `(l, l)`. Its first half lies in the grid of the `Ỹ` and its second half in
-that of the `Y`. Both halves are recorded in one shape, as paths from `(0, m)` to `(l, l)` by steps
-down or right. The half in the grid of the `Y` is read backwards, the way conjugate forms move. The
-half in the grid of the `Ỹ` is read forwards, the way forms move, with the two indices exchanged: a
-step left is recorded as a step down, and a step up as a step right.
-
-## Main definitions and results
-
-* `New.GridPath`: a monotone path in one grid. `New.TwoGridPath`: a path through both grids, given
-  by two halves that meet on the diagonal.
-* `New.TwoGridPath.Turn`: a turn replaces a node `(i, j)` by `(i + 1, j + 1)`.
-* `New.TwoGridPath.exists_turn`: every path but the last can be turned.
-* `New.TwoGridPath.turn_induction`: induction backwards along turns, one at each `(i, j)` with
-  `i, j < m`, from the last path to the first.
+Adapter preserving `New.GridPath` and `New.TwoGridPath` (with their constructors and dot-notation
+namespaces) while delegating all theorems to `TauCeti.Combinatorics.GridPath.{Basic, TwoGrid}`.
 -/
 
 @[expose] public section
@@ -62,104 +47,67 @@ def row (m : ℕ) : ∀ a : ℕ, GridPath 0 m a m
   | 0 => nil
   | a + 1 => (row m a).right
 
-/-- The unit squares between the first column and the steps down of a path, each named by its
-corner with the least indices: the step from `(a, b + 1)` to `(a, b)` contributes the `(i, b)` with
-`i < a`. -/
-def squares : ∀ {a b : ℕ}, GridPath a₀ b₀ a b → Finset (ℕ × ℕ)
-  | _, _, nil => ∅
-  | a, b, down p => p.squares ∪ range a ×ˢ {b}
-  | _, _, right p => p.squares
+private def toTauCeti : ∀ {a b : ℕ}, GridPath a₀ b₀ a b → TauCeti.GridPath a₀ b₀ a b
+  | _, _, nil => .nil
+  | _, _, down p => p.toTauCeti.down
+  | _, _, right p => p.toTauCeti.right
+
+private def ofTauCeti : ∀ {a b : ℕ}, TauCeti.GridPath a₀ b₀ a b → GridPath a₀ b₀ a b
+  | _, _, .nil => nil
+  | _, _, .down p => (ofTauCeti p).down
+  | _, _, .right p => (ofTauCeti p).right
+
+private lemma toTauCeti_ofTauCeti (p : TauCeti.GridPath a₀ b₀ a b) :
+    (ofTauCeti p).toTauCeti = p := by
+  induction p <;> simp [toTauCeti, ofTauCeti, *]
+
+private lemma ofTauCeti_toTauCeti (p : GridPath a₀ b₀ a b) :
+    ofTauCeti p.toTauCeti = p := by
+  induction p <;> simp [toTauCeti, ofTauCeti, *]
+
+private lemma toTauCeti_injective :
+    Function.Injective (toTauCeti (a₀ := a₀) (b₀ := b₀) (a := a) (b := b)) :=
+  Function.LeftInverse.injective ofTauCeti_toTauCeti
+
+private lemma toTauCeti_append (p : GridPath a₀ b₀ a b) (q : GridPath a b a' b') :
+    (p.append q).toTauCeti = p.toTauCeti.append q.toTauCeti := by
+  induction q <;> simp [append, toTauCeti, *]
+
+private lemma ofTauCeti_append (p : TauCeti.GridPath a₀ b₀ a b) (q : TauCeti.GridPath a b a' b') :
+    ofTauCeti (p.append q) = (ofTauCeti p).append (ofTauCeti q) := by
+  induction q <;> simp [append, ofTauCeti, *]
+
+private lemma toTauCeti_column (hb : b ≤ m) :
+    (column hb).toTauCeti = TauCeti.GridPath.column hb := by
+  induction hb using Nat.decreasingInduction with
+  | self =>
+    rw [column, Nat.decreasingInduction_self, TauCeti.GridPath.column_self]; rfl
+  | of_succ b hb ih =>
+    rw [column, Nat.decreasingInduction_succ_left (smn := hb),
+      TauCeti.GridPath.column_of_lt hb]
+    exact congrArg TauCeti.GridPath.down ih
+
+private lemma toTauCeti_row (m a : ℕ) : (row m a).toTauCeti = TauCeti.GridPath.row m a := by
+  induction a <;> simp [row, toTauCeti, *]
 
 /-- The column path from `(0, m)` to `(0, m)` along the first column is the empty path `nil`. -/
-lemma column_self : column (le_refl m) = nil := by
-  rw [column, Nat.decreasingInduction_self]
+lemma column_self : column (le_refl m) = nil :=
+  toTauCeti_injective <| by rw [toTauCeti_column, TauCeti.GridPath.column_self]; rfl
 
 /-- The path down the first column from `(0, m)` to `(0, b)`, for `b < m`, is the one to
 `(0, b + 1)` followed by a step down. -/
-lemma column_of_lt (hb : b < m) : column hb.le = (column hb).down := by
-  rw [column, column, Nat.decreasingInduction_succ_left (smn := hb)]
+lemma column_of_lt (hb : b < m) : column hb.le = (column hb).down :=
+  toTauCeti_injective <| by rw [toTauCeti_column, toTauCeti, toTauCeti_column,
+    TauCeti.GridPath.column_of_lt hb]
 
 /-- Along a path from `(a₀, b₀)` to `(a, b)` the first index does not fall and the second does
 not grow. -/
-lemma le_and_le (p : GridPath a₀ b₀ a b) : a₀ ≤ a ∧ b ≤ b₀ := by
-  induction p <;> omega
-
-/-- The only path from `(0, m)` to `(a, m)` is `row m a`, the one that stays in the row `m`. -/
-lemma eq_row (p : GridPath 0 m a m) : p = row m a := by
-  have h_no_down {k : ℕ} (q : GridPath 0 m k (m + 1)) : False := by grind [q.le_and_le]
-  induction a with
-  | zero =>
-    cases p with
-    | nil => rfl
-    | down q => exact (h_no_down q).elim
-  | succ a ih =>
-    cases p with
-    | down q => exact (h_no_down q).elim
-    | right q => rw [row, ih q]
-
-/-- The squares to the left of the steps down of `p` followed by `q` are those of `p` and those
-of `q`. -/
-lemma squares_append (p : GridPath a₀ b₀ a b) (q : GridPath a b a' b') :
-    (p.append q).squares = p.squares ∪ q.squares := by
-  induction q <;> simp [append, squares, *]
-
-/-- A square `s` to the left of a step down of a path from `(a₀, b₀)` to `(a, b)` lies to the left
-of the column `a` and between the rows `b` and `b₀`. -/
-lemma bounds_of_mem_squares {p : GridPath a₀ b₀ a b} {s : ℕ × ℕ} (hs : s ∈ p.squares) :
-    s.1 < a ∧ b ≤ s.2 ∧ s.2 < b₀ := by
-  induction p with
-  | nil => simp [squares] at hs
-  | down p ih => grind [squares, p.le_and_le]
-  | right p ih => grind [squares]
-
-/-- The path along a row has no step down, hence no squares. -/
-lemma squares_row (m a : ℕ) : (row m a).squares = ∅ := by
-  induction a <;> simp [row, squares, *]
-
-section CornerSquares
-
-variable {i j : ℕ} (q : GridPath a₀ b₀ i (j + 1)) (r : GridPath (i + 1) j a b)
-
-/-- Let a path follow `q` to `(i, j + 1)`, step down to `(i, j)`, step right to `(i + 1, j)` and
-follow `r`. Then the unit square with lower left corner `(i, j)` is not among the `squares` of the
-path, the unit squares to the left of its steps down. -/
-lemma notMem_squares_down_right_append : (i, j) ∉ (q.down.right.append r).squares := by
-  have hq : (i, j) ∉ q.squares := fun h ↦ lt_irrefl i (bounds_of_mem_squares h).1
-  have hr : (i, j) ∉ r.squares := fun h ↦ lt_irrefl j (bounds_of_mem_squares h).2.2
-  simp [squares_append, squares, hq, hr]
-
-/-- Let a path follow `q` to `(i, j + 1)`, go to `(i + 1, j)` in two steps and follow `r`. If it
-passes through `(i + 1, j + 1)` instead of `(i, j)`, then its set of `squares`, the unit squares to
-the left of its steps down, gains the square with lower left corner `(i, j)`. -/
-lemma squares_right_down_append :
-    (q.right.down.append r).squares = insert (i, j) (q.down.right.append r).squares := by
-  simp [squares_append, squares, product_singleton, range_add_one]
-
-end CornerSquares
-
-/-- A path from `(a₀, b₀)` to `(a, b)` has a corner `(i, j)`, where it comes down and leaves to the
-right, or ends with a step down, or has no step down (`b = b₀`). -/
-lemma exists_corner_or_eq_down_or_eq (p : GridPath a₀ b₀ a b) :
-    (∃ (i j : ℕ) (q : GridPath a₀ b₀ i (j + 1)) (r : GridPath (i + 1) j a b),
-      p = q.down.right.append r) ∨
-    (∃ q : GridPath a₀ b₀ a (b + 1), p = q.down) ∨
-    b = b₀ := by
-  induction p with
-  | nil => exact .inr (.inr rfl)
-  | down p _ => exact .inr (.inl ⟨p, rfl⟩)
-  | @right a b p ih =>
-    obtain ⟨i, j, q, r, rfl⟩ | ⟨q, rfl⟩ | hb := ih
-    · exact .inl ⟨i, j, q, r.right, rfl⟩
-    · exact .inl ⟨a, b, q, nil, rfl⟩
-    · exact .inr (.inr hb)
+lemma le_and_le (p : GridPath a₀ b₀ a b) : a₀ ≤ a ∧ b ≤ b₀ :=
+  p.toTauCeti.le_and_le
 
 end GridPath
 
-/-- A path from `(m, 0)` to `(0, m)` by steps up or left, through the two grids. It meets the
-diagonal at `(l, l)` with `l = diagonalIndex`. Both halves are recorded as paths from `(0, m)` to
-`(l, l)`: `half false` is the part after the diagonal read backwards, in the grid of the `Y`, where
-`(a, b)` is `Y^a_b`, and `half true` is the part before the diagonal with the two indices
-exchanged, in the grid of the `Ỹ`, where `(a, b)` is `Ỹ^b_a`. -/
+/-- A path from `(m, 0)` to `(0, m)` by steps up or left, through the two grids. -/
 structure TwoGridPath (m : ℕ) where
   /-- The index `l` of the node `(l, l)` at which the path meets the diagonal. -/
   diagonalIndex : ℕ
@@ -170,12 +118,10 @@ namespace TwoGridPath
 
 variable {m : ℕ} {Γ Γ' : TwoGridPath m} {s : ℕ × ℕ}
 
-/-- The first path, through `(0, 0)`: it goes left from `Ỹ^m_0` to `Ỹ^0_0` and up from `Y^0_0` to
-`Y^0_m`, so both halves are recorded as going down the first column. -/
+/-- The first path, through `(0, 0)`. -/
 def first (m : ℕ) : TwoGridPath m := ⟨0, fun _ : Bool ↦ .column m.zero_le⟩
 
-/-- The last path, through `(m, m)`: it goes up from `Ỹ^m_0` to `Ỹ^m_m` and left from `Y^m_m` to
-`Y^0_m`, so both halves are recorded as going along the row `m`. -/
+/-- The last path, through `(m, m)`. -/
 def last (m : ℕ) : TwoGridPath m := ⟨m, fun _ : Bool ↦ .row m m⟩
 
 /-- `Turn Γ (i, j) Γ'`: the path `Γ` reaches `(i, j)` from the right and leaves it upwards, and `Γ'`
@@ -192,82 +138,65 @@ inductive Turn : TwoGridPath m → ℕ × ℕ → TwoGridPath m → Prop
   | diagonal {j : ℕ} (q : Bool → GridPath 0 m j (j + 1)) :
       Turn ⟨j, fun z : Bool ↦ (q z).down⟩ (j, j) ⟨j + 1, fun z : Bool ↦ (q z).right⟩
 
-/-- The unit squares between the first path and `Γ`, each named by its corner with the least
-indices: the `(i, j)` with `i, j < Γ.diagonalIndex`, the squares of `Γ.half false`, and the mirror
-images in the diagonal of the squares of `Γ.half true`. -/
-def squares (Γ : TwoGridPath m) : Finset (ℕ × ℕ) :=
-  range Γ.diagonalIndex ×ˢ range Γ.diagonalIndex ∪ (Γ.half false).squares ∪
-    (Γ.half true).squares.image Prod.swap
+private def toTauCeti (Γ : TwoGridPath m) : TauCeti.TwoGridPath m :=
+  ⟨Γ.diagonalIndex, fun z ↦ (Γ.half z).toTauCeti⟩
 
-/-- The unit square with least corner `s` lies between the first path, through `(0, 0)`, and the
-path `Γ` if and only if both indices of `s` are less than `Γ.diagonalIndex`, or `s` lies to the left
-of a step down of `Γ.half false`, or its mirror image `s.swap` lies to the left of a step down of
-`Γ.half true`. -/
-lemma mem_squares : s ∈ Γ.squares ↔
-    (s.1 < Γ.diagonalIndex ∧ s.2 < Γ.diagonalIndex) ∨
-    s ∈ (Γ.half false).squares ∨
-    s.swap ∈ (Γ.half true).squares := by
-  grind [squares]
+private def ofTauCeti (Γ : TauCeti.TwoGridPath m) : TwoGridPath m :=
+  ⟨Γ.diagonalIndex, fun z ↦ GridPath.ofTauCeti (Γ.half z)⟩
+
+private lemma ofTauCeti_toTauCeti (Γ : TwoGridPath m) : ofTauCeti Γ.toTauCeti = Γ := by
+  cases Γ; simp [toTauCeti, ofTauCeti, GridPath.ofTauCeti_toTauCeti]
+
+private lemma toTauCeti_first : (first m).toTauCeti = TauCeti.TwoGridPath.first m := by
+  simp [first, toTauCeti, TauCeti.TwoGridPath.first, GridPath.toTauCeti_column]
+
+private lemma toTauCeti_last : (last m).toTauCeti = TauCeti.TwoGridPath.last m := by
+  simp [last, toTauCeti, TauCeti.TwoGridPath.last, GridPath.toTauCeti_row]
+
+private lemma ofTauCeti_first : ofTauCeti (TauCeti.TwoGridPath.first m) = first m := by
+  rw [← toTauCeti_first, ofTauCeti_toTauCeti]
+
+private lemma ofTauCeti_last : ofTauCeti (TauCeti.TwoGridPath.last m) = last m := by
+  rw [← toTauCeti_last, ofTauCeti_toTauCeti]
+
+private lemma Turn.toTauCeti (h_turn : Γ.Turn s Γ') : Γ.toTauCeti.Turn s Γ'.toTauCeti := by
+  cases h_turn with
+  | @inner Γ z a b q r hΓ =>
+    have h_upd : (fun w ↦ (Function.update Γ.half z (q.right.down.append r) w).toTauCeti) =
+        Function.update Γ.toTauCeti.half z (q.toTauCeti.right.down.append r.toTauCeti) := by
+      funext w
+      by_cases hw : w = z <;>
+        simp [hw, TwoGridPath.toTauCeti, GridPath.toTauCeti_append, GridPath.toTauCeti]
+    have h1 := TauCeti.TwoGridPath.Turn.inner Γ.toTauCeti z q.toTauCeti r.toTauCeti (by
+      simp [TwoGridPath.toTauCeti, hΓ, GridPath.toTauCeti_append, GridPath.toTauCeti])
+    simpa [TwoGridPath.toTauCeti, h_upd] using h1
+  | diagonal q =>
+    exact TauCeti.TwoGridPath.Turn.diagonal (fun z ↦ (q z).toTauCeti)
+
+private lemma Turn.ofTauCeti {Γ Γ' : TauCeti.TwoGridPath m} (h_turn : Γ.Turn s Γ') :
+    (ofTauCeti Γ).Turn s (ofTauCeti Γ') := by
+  cases h_turn with
+  | @inner Γ z a b q r hΓ =>
+    have h_upd : (fun w ↦ GridPath.ofTauCeti
+          (Function.update Γ.half z (q.right.down.append r) w)) =
+        Function.update (ofTauCeti Γ).half z
+          ((GridPath.ofTauCeti q).right.down.append (GridPath.ofTauCeti r)) := by
+      funext w
+      by_cases hw : w = z <;>
+        simp [hw, TwoGridPath.ofTauCeti, GridPath.ofTauCeti_append, GridPath.ofTauCeti]
+    have h1 := Turn.inner (ofTauCeti Γ) z (GridPath.ofTauCeti q) (GridPath.ofTauCeti r) (by
+      simp [TwoGridPath.ofTauCeti, hΓ, GridPath.ofTauCeti_append, GridPath.ofTauCeti])
+    simpa [TwoGridPath.ofTauCeti, h_upd] using h1
+  | diagonal q =>
+    exact Turn.diagonal (fun z ↦ GridPath.ofTauCeti (q z))
 
 /-- A path from `(m, 0)` to `(0, m)` meets the diagonal at a node with indices at most `m`. -/
-lemma diagonalIndex_le (Γ : TwoGridPath m) : Γ.diagonalIndex ≤ m := (Γ.half false).le_and_le.2
-
-/-- Let `Γ` be a path from `(m, 0)` to `(0, m)` by steps up or left. The set `Γ.squares` of unit
-squares between `Γ` and the path `first m` through `(0, 0)`, each named by its corner `(i, j)` with
-the least indices, has only members with `i, j < m`. -/
-lemma squares_subset (Γ : TwoGridPath m) : Γ.squares ⊆ range m ×ˢ range m := by
-  rintro ⟨i, j⟩ hs
-  suffices i < m ∧ j < m by simpa
-  have hl : Γ.diagonalIndex ≤ m := Γ.diagonalIndex_le
-  obtain ⟨hi : i < Γ.diagonalIndex, hj : j < Γ.diagonalIndex⟩ | h_false | h_true :=
-    mem_squares.mp hs
-  · omega
-  · obtain ⟨hi : i < Γ.diagonalIndex, -, hj : j < m⟩ := GridPath.bounds_of_mem_squares h_false
-    omega
-  · obtain ⟨hj : j < Γ.diagonalIndex, -, hi : i < m⟩ := GridPath.bounds_of_mem_squares h_true
-    omega
-
-/-- No unit square lies between the first path, through `(0, 0)`, and itself. -/
-lemma squares_first : (first m).squares = ∅ := by
-  grind [squares, first, → GridPath.bounds_of_mem_squares]
-
-/-- For the last path `last m`, the one through `(m, m)`, the set `(last m).squares` is exactly the
-`(i, j)` with `i, j < m`, that is `range m ×ˢ range m`. -/
-lemma squares_last : (last m).squares = range m ×ˢ range m := by
-  simp [squares, last, GridPath.squares_row]
-
-/-- Let `Γ` and `Γ'` be paths in `TwoGridPath m` with `Γ.Turn s Γ'`. Then `s ∉ Γ.squares`, and
-`Γ'.squares` is `Γ.squares` with `s` inserted. -/
-lemma Turn.squares_eq (h_turn : Γ.Turn s Γ') :
-    s ∉ Γ.squares ∧ Γ'.squares = insert s Γ.squares := by
-  cases h_turn with
-  | @inner _ z a b q r hΓ =>
-    obtain ⟨-, hb : Γ.diagonalIndex ≤ b⟩ := r.le_and_le
-    have h_notMem : (a, b) ∉ (Γ.half z).squares := by
-      simpa [hΓ] using GridPath.notMem_squares_down_right_append q r
-    have h_notMem_swap (z' : Bool) : (b, a) ∉ (Γ.half z').squares :=
-      fun h ↦ hb.not_gt (GridPath.bounds_of_mem_squares h).1
-    have h_insert : (q.right.down.append r).squares = insert (a, b) (Γ.half z).squares := by
-      simp [hΓ, GridPath.squares_right_down_append]
-    constructor
-    · cases z <;> simp [mem_squares, hb.not_gt, h_notMem, h_notMem_swap]
-    · cases z <;> simp [squares, h_insert]
-  | @diagonal j q =>
-    have h_notMem (z : Bool) : (j, j) ∉ (q z).down.squares :=
-      fun h_mem ↦ lt_irrefl j (GridPath.bounds_of_mem_squares h_mem).1
-    have h_block : range (j + 1) ×ˢ range (j + 1) = insert (j, j)
-        (range j ×ˢ range j ∪ range j ×ˢ {j} ∪ (range j ×ˢ {j}).image Prod.swap) := by
-      simp only [image_swap_product, range_add_one, ← singleton_union, union_product, product_union,
-        singleton_product_singleton]
-      ac_rfl
-    refine ⟨by simp [mem_squares, h_notMem], ?_⟩
-    simp only [squares, GridPath.squares, h_block, image_union, insert_union]
-    ac_rfl
+lemma diagonalIndex_le (Γ : TwoGridPath m) : Γ.diagonalIndex ≤ m :=
+  Γ.toTauCeti.diagonalIndex_le
 
 /-- If a path from `(m, 0)` to `(0, m)` has a turn at the node `s = (i, j)`, then `i, j < m`. -/
-lemma Turn.mem_product (h_turn : Γ.Turn s Γ') : s ∈ range m ×ˢ range m := by
-  obtain ⟨-, h_eq⟩ := h_turn.squares_eq
-  exact Γ'.squares_subset (by simp [h_eq])
+lemma Turn.mem_product (h_turn : Γ.Turn s Γ') : s ∈ range m ×ˢ range m :=
+  h_turn.toTauCeti.mem_product
 
 /-- For `i < j`, a turn at `(i,j)` replaces a down-right corner in `Γ.half false`.
 In the reflected half the same corner is recorded at `(j,i)`. -/
@@ -276,12 +205,25 @@ lemma Turn.exists_corner {i j : ℕ} {z : Bool}
     ∃ (q : GridPath 0 m i (j + 1)) (r : GridPath (i + 1) j Γ.diagonalIndex Γ.diagonalIndex),
       Γ.half z = q.down.right.append r ∧
       Γ' = ⟨Γ.diagonalIndex, Function.update Γ.half z (q.right.down.append r)⟩ := by
-  generalize hs : (bif z then (j, i) else (i, j)) = s at h_turn
-  cases h_turn with
-  | @inner _ w a b q r hΓ =>
-    have hab : a + 1 ≤ Γ.diagonalIndex ∧ Γ.diagonalIndex ≤ b := r.le_and_le
-    cases z <;> cases w <;> cases hs <;> first | exact ⟨q, r, hΓ, rfl⟩ | omega
-  | diagonal q => cases z <;> grind
+  have h_tc : ∃ (q : TauCeti.GridPath 0 m i (j + 1))
+      (r : TauCeti.GridPath (i + 1) j Γ.diagonalIndex Γ.diagonalIndex),
+      Γ.toTauCeti.half z = q.down.right.append r ∧
+      Γ'.toTauCeti = ⟨Γ.diagonalIndex, Function.update Γ.toTauCeti.half z (q.right.down.append r)⟩ := by
+    cases z
+    · exact h_turn.toTauCeti.exists_half_false_eq_of_lt hij
+    · exact h_turn.toTauCeti.exists_half_true_eq_of_gt hij
+  obtain ⟨q, r, h1, h2⟩ := h_tc
+  refine ⟨GridPath.ofTauCeti q, GridPath.ofTauCeti r, ?_, ?_⟩
+  · have := congrArg GridPath.ofTauCeti h1
+    simpa [TwoGridPath.toTauCeti, GridPath.ofTauCeti_toTauCeti,
+      GridPath.ofTauCeti_append, GridPath.ofTauCeti] using this
+  · rw [← ofTauCeti_toTauCeti Γ', h2]
+    dsimp only [TwoGridPath.ofTauCeti]
+    congr 1
+    funext w
+    by_cases hw : w = z <;>
+      simp [hw, TwoGridPath.toTauCeti, GridPath.ofTauCeti_toTauCeti,
+        GridPath.ofTauCeti_append, GridPath.ofTauCeti]
 
 /-- A turn at `(j, j)` takes place on the diagonal: both halves reach `(j, j + 1)`, and their last
 step, down to `(j, j)`, is replaced by the step right to `(j + 1, j + 1)`. -/
@@ -289,62 +231,20 @@ lemma Turn.exists_eq_down_and_eq_right {j : ℕ} (h_turn : Γ.Turn (j, j) Γ') :
     ∃ q : Bool → GridPath 0 m j (j + 1),
       Γ = ⟨j, fun z : Bool ↦ (q z).down⟩ ∧
       Γ' = ⟨j + 1, fun z : Bool ↦ (q z).right⟩ := by
-  generalize hs : (j, j) = s at h_turn
-  cases h_turn with
-  | @inner _ z a b q r hΓ =>
-    have hab : a + 1 ≤ Γ.diagonalIndex ∧ Γ.diagonalIndex ≤ b := r.le_and_le
-    grind
-  | diagonal q =>
-    cases hs
-    exact ⟨q, rfl, rfl⟩
+  obtain ⟨q, h1, h2⟩ := h_turn.toTauCeti.exists_eq_down_and_eq_right
+  exact ⟨fun z ↦ GridPath.ofTauCeti (q z),
+    by rw [← ofTauCeti_toTauCeti Γ, h1]; rfl,
+    by rw [← ofTauCeti_toTauCeti Γ', h2]; rfl⟩
 
-/-- Every path `Γ` from `(m, 0)` to `(0, m)` by steps up or left, other than `last m`, has a
-turn. -/
-lemma exists_turn (hΓ : Γ ≠ last m) : ∃ (s : ℕ × ℕ) (Γ' : TwoGridPath m), Γ.Turn s Γ' := by
-  by_cases h_corner : ∃ (z : Bool) (a b : ℕ) (q : GridPath 0 m a (b + 1))
-      (r : GridPath (a + 1) b Γ.diagonalIndex Γ.diagonalIndex), Γ.half z = q.down.right.append r
-  · obtain ⟨z, a, b, q, r, h_eq⟩ := h_corner
-    exact ⟨_, _, .inner Γ z q r h_eq⟩
-  obtain ⟨l, half⟩ := Γ
-  obtain rfl | hl := eq_or_ne l m
-  · obtain rfl : half = fun _ : Bool ↦ .row l l := funext fun z ↦ (half z).eq_row
-    exact absurd rfl hΓ
-  -- Without corners, and below the last row, both halves end with a step down.
-  have h_down (z : Bool) : ∃ q : GridPath 0 m l (l + 1), half z = q.down := by
-    obtain h_has_corner | h_ends_down | h_last_row := (half z).exists_corner_or_eq_down_or_eq
-    · exact absurd ⟨z, h_has_corner⟩ h_corner
-    · exact h_ends_down
-    · exact absurd h_last_row hl
-  choose q hq using h_down
-  obtain rfl : half = fun z ↦ (q z).down := funext hq
-  exact ⟨(l, l), ⟨l + 1, fun z ↦ (q z).right⟩, .diagonal q⟩
-
-/-- Let a property of a path and a finite set of index pairs hold for the last path, through
-`(m, m)`, and the empty set. Suppose that for each turn at `s` from `Γ` to `Γ'` and each set `T`
-without `s`, it passes from `Γ'` and `T` to `Γ` and `insert s T`. Then it holds for the first path,
-through `(0, 0)`, and the set of all `(i, j)` with `i, j < m`. -/
+/-- Induction backwards along turns, from the last path to the first. -/
 lemma turn_induction {motive : TwoGridPath m → Finset (ℕ × ℕ) → Prop} (h_last : motive (last m) ∅)
     (h_turn : ∀ (Γ : TwoGridPath m) (s : ℕ × ℕ) (Γ' : TwoGridPath m) (T : Finset (ℕ × ℕ)),
       Γ.Turn s Γ' → s ∉ T → motive Γ' T → motive Γ (insert s T)) :
     motive (first m) (range m ×ˢ range m) := by
-  -- Induction on the number of squares between `Γ` and the last path.
-  suffices h_above_path : ∀ (k : ℕ) (Γ : TwoGridPath m),
-      #(range m ×ˢ range m \ Γ.squares) = k → motive Γ (range m ×ˢ range m \ Γ.squares) by
-    simpa [squares_first] using h_above_path _ (first m) rfl
-  intro k
-  induction k using Nat.strong_induction_on with
-  | _ k ih =>
-    intro Γ hk
-    obtain rfl | h_ne := eq_or_ne Γ (last m)
-    · simpa [squares_last] using h_last
-    obtain ⟨s, Γ', hΓΓ' : Γ.Turn s Γ'⟩ := exists_turn h_ne
-    obtain ⟨hs : s ∉ Γ.squares, h_eq : Γ'.squares = insert s Γ.squares⟩ := hΓΓ'.squares_eq
-    have h_new : s ∉ range m ×ˢ range m \ Γ'.squares := by simp [h_eq]
-    have h_above : range m ×ˢ range m \ Γ.squares =
-        insert s (range m ×ˢ range m \ Γ'.squares) := by
-      rw [h_eq, sdiff_insert, insert_erase (mem_sdiff.mpr ⟨hΓΓ'.mem_product, hs⟩)]
-    rw [h_above] at hk ⊢
-    exact h_turn Γ s Γ' _ hΓΓ' h_new (ih _ (by simp [← hk, h_new]) Γ' rfl)
+  rw [← ofTauCeti_first]
+  exact TauCeti.TwoGridPath.turn_induction (motive := fun Γ T ↦ motive (TwoGridPath.ofTauCeti Γ) T)
+    (by rwa [ofTauCeti_last])
+    (fun Γ s Γ' T ht hs hm ↦ h_turn _ s _ T (Turn.ofTauCeti ht) hs hm)
 
 end TwoGridPath
 
