@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-07",
-  "rh_rev": "ea2eae9025d9d3467251a36d7e007c7c8caa85af",
+  "rh_rev": "0e69f268582de70f2fa3fa233b74f019ec84dc95",
   "tauceti_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
   "mathlib_pin": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
   "final_assembly_milestone": {
@@ -15,8 +15,8 @@
     "surface_migrated": 29,
     "surface_total": 4576,
     "surface_percent": 0.63,
-    "loc_current": 485902,
-    "loc_retired": 4233,
+    "loc_current": 485425,
+    "loc_retired": 4710,
     "gaps_total": 123,
     "gaps_substantive_mismatch": 2,
     "gaps_absent": 121
@@ -29,8 +29,8 @@
         "AdelicUnitaryGroupsAndAlgebraicModularForms"
       ],
       "module_count": 54,
-      "loc_current": 27309,
-      "loc_retired": 0,
+      "loc_current": 27022,
+      "loc_retired": 287,
       "surface_total": 753,
       "surface_migrated": 0,
       "adapter": null,
@@ -723,14 +723,14 @@
         {
           "module": "Lib.Adelic.TraceFormula.FibreIntegral",
           "path": "src/Lib/Adelic/TraceFormula/FibreIntegral.lean",
-          "loc": 537,
-          "status": "blocked",
+          "loc": 250,
+          "status": "migrated",
           "imports_rh": [
             "Lib.Adelic.TraceFormula.TestFunction"
           ],
           "imports_tauceti": [
-            "TauCeti.Topology.Algebra.Support",
-            "TauCeti.Topology.LocallyConstant.CompactSupport.OpenClosed"
+            "TauCeti.RepresentationTheory.Smooth.SliceDescent",
+            "TauCeti.Topology.Algebra.Support"
           ],
           "direct_consumers": 1
         },
@@ -10059,8 +10059,8 @@
         "SelmerBoundsForAnticyclotomicTwists"
       ],
       "module_count": 56,
-      "loc_current": 35792,
-      "loc_retired": 468,
+      "loc_current": 35598,
+      "loc_retired": 662,
       "surface_total": 3,
       "surface_migrated": 0,
       "adapter": null,
@@ -10843,14 +10843,15 @@
         {
           "module": "New.Congruences.Selmer.OneSystem",
           "path": "src/New/Congruences/Selmer/OneSystem.lean",
-          "loc": 476,
-          "status": "blocked",
+          "loc": 282,
+          "status": "migrated",
           "imports_rh": [
             "New.Congruences.Selmer.AuxiliaryPrimes",
             "New.Congruences.Selmer.SelmerData"
           ],
           "imports_tauceti": [
             "TauCeti.Algebra.Module.ZMod.Dual",
+            "TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Selmer.System",
             "TauCeti.RingTheory.DiscreteValuationRing.KernelLength"
           ],
           "direct_consumers": 2
@@ -14558,8 +14559,8 @@
         "ThetaLiftChainsAndTheSeesawIdentity"
       ],
       "module_count": 55,
-      "loc_current": 35162,
-      "loc_retired": 958,
+      "loc_current": 35166,
+      "loc_retired": 954,
       "surface_total": 199,
       "surface_migrated": 0,
       "adapter": null,
@@ -14938,13 +14939,15 @@
         {
           "module": "New.UpperBound.ElementaryDivisors.TwistingData",
           "path": "src/New/UpperBound/ElementaryDivisors/TwistingData.lean",
-          "loc": 463,
-          "status": "blocked",
+          "loc": 467,
+          "status": "migrated",
           "imports_rh": [
             "Lib.GLn.SchurModule.Basic",
             "Lib.General.Groups.BesselGroups"
           ],
-          "imports_tauceti": [],
+          "imports_tauceti": [
+            "TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Parahoric"
+          ],
           "direct_consumers": 3
         },
         {
@@ -15556,6 +15559,30 @@
     }
   },
   "session_log": [
+    {
+      "date": "2026-12-07",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "0e69f268582d",
+      "migrated": "New/UpperBound/ElementaryDivisors/TwistingData.lean (7 theorems delegated, 4 internal helpers deleted; 463→467 LOC, +4 net LOC due to a=a' defectWeight bridge) onto TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.{Basic,Parahoric}.",
+      "build_results": "15-file consumer cone + Main green (30,309 jobs); 7/7 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]).",
+      "gaps_found": "No new gaps (New/UpperBound still blocked on Layer 1–5 theta-lift chain/seesaw layers)."
+    },
+    {
+      "date": "2026-12-07",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "83a3d4935a7e",
+      "migrated": "Lib/Adelic/TraceFormula/FibreIntegral.lean (IsInvariantDistribution.eq_zero_of_isImage delegated, 18 internal lemmas deleted; 537→250 LOC, 287 net LOC retired) onto TauCeti.RepresentationTheory.Smooth.SliceDescent.",
+      "build_results": "18-file consumer cone + Main green (30,307 jobs); 19/19 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]).",
+      "gaps_found": "No new gaps (Lib/Adelic still blocked on Layers 2–6 adelic/unitary/automorphic layers)."
+    },
+    {
+      "date": "2026-12-07",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "46f76797c45e",
+      "migrated": "New/Congruences/Selmer/OneSystem.lean (9 interface decls preserved, exists_sharp_polynomial delegated, 14 internal decls deleted; 476→282 LOC, 194 net LOC retired) onto TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Selmer.System.",
+      "build_results": "12-file consumer cone + Main green (30,295 jobs); 9/9 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]).",
+      "gaps_found": "No new gaps (New/Congruences still blocked on headline New.exists_isRegularFamily)."
+    },
     {
       "date": "2026-12-07",
       "pin": "1fb0789b2d6f",

@@ -1,9 +1,9 @@
 # GRH → TauCeti Migration Status
 
 - **Updated:** 2026-12-07
-- **Branch HEAD:** `ea2eae9025d9` (`migration/tauceti`)
+- **Branch HEAD:** `0e69f268582d` (`migration/tauceti`)
 - **TauCeti pin:** `1fb0789b2d6f` (Mathlib `31ce06eaadf4`)
-- **Progress:** **0.63% of surface migrated (29 / 4576 surface declarations), cone green** (secondary: 4,233 lines retired; 810 modules / 485,902 LOC current)
+- **Progress:** **0.63% of surface migrated (29 / 4576 surface declarations), cone green** (secondary: 4,710 lines retired; 810 modules / 485,425 LOC current)
 - **Final assembly milestone (GRH theorem on TauCeti):** `pending` *(binary milestone, tracked separately)*
 - **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`)
 
@@ -11,7 +11,7 @@
 
 | Pillar | Status | Modules | LOC | Retired | Surface | % Migrated | Gaps | Roadmap |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| `Lib/Adelic` | `blocked` | 54 | 27,309 | 0 | 0/753 | 0.0% | 6 | AdelicUnitaryGroupsAndAlgebraicModularForms |
+| `Lib/Adelic` | `blocked` | 54 | 27,022 | 287 | 0/753 | 0.0% | 6 | AdelicUnitaryGroupsAndAlgebraicModularForms |
 | `Lib/Analytic` | `migrated` | 11 | 357 | 2,410 | 14/14 | 100.0% | 0 | ZeroFreeRegionsAndPrimesInShortWindows |
 | `Lib/Base` | `unmigrated` | 1 | 21 | 0 | 0/0 | — | 0 |  |
 | `Lib/CM` | `blocked` | 16 | 7,611 | 0 | 0/105 | 0.0% | 5 | ThetaFunctionsAndUnitsOfCMLattices |
@@ -31,14 +31,14 @@
 | `Lib/Speed` | `unmigrated` | 1 | 110 | 0 | 0/0 | — | 0 |  |
 | `Lib/Weil` | `blocked` | 58 | 34,939 | 0 | 0/583 | 0.0% | 7 | WeilRepresentationsOnBanachSpacesOfData |
 | `New/Appendix` | `blocked` | 8 | 3,724 | 0 | 0/10 | 0.0% | 2 | PairsOfFramesAtOnePlace |
-| `New/Congruences` | `blocked` | 56 | 35,792 | 468 | 0/3 | 0.0% | 1 | CongruencesOfTwistedThetaLifts, SelmerBoundsForAnticyclotomicTwists |
+| `New/Congruences` | `blocked` | 56 | 35,598 | 662 | 0/3 | 0.0% | 1 | CongruencesOfTwistedThetaLifts, SelmerBoundsForAnticyclotomicTwists |
 | `New/Derivatives` | `blocked` | 23 | 12,416 | 0 | 0/50 | 0.0% | 3 | DivisibilityOfThetaDerivatives |
 | `New/Determinant` | `blocked` | 32 | 22,298 | 100 | 0/37 | 0.0% | 5 | DeterminantsOfThetaLiftChains |
 | `New/Main` | `unmigrated` | 1 | 48 | 0 | 0/0 | — | 0 | Assembly (retained by design) |
 | `New/OneLift` | `blocked` | 24 | 18,743 | 0 | 0/30 | 0.0% | 7 | NormsOfThetaLiftsAndExchangeIdentities |
 | `New/Reduction` | `in-progress` | 17 | 5,383 | 297 | 6/149 | 4.0% | 3 | OneSidedPrimeSumBoundsAndAdmissibleData |
 | `New/Spanning` | `blocked` | 89 | 60,094 | 0 | 0/16 | 0.0% | 6 | PairsOfFramesAtOnePlace, RemainingAndMainTermsOfSecondMoments, SecondMomentsOfPoincareSeries |
-| `New/UpperBound` | `blocked` | 55 | 35,162 | 958 | 0/199 | 0.0% | 6 | CompositeThetaLiftsAndShortForms, ThetaLiftChainsAndTheSeesawIdentity |
+| `New/UpperBound` | `blocked` | 55 | 35,166 | 954 | 0/199 | 0.0% | 6 | CompositeThetaLiftsAndShortForms, ThetaLiftChainsAndTheSeesawIdentity |
 | `Spine` | `unmigrated` | 2 | 46 | 0 | 0/0 | — | 0 | Spine (retained by design; no TauCeti imports) |
 
 ## Classified Gap Queue (Sorted by Waiting Consumers, Then Roadmap)
@@ -173,6 +173,9 @@
 
 | Date | Pin | RH Rev | Migrated / Actions | Build Results | Gaps |
 |---|---|---|---|---|---|
+| 2026-12-07 | `1fb0789b2d6f` | `0e69f268582d` | New/UpperBound/ElementaryDivisors/TwistingData.lean (7 theorems delegated, 4 internal helpers deleted; 463→467 LOC, +4 net LOC due to a=a' defectWeight bridge) onto TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.{Basic,Parahoric}. | 15-file consumer cone + Main green (30,309 jobs); 7/7 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (New/UpperBound still blocked on Layer 1–5 theta-lift chain/seesaw layers). |
+| 2026-12-07 | `1fb0789b2d6f` | `83a3d4935a7e` | Lib/Adelic/TraceFormula/FibreIntegral.lean (IsInvariantDistribution.eq_zero_of_isImage delegated, 18 internal lemmas deleted; 537→250 LOC, 287 net LOC retired) onto TauCeti.RepresentationTheory.Smooth.SliceDescent. | 18-file consumer cone + Main green (30,307 jobs); 19/19 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (Lib/Adelic still blocked on Layers 2–6 adelic/unitary/automorphic layers). |
+| 2026-12-07 | `1fb0789b2d6f` | `46f76797c45e` | New/Congruences/Selmer/OneSystem.lean (9 interface decls preserved, exists_sharp_polynomial delegated, 14 internal decls deleted; 476→282 LOC, 194 net LOC retired) onto TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Selmer.System. | 12-file consumer cone + Main green (30,295 jobs); 9/9 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (New/Congruences still blocked on headline New.exists_isRegularFamily). |
 | 2026-12-07 | `1fb0789b2d6f` | `ea2eae9025d9` | New/UpperBound/ElementaryDivisors/RootLemma.lean (5 theorems delegated, ~70 internal RootAt decls deleted; 1,253→295 LOC, 958 net LOC retired) onto TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Root.Lemma. | 13-file consumer cone + Main green (30,293 jobs); 17/17 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (New/UpperBound still blocked on Layer 1–5 theta-lift chain/seesaw layers). |
 | 2026-12-07 | `1fb0789b2d6f` | `923cee90bc10` | New/Determinant/AuxiliaryForms/GridPaths.lean (16 interface decls preserved, 8 theorems delegated, 15 internal decls deleted; 353→253 LOC, 100 net LOC retired) onto TauCeti.Combinatorics.GridPath.{Basic,TwoGrid}. | 20-file consumer cone + Main green (30,285 jobs); 16/16 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (New/Determinant still blocked on singleLift / lowerChain / integral_forms_long). |
 | 2026-12-07 | `1fb0789b2d6f` | `e6aa222c3813` | Lib/GaloisRep/Main/DivisibleSelmerModules.lean (6 external surface decls, 9 total; 146→182 LOC) onto TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Selmer.Basic. | 23-file consumer cone + Main green; 9/9 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (Lib/GaloisRep still blocked on attached Galois rep layers). |
