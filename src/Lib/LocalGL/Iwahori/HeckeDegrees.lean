@@ -11,6 +11,7 @@ public import Lib.LocalGL.Iwahori.ParahoricStructure
 import Lib.Adelic.Adeles.IdeleModulus
 import Lib.General.LinearAlgebra.HermiteForm
 import Lib.LocalGL.Iwahori.QuadraticRelation
+import TauCeti.RepresentationTheory.Smooth.UOperator.Iwahori
 
 /-!
 # Iwahori degrees, partial Hecke sums and Satake's formula
@@ -79,114 +80,6 @@ cosets in `K0 t K0 / K0`, the factor in `New.heckeFun_iwahoriDoubleCoset_eq_iwah
 def iwahoriDegree (t : Fin N → (LocField w)ˣ) : ℂ :=
   ∏ p : Fin N × Fin N with p.1 < p.2, ‖(t p.2 / t p.1).val‖
 
-/-- Let `t` be a torus element and `x` be fixed by `K = proIwahori`. If the `r c * t`, for `c` in a
-finite type `C` and `r c ∈ K`, represent each coset of `K t K / K` exactly once, then the operator
-of the double coset `K t K` sends `x` to `#C` times the mean over `K` of `ρ t x`. -/
-private lemma heckeFun_iwahoriDoubleCoset_eq_card_smul [IsSmoothRep ρ] {t : Fin N → (LocField w)ˣ}
-    {C : Type*} [Fintype C] {r : C → GL (Fin N) (LocField w)} (hr_mem : ∀ c : C, r c ∈ proIwahori)
-    (h_unique : ∀ k ∈ proIwahori, ∃! c : C, (k * diagGL t)⁻¹ * (r c * diagGL t) ∈ proIwahori)
-    (hx : x ∈ levelSpace ρ proIwahori) :
-    heckeFun ρ proIwahori ((iwahoriDoubleCoset t).indicator 1) x =
-      (Fintype.card C : ℂ) • compactMean ρ proIwahori (ρ (diagGL t) x) := by
-  set f : GL (Fin N) (LocField w) → ℂ := (iwahoriDoubleCoset t).indicator 1
-  have hf : IsHeckeFunction proIwahori f := isHeckeFunction_doubleCoset isOpen_proIwahori (diagGL t)
-  -- The `r c * t` represent the cosets of the double coset, each once.
-  have h_sum : heckeFun ρ proIwahori f x = ∑ c : C, ρ (r c) (ρ (diagGL t) x) := by
-    have hs := heckeCoset_eq_sum (t := diagGL t) (s := univ) (r := fun c ↦ r c * diagGL t) hx
-      (fun c _ ↦ (DoubleCoset.mul_mem_doubleCoset_iff (hr_mem c)).2 (mem_doubleCoset_self _ _ _))
-      (fun c _ d _ h ↦ (h_unique (r c) (hr_mem c)).unique (by simp [one_mem]) h)
-      (fun k hk ↦ by
-        obtain ⟨c, hc, -⟩ := h_unique k hk
-        exact ⟨c, mem_univ c, by simpa using inv_mem hc⟩)
-    simpa [heckeCoset, f] using hs
-  -- The left side is fixed by `K`, so it equals its mean.
-  calc heckeFun ρ proIwahori f x
-      = compactMean ρ proIwahori (heckeFun ρ proIwahori f x) :=
-        (compactMean_eq_self _ (hf.heckeFun_mem hx)).symm
-    _ = ∑ _c : C, compactMean ρ proIwahori (ρ (diagGL t) x) := by
-        simp [h_sum, map_sum, compactMean_apply (hr_mem _)]
-    _ = (Fintype.card C : ℂ) • compactMean ρ proIwahori (ρ (diagGL t) x) := by
-        simp [Nat.cast_smul_eq_nsmul]
-
-/-- For dominant `t`, the families `c` of classes `c (i, j)` in `𝒪 / (t i / t j)`, over the pairs
-`i < j`. -/
-private abbrev UnitriangularClasses (t : Fin N → (LocField w)ˣ) (ht : t ∈ dominantTorus) : Type _ :=
-  ∀ p : {p : Fin N × Fin N // p.fst < p.snd}, 𝒪[LocField w] ⧸
-    span {(⟨(t p.val.fst / t p.val.snd).val,
-      by simp [v.mem_integer_iff, ht p.property.le, div_le_one_of_le₀]⟩ : 𝒪[LocField w])}
-
-/-- The upper unitriangular integral matrix whose entries above the diagonal are representatives of
-the classes `c`. -/
-private def unitriangularOfClasses {t : Fin N → (LocField w)ˣ} {ht : t ∈ dominantTorus}
-    (c : UnitriangularClasses t ht) : Matrix (Fin N) (Fin N) (LocField w) :=
-  of fun i j ↦ (if h : i < j then (c ⟨(i, j), h⟩).out else diagonal 1 i j : 𝒪[LocField w]).val
-
-/-- Let `t` be dominant, and let `r c ∈ K = proIwahori` have the matrix `unitriangularOfClasses c`
-for each family `c` of classes. Then for each `k ∈ K` exactly one `c` has `(k t)⁻¹ (r c t) ∈ K`: the
-cosets `r c * t * K` are those of the double coset `K t K`, each once. -/
-private lemma existsUnique_inv_mul_mem_proIwahori {t : Fin N → (LocField w)ˣ}
-    (ht : t ∈ dominantTorus) [Finite (UnitriangularClasses t ht)]
-    {r : UnitriangularClasses t ht → GL (Fin N) (LocField w)}
-    (hr_mem : ∀ c : UnitriangularClasses t ht, r c ∈ proIwahori)
-    (hr : ∀ c : UnitriangularClasses t ht, (r c).val = unitriangularOfClasses c)
-    (hr_tri : ∀ c : UnitriangularClasses t ht, r c ∈ unitriangular id (LocField w))
-    {k : GL (Fin N) (LocField w)} (hk : k ∈ proIwahori) :
-    ∃! c : UnitriangularClasses t ht, (k * diagGL t)⁻¹ * (r c * diagGL t) ∈ proIwahori := by
-  -- Replace `k` by an upper unitriangular `u` with `k t K = u t K`, and let `Ψ c` be the classes
-  -- of the entries of `u⁻¹ * r c` above the diagonal.
-  obtain ⟨u, ⟨hu_tri, hu_mem⟩, huk⟩ : ∃ u ∈ unitriangular id (LocField w) ⊓ proIwahori,
-      (diagGL t)⁻¹ * (u⁻¹ * k) * diagGL t ∈ proIwahori :=
-    exists_unipotent_conj_mem_proIwahori ht hk
-  have h_entry_int (c : UnitriangularClasses t ht) (p : {p : Fin N × Fin N // p.fst < p.snd}) :
-      (u⁻¹ * r c).val p.val.fst p.val.snd ∈ 𝒪[LocField w] :=
-    (mem_proIwahori.mp (proIwahori.mul_mem (inv_mem hu_mem) (hr_mem c))).left _ _
-  let Ψ (c : UnitriangularClasses t ht) : UnitriangularClasses t ht := fun p ↦
-    Ideal.Quotient.mk _ ⟨(u⁻¹ * r c).val p.val.fst p.val.snd, h_entry_int c p⟩
-  have h_iff (c : UnitriangularClasses t ht) :
-      (k * diagGL t)⁻¹ * (r c * diagGL t) ∈ proIwahori ↔ Ψ c = 0 := by
-    have h_conj_tri : (diagGL t)⁻¹ * (u⁻¹ * r c * diagGL t) ∈ unitriangular id (LocField w) := by
-      rw [← mul_assoc]
-      exact conj_mem_unitriangular (blockTriangular_diagonal _)
-        (mul_mem (inv_mem hu_tri) (hr_tri c))
-    rw [← mul_mem_cancel_left huk]
-    -- Conjugation by `t` divides the entry `(i, j)` by `t i / t j`.
-    simp only [mul_assoc, _root_.mul_inv_rev, mul_inv_cancel_left]
-    rw [← mul_assoc u⁻¹, mem_proIwahori_iff_of_unitriangular h_conj_tri]
-    have h_entry (i j : Fin N) (hij : i < j) :
-        v (((diagGL t)⁻¹ * (u⁻¹ * r c * diagGL t)).val i j) ≤ 1 ↔ Ψ c ⟨(i, j), hij⟩ = 0 := by
-      rw [Ideal.Quotient.eq_zero_iff_dvd, (Valuation.integer.integers v).dvd_iff_le]
-      have h_val : ((diagGL t)⁻¹ * (u⁻¹ * r c * diagGL t)).val i j =
-          (u⁻¹ * r c).val i j / (t i / t j).val := by
-        rw [Units.val_mul, Units.val_mul, ← map_inv, coe_diagGL, coe_diagGL, diagonal_mul,
-          mul_diagonal, Pi.inv_apply, Units.val_inv_eq_inv_val, Units.val_div_eq_div_val,
-          div_div_eq_mul_div, div_eq_mul_inv]
-        ring
-      rw [h_val, map_div₀, div_le_one₀ (v.pos_iff.mpr (t i / t j).ne_zero)]
-      rfl
-    exact ⟨fun h ↦ funext fun ⟨(i, j), hij⟩ ↦ (h_entry i j hij).mp (h i j hij),
-      fun h i j hij ↦ (h_entry i j hij).mpr (congrFun h ⟨(i, j), hij⟩)⟩
-  -- `Ψ` is injective: in each column compare the entries from the bottom up.
-  have h_inj : Ψ.Injective := by
-    refine fun c d hcd ↦ funext fun ⟨(i, j), hij⟩ ↦ ?_
-    induction i using WellFoundedGT.induction with | ind i ih =>
-    have h_below (a : Fin N) (ha : i < a) : (r c).val a j = (r d).val a j := by
-      by_cases haj : a < j
-      · simp [hr, unitriangularOfClasses, haj, ih a ha haj]
-      · simp [hr, unitriangularOfClasses, haj]
-    have h_sub : (r c).val i j - (r d).val i j = (u⁻¹ * r c).val i j - (u⁻¹ * r d).val i j :=
-      (mul_apply_sub_mul_apply_of_unitriangular (inv_mem hu_tri) h_below).symm
-    -- The representatives of `c` and `d` at `(i, j)` differ by the difference of the entries of
-    -- `u⁻¹ * r c` and `u⁻¹ * r d`, which lies in the ideal as `Ψ c = Ψ d`.
-    have h_out : (c ⟨(i, j), hij⟩).out - (d ⟨(i, j), hij⟩).out =
-        ⟨(u⁻¹ * r c).val i j, h_entry_int c ⟨(i, j), hij⟩⟩ -
-          ⟨(u⁻¹ * r d).val i j, h_entry_int d ⟨(i, j), hij⟩⟩ := by
-      apply Subtype.ext
-      simpa [hr, unitriangularOfClasses, show i < j from hij] using h_sub
-    refine Quotient.out_equiv_out.mp ((Submodule.quotientRel_def _).mpr ?_)
-    rw [h_out]
-    exact Ideal.Quotient.eq.mp (congrFun hcd ⟨(i, j), hij⟩)
-  exact (existsUnique_congr h_iff).mpr (h_inj.bijective_of_finite.existsUnique 0)
-
 /-- Let `K = proIwahori` be the pro-`p` Iwahori subgroup (upper unitriangular modulo the maximal
 ideal), `ρ` smooth, and `t` dominant (`v (t i) ≤ v (t j)` for `i ≤ j`). Then for `x` fixed by `K`,
 the Hecke operator of the indicator of the double coset `K diag(t) K` sends `x` to `iwahoriDegree t`
@@ -196,45 +89,62 @@ over `i < j`, the number of cosets in `K t K / K`. -/
     {t : Fin N → (LocField w)ˣ} (ht : t ∈ dominantTorus) (hx : x ∈ levelSpace ρ proIwahori) :
     heckeFun ρ proIwahori ((iwahoriDoubleCoset t).indicator 1) x =
       iwahoriDegree t • compactMean ρ proIwahori (ρ (diagGL t) x) := by
-  -- The cosets in `K t K / K` are those of `r c * t`, where `r c` is upper unitriangular with
-  -- entries `(i, j)` running over `𝒪 / (t i / t j)`. There are `iwahoriDegree t` of them, and each
-  -- contributes the same vector after the mean over `K`.
-  let C : Type _ := UnitriangularClasses t ht
-  have h_card : iwahoriDegree t = (Nat.card C : ℝ) := by
-    -- `𝒪 / (a)` has `‖a‖⁻¹` elements.
-    rw [Nat.card_pi, Nat.cast_prod]
-    -- `↓` makes both rewrites fire before their subterms are simplified.
-    simp [↓genIndex_eq_inv_norm, ↓← genIndex_eq_card (isOpen_integer _) (isCompact_LocInt _),
-      prod_subtype _ mem_filter_univ]
-  have h_card_ne : Nat.card C ≠ 0 := by
-    have h_degree_ne : iwahoriDegree t ≠ 0 :=
-      Finset.prod_ne_zero_iff.mpr fun p _ ↦ by
-        rw [Complex.ofReal_ne_zero, norm_ne_zero_iff]
-        exact (t p.2 / t p.1).ne_zero
-    rw [h_card] at h_degree_ne
-    exact_mod_cast h_degree_ne
-  have : Finite C := Nat.finite_of_card_ne_zero h_card_ne
-  let : Fintype C := Fintype.ofFinite C
-  -- An element `r c` of `K` with the matrix `unitriangularOfClasses c`.
-  have hM_tri (c : C) : (∀ i j : Fin N, j < i → v (unitriangularOfClasses c i j) < 1) ∧
-      ∀ i : Fin N, v (unitriangularOfClasses c i i - 1) < 1 := by
-    refine ⟨fun i j hij ↦ ?_, fun i ↦ ?_⟩
-    · simp only [unitriangularOfClasses, of_apply, hij.asymm, ↓reduceDIte,
-        diagonal_apply_ne _ hij.ne', ZeroMemClass.coe_zero, map_zero, _root_.zero_lt_one]
-    · simp only [unitriangularOfClasses, of_apply, lt_irrefl i, ↓reduceDIte, diagonal_apply_eq,
-        Pi.one_apply, OneMemClass.coe_one, sub_self, map_zero, _root_.zero_lt_one]
-  have h_lift (c : C) : ∃ g ∈ proIwahori, g.val = unitriangularOfClasses c :=
-    exists_proIwahori_coe_eq (unitriangularOfClasses c)
-      (fun i j ↦ (if h : i < j then (c ⟨(i, j), h⟩).out else diagonal 1 i j : 𝒪[LocField w]).2)
-      (hM_tri c)
-  choose r hr_mem hr using h_lift
-  have hr_tri (c : C) : r c ∈ unitriangular id (LocField w) := by
-    simp +contextual [hr, unitriangularOfClasses, not_lt_of_ge, apply_ite, Matrix.one_apply]
-  have h_unique (k : GL (Fin N) (LocField w)) (hk : k ∈ proIwahori) :
-      ∃! c : C, (k * diagGL t)⁻¹ * (r c * diagGL t) ∈ proIwahori :=
-    existsUnique_inv_mul_mem_proIwahori ht hr_mem hr hr_tri hk
-  rw [heckeFun_iwahoriDoubleCoset_eq_card_smul hr_mem h_unique hx, h_card,
-    Fintype.card_eq_nat_card, Complex.ofReal_natCast]
+  let A := (Valued.v (R := LocField w)).valuationSubring
+  let I₁ := (TauCeti.iwahoriOne (Fin N) A).map (GeneralLinearGroup.map (algebraMap A (LocField w)))
+  have hI₁_eq : (proIwahori (F := LocField w) (n := Fin N)) = I₁ := proIwahori_eq_map_iwahoriOne
+  have : CompactSpace I₁ := hI₁_eq ▸ inferInstance
+  have hI₁ : TauCeti.HasUnitProOrder ℂ I₁ := TauCeti.hasUnitProOrder_of_algebra ℂ
+  have h_dc : heckeFun ρ proIwahori ((iwahoriDoubleCoset t).indicator 1) x =
+      ρ.doubleCosetOperator I₁ (TauCeti.diagGL t) x := by
+    rw [Representation.doubleCosetOperator_def, Representation.heckeOperator_def,
+      iwahoriDoubleCoset, hI₁_eq, diagGL_eq_tauCeti]
+    rfl
+  have h_avg : compactMean ρ proIwahori (ρ (diagGL t) x) =
+      ρ.uOperator I₁ hI₁ (TauCeti.diagGL t) x := by
+    rw [diagGL_eq_tauCeti, compactMean_eq_smoothAverage, Representation.uOperator_apply]
+    revert hI₁ this
+    rw [← hI₁_eq]
+    intro _ _
+    rfl
+  have h_mono : Monotone fun i ↦ A.valuation (t i : LocField w) :=
+    fun i j hij ↦ (Valuation.isEquiv_valuation_valuationSubring v _ _).mp (ht hij)
+  have h_inv : x ∈ Representation.invariants (ρ.comp I₁.subtype) := by
+    rw [← hI₁_eq]
+    intro k
+    simpa using hx k
+  have h_deg : iwahoriDegree t =
+      ((∏ p : {p : Fin N × Fin N // p.1 < p.2},
+        (A.valuation.leAddSubgroup (A.valuation ((t p.val.1 : LocField w) / t p.val.2))).relIndex
+          A.toSubring.toAddSubgroup : ℕ) : ℂ) := by
+    rw [iwahoriDegree, Nat.cast_prod,
+      prod_subtype (Finset.univ.filter fun p : Fin N × Fin N ↦ p.1 < p.2)
+        (fun _ ↦ mem_filter_univ _) (fun p ↦ (‖(t p.2 / t p.1).val‖ : ℂ))]
+    refine prod_congr rfl fun p _ ↦ ?_
+    have ha_mem : (t p.val.1 / t p.val.2).val ∈ 𝒪[LocField w] := by
+      simp [v.mem_integer_iff, ht p.property.le, div_le_one_of_le₀]
+    let a : 𝒪[LocField w] := ⟨(t p.val.1 / t p.val.2).val, ha_mem⟩
+    have h_sub : (A.valuation.leAddSubgroup (A.valuation ((t p.val.1 : LocField w) / t p.val.2))).addSubgroupOf
+        A.toSubring.toAddSubgroup = (Ideal.span {a}).toAddSubgroup := by
+      ext y
+      simp only [AddSubgroup.mem_addSubgroupOf, Valuation.mem_leAddSubgroup_iff,
+        Submodule.mem_toAddSubgroup, Ideal.mem_span_singleton,
+        (Valuation.integer.integers v).dvd_iff_le]
+      rw [← Units.val_div_eq_div_val]
+      exact (Valuation.isEquiv_valuation_valuationSubring v (y : LocField w)
+        (t p.val.1 / t p.val.2).val).symm
+    have h_rel : (A.valuation.leAddSubgroup (A.valuation ((t p.val.1 : LocField w) / t p.val.2))).relIndex
+        A.toSubring.toAddSubgroup = Nat.card (𝒪[LocField w] ⧸ Ideal.span {a}) := by
+      rw [AddSubgroup.relIndex, h_sub]
+      rfl
+    rw [h_rel]
+    have h_norm : (Nat.card (𝒪[LocField w] ⧸ Ideal.span {a}) : ℝ) = ‖(t p.val.2 / t p.val.1).val‖ := by
+      rw [← genIndex_eq_card (isOpen_integer _) (isCompact_LocInt _) ha_mem (t p.val.1 / t p.val.2).isUnit,
+        genIndex_eq_inv_norm]
+      simp [norm_div]
+    exact_mod_cast h_norm.symm
+  rw [h_dc, h_avg, h_deg, Nat.cast_smul_eq_nsmul]
+  exact Representation.doubleCosetOperator_diagGL_apply_eq_prod_relIndex_smul_uOperator
+    ρ hI₁ h_mono h_inv
 
 /-- Identifies `(normAbsChar x).val` with the local field norm `‖x.val‖`, used in
 `IwahoriEigenforms.lean` and `IwahoriCompatibility.lean`. -/
