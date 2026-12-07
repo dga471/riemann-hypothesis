@@ -109,14 +109,18 @@ factor i and zero elsewhere; a, b default to 0. -/
 abbrev piMatrixUnit (i : Fin m) (a b : Fin (d i) := 0) : PiMatrix k d :=
   Pi.single i (Matrix.single a b 1)
 
+/-- Partition of unity in the block-matrix algebra `PiMatrix k d`, used to show that the
+images of the diagonal matrix units under a representation add up to `1`. -/
 lemma sum_piMatrixUnit : ∑ i : Fin m, ∑ a : Fin (d i), (piMatrixUnit i a a : PiMatrix k d) = 1 := by
   -- in the block `i` only the terms of index `i` are left, and they add up to the identity matrix
   funext i
   simp_all [sum_eq_single i, sum_single_one]
 
+omit [DecidableEq n] [DecidableEq N] in
 /-- If `A'` has rank at most that of `A`, then `A' = U' * A * U` for some matrices `U`, `U'`. -/
 lemma exists_mul_mul_eq_of_rank_le {A : Matrix N N k} {A' : Matrix n n k} (h : A'.rank ≤ A.rank) :
     ∃ (U : Matrix N n k) (U' : Matrix n N k), U' * A * U = A' := by
+  classical
   -- The range of `A'` embeds by some `J` in the range of `A`. A lift of `J` through `A` gives `U`,
   -- and a left inverse of `J` gives `U'`.
   let R : Submodule k (N → k) := range A.mulVecLin

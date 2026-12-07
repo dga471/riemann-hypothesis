@@ -9,6 +9,7 @@ import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.RingTheory.TotallySplit
 import Mathlib.Topology.Algebra.Group.Units
 import TauCeti.FieldTheory.Galois.IsometricAction
+import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.SpanningColumns
 public import TauCeti.NumberTheory.Padics.RingHoms
 public import Lib.PadicHodge.Crystalline.HodgeTateJumps
 public import Lib.ClassField.GaloisCohomology.ShapiroCorestriction
@@ -274,7 +275,7 @@ lemma IsPotentiallyCrystalline.exists_hodge_basis {ι : Type*} [Fintype ι] [Dec
     simpa [comp_def, ← IsScalarTower.algebraMap_apply] using! hv
   obtain ⟨U, hU⟩ : ∃ U : GL ι BdR, ∀ (i : ι) (g : Γ),
       coordAction ρ e g ((U : Matrix ι ι BdR).col i) = (U : Matrix ι ι BdR).col i :=
-    exists_GL_col_mem_of_span _ h_span
+    TauCeti.exists_gl_forall_col_mem_of_span h_span
   -- The filter is `⊤`: the frame is invariant under all of `Γ`.
   obtain ⟨Y, W, k, h_frame⟩ := Period.exists_isHodgeFrame Γ le_top U.isUnit
       (Filter.eventually_top.mpr fun g ↦ ext_col fun i ↦ hU i g)
@@ -476,6 +477,8 @@ lemma map_cyclotomicGp_smul [Module ℤ_[p] μ] (f : μ →+ DiscreteUnits (Padi
 variable (h : IsPotentiallyCrystalline ρ) {S : Type} [CommRing S] {V : DiscreteModule S Γ}
   {q : T →+ V} {m : ℕ}
 
+/-- Shows `p ^ m` annihilates the image of `zmodPowToUnits m`, used in
+`Period.dual_reduction_equivariant` (`CrystallineDuality.lean`) and `CupProductBound.lean`. -/
 lemma nsmul_zmodPowToUnits (x : QuotSpan ((p : ℤ_[p]) ^ m)) : p ^ m • zmodPowToUnits m x = 0 := by
   rw [← map_nsmul, Selmer.nsmul_quot_eq_zero, map_zero]
   exact dvd_rfl

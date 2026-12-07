@@ -3,7 +3,9 @@ module
 import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.NumberTheory.NumberField.Discriminant.Different
 import Mathlib.NumberTheory.SumTwoSquares
+import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.PrincipalLevel
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Sparsity
 public import New.Reduction.Data.AdmissibleData
 import Lib.Analytic.Primes
@@ -60,8 +62,9 @@ open Finset Real Filter NumberField ClassGroup NeZero QuadField
 
 /-- Reduction of unit labels is compatible with identifying equal moduli. -/
 private lemma unitsMap_congr_val {q q' m m' : ℕ} (hq : q = q') (hm : m = m')
-    (d : m ∣ q) (d' : m' ∣ q') (a : (ZMod q)ˣ) :
-    (ZMod.unitsMap d' (Units.mapEquiv (ZMod.ringEquivCongr hq).toMulEquiv a) : ZMod m') =
+    (d : m ∣ q) (a : (ZMod q)ˣ) :
+    (ZMod.unitsMap (hq ▸ hm ▸ d)
+      (Units.mapEquiv (ZMod.ringEquivCongr hq).toMulEquiv a) : ZMod m') =
       ZMod.ringEquivCongr hm (ZMod.unitsMap d a : ZMod m) := by
   subst q'
   subst m'
@@ -94,7 +97,7 @@ lemma Parameters.exists_isSparse (P : Parameters) {s n L : ℕ} {W : ℝ} (hn : 
     obtain ⟨a, ha, rfl⟩ := Finset.mem_map.1 hσ
     apply Units.ext
     have h := unitsMap_congr_val hq.symm (rfl : P.q₀ = P.q₀)
-      (P.q₀.dvd_mul_right (towerDeg s)) (Q.q₀_dvd_q₁ s) (P.placeMulEquiv s (e.symm a))
+      (P.q₀.dvd_mul_right (towerDeg s)) (P.placeMulEquiv s (e.symm a))
     change (ZMod.unitsMap (Q.q₀_dvd_q₁ s) (e (e.symm a)) : ZMod Q.q₀) = _ at h
     rw [e.apply_symm_apply, h_class a ha, ZMod.ringEquivCongr_refl_apply] at h
     exact h.symm
@@ -111,7 +114,7 @@ lemma Parameters.exists_isSparse (P : Parameters) {s n L : ℕ} {W : ℝ} (hn : 
     have h_label (ν : P.Φ s) :
         (ZMod.unitsMap d' (e ν) : ZMod (ordCompl[p] (Q.q₁ s))) =
           ZMod.ringEquivCongr hm (P.placeClass d ν : ZMod (ordCompl[p] (P.q₁ s))) :=
-      unitsMap_congr_val hq.symm hm d d' (P.placeMulEquiv s ν)
+      unitsMap_congr_val hq.symm hm d (P.placeMulEquiv s ν)
     have h_return {ν : P.Φ s} {k : ℕ} {δ : ℤˣ}
         (h : (P.placeClass d (ν / σ) : ZMod (ordCompl[p] (P.q₁ s))) = (δ : ℤ) * p ^ k) :
         (ZMod.unitsMap d' (e ν) : ZMod (ordCompl[p] (Q.q₁ s))) =
@@ -123,21 +126,6 @@ lemma Parameters.exists_isSparse (P : Parameters) {s n L : ℕ} {W : ℝ} (hn : 
     exact (TauCeti.OneSidedBound.Parameters.isSparse_iff.1 h_sparse) hp hpL hi hij hj
       (e σ) (label_mem hσ) (e τ) (label_mem hτ) (e ρ) (label_mem hρ)
       ⟨ε, ε', h_return hτ_ratio, h_return hρ_ratio⟩
-
-/-- Pigeonhole in the class group: given `h + 1` pairs `(I i, J i)` of finite places with
-`I i * J i` principal, `h` the class number, there are `i ≠ j` with `I i * J j` principal. -/
-lemma exists_ne_isPrincipal_mul {K : Type*} [Field K] [NumberField K]
-    {I J : Fin (classNumber K + 1) → FinPlace K}
-    (h_principal : ∀ i : Fin (classNumber K + 1), ((I i).asIdeal * (J i).asIdeal).IsPrincipal) :
-    ∃ i j : Fin (classNumber K + 1), i ≠ j ∧ ((I i).asIdeal * (J j).asIdeal).IsPrincipal := by
-  -- two of the `I i` have the same class, and the class of `J j` is the inverse of that of `I j`
-  let c (v : FinPlace K) : ClassGroup (𝓞 K) :=
-    mk0 ⟨v.asIdeal, mem_nonZeroDivisors_of_ne_zero v.ne_bot⟩
-  have h_iff (v w : FinPlace K) : (v.asIdeal * w.asIdeal).IsPrincipal ↔ c v * c w = 1 := by
-    simp only [c, ← map_mul, MulMemClass.mk_mul_mk, mk0_eq_one_iff]
-  obtain ⟨i, j, hij, h_same : c (I i) = c (I j)⟩ :=
-    Fintype.exists_ne_map_eq_of_card_lt (c ∘ I) (by simp [← classNumber.eq_1])
-  exact ⟨i, j, hij, by simpa only [h_iff, h_same] using h_principal j⟩
 
 /-- The conditions on each of the two primes `p₀`, `p₁` of admissible data, whose product
 `M = p₀ p₁` is called the principal level: `p` is a prime `≡ 1` modulo `q₂² = P.q₂ s ^ 2` in
@@ -158,21 +146,6 @@ lemma Parameters.IsPrincipalLevelPrime.mul_mem_Icc {P : Parameters} {s p₀ p₁
   ⟨by grw [Nat.cast_mul, ← hp₀.mem_Icc.1, ← hp₁.mem_Icc.1, ← pow_add],
     by grw [Nat.cast_mul, hp₀.mem_Icc.2, hp₁.mem_Icc.2, ← pow_add]⟩
 
-/-- A prime `p ≡ 1` modulo `P.q₂ s ^ 2` splits in `K = P.K`: the ideal `(p)` is the product of
-two finite places of norm `p`. -/
-private lemma Parameters.exists_finPlace_mul_eq_span (P : Parameters) {s p : ℕ}
-    (hp : p.Prime) (h_mod : p ≡ 1 [MOD P.q₂ s ^ 2]) :
-    ∃ I J : FinPlace P.K,
-      I.q = p ∧ J.q = p ∧ Ideal.span {(p : 𝓞 P.K)} = I.asIdeal * J.asIdeal := by
-  have : Fact p.Prime := ⟨hp⟩
-  obtain ⟨I, hI⟩ := FinPlace.exists_natCast_mem P.K p
-  have hI_norm : I.q = p := by
-    simp [q_eq_iff_chiK_ne_neg_one I hI,
-      P.chiK_eq_one_of_modEq_one (h_mod.of_dvd (P.q₁_mul_d_dvd_q₂.pow two_ne_zero))]
-  obtain ⟨J, -, ⟨-, h_inert : I.q = p ^ 2⟩ | h_two⟩ := prime_inert_or_eq_mul I hI
-  -- the inert case would give `p = p ^ 2`
-  exacts [by nlinarith only [hI_norm, h_inert, hp.one_lt], ⟨I, J, h_two⟩]
-
 namespace Parameters
 
 section PrincipalLevelPrimes
@@ -184,31 +157,6 @@ variable (P : Parameters) (s : ℕ) {W L : ℝ} (hW : 0 < W)
 
 include hW h_classNumber_le h_window
 
-/-- Let `0 < W` and `(2 h + 2) W ≤ L`, with `h` the class number of `K`. If each window
-`[U, U + W]` with `10 L ≤ U ≤ 11 L` holds the logarithm of a prime `≡ 1` modulo `P.q₂ s ^ 2`,
-there are `h + 1` distinct primes of the principal level (`P.IsPrincipalLevelPrime s L`). -/
-private lemma exists_injective_isPrincipalLevelPrime :
-    ∃ p : Fin (classNumber P.K + 1) → ℕ,
-      p.Injective ∧ ∀ i, P.IsPrincipalLevelPrime s L (p i) := by
-  -- one prime from each of the `h + 1` disjoint windows starting at `10 L + 2 i W`
-  have h_shift (i : Fin (classNumber P.K + 1)) : 0 ≤ i * W ∧ 2 * i * W + W ≤ L :=
-    ⟨by positivity, by nlinarith [(mod_cast i.is_le : (i : ℝ) ≤ classNumber P.K)]⟩
-  have h_exists (i : Fin (classNumber P.K + 1)) : ∃ p : ℕ, p.Prime ∧ p ≡ 1 [MOD P.q₂ s ^ 2] ∧
-      log p ∈ Set.Icc (10 * L + 2 * i * W) (10 * L + 2 * i * W + W) :=
-    h_window (10 * L + 2 * i * W) ⟨by linarith [h_shift i], by linarith [h_shift i]⟩
-  choose p hp h_mod h_log using h_exists
-  have h_level (i : Fin (classNumber P.K + 1)) : P.IsPrincipalLevelPrime s L (p i) := by
-    have hp_pos : (0 : ℝ) < p i := mod_cast (hp i).pos
-    refine ⟨hp i, h_mod i, ?_⟩
-    simp only [Set.mem_Icc, ← exp_natCast_mul, ← le_log_iff_exp_le hp_pos,
-      ← log_le_iff_le_exp hp_pos, Nat.cast_ofNat]
-    exact ⟨by linarith [h_shift i, (h_log i).1], by linarith [h_shift i, (h_log i).2]⟩
-  have h_inj : p.Injective := .of_lt_imp_ne fun i j (hij : i.val + 1 ≤ j) h_eq ↦ by
-    rify at hij
-    have h_lower : 10 * L + 2 * j * W ≤ log (p i) := by simpa only [h_eq] using (h_log j).1
-    nlinarith only [hW, (h_log i).2, h_lower, hij]
-  exact ⟨p, h_inj, h_level⟩
-
 /-- The primes `p₀`, `p₁`. Let `0 < W` and `(2 h + 2) W ≤ L`, with `h` the class number of `K`.
 If each window `[U, U + W]` with `10 L ≤ U ≤ 11 L` holds the logarithm of a prime `≡ 1` modulo
 `q₂² = P.q₂ s ^ 2`, there are two distinct such primes `p₀`, `p₁` in `[b ^ 10, b ^ 11]`,
@@ -219,18 +167,28 @@ lemma exists_prime_pair_norm :
       P.IsPrincipalLevelPrime s L p₀ ∧
       P.IsPrincipalLevelPrime s L p₁ ∧
       α * star α = p₀ * p₁ := by
-  -- one prime from each of the `h + 1` disjoint windows starting at `10 L + 2 i W`
-  obtain ⟨p, h_inj, h_level⟩ :=
-    P.exists_injective_isPrincipalLevelPrime s hW h_classNumber_le h_window
-  -- each `p i` is `≡ 1` mod `q₁ d`, so it splits in `K` as `I i * J i`
-  have h_split (i : Fin (classNumber P.K + 1)) :=
-    P.exists_finPlace_mul_eq_span (h_level i).prime (h_level i).modEq_one
-  choose I J hI hJ hIJ using h_split
-  -- pigeonhole: some `I i * J j` with `i ≠ j` is principal; a generator has norm `p i * p j`
-  obtain ⟨i, j, hij : i ≠ j, α, hα : (I i).asIdeal * (J j).asIdeal = .span {α}⟩ :=
-    exists_ne_isPrincipal_mul (I := I) (J := J) fun i ↦ ⟨p i, (hIJ i).symm⟩
-  exact ⟨p i, p j, α, h_inj.ne hij, h_level i, h_level j,
-    by simp [← absNorm_span_eq_mul_star, ← hα, hI, hJ]⟩
+  have hdiscr : (discr P.K).natAbs = P.d := by
+    have h : ((discr P.K).natAbs : 𝓞 P.K) = P.d := by
+      rw [← absNorm_differentIdeal P.K (𝓞 P.K), (different_eq_span_and_adjoin_betaK P.d).1,
+        absNorm_span_eq_mul_star]
+      have hsq := sqrtNegDInt_sq P.d
+      simp only [sqrtNegDInt, star_sub, star_mul, star_ofNat, star_betaK, star_one] at hsq ⊢
+      linear_combination -hsq
+    exact Nat.cast_injective h
+  have hQ : (discr P.K).natAbs ∣ P.q₂ s ^ 2 := by
+    rw [hdiscr]
+    exact (dvd_mul_left P.d (P.q₁ s)).trans (P.q₁_mul_d_dvd_q₂.trans (dvd_pow_self _ two_ne_zero))
+  obtain ⟨p₀, p₁, hne, hp₀, hp₁, hmod₀, hmod₁, hlog₀, hlog₁, α, hα⟩ :=
+    TauCeti.OneSidedBound.exists_prime_pair_log_mem_Icc_mul_complexConj_eq P.K hQ
+      (L := 10 * L) (R := 11 * L) hW (by push_cast; linarith) fun U hU hUW ↦ by
+        obtain ⟨p, hp, hmod, hlog⟩ := h_window U ⟨hU, by linarith⟩
+        exact ⟨p, ⟨hp, hmod⟩, hlog⟩
+  have hmem {p : ℕ} (hp : p.Prime) (hlog : log p ∈ Set.Icc (10 * L) (11 * L)) :
+      (p : ℝ) ∈ Set.Icc (exp L ^ 10) (exp L ^ 11) := by
+    have hp_pos : (0 : ℝ) < p := mod_cast hp.pos
+    simpa only [Set.mem_Icc, ← exp_natCast_mul, ← le_log_iff_exp_le hp_pos,
+      ← log_le_iff_le_exp hp_pos, Nat.cast_ofNat] using hlog
+  exact ⟨p₀, p₁, α, hne, ⟨hp₀, hmod₀, hmem hp₀ hlog₀⟩, ⟨hp₁, hmod₁, hmem hp₁ hlog₁⟩, hα⟩
 
 end PrincipalLevelPrimes
 
@@ -243,7 +201,7 @@ lemma Parameters.exists_mul_star_eq_prime (P : Parameters) (s : ℕ) {N : ℕ} (
   have : Fact N.Prime := ⟨hN⟩
   obtain ⟨a, b, hab : a ^ 2 + b ^ 2 = N⟩ := Nat.Prime.sq_add_sq (h_mod.trans_ne (by norm_num))
   obtain ⟨i, hi_sq, hi_star⟩ : ∃ i : 𝓞 (P.E s), i * i = -1 ∧ star i = -i :=
-    HasPrimitiveRoot5040.exists_mul_self_eq_neg_one
+    HasEnoughRootsOfUnity.exists_mul_self_eq_neg_one
   refine ⟨a + b * i, ?_⟩
   simp only [← hab, star_add, star_mul, hi_star, star_natCast, Nat.cast_add, Nat.cast_pow]
   linear_combination -(b : 𝓞 (P.E s)) ^ 2 * hi_sq
@@ -512,6 +470,11 @@ structure Parameters.IsLargeScale (P : Parameters) (n : ℕ) (y W : ℝ) : Prop 
   /-- Room for a set of Behrend's type. -/
   pow_le : (5184 * y) ^ n ≤ W
 
+/-- For `y > 0`, the powers `x ^ y` of the integers `x` tend to infinity. -/
+lemma tendsto_natCast_rpow_atTop {y : ℝ} (hy : 0 < y) :
+    Tendsto (fun x : ℕ ↦ (x : ℝ) ^ y) atTop atTop :=
+  (tendsto_rpow_atTop hy).comp tendsto_natCast_atTop_atTop
+
 /-- For `0 < ε < 1 / 100` there is an `n` such that `W = x ^ (ε / 6)` is a large scale for
 `y = log x` with exponent `n` at every large integer `x`: `0 < n`, `100 (6 log W + 1) ≤ y`,
 `99 q₀ d y ≤ n log W`, and `W` is at least `2 · 10⁶ y`, `(5184 y) ^ n`, `n + 1`,
@@ -523,8 +486,7 @@ lemma Parameters.exists_eventually_isLargeScale (P : Parameters) {ε : ℝ} (hε
   have hε_six : 0 < ε / 6 := by positivity
   obtain ⟨n, hn, hn_pos⟩ : ∃ n : ℕ, 99 * P.q₀ * P.d < n * (ε / 6) ∧ 0 < n := by
     simpa [div_lt_iff₀ hε_six] using exists_nat_gt (99 * P.q₀ * P.d / (ε / 6) ⊔ 0)
-  have hW : Tendsto (fun x : ℕ ↦ (x : ℝ) ^ (ε / 6)) atTop atTop :=
-    (tendsto_rpow_atTop hε_six).comp tendsto_natCast_atTop_atTop
+  have hW := tendsto_natCast_rpow_atTop hε_six
   have h_pow_le (c : ℝ) (j : ℕ) : ∀ᶠ x : ℕ in atTop, c * log x ^ j ≤ (x : ℝ) ^ (ε / 6) := by
     filter_upwards [tendsto_natCast_atTop_atTop.eventually
       ((isLittleO_log_rpow_rpow_atTop j hε_six).const_mul_left c).eventuallyLE] with x hx
@@ -791,8 +753,7 @@ theorem eventually_exists_data (P : Parameters) {ε : ℝ} (hε : 0 < ε) (hε_l
       (x : ℝ) ^ (ε / 6) - 1 ≤ D.logX₁ ∧
       D.logB ∈ Set.Icc ((x : ℝ) ^ ε) ((x : ℝ) ^ ε + 1) := by
   obtain ⟨n, h_scale⟩ := P.exists_eventually_isLargeScale hε hε_lt
-  have hW : Tendsto (fun x : ℕ ↦ (x : ℝ) ^ (ε / 6)) atTop atTop :=
-    (tendsto_rpow_atTop (by positivity)).comp tendsto_natCast_atTop_atTop
+  have hW := tendsto_natCast_rpow_atTop (show 0 < ε / 6 by positivity)
   filter_upwards [h_scale, hW.eventually (exists_prime_modEq_one_log_mem (P.q₀ * P.d) (n + 7))]
     with x hx h_window
   -- admissible data exist, and they are the fields of the data `D`

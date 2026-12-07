@@ -25,8 +25,8 @@ frame. The space has rank `r` and `A^⊥ / A = X₀ ⊥ E z_N` with `X₀` of ra
 to `A` and `γ A` the classes of `y` and `γ⁻¹ y` are `y₀ + λ' z_N` and `y₀' + λ z_N`. A pair
 `(μ, μ')` occurs at an index `a` if the two frames share a vector with coefficients `μ`, `μ'` at `a`
 and `0` above `a`. In names, `_one` and `_coe` after a word for a span, as in `isotropicSpan_one`
-and `flagSpan_coe`, refer to the frames `e_•` and `γ e_•`. The hypothesis `HasPrimitiveRoot5040 E`
-says that `E` contains a primitive root of unity of order `5040`.
+and `flagSpan_coe`, refer to the frames `e_•` and `γ e_•`. The hypothesis
+`HasEnoughRootsOfUnity E 5040` says that `E` contains a primitive root of unity of order `5040`.
 
 Notions from other files:
 * `linkIsometry γ` is the link isometry `Υ_γ` of `X₀ ⊥ E z⁺` with `y₀ + λ z⁺ ↦ y₀' + λ' z⁺`.
@@ -431,7 +431,7 @@ theorem finrank_linkedX₀_add_one (h_disc : S.termDisc γ ≠ 0) :
       add_zero]
   have h_perp : 𝔰.n + 𝔰.n + finrank E (framePerp γ) = 𝔰.r := by
     rw [← finrank_frameSum_of_termDisc_ne_zero h_disc, finrank_frameSum_add_finrank_framePerp]
-  have h_r : 𝔰.r = 𝔰.ϱ + (𝔰.k + 1 + 𝔰.ϱ) := by simp [Shape.r]
+  have h_r := 𝔰.r_eq
   lia
 
 /-- If `γ` has the cell rank `j`, then `finrank E (linkedX₀ γ) + (j - ϱ) = 𝔰.k`, the dimension of

@@ -76,7 +76,7 @@ lemma frameVector_sub_eq_sum {γ γ' : S.G E}
 
 /-- The indicator of the reduced points for the chosen set of representatives is a partition of
 unity in boxes (`IsBoxPartitionOfUnity`) for every class `c`. -/
-lemma isBoxPartitionOfUnity_reducedIndicator [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+lemma isBoxPartitionOfUnity_reducedIndicator [HasEnoughRootsOfUnity E 5040] [S.IsAdmissible]
     (c : S.Classes) :
     S.IsBoxPartitionOfUnity c S.reducedIndicator :=
   IsResidueDomain.isBoxPartitionOfUnity (Classical.epsilon_spec S.exists_isResidueDomain) c
@@ -108,8 +108,8 @@ fixing the frame, times the indicator of the reduced points. If it is not zero a
 `besselLength (y v)`, the infimum of `‖s (y v)‖ + 1` over `s` in the Bessel subgroup, is at most
 `b ^ (6 n + 2) R`, with `b = S.b` and `n = 𝔰.n`, then the frame vectors `(y v)⁻¹ f_a` have norm at
 most `frameBoxRadius * R`, where `frameBoxRadius = b ^ (37 n)`. -/
-lemma mem_frameBox_of_classCutoff_ne_zero [HasPrimitiveRoot5040 E] [S.IsAdmissible] {c : S.Classes}
-    {y : NumberField.InfinitePlace E → 𝔰.G₁} (hy : S.classCutoff c y ≠ 0)
+lemma mem_frameBox_of_classCutoff_ne_zero [HasEnoughRootsOfUnity E 5040] [S.IsAdmissible]
+    {c : S.Classes} {y : NumberField.InfinitePlace E → 𝔰.G₁} (hy : S.classCutoff c y ≠ 0)
     {v : NumberField.InfinitePlace E} {R : ℝ}
     (h_size : besselLength (y v) ≤ S.b ^ (6 * 𝔰.n + 2) * R) :
       y v ∈ frameBox (S.frameBoxRadius * R) := by
@@ -127,7 +127,7 @@ lemma mem_boxedPoints_of_classCutoff_ne_zero {c : S.Classes}
 
 /-- The translates of `S.classCutoff c` under the congruence group `S.classUnipotent c` of rational
 unipotent elements add up to one at every point `y`. -/
-lemma tsum_classCutoff_eq_one [HasPrimitiveRoot5040 E] [S.IsAdmissible]
+lemma tsum_classCutoff_eq_one [HasEnoughRootsOfUnity E 5040] [S.IsAdmissible]
     (c : S.Classes) (y : NumberField.InfinitePlace E → 𝔰.G₁) :
     ∑' u : S.classUnipotent c, S.classCutoff c (S.ratToInf u * y) = 1 := by
   obtain ⟨β, hβ, -, hβ_sum⟩ := S.exists_classCutoff_eq_mul c
@@ -136,6 +136,34 @@ lemma tsum_classCutoff_eq_one [HasPrimitiveRoot5040 E] [S.IsAdmissible]
   refine (isBoxPartitionOfUnity_reducedIndicator c).tsum_mul_eq_one y
     (fun u ↦ β (S.ratToInf u * y)) fun γ ↦ ?_
   simpa [mul_assoc] using hβ_sum (S.ratToInf γ * y)
+
+/-- The non-`e_i` coordinates `(g - 1) (Sum.inr i) (𝔰.besselFrame a)` of `g f_a - f_a`. -/
+private abbrev frameShift (g : S.G E) (a : Fin (𝔰.ϱ + 1)) (i : 𝔰.MiddleIndex ⊕ Fin 𝔰.ϱ) : E :=
+  (g - 1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) (Sum.inr i) (𝔰.besselFrame a)
+
+/-- If `g ∈ S.G E` moves the frame vector `f_a` with zero coordinates along all `e*_i` and along
+`z`, then the middle part of `g f_a - f_a` is isotropic for `S.ratMiddle E`. -/
+private lemma ratMiddle_form_frameShift_eq_zero {g : S.G E} {a : Fin (𝔰.ϱ + 1)}
+    (h_dual : ∀ i : Fin 𝔰.ϱ, frameShift g a (Sum.inr i) = 0)
+    (h_z : frameShift g a (Sum.inl (Sum.inr ())) = 0) :
+    star (frameShift g a ∘ Sum.inl) ⬝ᵥ S.ratMiddle E *ᵥ (frameShift g a ∘ Sum.inl) = 0 := by
+  have h_unitary :
+      ((g : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E)ᴴ * (S.ratMiddle E).splitGram * g).diag
+        (𝔰.besselFrame a) = (S.ratMiddle E).splitGram.diag (𝔰.besselFrame a) :=
+    congr_fun₂ (mem_unitaryGroupOf_iff.1 g.prop) (𝔰.besselFrame a) (𝔰.besselFrame a)
+  -- Expand `h_unitary`; the terms pairing `e_i` with `e*_i` vanish by `h_dual`.
+  cases a using lastCases with
+  | last =>
+    have h_dual_zero (i : Fin 𝔰.ϱ) : g.val (Sum.inr (Sum.inr i)) 𝔰.z = 0 := by
+      simpa [frameShift, Matrix.one_apply] using h_dual i
+    have h_z_one : g.val 𝔰.z 𝔰.z = 1 := by simpa [frameShift, sub_eq_zero] using h_z
+    simpa [frameShift, splitGram, middleGram, mulVec, dotProduct, Matrix.mul_apply,
+      Matrix.one_apply, h_dual_zero, h_z_one] using h_unitary
+  | cast a =>
+    have h_dual_zero (i : Fin 𝔰.ϱ) : g.val (Sum.inr (Sum.inr i)) (Sum.inl a) = 0 := by
+      simpa [frameShift, Matrix.one_apply] using h_dual i
+    simpa [frameShift, splitGram, middleGram, mulVec, dotProduct, Matrix.mul_apply,
+      Matrix.one_apply, h_dual_zero, mul_assoc] using h_unitary
 
 /-- Let `f = (e₁, …, e_ϱ, z)` be the frame. If the hermitian products `S.frameProducts g b a` of
 `f_b` with `g f_a` equal those of `f_b` with `f_a` for all `b`, then `g` moves `f_a` only along the
@@ -148,33 +176,16 @@ lemma frameImage_inr_eq_of_frameProducts_eq {g : S.G E} {a : Fin (𝔰.ϱ + 1)}
   -- `h` gives the coordinates along `e*_i` and `z`. Unitarity then says that the middle part of
   -- `g f_a - f_a` is isotropic for `S.ratMiddle E`, which is anisotropic off `z`, so that part
   -- vanishes too.
-  let w (i : 𝔰.MiddleIndex ⊕ Fin 𝔰.ϱ) : E :=
-    (g - 1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) (Sum.inr i) (𝔰.besselFrame a)
+  let w : 𝔰.MiddleIndex ⊕ Fin 𝔰.ϱ → E := frameShift g a
   have h_dual (i : Fin 𝔰.ϱ) : w (Sum.inr i) = 0 := by
     cases a using lastCases <;>
-      simpa [w, frameGram, Matrix.mul_apply, Matrix.one_apply] using h i.castSucc
+      simpa [w, frameShift, frameGram, Matrix.mul_apply, Matrix.one_apply] using h i.castSucc
   have h_z : w (Sum.inl (Sum.inr ())) = 0 := by
     cases a using lastCases <;>
-      simpa [w, frameGram, splitGram, middleGram, Matrix.mul_apply, Matrix.one_apply, sub_eq_zero,
-        S.N_prime.ne_zero] using h (last 𝔰.ϱ)
-  have h_unitary :
-      ((g : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E)ᴴ * (S.ratMiddle E).splitGram * g).diag
-        (𝔰.besselFrame a) = (S.ratMiddle E).splitGram.diag (𝔰.besselFrame a) :=
-    congr_fun₂ (mem_unitaryGroupOf_iff.1 g.prop) (𝔰.besselFrame a) (𝔰.besselFrame a)
-  have h_isotropic : star (w ∘ Sum.inl) ⬝ᵥ S.ratMiddle E *ᵥ (w ∘ Sum.inl) = 0 := by
-    -- Expand `h_unitary`; the terms pairing `e_i` with `e*_i` vanish by `h_dual`.
-    cases a using lastCases with
-    | last =>
-      have h_dual_zero (i : Fin 𝔰.ϱ) : g.val (Sum.inr (Sum.inr i)) 𝔰.z = 0 := by
-        simpa [w, Matrix.one_apply] using h_dual i
-      have h_z_one : g.val 𝔰.z 𝔰.z = 1 := by simpa [w, sub_eq_zero] using h_z
-      simpa [w, splitGram, middleGram, mulVec, dotProduct, Matrix.mul_apply, Matrix.one_apply,
-        h_dual_zero, h_z_one] using h_unitary
-    | cast a =>
-      have h_dual_zero (i : Fin 𝔰.ϱ) : g.val (Sum.inr (Sum.inr i)) (Sum.inl a) = 0 := by
-        simpa [w, Matrix.one_apply] using h_dual i
-      simpa [w, splitGram, middleGram, mulVec, dotProduct, Matrix.mul_apply, Matrix.one_apply,
-        h_dual_zero, mul_assoc] using h_unitary
+      simpa [w, frameShift, frameGram, splitGram, middleGram, Matrix.mul_apply, Matrix.one_apply,
+        sub_eq_zero, S.N_prime.ne_zero] using h (last 𝔰.ϱ)
+  have h_isotropic : star (w ∘ Sum.inl) ⬝ᵥ S.ratMiddle E *ᵥ (w ∘ Sum.inl) = 0 :=
+    ratMiddle_form_frameShift_eq_zero h_dual h_z
   have h_middle : w ∘ Sum.inl = 0 := S.eq_zero_of_ratMiddle_form_eq_zero _ h_z h_isotropic
   rintro (j | i)
   · exact sub_eq_zero.1 (congr_fun h_middle j)
@@ -439,7 +450,7 @@ theorem encard_image_frameImage_le {c : S.Classes} {y : NumberField.InfinitePlac
   rw [image_eq_range, ← h_image, h_inj.encard_image]
   grw [encard_le_of_separated (inv_pos.2 hNρ) h_sep h_ball, h_ratio]
 
-variable [HasPrimitiveRoot5040 E]
+variable [HasEnoughRootsOfUnity E 5040]
 
 /-- Let `k p` be classes and `γ p` rational elements with `p ↦ (k p, γ p)` injective, and let `B`
 be a nonempty set of indices with `k a = k b` and `(γ a)⁻¹ * γ b` in `S.classUnipotent₀ (k a)` for

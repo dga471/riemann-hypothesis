@@ -483,6 +483,20 @@ lemma inducesOn_besselPairHom (s : 𝔰.besselGraph)
     Matrix.mul_assoc, hC, initCols_eq_of_frame h_frame, Matrix.mul_add, ← Matrix.mul_assoc, h_inv,
     Matrix.mul_assoc]
 
+/-- If `g` is `x⁻¹ g₁ x` written in the frame of signs `ε`, then `g₁ - 1` is the conjugate of
+`g - 1` by `(x p)⁻¹`, where `p` is the frame of signs. -/
+private lemma sub_one_eq_conj_of_frameEquiv_eq {g₁ : 𝔰.G₁} {g : USign ε}
+    (hg₁ : frameEquiv (x⁻¹ * g₁ * x) = g) :
+    (g₁ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) - 1 =
+      (x.val * p.matrix).val * ((g : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) - 1) *
+        (x.val * p.matrix)⁻¹.val := by
+  have h_conj : (x.val * p.matrix) * (p.matrix⁻¹ * (x⁻¹.val * g₁.val * x.val) * p.matrix) *
+      (x.val * p.matrix)⁻¹ = g₁.val := by
+    rw [_root_.mul_inv_rev, Subgroup.coe_inv]
+    simp only [mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one]
+  rw [← hg₁, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, Units.mul_inv]
+  exact congrArg (fun z ↦ Units.val z - 1) h_conj.symm
+
 /-- Let `x` be in `G₁` and `p.matrix` the unitary matrix of `UnitarySignFrame`, with
 `p.matrixᴴ J₁ p.matrix = diag(ε)`. Suppose `x * p.matrix` takes the columns of `v` to `frameCols`,
 the frame `e₁, …, e_ϱ, z`. Let `g` be in `positionGroup ε v`: the `g` in `USign ε` such that `g - 1`
@@ -499,21 +513,8 @@ lemma exists_besselPairHom_fst_eq (h_frame : (x.val * p.matrix).val * v = 𝔰.f
         frameEquiv.apply_symm_apply]⟩
   have h_conj : (g₁ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) - 1 =
       (x.val * p.matrix).val * ((g : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) - 1) *
-        (x.val * p.matrix)⁻¹.val := by
-    rw [← hg₁]
-    change _ = (x.val * p.matrix).val *
-        (p.matrix⁻¹.val * (x⁻¹.val.val * g₁.val.val * x.val.val) * p.matrix.val - 1) *
-        (x.val * p.matrix)⁻¹.val
-    rw [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, Units.mul_inv]
-    have h_u : (x.val * p.matrix) * (p.matrix⁻¹ * (x⁻¹.val * g₁.val * x.val) * p.matrix) *
-        (x.val * p.matrix)⁻¹ = g₁.val := by
-      rw [_root_.mul_inv_rev, Subgroup.coe_inv]
-      simp only [mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one]
-    have h_l : (x.val * p.matrix).val *
-        (p.matrix⁻¹.val * (x⁻¹.val.val * g₁.val.val * x.val.val) * p.matrix.val) *
-        (x.val * p.matrix)⁻¹.val = g₁.val.val := by
-      simpa only [Units.val_mul] using congrArg Units.val h_u
-    rw [h_l]
+        (x.val * p.matrix)⁻¹.val :=
+    sub_one_eq_conj_of_frameEquiv_eq hg₁
   obtain ⟨σ, N, hN_tri, hN, -⟩ := hg
   have h_lowers : ((g₁ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) - 1) * 𝔰.frameCols =
       𝔰.isotropicCols * N := by
@@ -553,18 +554,24 @@ lemma mul_sqrt_mul_pow_le_pow {B b : ℝ} {a : ℕ} (hB : 1 ≤ B) (hb : 3 * B +
 private abbrev finOneTrans {X κ : Type} (τ : X ⊕ Unit ≃ κ) : X ⊕ Fin 1 ≃ κ :=
   ((Equiv.refl X).sumCongr finOneEquiv).trans τ
 
+/-- On the reindexed `X` summand, the lowest weight of `u` is zero. -/
+private lemma lowestKType_finOneTrans_inl {X : Type} {u : HCParam (1 : 𝔰.κ → ℤˣ)}
+    {a : ℕ} (τ : X ⊕ Unit ≃ 𝔰.κ)
+    (ha : ∀ i : 𝔰.κ, u.lowestKType i = if i = τ (Sum.inr ()) then (a : ℤ) else 0)
+    (y : X) : u.lowestKType (finOneTrans τ (Sum.inl y)) = 0 := by
+  simp only [finOneTrans, ha, Equiv.trans_apply, Equiv.sumCongr_apply, Equiv.refl_apply,
+    Sum.map_inl, EmbeddingLike.apply_eq_iff_eq, reduceCtorEq, ↓reduceIte]
+
 /-- Geometric step of `IsSteep.exists_stationary_point`. Under the steepness and growth hypotheses
 on `l`, `u`, `B`, `b`, there exist a stationary position `(v, i₀)` for `(l, u)` and a point
 `x : 𝔰.G₁` carrying `(i₀, v)` to `(𝔰.definiteCols, 𝔰.frameCols)` with
 `besselLength x ≤ b ^ (5 * 𝔰.n)`. -/
-private lemma IsSteep.exists_stationary_point_with_frame {X : Type} [Fintype X]
+private lemma IsSteep.exists_stationary_point_with_frame {X : Type}
     {l : HCParam ε} {u : HCParam (1 : 𝔰.κ → ℤˣ)}
     {e : X ⊕ Fin (2 * 𝔰.ϱ + 2) ≃ 𝔰.BesselIndex} {B b : ℝ} {a : ℕ}
     (h_steep : IsSteep l B e) (τ : X ⊕ Unit ≃ 𝔰.κ)
     (ha : ∀ i : 𝔰.κ, u.lowestKType i = if i = τ (Sum.inr ()) then (a : ℤ) else 0)
-    (hB : 1 ≤ B) (hb : 3 * B + a ≤ b ^ 2) (hb_rank : 8 * 𝔰.n * 𝔰.r ≤ b)
-    (hX_sign : ∀ y : X, (1 : 𝔰.κ → ℤˣ) (finOneTrans τ (Sum.inl y)) = 1)
-    (hX_zero : ∀ y : X, u.lowestKType (finOneTrans τ (Sum.inl y)) = 0) :
+    (hB : 1 ≤ B) (hb : 3 * B + a ≤ b ^ 2) (hb_rank : 8 * 𝔰.n * 𝔰.r ≤ b) :
     ∃ (v : Matrix 𝔰.BesselIndex (Fin (𝔰.ϱ + 1)) ℂ) (i₀ : Matrix 𝔰.BesselIndex 𝔰.κ ℂ) (x : 𝔰.G₁),
       IsStationary l u e (finOneTrans τ) 𝔰.ϱ v i₀ ∧
       (x.val * p.matrix).val * i₀ = 𝔰.definiteCols ∧
@@ -575,7 +582,8 @@ private lemma IsSteep.exists_stationary_point_with_frame {X : Type} [Fintype X]
   -- `2 n` coordinates of `G₁` and one coordinate of `H` outside `X`.
   obtain ⟨v, i₀, hP, h_norm, -, -, h_pow_le⟩ :=
     h_steep.exists_isStationary (k := u) (e' := finOneTrans τ) (d := 𝔰.ϱ) (B' := a) hB (by omega)
-      hX_sign hX_zero (fun j ↦ by simp only [Fin.eq_zero j, Fin.val_zero, pow_zero, Pi.one_apply])
+      (fun _ ↦ Pi.one_apply _) (lowestKType_finOneTrans_inl τ ha)
+      (fun j ↦ by simp only [Fin.eq_zero j, Fin.val_zero, pow_zero, Pi.one_apply])
       (Subsingleton.strictMono _) a.cast_nonneg
       (fun j ↦ by
         simp only [finOneTrans, ha, Equiv.trans_apply, Equiv.sumCongr_apply, Sum.map_inr,
@@ -626,11 +634,9 @@ theorem IsSteep.exists_stationary_point {X : Type} [Fintype X] {l : HCParam ε}
   classical
   have : Nonempty 𝔰.κ := ⟨τ (Sum.inr ())⟩
   have hX_sign (y : X) : (1 : 𝔰.κ → ℤˣ) (finOneTrans τ (Sum.inl y)) = 1 := Pi.one_apply _
-  have hX_zero (y : X) : u.lowestKType (finOneTrans τ (Sum.inl y)) = 0 := by
-    simp only [finOneTrans, ha, Equiv.trans_apply, Equiv.sumCongr_apply, Equiv.refl_apply,
-      Sum.map_inl, EmbeddingLike.apply_eq_iff_eq, reduceCtorEq, ↓reduceIte]
+  have hX_zero := lowestKType_finOneTrans_inl τ ha
   obtain ⟨v, i₀, x, hP, h_isometry, h_frame, h_len⟩ :=
-    h_steep.exists_stationary_point_with_frame τ ha hB hb hb_rank hX_sign hX_zero
+    h_steep.exists_stationary_point_with_frame τ ha hB hb hb_rank
   refine ⟨x, h_len, ?_⟩
   -- The group of the position is `x⁻¹ R x`. The period over it bounds the volume of the set where
   -- both components have norm at most `β + 1`.
