@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-07",
-  "rh_rev": "e6aa222c3813455bd87a9e0524c8a7bdd75ce7f3",
+  "rh_rev": "ea2eae9025d9d3467251a36d7e007c7c8caa85af",
   "tauceti_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
   "mathlib_pin": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
   "final_assembly_milestone": {
@@ -15,8 +15,8 @@
     "surface_migrated": 29,
     "surface_total": 4576,
     "surface_percent": 0.63,
-    "loc_current": 486960,
-    "loc_retired": 3175,
+    "loc_current": 485902,
+    "loc_retired": 4233,
     "gaps_total": 123,
     "gaps_substantive_mismatch": 2,
     "gaps_absent": 121
@@ -11431,8 +11431,8 @@
         "DeterminantsOfThetaLiftChains"
       ],
       "module_count": 32,
-      "loc_current": 22398,
-      "loc_retired": 0,
+      "loc_current": 22298,
+      "loc_retired": 100,
       "surface_total": 37,
       "surface_migrated": 0,
       "adapter": null,
@@ -11592,12 +11592,14 @@
         {
           "module": "New.Determinant.AuxiliaryForms.GridPaths",
           "path": "src/New/Determinant/AuxiliaryForms/GridPaths.lean",
-          "loc": 353,
-          "status": "blocked",
+          "loc": 253,
+          "status": "migrated",
           "imports_rh": [
             "Lib.Speed"
           ],
-          "imports_tauceti": [],
+          "imports_tauceti": [
+            "TauCeti.Combinatorics.GridPath.TwoGrid"
+          ],
           "direct_consumers": 1
         },
         {
@@ -14556,8 +14558,8 @@
         "ThetaLiftChainsAndTheSeesawIdentity"
       ],
       "module_count": 55,
-      "loc_current": 36120,
-      "loc_retired": 0,
+      "loc_current": 35162,
+      "loc_retired": 958,
       "surface_total": 199,
       "surface_migrated": 0,
       "adapter": null,
@@ -14922,15 +14924,14 @@
         {
           "module": "New.UpperBound.ElementaryDivisors.RootLemma",
           "path": "src/New/UpperBound/ElementaryDivisors/RootLemma.lean",
-          "loc": 1253,
-          "status": "blocked",
+          "loc": 295,
+          "status": "migrated",
           "imports_rh": [
             "New.UpperBound.ElementaryDivisors.TwistingData"
           ],
           "imports_tauceti": [
-            "TauCeti.Algebra.MvPolynomial.Degrees",
-            "TauCeti.RingTheory.LocalRing.ResidueField.RootCount",
-            "TauCeti.RingTheory.MvPolynomial.GaussFiltration"
+            "TauCeti.RingTheory.MvPolynomial.GaussFiltration",
+            "TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Root.Lemma"
           ],
           "direct_consumers": 3
         },
@@ -15555,6 +15556,22 @@
     }
   },
   "session_log": [
+    {
+      "date": "2026-12-07",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "ea2eae9025d9",
+      "migrated": "New/UpperBound/ElementaryDivisors/RootLemma.lean (5 theorems delegated, ~70 internal RootAt decls deleted; 1,253→295 LOC, 958 net LOC retired) onto TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Root.Lemma.",
+      "build_results": "13-file consumer cone + Main green (30,293 jobs); 17/17 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]).",
+      "gaps_found": "No new gaps (New/UpperBound still blocked on Layer 1–5 theta-lift chain/seesaw layers)."
+    },
+    {
+      "date": "2026-12-07",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "923cee90bc10",
+      "migrated": "New/Determinant/AuxiliaryForms/GridPaths.lean (16 interface decls preserved, 8 theorems delegated, 15 internal decls deleted; 353→253 LOC, 100 net LOC retired) onto TauCeti.Combinatorics.GridPath.{Basic,TwoGrid}.",
+      "build_results": "20-file consumer cone + Main green (30,285 jobs); 16/16 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]).",
+      "gaps_found": "No new gaps (New/Determinant still blocked on singleLift / lowerChain / integral_forms_long)."
+    },
     {
       "date": "2026-12-07",
       "pin": "1fb0789b2d6f",
