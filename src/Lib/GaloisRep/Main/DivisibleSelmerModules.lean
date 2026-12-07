@@ -1,5 +1,6 @@
 module
 
+import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Selmer.Basic
 public import Lib.GaloisRep.Main.SelmerModules
 public import Lib.General.Algebra.BlockFittingBound
 
@@ -12,26 +13,7 @@ matrix-valued function `ρ` on the Galois group `Gal(Ω/E)` of `Ω` over the num
 `O / a` is identified with the `a`-torsion of the Selmer module with coefficients in `Frac(O) / O`,
 so it is no longer than the latter.
 
-## Main definitions and results
-
-* `New.Selmer.comp_mem_selmerModule_iff`, `New.Selmer.selmerModuleMapOfInjective`: an injective map
-  of coefficient modules preserves and reflects the Selmer conditions, and so maps Selmer modules
-  injectively.
-* `New.Selmer.length_torsionBy_selmerModule`: if the map identifies `O / a` with the `a`-torsion of
-  the coefficients, the Selmer module with coefficients in `O / a` has the length of the `a`-torsion
-  of the other.
-* `New.Selmer.divisibleSelmerLength`, `New.Selmer.length_le_divisibleSelmerLength`: the length of
-  the Selmer module with coefficients in `Frac(O) / O` (for an embedded number field `E`), which
-  bounds the lengths of those with coefficients in `O / a`.
-
-Notions from other files:
-* `New.selmerModule ρ S L B`: the locally constant cocycles for `ρ` with values in `B ^ n` that are
-  unramified outside `S` and obey the linear relations `L`.
-
-## Relation to the literature
-
-Known. The comparison of Selmer groups with coefficients in `O / a` and in `Frac(O) / O` is
-standard; here it is immediate, because cocycles are counted and not classes.
+Migrated onto `TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Selmer.Basic`.
 -/
 
 @[expose] public section
@@ -43,11 +25,28 @@ namespace New.Selmer
 section SelmerLevels
 
 open Module Submodule Ideal IsDiscreteValuationRing LinearMap
+open scoped Matrix.Module
 
 variable {O : Type} [CommRing O]
   {E n : Type} [Field E] [EmbeddedNumberField E] [Fintype n] [DecidableEq n]
   (ρ : Gal(Ω/E) → Matrix n n O) (S : Set (FinPlace E)) (L : Set (Gal(Ω/E) →₀ Matrix n n O))
   {B B' : Type} [AddCommGroup B] [Module O B] [AddCommGroup B'] [Module O B']
+
+private lemma selmerModule_eq_cocycleSelmerModule :
+    selmerModule ρ S L B =
+      TauCeti.cocycleSelmerModule O (n → B) ρ (inertiaAbove Sᶜ) L := by
+  ext z
+  have hrel (R : Gal(Ω/E) →₀ Matrix n n O) :
+      relEval B R z = Finsupp.linearCombination (Matrix n n O) z R := rfl
+  have hcoc : z ∈ obeying (cocycleRelations ρ) B ↔ ∀ g h, z (g * h) = z g + ρ g • z h :=
+    mem_obeying_cocycleRelations
+  rw [mem_obeying] at hcoc
+  have hloc : z ∈ locConst (O := O) (n → B) ↔ IsLocallyConstant z := Iff.rfl
+  simp only [selmerModule, Submodule.mem_inf, mem_obeying, Set.mem_union, or_imp, forall_and,
+    Set.mem_image, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂, hrel,
+    Finsupp.linearCombination_single (R := Matrix n n O), one_smul,
+    TauCeti.mem_cocycleSelmerModule_iff, hloc]
+  tauto
 
 section InjectiveCoeffMap
 
@@ -60,13 +59,9 @@ the set `S` of finite places and obey the relations `L`) if and only if `z` is. 
 lemma comp_mem_selmerModule_iff {z : Gal(Ω/E) → n → B} :
     (fun (g : Gal(Ω/E)) (i : n) ↦ f (z g i)) ∈ selmerModule ρ S L B' ↔
       z ∈ selmerModule ρ S L B := by
-  have h_locallyConstant :
-      IsLocallyConstant (fun (g : Gal(Ω/E)) (i : n) ↦ f (z g i)) ↔ IsLocallyConstant z :=
-    ⟨fun h ↦ IsLocallyConstant.desc z (fun v : n → B ↦ f ∘ v) h hf.comp_left,
-      fun h ↦ h.comp fun v : n → B ↦ f ∘ v⟩
-  -- The Selmer module is cut out by a set of relations and by local constancy.
-  simp only [selmerModule, Submodule.mem_inf]
-  exact and_congr (comp_mem_obeying_iff_of_injective f hf) h_locallyConstant
+  have hfun : (fun (g : Gal(Ω/E)) (i : n) ↦ f (z g i)) = (f.mapMatrixModule n) ∘ z := rfl
+  rw [hfun, selmerModule_eq_cocycleSelmerModule, selmerModule_eq_cocycleSelmerModule]
+  exact TauCeti.comp_mem_cocycleSelmerModule_iff (LinearMap.mapMatrixModule_injective hf)
 
 /-- The map of Selmer modules `z ↦ f ∘ z` induced by an injective map `f` of coefficient
 modules. -/
@@ -82,13 +77,43 @@ lemma selmerModuleMapOfInjective_injective :
 
 end InjectiveCoeffMap
 
+private lemma range_eq_torsionBy_of_onto {a : O} {f : QuotSpan a →ₗ[O] B}
+    (h_onto : ∀ y : B, a • y = 0 → ∃ x : QuotSpan a, f x = y) :
+    LinearMap.range f = torsionBy O B a := by
+  ext y
+  refine ⟨?_, h_onto y⟩
+  rintro ⟨x, rfl⟩
+  rw [mem_torsionBy_iff, ← map_smul]
+  obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective x
+  have h0 : a • Ideal.Quotient.mk (Ideal.span {a}) r = 0 := by
+    rw [Algebra.smul_def, Ideal.Quotient.algebraMap_eq, ← map_mul, Ideal.Quotient.eq_zero_iff_mem]
+    exact Ideal.mul_mem_right r _ (Ideal.subset_span rfl)
+  rw [h0, map_zero]
+
 /-- If `f` identifies `O / a` (that is, `QuotSpan a`) with the `a`-torsion of `B`, then composition
 with `f` maps the Selmer module (cocycles for `ρ` unramified outside `S` that obey the relations
 `L`) with coefficients in `O / a` onto the `a`-torsion of the one with coefficients in `B`. -/
 lemma range_selmerModuleMapOfInjective {a : O} {f : QuotSpan a →ₗ[O] B}
     (hf : Function.Injective f) (h_onto : ∀ y : B, a • y = 0 → ∃ x : QuotSpan a, f x = y) :
-    (selmerModuleMapOfInjective ρ S L hf).range = torsionBy O (selmerModule ρ S L B) a :=
-  range_restrict_compLeft_eq_torsionBy f h_onto fun _ ↦ comp_mem_selmerModule_iff ρ S L hf
+    (selmerModuleMapOfInjective ρ S L hf).range = torsionBy O (selmerModule ρ S L B) a := by
+  have h := TauCeti.range_cocycleSelmerModuleMap_mapMatrixModule ρ (inertiaAbove Sᶜ) L hf
+    (range_eq_torsionBy_of_onto h_onto)
+  have hB : selmerModule ρ S L B =
+      TauCeti.cocycleSelmerModule O (n → B) ρ (inertiaAbove Sᶜ) L :=
+    selmerModule_eq_cocycleSelmerModule ρ S L
+  have hQ : selmerModule ρ S L (QuotSpan a) =
+      TauCeti.cocycleSelmerModule O (n → QuotSpan a) ρ (inertiaAbove Sᶜ) L :=
+    selmerModule_eq_cocycleSelmerModule ρ S L
+  ext ⟨z, hz⟩
+  have hmem := Submodule.ext_iff.1 h ⟨z, hB ▸ hz⟩
+  simp only [LinearMap.mem_range, Subtype.ext_iff, mem_torsionBy_iff, Submodule.coe_smul,
+    ZeroMemClass.coe_zero, TauCeti.coe_cocycleSelmerModuleMap_apply] at hmem ⊢
+  rw [← hmem]
+  constructor
+  · rintro ⟨⟨w, hw⟩, hwf⟩
+    exact ⟨⟨w, hQ ▸ hw⟩, hwf⟩
+  · rintro ⟨⟨w, hw⟩, hwf⟩
+    exact ⟨⟨w, hQ.symm ▸ hw⟩, hwf⟩
 
 /-- If `f` identifies `O / a` (that is, `QuotSpan a`) with the `a`-torsion of `B`, then the Selmer
 module (cocycles for `ρ` unramified outside `S` that obey the relations `L`, not classes) with
@@ -97,8 +122,10 @@ lemma length_torsionBy_selmerModule {a : O} {f : QuotSpan a →ₗ[O] B}
     (hf : Function.Injective f) (h_onto : ∀ y : B, a • y = 0 → ∃ x : QuotSpan a, f x = y) :
     length O (torsionBy O (selmerModule ρ S L B) a) =
       length O (selmerModule ρ S L (QuotSpan a)) := by
-  rw [← range_selmerModuleMapOfInjective ρ S L hf h_onto,
-    ← (LinearEquiv.ofInjective _ (selmerModuleMapOfInjective_injective ρ S L hf)).length_eq]
+  rw [selmerModule_eq_cocycleSelmerModule, selmerModule_eq_cocycleSelmerModule]
+  exact (TauCeti.length_cocycleSelmerModule_eq_length_torsionBy
+    (LinearMap.mapMatrixModule_injective hf)
+    (TauCeti.range_restrictScalars_mapMatrixModule (range_eq_torsionBy_of_onto h_onto))).symm
 
 variable [DVR O]
 
@@ -107,16 +134,25 @@ variable [DVR O]
 coefficients in `DivisibleQuot O = Frac(O) / O`. -/
 lemma length_torsionBy_selmerModule_divisibleQuot {a : O} (ha : a ≠ 0) :
     length O (torsionBy O (selmerModule ρ S L (DivisibleQuot O)) a) =
-      length O (selmerModule ρ S L (QuotSpan a)) :=
-  length_torsionBy_selmerModule ρ S L (divQuot_injective ha) fun _ hy ↦ exists_divQuot_eq ha hy
+      length O (selmerModule ρ S L (QuotSpan a)) := by
+  change length O (torsionBy O
+      (selmerModule ρ S L (FractionRing O ⧸ (1 : Submodule O (FractionRing O)))) a) = _
+  rw [Submodule.one_eq_range, selmerModule_eq_cocycleSelmerModule,
+    selmerModule_eq_cocycleSelmerModule]
+  exact (TauCeti.length_cocycleSelmerModule_quotient_eq_length_torsionBy (K := FractionRing O)
+    ρ (inertiaAbove Sᶜ) L ha).symm
 
 /-- For `a ≠ 0`, the Selmer module (cocycles for `ρ` unramified outside `S` that obey the relations
 `L`) with coefficients in `O / a` is no longer than the one with coefficients in
 `DivisibleQuot O = Frac(O) / O`, by the injective map on coefficients. -/
 lemma length_selmerModule_le_divisibleQuot {a : O} (ha : a ≠ 0) :
     length O (selmerModule ρ S L (QuotSpan a)) ≤
-      length O (selmerModule ρ S L (DivisibleQuot O)) :=
-  length_le_of_injective _ (selmerModuleMapOfInjective_injective ρ S L (divQuot_injective ha))
+      length O (selmerModule ρ S L (DivisibleQuot O)) := by
+  change _ ≤ length O (selmerModule ρ S L (FractionRing O ⧸ (1 : Submodule O (FractionRing O))))
+  rw [Submodule.one_eq_range, selmerModule_eq_cocycleSelmerModule,
+    selmerModule_eq_cocycleSelmerModule]
+  exact TauCeti.length_cocycleSelmerModule_quotient_le (K := FractionRing O)
+    ρ (inertiaAbove Sᶜ) L ha
 
 end SelmerLevels
 
