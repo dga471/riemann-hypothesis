@@ -7,7 +7,8 @@ import Mathlib.Topology.Algebra.Valued.LocallyCompact
 import TauCeti.Algebra.Ring.GeomSum
 import TauCeti.Topology.Algebra.Valued.ResidueField
 import TauCeti.RingTheory.RootsOfUnity.Ultrametric
-import TauCeti.RingTheory.LocalRing.ResidueField.Polynomial
+import TauCeti.RingTheory.Polynomial.Gauss.Valuation.ResidueField
+import TauCeti.RingTheory.Polynomial.Gauss.Valuation.Splits
 public import Lib.GaloisRep.Main.SelmerModules
 import Lib.General.NumberTheory.PadicLimitsValuation
 
@@ -182,45 +183,89 @@ lemma gaussVal_le_of_isUnit_coeff {g : (intQpBar ℓ)[X]} {d : ℕ} (hg : IsUnit
     gaussVal ρ g ≤ (ρ : ℝ≥0) * (d : ℝ≥0∞) := by
   simpa [ellVal_eq_zero_iff_isUnit.2 hg] using gaussVal_le_coeff (ρ := ρ) g d
 
-/-- Putting `Y = π Y'`, where `π` in `ℤ̄_ℓ = intQpBar ℓ` has valuation `v(π) = ρ` (`v = ellVal`),
-turns the Gauss valuation of radius `ρ` into that of radius `0`: `v₀(g(π Y')) = v_ρ(g)`. -/
-lemma gaussVal_zero_comp_C_mul_X {π : intQpBar ℓ} (hπ : ellVal π.val = (ρ : ℝ≥0))
-    (g : (intQpBar ℓ)[X]) : gaussVal 0 (g.comp (C π * X)) = gaussVal ρ g := by
-  refine iInf_congr fun i ↦ ?_
-  rw [comp_C_mul_X_coeff, ellVal_val_mul, SubmonoidClass.coe_pow, ellVal_pow, hπ]
-  simp [mul_comm]
+private def ellValNN (ℓ : ℕ) (t : ℝ≥0) : ℝ≥0∞ :=
+  if t = 0 then ⊤ else ENNReal.ofReal (-Real.logb ℓ t)
 
-/-- Scaling: a polynomial `g` over `ℤ̄_ℓ = intQpBar ℓ` is `c` times a polynomial `q` whose reduction
-to the residue field is nonzero, and `v(c)`, where `v = ellVal`, is the Gauss valuation `v₀(g)` of
-radius `0`. -/
-lemma exists_eq_C_mul_map_residue_ne_zero (g : (intQpBar ℓ)[X]) :
-    ∃ (c : intQpBar ℓ) (q : (intQpBar ℓ)[X]),
-      g = C c * q ∧ q.map (residue (intQpBar ℓ)) ≠ 0 ∧ ellVal c.val = gaussVal 0 g := by
-  obtain rfl | hg := eq_or_ne g 0
-  · exact ⟨0, 1, by simp, by simp, by simp [gaussVal, ellVal_zero]⟩
-  -- take for `c` a coefficient of least valuation
-  obtain ⟨k, hk, h_min⟩ :=
-    g.support.exists_min_image (fun i ↦ ellVal (g.coeff i).val) (support_nonempty.2 hg)
-  have h_dvd (i : ℕ) : g.coeff k ∣ g.coeff i := by
-    by_cases hi : i ∈ g.support
-    · exact dvd_iff_ellVal_le.2 (h_min i hi)
-    · simp [notMem_support_iff.1 hi]
-  obtain ⟨q, hq⟩ : C (g.coeff k) ∣ g := (C_dvd_iff_dvd_coeff (g.coeff k) g).2 h_dvd
-  have h_one : q.coeff k = 1 :=
-    mul_left_cancel₀ (mem_support_iff.1 hk) (by rw [← coeff_C_mul, ← hq, mul_one])
-  refine ⟨g.coeff k, q, hq, support_nonempty.1 ⟨k, by simp [h_one]⟩, le_antisymm ?_ ?_⟩
-  · exact le_iInf fun i ↦ (dvd_iff_ellVal_le.1 (h_dvd i)).trans le_self_add
-  · simpa using gaussVal_le_coeff (ρ := 0) g k
+private lemma ellVal_eq_ellValNN (x : PadicAlgCl ℓ) : ellVal x = ellValNN ℓ (Valued.v x) := by
+  have h : ((Valued.v x : ℝ≥0) : ℝ) = ‖x‖ := rfl
+  simp only [ellVal, ellValNN, ← h, NNReal.coe_eq_zero]
 
-/-- Finitely many polynomials over `ℤ̄_ℓ = intQpBar ℓ` with nonzero reductions take unit values at
-one point: the reductions have finitely many roots, and the residue field is algebraically closed,
-hence infinite. -/
-lemma exists_forall_isUnit_eval [Finite ι] {q : ι → (intQpBar ℓ)[X]}
-    (hq : ∀ i : ι, (q i).map (residue (intQpBar ℓ)) ≠ 0) :
-    ∃ y : intQpBar ℓ, ∀ i : ι, IsUnit ((q i).eval y) := by
-  let := Fintype.ofFinite ι
-  obtain ⟨y, hy⟩ := Polynomial.exists_forall_isUnit_eval Finset.univ q (fun i _ ↦ hq i)
-  exact ⟨y, fun i ↦ hy i (Finset.mem_univ i)⟩
+private lemma ellValNN_antitone {s t : ℝ≥0} (hst : s ≤ t) : ellValNN ℓ t ≤ ellValNN ℓ s := by
+  have hℓ : (1 : ℝ) < ℓ := mod_cast (Fact.out : ℓ.Prime).one_lt
+  obtain rfl | hs0 := eq_or_ne s 0
+  · simp [ellValNN]
+  have hs_pos : (0 : ℝ) < s := NNReal.coe_pos.2 (pos_iff_ne_zero.2 hs0)
+  have ht0 : t ≠ 0 := ne_of_gt ((pos_iff_ne_zero.2 hs0).trans_le hst)
+  simp only [ellValNN, hs0, ht0, ↓reduceIte]
+  exact ENNReal.ofReal_le_ofReal (neg_le_neg (Real.logb_le_logb_of_le hℓ hs_pos hst))
+
+private lemma ellValNN_mul {s t : ℝ≥0} (hs : s ≤ 1) (ht : t ≤ 1) :
+    ellValNN ℓ (s * t) = ellValNN ℓ s + ellValNN ℓ t := by
+  have hℓ : (1 : ℝ) < ℓ := mod_cast (Fact.out : ℓ.Prime).one_lt
+  obtain rfl | hs0 := eq_or_ne s 0
+  · simp [ellValNN]
+  obtain rfl | ht0 := eq_or_ne t 0
+  · simp [ellValNN]
+  have hls : 0 ≤ -Real.logb ℓ s := neg_nonneg.2 (Real.logb_nonpos hℓ s.coe_nonneg hs)
+  have hlt : 0 ≤ -Real.logb ℓ t := neg_nonneg.2 (Real.logb_nonpos hℓ t.coe_nonneg ht)
+  simp only [ellValNN, hs0, ht0, mul_ne_zero hs0 ht0, ↓reduceIte, NNReal.coe_mul,
+    Real.logb_mul (NNReal.coe_ne_zero.2 hs0) (NNReal.coe_ne_zero.2 ht0), neg_add,
+    ENNReal.ofReal_add hls hlt]
+
+private lemma ellValNN_pow {s : ℝ≥0} (hs : s ≤ 1) (n : ℕ) :
+    ellValNN ℓ (s ^ n) = (n : ℝ≥0∞) * ellValNN ℓ s := by
+  induction n with
+  | zero => simp [ellValNN]
+  | succ n ih =>
+    rw [pow_succ, ellValNN_mul (pow_le_one' hs n) hs, ih, Nat.cast_succ, add_one_mul]
+
+private lemma ellValNN_multiset_prod {s : Multiset ℝ≥0} (hs : ∀ x ∈ s, x ≤ 1) :
+    ellValNN ℓ s.prod = (s.map (ellValNN ℓ)).sum ∧ s.prod ≤ 1 := by
+  induction s using Multiset.induction_on with
+  | empty => simp [ellValNN]
+  | cons a s ih =>
+    have ha := hs a (Multiset.mem_cons_self a s)
+    obtain ⟨ih1, ih2⟩ := ih fun x hx ↦ hs x (Multiset.mem_cons_of_mem hx)
+    exact ⟨by rw [Multiset.prod_cons, ellValNN_mul ha ih2, Multiset.map_cons, Multiset.sum_cons,
+      ih1], by rw [Multiset.prod_cons]; exact mul_le_one' ha ih2⟩
+
+private def radiusNN (ℓ : ℕ) (ρ : ℚ≥0) : ℝ≥0 := (ℓ : ℝ≥0) ^ (-((ρ : ℝ≥0) : ℝ))
+
+private lemma radiusNN_le_one : radiusNN ℓ ρ ≤ 1 :=
+  NNReal.rpow_le_one_of_one_le_of_nonpos (mod_cast (Fact.out : ℓ.Prime).one_le)
+    (neg_nonpos.2 (ρ : ℝ≥0).coe_nonneg)
+
+private lemma ellValNN_radiusNN : ellValNN ℓ (radiusNN ℓ ρ) = (ρ : ℝ≥0) := by
+  have hℓ : (1 : ℝ) < ℓ := mod_cast (Fact.out : ℓ.Prime).one_lt
+  have hr0 : radiusNN ℓ ρ ≠ 0 := by simp [radiusNN, (Fact.out : ℓ.Prime).ne_zero]
+  rw [ellValNN, ite_eq_right hr0]
+  simp only [radiusNN, NNReal.coe_rpow, NNReal.coe_natCast,
+    Real.logb_rpow_eq_mul_logb_of_pos (by positivity : (0 : ℝ) < ℓ),
+    Real.logb_self_eq_one hℓ, mul_one, neg_neg, ENNReal.ofReal_coe_nnreal]
+
+private lemma gaussValuation_map_le_one (ρ : ℚ≥0) (g : (intQpBar ℓ)[X]) :
+    (g.map (algebraMap (intQpBar ℓ) (PadicAlgCl ℓ))).gaussValuation
+      (Valued.v (R := PadicAlgCl ℓ)) (radiusNN ℓ ρ) ≤ 1 :=
+  (Polynomial.gaussValuation_le_iff _ _).2 fun i ↦ by
+    rw [coeff_map]
+    exact mul_le_one' (g.coeff i).property (pow_le_one' radiusNN_le_one i)
+
+private lemma gaussVal_eq_ellValNN (ρ : ℚ≥0) (g : (intQpBar ℓ)[X]) :
+    gaussVal ρ g = ellValNN ℓ
+      ((g.map (algebraMap (intQpBar ℓ) (PadicAlgCl ℓ))).gaussValuation
+        (Valued.v (R := PadicAlgCl ℓ)) (radiusNN ℓ ρ)) := by
+  set G := g.map (algebraMap (intQpBar ℓ) (PadicAlgCl ℓ))
+  have hterm (i : ℕ) : ellVal (g.coeff i).val + (ρ : ℝ≥0) * (i : ℝ≥0∞) =
+      ellValNN ℓ (Valued.v (G.coeff i) * radiusNN ℓ ρ ^ i) := by
+    rw [coeff_map, ValuationSubring.algebraMap_apply,
+      ellValNN_mul (g.coeff i).property (pow_le_one' radiusNN_le_one i),
+      ellValNN_pow radiusNN_le_one, ellValNN_radiusNN, mul_comm, ← ellVal_eq_ellValNN]
+  refine le_antisymm ?_ (le_iInf fun i ↦ (hterm i).symm ▸ ellValNN_antitone
+    (Polynomial.le_gaussValuation (Valued.v (R := PadicAlgCl ℓ)) (radiusNN ℓ ρ) G i))
+  obtain ⟨i, hi, -⟩ := Polynomial.exists_min_eq_gaussValuation (Valued.v (R := PadicAlgCl ℓ))
+    (radiusNN ℓ ρ) G
+  rw [← hi, ← hterm i]
+  exact gaussVal_le_coeff g i
 
 /-- Generic points: for finitely many polynomials over `ℤ̄_ℓ = intQpBar ℓ` there is one point `y`
 with `v(y) ≥ ρ` at which `v(g(y)) = v_ρ(g)` for all of them; here `v = ellVal`, and
@@ -229,33 +274,39 @@ lemma exists_forall_ellVal_eval_eq_gaussVal [Finite ι] (ρ : ℚ≥0) (g : ι �
     ∃ y : intQpBar ℓ,
       (ρ : ℝ≥0) ≤ ellVal y.val ∧
       ∀ i : ι, ellVal ((g i).eval y).val = gaussVal ρ (g i) := by
-  -- Put `Y = π Y'` with `v(π) = ρ`, scale each polynomial, and avoid the roots of the reductions.
   obtain ⟨π, hπ⟩ := exists_ellVal_eq (ℓ := ℓ) ρ
-  have h_scale (i : ι) : ∃ (c : intQpBar ℓ) (q : (intQpBar ℓ)[X]),
-      (g i).comp (C π * X) = C c * q ∧ q.map (residue (intQpBar ℓ)) ≠ 0 ∧
-        ellVal c.val = gaussVal 0 ((g i).comp (C π * X)) :=
-    exists_eq_C_mul_map_residue_ne_zero _
-  choose c q h_eq hq hc using h_scale
-  obtain ⟨y', hy'⟩ := exists_forall_isUnit_eval hq
-  refine ⟨π * y', by simp only [ellVal_val_mul, hπ, le_self_add], fun i ↦ ?_⟩
-  have h_eval : (g i).eval (π * y') = c i * (q i).eval y' :=
-    calc (g i).eval (π * y') = ((g i).comp (C π * X)).eval y' := by simp
-      _ = c i * (q i).eval y' := by rw [h_eq, eval_mul, eval_C]
-  rw [h_eval, ellVal_val_mul, ellVal_eq_zero_iff_isUnit.2 (hy' i), add_zero, hc,
-    gaussVal_zero_comp_C_mul_X hπ]
+  have hvπ : Valued.v π.val = radiusNN ℓ ρ := by
+    have hℓ : (1 : ℝ) < ℓ := mod_cast (Fact.out : ℓ.Prime).one_lt
+    have hπ0 : ‖π.val‖ ≠ 0 := fun h0 ↦ by simp [ellVal, h0] at hπ
+    have hlog : -Real.logb ℓ ‖π.val‖ = ((ρ : ℝ≥0) : ℝ) := by
+      have h1 : 0 ≤ -Real.logb ℓ ‖π.val‖ := neg_nonneg.2 (Real.logb_nonpos hℓ (norm_nonneg _) π.property)
+      have h2 : ENNReal.ofReal (-Real.logb ℓ ‖π.val‖) = ENNReal.ofReal ((ρ : ℝ≥0) : ℝ) := by
+        simpa [ellVal, hπ0, ENNReal.ofReal_coe_nnreal] using hπ
+      exact (ENNReal.ofReal_eq_ofReal_iff h1 (ρ : ℝ≥0).coe_nonneg).1 h2
+    apply NNReal.coe_injective
+    change ‖π.val‖ = (ℓ : ℝ) ^ (-((ρ : ℝ≥0) : ℝ))
+    rw [← hlog, neg_neg, Real.rpow_logb (by positivity) hℓ.ne' (norm_pos_iff.2 (norm_ne_zero_iff.1 hπ0))]
+  let := Fintype.ofFinite ι
+  obtain ⟨x, hx, heval⟩ := Polynomial.exists_forall_valuation_eval_eq_gaussValuation
+    (Valued.v (R := PadicAlgCl ℓ)) Finset.univ
+    (fun i ↦ (g i).map (algebraMap (intQpBar ℓ) (PadicAlgCl ℓ))) π.val
+  have hx_mem : x ∈ intQpBar ℓ := show Valued.v x ≤ 1 from hx ▸ hvπ ▸ radiusNN_le_one
+  refine ⟨⟨x, hx_mem⟩, by rw [ellVal_eq_ellValNN, hx, hvπ, ellValNN_radiusNN], fun i ↦ ?_⟩
+  have hmap : ((g i).eval ⟨x, hx_mem⟩).val =
+      ((g i).map (algebraMap (intQpBar ℓ) (PadicAlgCl ℓ))).eval x :=
+    (eval_map_apply (algebraMap (intQpBar ℓ) (PadicAlgCl ℓ)) ⟨x, hx_mem⟩).symm
+  rw [gaussVal_eq_ellValNN, ← hvπ, ← heval i (Finset.mem_univ i), ← hmap, ellVal_eq_ellValNN]
 
 /-- The Gauss valuation `v_ρ(1)` of the constant polynomial `1` is `0`. -/
 lemma gaussVal_one : gaussVal ρ (1 : (intQpBar ℓ)[X]) = 0 := by
   simpa using gaussVal_le_of_isUnit_coeff (ρ := ρ) (g := (1 : (intQpBar ℓ)[X])) (d := 0) (by simp)
 
 /-- Gauss's lemma: the Gauss valuation `v_ρ` of a product of two integral polynomials is the sum of
-their Gauss valuations. Evaluate at a point that is generic for `f`, `g` and `f g`. -/
+their Gauss valuations. -/
 lemma gaussVal_mul (f g : (intQpBar ℓ)[X]) :
     gaussVal ρ (f * g) = gaussVal ρ f + gaussVal ρ g := by
-  obtain ⟨y, -, hy⟩ := exists_forall_ellVal_eval_eq_gaussVal ρ ![f, g, f * g]
-  calc gaussVal ρ (f * g) = ellVal ((f * g).eval y).val := (hy 2).symm
-    _ = ellVal (f.eval y).val + ellVal (g.eval y).val := by rw [eval_mul, ellVal_val_mul]
-    _ = gaussVal ρ f + gaussVal ρ g := congrArg₂ (· + ·) (hy 0) (hy 1)
+  simp only [gaussVal_eq_ellValNN, Polynomial.map_mul, Polynomial.gaussValuation_mul]
+  exact ellValNN_mul (gaussValuation_map_le_one ρ f) (gaussValuation_map_le_one ρ g)
 
 /-- The Gauss valuation of a finite product of polynomials is the sum of their Gauss valuations. -/
 lemma gaussVal_prod (s : Finset ι) (g : ι → (intQpBar ℓ)[X]) :
@@ -270,79 +321,9 @@ lemma exists_ellVal_eval_eq_gaussVal (ρ : ℚ≥0) (f : (intQpBar ℓ)[X]) :
     ∃ y : intQpBar ℓ, (ρ : ℝ≥0) ≤ ellVal y.val ∧ ellVal (f.eval y).val = gaussVal ρ f := by
   simpa using exists_forall_ellVal_eval_eq_gaussVal ρ fun _ : Unit ↦ f
 
-/-- For an integral element `α` the Gauss valuation of radius `ρ` of the linear polynomial `Y - α`
-is `min(v(α), ρ)`, where `v = ellVal`: evaluation at `0` and the leading coefficient
-give `≤`, and a generic point gives `≥`. -/
-lemma gaussVal_X_sub_C (α : intQpBar ℓ) :
-    gaussVal ρ (X - C α : (intQpBar ℓ)[X]) = min (ellVal α.val) (ρ : ℝ≥0) := by
-  refine le_antisymm (le_min ?_ ?_) ?_
-  · have h_eval : (X - C α : (intQpBar ℓ)[X]).eval 0 = -α := by simp
-    rw [← ellVal_neg α, ← h_eval]
-    exact gaussVal_le_eval_zero (X - C α)
-  · simpa using gaussVal_le_of_isUnit_coeff (ρ := ρ) (g := X - C α) (d := 1) (by simp)
-  · obtain ⟨y, hy, h_eq⟩ := exists_ellVal_eval_eq_gaussVal ρ (X - C α : (intQpBar ℓ)[X])
-    calc min (ellVal α.val) (ρ : ℝ≥0) ≤ min (ellVal y.val) (ellVal α.val) :=
-          (min_comm _ _).trans_le (min_le_min_right _ hy)
-      _ ≤ ellVal (y - α).val := min_ellVal_le_ellVal_sub y α
-      _ = gaussVal ρ (X - C α) := by rw [← h_eq, eval_sub, eval_X, eval_C]
-
-/-- For a prime `ℓ`, a radius `ρ ≥ 0` and a multiset `R` of integral elements (elements of the
-valuation ring `intQpBar ℓ` of ℚ̄_ℓ), the Gauss valuation `gaussVal ρ` of `∏ (Y - α)` is
-`∑ min(v(α), ρ)`, both over `α` in `R`. Here `v = ellVal` is the ℓ-adic valuation normalised by
-`v(ℓ) = 1`, and `gaussVal ρ g` is the least of `v(y_i) + ρ i` over the coefficients `y_i` of `g`. -/
-lemma gaussVal_prod_X_sub_C (R : Multiset (intQpBar ℓ)) :
-    gaussVal ρ (R.map fun α : intQpBar ℓ ↦ X - C α).prod =
-      (R.map fun α : intQpBar ℓ ↦ min (ellVal α.val) (ρ : ℝ≥0)).sum := by
-  induction R using Multiset.induction_on with
-  | empty => simp [gaussVal_one]
-  | cons α R ih => simp [gaussVal_mul, ih, gaussVal_X_sub_C]
-
-/-- An integral polynomial `q` without integral roots has the same valuation `ellVal` at all
-integral points: if `q ≠ 0`, each root `β` in `ℚ̄_ℓ` has `‖β‖ > 1`, so `‖y - β‖ = ‖β‖` for integral
-`y`. -/
-lemma ellVal_eval_eq_of_roots_eq_zero {q : (intQpBar ℓ)[X]} (hq : q.roots = 0)
-    (y y' : intQpBar ℓ) : ellVal (q.eval y).val = ellVal (q.eval y').val := by
-  obtain rfl | hq₀ := eq_or_ne q 0
-  · simp
-  let Q : (PadicAlgCl ℓ)[X] := q.map (algebraMap (intQpBar ℓ) (PadicAlgCl ℓ))
-  have h_eval (z : intQpBar ℓ) : (q.eval z).val = Q.eval z.val :=
-    (eval_map_apply (algebraMap (intQpBar ℓ) (PadicAlgCl ℓ)) z).symm
-  have h_large (β : PadicAlgCl ℓ) (hβ : β ∈ Q.roots) : 1 < ‖β‖ := by
-    by_contra! h_int
-    -- otherwise `β` is an integral root of `q`
-    let b : intQpBar ℓ := ⟨β, h_int⟩
-    have h_root : b ∈ q.roots :=
-      (mem_roots hq₀).2 (Subtype.ext ((h_eval b).trans (isRoot_of_mem_roots hβ)))
-    simp [hq] at h_root
-  have h_sub (z : intQpBar ℓ) (β : PadicAlgCl ℓ) (hβ : β ∈ Q.roots) : ‖z.val - β‖ = ‖β‖ := by
-    have h_lt : ‖z.val‖ < ‖-β‖ := (norm_coe_le_one z).trans_lt (by simpa using h_large β hβ)
-    rw [sub_eq_add_neg, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm h_lt.ne,
-      max_eq_right h_lt.le, norm_neg]
-  have h_norm (z : intQpBar ℓ) : ‖(q.eval z).val‖ = ‖Q.leadingCoeff‖ * (Q.roots.map norm).prod :=
-    calc ‖(q.eval z).val‖ =
-        ‖Q.leadingCoeff‖ * (Q.roots.map fun β ↦ ‖z.val - β‖).prod := by
-          simpa [h_eval, aeval_def] using
-            Period.norm_aeval_eq_mul_prod_norm_sub (IsAlgClosed.splits Q) z.val
-      _ = ‖Q.leadingCoeff‖ * (Q.roots.map norm).prod := by rw [Multiset.map_congr rfl (h_sub z)]
-  exact ellVal_congr_norm ((h_norm y).trans (h_norm y').symm)
-
 section IntegralRoots
 
 variable (g : (intQpBar ℓ)[X])
-
-/-- An integral polynomial `g` is `q ∏ (Y - α)` over its integral roots `α` with multiplicity,
-where `v(q(y)) = v₀(g)` at all integral points `y`. Here `v` is the valuation `ellVal` and `v₀`
-the Gauss valuation of radius `0`. -/
-lemma exists_eq_mul_prod_roots :
-    ∃ q : (intQpBar ℓ)[X],
-      g = q * (g.roots.map fun α : intQpBar ℓ ↦ X - C α).prod ∧
-      ∀ y : intQpBar ℓ, ellVal (q.eval y).val = gaussVal 0 g := by
-  obtain ⟨q, h_eq, -, hq⟩ := g.exists_prod_multiset_X_sub_C_mul
-  refine ⟨q, by rw [mul_comm, h_eq], fun y ↦ ?_⟩
-  obtain ⟨z, -, hz⟩ := exists_ellVal_eval_eq_gaussVal 0 q
-  have h_prod : gaussVal 0 (g.roots.map fun α ↦ X - C α).prod = 0 := by
-    simp [gaussVal_prod_X_sub_C, min_eq_right zero_le]
-  rw [ellVal_eval_eq_of_roots_eq_zero hq y z, hz, ← h_eq, gaussVal_mul, h_prod, zero_add]
 
 /-- The Gauss valuation `v_ρ(g)` of radius `ρ`, the least of the `v(y_i) + ρ i` for the coefficients
 `y_i` of `g`, is `v₀(g) + ∑ min(v(α), ρ)`: the sum is over the integral roots `α` of `g` with
@@ -350,10 +331,52 @@ multiplicity, `v` is the valuation `ellVal` and `v₀` the Gauss valuation of ra
 theorem gaussVal_eq_add_sum_roots :
     gaussVal ρ g =
       gaussVal 0 g + (g.roots.map fun α : intQpBar ℓ ↦ min (ellVal α.val) (ρ : ℝ≥0)).sum := by
-  obtain ⟨q, h_eq, hq⟩ := exists_eq_mul_prod_roots g
-  obtain ⟨y, -, hy⟩ := exists_ellVal_eval_eq_gaussVal ρ q
-  have h_const : gaussVal ρ q = gaussVal 0 g := hy.symm.trans (hq y)
-  conv_lhs => rw [h_eq, gaussVal_mul, gaussVal_prod_X_sub_C, h_const]
+  classical
+  set f := algebraMap (intQpBar ℓ) (PadicAlgCl ℓ)
+  set G := g.map f
+  have hroots : (G.roots.filter fun α ↦ Valued.v α ≤ 1) = g.roots.map Subtype.val := by
+    obtain rfl | hg := eq_or_ne g 0
+    · simp [G]
+    have hG0 : G ≠ 0 := fun h ↦ hg (Polynomial.map_injective f Subtype.val_injective (by simpa [G] using h))
+    ext α
+    by_cases hα : Valued.v α ≤ 1
+    · let a : intQpBar ℓ := ⟨α, hα⟩
+      rw [Multiset.count_filter_of_pos (p := fun α : PadicAlgCl ℓ ↦ Valued.v α ≤ 1) hα,
+        count_roots, Multiset.count_map_eq_count' _ _ Subtype.val_injective a, count_roots]
+      refine le_antisymm ?_ ?_ <;>
+        rw [le_rootMultiplicity_iff (by assumption)]
+      · have hdvd := pow_rootMultiplicity_dvd G α
+        have hmon : ((X - C a) ^ G.rootMultiplicity α).Monic := (monic_X_sub_C a).pow _
+        rw [← Polynomial.modByMonic_eq_zero_iff_dvd hmon]
+        apply Polynomial.map_injective f Subtype.val_injective
+        rw [Polynomial.map_zero, Polynomial.map_modByMonic f hmon,
+          Polynomial.modByMonic_eq_zero_iff_dvd (hmon.map f)]
+        simpa [G, f, a] using hdvd
+      · simpa [G, f, a] using Polynomial.map_dvd f (pow_rootMultiplicity_dvd g a)
+    · rw [Multiset.count_filter_of_neg (p := fun α : PadicAlgCl ℓ ↦ Valued.v α ≤ 1) hα]
+      symm
+      rw [Multiset.count_eq_zero]
+      intro hmem
+      obtain ⟨a, -, rfl⟩ := Multiset.mem_map.1 hmem
+      exact hα a.property
+  have hG := Polynomial.gaussValuation_eq_gaussValuation_one_mul_prod_roots_le_one
+    (Valued.v (R := PadicAlgCl ℓ)) G (IsAlgClosed.splits G) (radiusNN_le_one (ρ := ρ))
+  have hr0 : radiusNN ℓ 0 = 1 := by simp [radiusNN]
+  obtain ⟨hprod_eq, hprod_le⟩ := ellValNN_multiset_prod (ℓ := ℓ)
+    (s := (g.roots.map Subtype.val).map fun α ↦ max (radiusNN ℓ ρ) (Valued.v α)) fun x hx ↦ by
+      obtain ⟨α, hα, rfl⟩ := Multiset.mem_map.1 hx
+      obtain ⟨a, -, rfl⟩ := Multiset.mem_map.1 hα
+      exact max_le radiusNN_le_one a.property
+  rw [gaussVal_eq_ellValNN, gaussVal_eq_ellValNN, hr0, hG, hroots,
+    ellValNN_mul (hr0 ▸ gaussValuation_map_le_one 0 g) hprod_le, hprod_eq]
+  congr 1
+  simp only [Multiset.map_map, Function.comp_def]
+  refine congrArg Multiset.sum (Multiset.map_congr rfl fun a _ ↦ ?_)
+  obtain h | h := le_total (radiusNN ℓ ρ) (Valued.v a.val)
+  · rw [max_eq_right h, ← ellVal_eq_ellValNN,
+      min_eq_left (by rw [ellVal_eq_ellValNN, ← ellValNN_radiusNN]; exact ellValNN_antitone h)]
+  · rw [max_eq_left h, ellValNN_radiusNN,
+      min_eq_right (by rw [ellVal_eq_ellValNN, ← ellValNN_radiusNN]; exact ellValNN_antitone h)]
 
 end IntegralRoots
 
