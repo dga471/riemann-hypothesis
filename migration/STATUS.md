@@ -1,9 +1,9 @@
 # GRH → TauCeti Migration Status
 
 - **Updated:** 2026-12-07
-- **Branch HEAD:** `4ed0d075f1b8` (`migration/tauceti`)
+- **Branch HEAD:** `3813c9a5ded2` (`migration/tauceti`)
 - **TauCeti pin:** `1fb0789b2d6f` (Mathlib `31ce06eaadf4`)
-- **Progress:** **0.44% of surface migrated (20 / 4576 surface declarations), cone green** (secondary: 2,707 lines retired; 810 modules / 487,369 LOC current)
+- **Progress:** **0.44% of surface migrated (20 / 4576 surface declarations), cone green** (secondary: 3,175 lines retired; 810 modules / 486,901 LOC current)
 - **Final assembly milestone (GRH theorem on TauCeti):** `pending` *(binary milestone, tracked separately)*
 - **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`)
 
@@ -12,7 +12,7 @@
 | Pillar | Status | Modules | LOC | Retired | Surface | % Migrated | Gaps | Roadmap |
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | `Lib/Adelic` | `blocked` | 54 | 27,309 | 0 | 0/753 | 0.0% | 6 | AdelicUnitaryGroupsAndAlgebraicModularForms |
-| `Lib/Analytic` | `migrated` | 11 | 357 | 2,410 | 14/14 | 100.0% | 0 | ZeroFreeRegions |
+| `Lib/Analytic` | `migrated` | 11 | 357 | 2,410 | 14/14 | 100.0% | 0 | ZeroFreeRegionsAndPrimesInShortWindows |
 | `Lib/Base` | `unmigrated` | 1 | 21 | 0 | 0/0 | — | 0 |  |
 | `Lib/CM` | `blocked` | 16 | 7,611 | 0 | 0/105 | 0.0% | 5 | ThetaFunctionsAndUnitsOfCMLattices |
 | `Lib/Cite` | `unmigrated` | 4 | 1,104 | 0 | 0/0 | — | 0 |  |
@@ -30,14 +30,14 @@
 | `Lib/SiegelWeil` | `blocked` | 24 | 14,706 | 0 | 0/86 | 0.0% | 6 | SiegelWeilAndRallisFormulasOnUnitaryGroups |
 | `Lib/Speed` | `unmigrated` | 1 | 110 | 0 | 0/0 | — | 0 |  |
 | `Lib/Weil` | `blocked` | 58 | 34,939 | 0 | 0/583 | 0.0% | 7 | WeilRepresentationsOnBanachSpacesOfData |
-| `New/Appendix` | `blocked` | 8 | 3,724 | 0 | 0/10 | 0.0% | 2 | PairsOfFrames, PairsOfFramesAtOnePlace |
-| `New/Congruences` | `blocked` | 56 | 36,260 | 0 | 0/3 | 0.0% | 1 | CongruencesOfTwistedThetaLifts, SelmerBounds |
+| `New/Appendix` | `blocked` | 8 | 3,724 | 0 | 0/10 | 0.0% | 2 | PairsOfFramesAtOnePlace |
+| `New/Congruences` | `blocked` | 56 | 35,792 | 468 | 0/3 | 0.0% | 1 | CongruencesOfTwistedThetaLifts, SelmerBoundsForAnticyclotomicTwists |
 | `New/Derivatives` | `blocked` | 23 | 12,416 | 0 | 0/50 | 0.0% | 3 | DivisibilityOfThetaDerivatives |
 | `New/Determinant` | `blocked` | 32 | 22,398 | 0 | 0/37 | 0.0% | 5 | DeterminantsOfThetaLiftChains |
 | `New/Main` | `unmigrated` | 1 | 48 | 0 | 0/0 | — | 0 | Assembly (retained by design) |
-| `New/OneLift` | `blocked` | 24 | 18,743 | 0 | 0/30 | 0.0% | 7 | NormsOfThetaLifts, NormsOfThetaLiftsAndExchangeIdentities |
+| `New/OneLift` | `blocked` | 24 | 18,743 | 0 | 0/30 | 0.0% | 7 | NormsOfThetaLiftsAndExchangeIdentities |
 | `New/Reduction` | `in-progress` | 17 | 5,383 | 297 | 6/149 | 4.0% | 3 | OneSidedPrimeSumBoundsAndAdmissibleData |
-| `New/Spanning` | `blocked` | 89 | 60,094 | 0 | 0/16 | 0.0% | 6 | PairsOfFrames, RemainingAndMainTerms |
+| `New/Spanning` | `blocked` | 89 | 60,094 | 0 | 0/16 | 0.0% | 6 | PairsOfFramesAtOnePlace, RemainingAndMainTermsOfSecondMoments |
 | `New/UpperBound` | `blocked` | 55 | 36,120 | 0 | 0/199 | 0.0% | 6 | CompositeThetaLiftsAndShortForms, ThetaLiftChainsAndTheSeesawIdentity |
 | `Spine` | `unmigrated` | 2 | 46 | 0 | 0/0 | — | 0 | Spine (retained by design; no TauCeti imports) |
 
@@ -173,5 +173,6 @@
 
 | Date | Pin | RH Rev | Migrated / Actions | Build Results | Gaps |
 |---|---|---|---|---|---|
-| 2026-12-07 | `1fb0789b2d6f` | `4ed0d075f1b8` | New/Reduction Zeros/{Criterion,PrimeNumberTheorem} + OneSidedBound slice (6 surface decls, 297 net LOC retired) onto TauCeti.OneSidedBound.{Nonvanishing,Rate,RealCutoff}. | Cone (PrimeNumberTheorem, Criterion, OneSidedBound, New.Main, Main) green (30,249 jobs); 6/6 #check signatures identical; PrintAxioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (New/Reduction/Data RETAINED per Daniel's decision). |
-| 2026-12-07 | `1fb0789b2d6f` | `4ed0d075f1b8` | Upstream sync (merged upstream/main 5ceeded36b8 into migration/tauceti); verified Lib/Analytic (14/14 surface, 2,410 LOC retired); initialized migration record from actual import graph + N2 23-pillar inventory. | Tier-1 bindings regression PASS (Analytic, 14 signatures exact match); Lib/Analytic 136-module consumer cone green. | 123 classified gaps seeded (2 SUBSTANTIVE-MISMATCH, 121 ABSENT). |
+| 2026-12-07 | `1fb0789b2d6f` | `3813c9a5ded2` | New/Congruences/FirstOrder/OnePrime.lean (468 net LOC retired, 866→398) onto TauCeti.NormDeformation.{Basic,Logarithm} + LineHyperplane.Transfer. | 9-file consumer cone + Main green (30,275 jobs); 29/29 #check signatures byte-for-byte identical (135 lines); #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (New/Congruences still blocked on headline New.exists_isRegularFamily). |
+| 2026-12-07 | `1fb0789b2d6f` | `3813c9a5ded2` | New/Reduction Zeros/{Criterion,PrimeNumberTheorem} + OneSidedBound slice (6 surface decls, 297 net LOC retired) onto TauCeti.OneSidedBound.{Nonvanishing,Rate,RealCutoff}. | Cone (PrimeNumberTheorem, Criterion, OneSidedBound, New.Main, Main) green (30,249 jobs); 6/6 #check signatures identical; PrintAxioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (New/Reduction/Data RETAINED per Daniel's decision). |
+| 2026-12-07 | `1fb0789b2d6f` | `3813c9a5ded2` | Upstream sync (merged upstream/main 5ceeded36b8 into migration/tauceti); verified Lib/Analytic (14/14 surface, 2,410 LOC retired); initialized migration record from actual import graph + N2 23-pillar inventory. | Tier-1 bindings regression PASS (Analytic, 14 signatures exact match); Lib/Analytic 136-module consumer cone green. | 123 classified gaps seeded (2 SUBSTANTIVE-MISMATCH, 121 ABSENT). |

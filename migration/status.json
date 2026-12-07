@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-07",
-  "rh_rev": "4ed0d075f1b8cb3f4f5d96ffb071442d73a6d2d7",
+  "rh_rev": "3813c9a5ded2dc597cb1c9353804d5dba049726e",
   "tauceti_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
   "mathlib_pin": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
   "final_assembly_milestone": {
@@ -15,8 +15,8 @@
     "surface_migrated": 20,
     "surface_total": 4576,
     "surface_percent": 0.44,
-    "loc_current": 487369,
-    "loc_retired": 2707,
+    "loc_current": 486901,
+    "loc_retired": 3175,
     "gaps_total": 123,
     "gaps_substantive_mismatch": 2,
     "gaps_absent": 121
@@ -1091,7 +1091,7 @@
       "status": "migrated",
       "verified_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
       "roadmap_areas": [
-        "ZeroFreeRegions"
+        "ZeroFreeRegionsAndPrimesInShortWindows"
       ],
       "module_count": 11,
       "loc_current": 357,
@@ -9886,7 +9886,6 @@
       "status": "blocked",
       "verified_pin": null,
       "roadmap_areas": [
-        "PairsOfFrames",
         "PairsOfFramesAtOnePlace"
       ],
       "module_count": 8,
@@ -10054,11 +10053,11 @@
       "verified_pin": null,
       "roadmap_areas": [
         "CongruencesOfTwistedThetaLifts",
-        "SelmerBounds"
+        "SelmerBoundsForAnticyclotomicTwists"
       ],
       "module_count": 56,
-      "loc_current": 36260,
-      "loc_retired": 0,
+      "loc_current": 35792,
+      "loc_retired": 468,
       "surface_total": 3,
       "surface_migrated": 0,
       "adapter": null,
@@ -10184,14 +10183,18 @@
         {
           "module": "New.Congruences.FirstOrder.OnePrime",
           "path": "src/New/Congruences/FirstOrder/OnePrime.lean",
-          "loc": 866,
-          "status": "blocked",
+          "loc": 398,
+          "status": "migrated",
           "imports_rh": [
             "Lib.General.Groups.ProfiniteCharacters",
             "Lib.LocalGL.Iwahori.ParahoricStructure",
             "Lib.Weil.Unramified.HeckeGL"
           ],
-          "imports_tauceti": [],
+          "imports_tauceti": [
+            "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.LineHyperplane.Transfer",
+            "TauCeti.RepresentationTheory.NormDeformation.Basic",
+            "TauCeti.RepresentationTheory.NormDeformation.Logarithm"
+          ],
           "direct_consumers": 1
         },
         {
@@ -12084,7 +12087,6 @@
       "status": "blocked",
       "verified_pin": null,
       "roadmap_areas": [
-        "NormsOfThetaLifts",
         "NormsOfThetaLiftsAndExchangeIdentities"
       ],
       "module_count": 24,
@@ -12924,8 +12926,8 @@
       "status": "blocked",
       "verified_pin": null,
       "roadmap_areas": [
-        "PairsOfFrames",
-        "RemainingAndMainTerms",
+        "PairsOfFramesAtOnePlace",
+        "RemainingAndMainTermsOfSecondMoments",
         "SecondMomentsOfPoincareSeries"
       ],
       "module_count": 89,
@@ -15553,7 +15555,15 @@
     {
       "date": "2026-12-07",
       "pin": "1fb0789b2d6f",
-      "rh_rev": "4ed0d075f1b8",
+      "rh_rev": "3813c9a5ded2",
+      "migrated": "New/Congruences/FirstOrder/OnePrime.lean (468 net LOC retired, 866→398) onto TauCeti.NormDeformation.{Basic,Logarithm} + LineHyperplane.Transfer.",
+      "build_results": "9-file consumer cone + Main green (30,275 jobs); 29/29 #check signatures byte-for-byte identical (135 lines); #print axioms clean ([propext, Classical.choice, Quot.sound]).",
+      "gaps_found": "No new gaps (New/Congruences still blocked on headline New.exists_isRegularFamily)."
+    },
+    {
+      "date": "2026-12-07",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "3813c9a5ded2",
       "migrated": "New/Reduction Zeros/{Criterion,PrimeNumberTheorem} + OneSidedBound slice (6 surface decls, 297 net LOC retired) onto TauCeti.OneSidedBound.{Nonvanishing,Rate,RealCutoff}.",
       "build_results": "Cone (PrimeNumberTheorem, Criterion, OneSidedBound, New.Main, Main) green (30,249 jobs); 6/6 #check signatures identical; PrintAxioms clean ([propext, Classical.choice, Quot.sound]).",
       "gaps_found": "No new gaps (New/Reduction/Data RETAINED per Daniel's decision)."
@@ -15561,7 +15571,7 @@
     {
       "date": "2026-12-07",
       "pin": "1fb0789b2d6f",
-      "rh_rev": "4ed0d075f1b8",
+      "rh_rev": "3813c9a5ded2",
       "migrated": "Upstream sync (merged upstream/main 5ceeded36b8 into migration/tauceti); verified Lib/Analytic (14/14 surface, 2,410 LOC retired); initialized migration record from actual import graph + N2 23-pillar inventory.",
       "build_results": "Tier-1 bindings regression PASS (Analytic, 14 signatures exact match); Lib/Analytic 136-module consumer cone green.",
       "gaps_found": "123 classified gaps seeded (2 SUBSTANTIVE-MISMATCH, 121 ABSENT)."
