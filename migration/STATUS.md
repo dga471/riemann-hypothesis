@@ -1,9 +1,9 @@
 # GRH → TauCeti Migration Status
 
 - **Updated:** 2026-12-07
-- **Branch HEAD:** `8b764aa7e9e9` (`migration/tauceti`)
+- **Branch HEAD:** `4ed0d075f1b8` (`migration/tauceti`)
 - **TauCeti pin:** `1fb0789b2d6f` (Mathlib `31ce06eaadf4`)
-- **Progress:** **0.31% of surface migrated (14 / 4576 surface declarations), cone green** (secondary: 2,410 lines retired; 810 modules / 487,666 LOC current)
+- **Progress:** **0.44% of surface migrated (20 / 4576 surface declarations), cone green** (secondary: 2,707 lines retired; 810 modules / 487,369 LOC current)
 - **Final assembly milestone (GRH theorem on TauCeti):** `pending` *(binary milestone, tracked separately)*
 - **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`)
 
@@ -36,7 +36,7 @@
 | `New/Determinant` | `blocked` | 32 | 22,398 | 0 | 0/37 | 0.0% | 5 | DeterminantsOfThetaLiftChains |
 | `New/Main` | `unmigrated` | 1 | 48 | 0 | 0/0 | — | 0 | Assembly (retained by design) |
 | `New/OneLift` | `blocked` | 24 | 18,743 | 0 | 0/30 | 0.0% | 7 | NormsOfThetaLifts, NormsOfThetaLiftsAndExchangeIdentities |
-| `New/Reduction` | `blocked` | 17 | 5,680 | 0 | 0/149 | 0.0% | 3 | OneSidedPrimeSumBoundsAndAdmissibleData |
+| `New/Reduction` | `in-progress` | 17 | 5,383 | 297 | 6/149 | 4.0% | 3 | OneSidedPrimeSumBoundsAndAdmissibleData |
 | `New/Spanning` | `blocked` | 89 | 60,094 | 0 | 0/16 | 0.0% | 6 | PairsOfFrames, RemainingAndMainTerms |
 | `New/UpperBound` | `blocked` | 55 | 36,120 | 0 | 0/199 | 0.0% | 6 | CompositeThetaLiftsAndShortForms, ThetaLiftChainsAndTheSeesawIdentity |
 | `Spine` | `unmigrated` | 2 | 46 | 0 | 0/0 | — | 0 | Spine (retained by design; no TauCeti imports) |
@@ -84,7 +84,7 @@
 | 37 | 9 | 166 | `ABSENT` | `Lib/Shimura` | AbelianSchemesWithThetaStructuresAndTheirCohomology Layer 8 | `New.Variety.heckeAlgebra / heckeSum / IsCuspidalType / IsSafe / IsNeat / levelGU / New.Variety.Model` | Adelic Hecke algebra heckeAlgebra and Hecke sums heckeSum at split places, IsCuspidalType, IsSafe, IsNeat, levelGU, Kuga–Sato tower structure Model, and the Eichler–Shimura congruence relation (TauCeti has UnitaryCongruence / FreeLevel building blocks only). |
 | 38 | 8 | 115 | `ABSENT` | `Lib/LocalGL` | IntegralRepresentationsOfGeneralLinearGroups §§4.4(b), 5.3 | `New.faithfulChar / New.labelChar / New.IsLabel.isIrreducibleChar_labelChar / New.labelChar_degree_bounds / New.evalGL_labelChar_mul_det / New.labelIdem / New.tupleIdem / New.hyperplaneSum_mul_labelIdem` | Orthonormality of greenTau, faithful character ω of K^×, Green label characters Ξ_c (irreducibility, degree lower bound, det-twist), and orthogonal central idempotents e_c / tupleIdem with hyperplane-sum annihilation (TauCeti has HallAlgebra.{Basic..GreenTau}, DetTwist, ThetaChar). |
 | 39 | 8 | 108 | `ABSENT` | `Lib/DiscreteSeries` | HolomorphicDiscreteSeriesOfUnitaryGroups Layer 2 (§§2.1–2.4) | `New.Shape.Form.floorGroup / New.Floors.TraceOne.heisenbergElem / New.Filling.exists_big_cell_decomp / New.Filling.big_cell_factors_mem_intGL` | Split unitary group floor groups H_l, N_l, Q_l, Weyl elements weylElem, Eichler/Heisenberg elements heisenbergElem of each floor, and the unitary big cell decomposition over fields and star-stable subrings. |
-| 40 | 8 | 53 | `ABSENT` | `Lib/SiegelWeil` | SiegelWeilAndRallisFormulasOnUnitaryGroups §§4.1–4.7 | `New.SiegelWeil.rallis_inner_product_cosetTerm / New.vacuumSum_eq_L_div_eulerProd / New.Rows.reproducing_formula_modKernel` | Adelic doubling identity, Rallis inner product formula for sharp data, rank-1 Euler product for vacuumSum, and reproducing formula by theta lifts to definite unitary groups (TauCeti has finite-ring IsSharpMatrixFn only). |
+| 40 | 8 | 53 | `ABSENT` | `Lib/SiegelWeil` | SiegelWeilAndRallisFormulasOnUnitaryGroups §§4.1–4.6 | `New.SiegelWeil.rallis_inner_product_cosetTerm / New.vacuumSum_eq_L_div_eulerProd / New.Rows.reproducing_formula_modKernel` | Adelic doubling identity, Rallis inner product formula for sharp data, rank-1 Euler product for vacuumSum, and reproducing formula by theta lifts to definite unitary groups (TauCeti has finite-ring IsSharpMatrixFn only). |
 | 41 | 8 | 45 | `ABSENT` | `Lib/SiegelWeil` | SiegelWeilAndRallisFormulasOnUnitaryGroups §§6.1–6.9 | `New.Exchange.lValueProd / lSharp / planeConstantTerm / exists_planeConstantTerm_eq_thetaLarge / New.stdRowDatum / New.stdColDatum` | Constant terms of theta integrals along isotropic lines, real cone / Tate integrals of Schwartz vectors, detVector, L♯ / lValueProd products, and the constant-term induction theorem (TauCeti has finite-ring standardRowDatum/standardColDatum matching only). |
 | 42 | 7 | 239 | `ABSENT` | `Lib/ClassField` | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 8 (§§8.2–8.5) | `New.IsHeckeOfType.exists_analyticAt_one_eulerProd / New.IsHeckeOfType.eulerProd_ne_zero / New.IsHeckeOfType.exists_hasPrimeDensity_neg_natCast` | Finite Tate integral, idelic theta-sum Riemann approximation, analytic continuation of partial Hecke L-functions to s = 1, degree-one prime density -m, and nonvanishing on [1, ∞) for ψ² ≠ 1 (HeckeL/EulerProduct.lean §8.1 is 100% covered in TauCeti). |
 | 43 | 7 | 205 | `ABSENT` | `Lib/Weil` | WeilRepresentationsOnBanachSpacesOfData Layer 4 (§§4.1–4.4) | `New.entireTheta / New.Space.fourier_inversion / New.Space.exists_entireTheta_eq_of_isThetaFunction / New.Space.exists_fourier_coefficients` | Entire theta functions Θ_f, jet series J_a(f) & rational translations, theta dictionary for the standard lattice 𝔞₀, and Fourier inversion / existence of data for theta functions of a sublattice. |
@@ -173,4 +173,5 @@
 
 | Date | Pin | RH Rev | Migrated / Actions | Build Results | Gaps |
 |---|---|---|---|---|---|
-| 2026-12-07 | `1fb0789b2d6f` | `8b764aa7e9e9` | Upstream sync (merged upstream/main 5ceeded36b8 into migration/tauceti); verified Lib/Analytic (14/14 surface, 2,410 LOC retired); initialized migration record from actual import graph + N2 23-pillar inventory. | Tier-1 bindings regression PASS (Analytic, 14 signatures exact match); Lib/Analytic 136-module consumer cone green. | 123 classified gaps seeded (2 SUBSTANTIVE-MISMATCH, 121 ABSENT). |
+| 2026-12-07 | `1fb0789b2d6f` | `4ed0d075f1b8` | New/Reduction Zeros/{Criterion,PrimeNumberTheorem} + OneSidedBound slice (6 surface decls, 297 net LOC retired) onto TauCeti.OneSidedBound.{Nonvanishing,Rate,RealCutoff}. | Cone (PrimeNumberTheorem, Criterion, OneSidedBound, New.Main, Main) green (30,249 jobs); 6/6 #check signatures identical; PrintAxioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (New/Reduction/Data RETAINED per Daniel's decision). |
+| 2026-12-07 | `1fb0789b2d6f` | `4ed0d075f1b8` | Upstream sync (merged upstream/main 5ceeded36b8 into migration/tauceti); verified Lib/Analytic (14/14 surface, 2,410 LOC retired); initialized migration record from actual import graph + N2 23-pillar inventory. | Tier-1 bindings regression PASS (Analytic, 14 signatures exact match); Lib/Analytic 136-module consumer cone green. | 123 classified gaps seeded (2 SUBSTANTIVE-MISMATCH, 121 ABSENT). |

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-07",
-  "rh_rev": "8b764aa7e9e9125de8924da62023ae8a64a1a819",
+  "rh_rev": "4ed0d075f1b8cb3f4f5d96ffb071442d73a6d2d7",
   "tauceti_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
   "mathlib_pin": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
   "final_assembly_milestone": {
@@ -12,11 +12,11 @@
   "summary": {
     "total_modules": 810,
     "total_pillars": 29,
-    "surface_migrated": 14,
+    "surface_migrated": 20,
     "surface_total": 4576,
-    "surface_percent": 0.31,
-    "loc_current": 487666,
-    "loc_retired": 2410,
+    "surface_percent": 0.44,
+    "loc_current": 487369,
+    "loc_retired": 2707,
     "gaps_total": 123,
     "gaps_substantive_mismatch": 2,
     "gaps_absent": 121
@@ -1164,7 +1164,7 @@
             "Lib.Analytic.EntireLFunction"
           ],
           "imports_tauceti": [],
-          "direct_consumers": 1
+          "direct_consumers": 0
         },
         {
           "module": "Lib.Analytic.PolyaVinogradov",
@@ -1200,7 +1200,7 @@
             "Lib.Speed"
           ],
           "imports_tauceti": [],
-          "direct_consumers": 1
+          "direct_consumers": 0
         },
         {
           "module": "Lib.Analytic.PrimeNumberTheorem.ZeroFreeRegion",
@@ -1212,7 +1212,7 @@
             "Lib.Analytic.PrimeNumberTheorem.LFunctionGrowth"
           ],
           "imports_tauceti": [],
-          "direct_consumers": 1
+          "direct_consumers": 0
         },
         {
           "module": "Lib.Analytic.Primes",
@@ -1239,7 +1239,7 @@
           "imports_tauceti": [
             "TauCeti.NumberTheory.LSeries.Quadratic.ThetaTail.Basic"
           ],
-          "direct_consumers": 1
+          "direct_consumers": 0
         },
         {
           "module": "Lib.Analytic.ZeroSymmetry",
@@ -8281,7 +8281,7 @@
           "waiting_consumers_direct": 8,
           "waiting_consumers_transitive": 53,
           "roadmap": "SiegelWeilAndRallisFormulasOnUnitaryGroups",
-          "roadmap_section": "§§4.1–4.7"
+          "roadmap_section": "§§4.1–4.6"
         },
         {
           "id": "lib-siegelweil-tower-constant-term",
@@ -12592,17 +12592,20 @@
       ]
     },
     "New/Reduction": {
-      "status": "blocked",
-      "verified_pin": null,
+      "status": "in-progress",
+      "verified_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
       "roadmap_areas": [
         "OneSidedPrimeSumBoundsAndAdmissibleData"
       ],
       "module_count": 17,
-      "loc_current": 5680,
-      "loc_retired": 0,
+      "loc_current": 5383,
+      "loc_retired": 297,
       "surface_total": 149,
-      "surface_migrated": 0,
-      "adapter": null,
+      "surface_migrated": 6,
+      "adapter": {
+        "path": "src/New/Reduction/Zeros/{Criterion,PrimeNumberTheorem}.lean + OneSidedBound.lean",
+        "loc": 334
+      },
       "gaps": [
         {
           "id": "new-reduction-data-admissible-mismatch",
@@ -12813,8 +12816,8 @@
         {
           "module": "New.Reduction.OneSidedBound",
           "path": "src/New/Reduction/OneSidedBound.lean",
-          "loc": 262,
-          "status": "blocked",
+          "loc": 234,
+          "status": "in-progress",
           "imports_rh": [
             "New.Reduction.Data.AdmissibleData",
             "New.Reduction.Data.Existence",
@@ -12827,6 +12830,7 @@
           "imports_tauceti": [
             "TauCeti.Data.Nat.ModEq",
             "TauCeti.NumberTheory.DirichletCharacter.LFunction.ZeroReflection",
+            "TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.RealCutoff",
             "TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.TwoCutoffs"
           ],
           "direct_consumers": 1
@@ -12874,14 +12878,15 @@
         {
           "module": "New.Reduction.Zeros.Criterion",
           "path": "src/New/Reduction/Zeros/Criterion.lean",
-          "loc": 143,
-          "status": "blocked",
+          "loc": 36,
+          "status": "migrated",
           "imports_rh": [
-            "Lib.Analytic.Landau",
-            "Lib.Analytic.QuadraticTwist",
-            "New.Reduction.Zeros.PrimeError"
+            "New.Reduction.Zeros.PrimeError",
+            "New.Reduction.Zeros.PrimeNumberTheorem"
           ],
-          "imports_tauceti": [],
+          "imports_tauceti": [
+            "TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Nonvanishing"
+          ],
           "direct_consumers": 1
         },
         {
@@ -12901,20 +12906,19 @@
         {
           "module": "New.Reduction.Zeros.PrimeNumberTheorem",
           "path": "src/New/Reduction/Zeros/PrimeNumberTheorem.lean",
-          "loc": 226,
-          "status": "blocked",
+          "loc": 64,
+          "status": "migrated",
           "imports_rh": [
-            "Lib.Analytic.PrimeNumberTheorem.Tauberian",
-            "Lib.Analytic.PrimeNumberTheorem.ZeroFreeRegion",
             "New.Reduction.Zeros.PrimeError"
           ],
           "imports_tauceti": [
-            "TauCeti.NumberTheory.ArithmeticDirichletSeries.Riesz.SummatoryTail"
+            "TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Rate",
+            "TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Remainder"
           ],
-          "direct_consumers": 1
+          "direct_consumers": 2
         }
       ],
-      "note": "New/Reduction/Data RETAINED per Daniel's decision (105 New/ consumers); Zeros/ + OneSidedBound slice eligible for in-place migration."
+      "note": "New/Reduction/Data RETAINED per Daniel's decision (105 New/ consumers); Zeros/{Criterion,PrimeNumberTheorem} + OneSidedBound bottom half migrated (6 surface decls, 297 net LOC retired, cone + Main + axioms green)."
     },
     "New/Spanning": {
       "status": "blocked",
@@ -15549,7 +15553,15 @@
     {
       "date": "2026-12-07",
       "pin": "1fb0789b2d6f",
-      "rh_rev": "8b764aa7e9e9",
+      "rh_rev": "4ed0d075f1b8",
+      "migrated": "New/Reduction Zeros/{Criterion,PrimeNumberTheorem} + OneSidedBound slice (6 surface decls, 297 net LOC retired) onto TauCeti.OneSidedBound.{Nonvanishing,Rate,RealCutoff}.",
+      "build_results": "Cone (PrimeNumberTheorem, Criterion, OneSidedBound, New.Main, Main) green (30,249 jobs); 6/6 #check signatures identical; PrintAxioms clean ([propext, Classical.choice, Quot.sound]).",
+      "gaps_found": "No new gaps (New/Reduction/Data RETAINED per Daniel's decision)."
+    },
+    {
+      "date": "2026-12-07",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "4ed0d075f1b8",
       "migrated": "Upstream sync (merged upstream/main 5ceeded36b8 into migration/tauceti); verified Lib/Analytic (14/14 surface, 2,410 LOC retired); initialized migration record from actual import graph + N2 23-pillar inventory.",
       "build_results": "Tier-1 bindings regression PASS (Analytic, 14 signatures exact match); Lib/Analytic 136-module consumer cone green.",
       "gaps_found": "123 classified gaps seeded (2 SUBSTANTIVE-MISMATCH, 121 ABSENT)."
