@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-07",
-  "rh_rev": "3813c9a5ded2dc597cb1c9353804d5dba049726e",
+  "rh_rev": "e6aa222c3813455bd87a9e0524c8a7bdd75ce7f3",
   "tauceti_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
   "mathlib_pin": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
   "final_assembly_milestone": {
@@ -12,10 +12,10 @@
   "summary": {
     "total_modules": 810,
     "total_pillars": 29,
-    "surface_migrated": 20,
+    "surface_migrated": 29,
     "surface_total": 4576,
-    "surface_percent": 0.44,
-    "loc_current": 486901,
+    "surface_percent": 0.63,
+    "loc_current": 486960,
     "loc_retired": 3175,
     "gaps_total": 123,
     "gaps_substantive_mismatch": 2,
@@ -4345,10 +4345,10 @@
         "GaloisRepresentationsOfUnitaryEigenforms"
       ],
       "module_count": 31,
-      "loc_current": 20145,
+      "loc_current": 20181,
       "loc_retired": 0,
       "surface_total": 135,
-      "surface_migrated": 0,
+      "surface_migrated": 6,
       "adapter": null,
       "gaps": [
         {
@@ -4784,13 +4784,15 @@
         {
           "module": "Lib.GaloisRep.Main.DivisibleSelmerModules",
           "path": "src/Lib/GaloisRep/Main/DivisibleSelmerModules.lean",
-          "loc": 146,
-          "status": "blocked",
+          "loc": 182,
+          "status": "migrated",
           "imports_rh": [
             "Lib.GaloisRep.Main.SelmerModules",
             "Lib.General.Algebra.BlockFittingBound"
           ],
-          "imports_tauceti": [],
+          "imports_tauceti": [
+            "TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Selmer.Basic"
+          ],
           "direct_consumers": 3
         },
         {
@@ -5015,10 +5017,10 @@
         "HolomorphicDiscreteSeriesOfUnitaryGroups"
       ],
       "module_count": 70,
-      "loc_current": 27125,
+      "loc_current": 27148,
       "loc_retired": 0,
       "surface_total": 970,
-      "surface_migrated": 0,
+      "surface_migrated": 3,
       "adapter": null,
       "gaps": [
         {
@@ -6072,15 +6074,16 @@
         {
           "module": "Lib.General.NumberTheory.GaussValuation",
           "path": "src/Lib/General/NumberTheory/GaussValuation.lean",
-          "loc": 481,
-          "status": "blocked",
+          "loc": 504,
+          "status": "migrated",
           "imports_rh": [
             "Lib.GaloisRep.Main.SelmerModules",
             "Lib.General.NumberTheory.PadicLimitsValuation"
           ],
           "imports_tauceti": [
             "TauCeti.Algebra.Ring.GeomSum",
-            "TauCeti.RingTheory.LocalRing.ResidueField.Polynomial",
+            "TauCeti.RingTheory.Polynomial.Gauss.Valuation.ResidueField",
+            "TauCeti.RingTheory.Polynomial.Gauss.Valuation.Splits",
             "TauCeti.RingTheory.RootsOfUnity.Ultrametric",
             "TauCeti.RingTheory.Valuation.AbsolutelyIntegrallyClosed",
             "TauCeti.Topology.Algebra.Valued.ResidueField"
@@ -15552,6 +15555,22 @@
     }
   },
   "session_log": [
+    {
+      "date": "2026-12-07",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "e6aa222c3813",
+      "migrated": "Lib/GaloisRep/Main/DivisibleSelmerModules.lean (6 external surface decls, 9 total; 146→182 LOC) onto TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Selmer.Basic.",
+      "build_results": "23-file consumer cone + Main green; 9/9 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]).",
+      "gaps_found": "No new gaps (Lib/GaloisRep still blocked on attached Galois rep layers)."
+    },
+    {
+      "date": "2026-12-07",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "f1984040872",
+      "migrated": "Lib/General/NumberTheory/GaussValuation.lean (3 external surface decls + gaussVal_eq_add_sum_roots, 7 internal helpers deleted; 481→504 LOC) onto TauCeti.RingTheory.Polynomial.Gauss.Valuation.{ResidueField,Splits}.",
+      "build_results": "15-file consumer cone + Main green (30,295 jobs); 33/33 #check signatures byte-for-byte identical (67 lines); #print axioms clean ([propext, Classical.choice, Quot.sound]).",
+      "gaps_found": "No new gaps (ENNReal vs NNReal bridge adds +23 net LOC; upstream 5ceeded36b8 had already adapted 5 helpers)."
+    },
     {
       "date": "2026-12-07",
       "pin": "1fb0789b2d6f",
