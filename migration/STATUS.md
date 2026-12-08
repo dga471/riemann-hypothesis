@@ -5,7 +5,7 @@
 - **TauCeti pin:** `1fb0789b2d6f` (Mathlib `31ce06eaadf4`)
 - **Progress:** **2.88% of surface migrated (132 / 4576 surface declarations), cone green** (secondary: 8,217 lines retired; 810 modules / 481,918 LOC current)
 - **Final assembly milestone (GRH theorem on TauCeti):** `pending` *(binary milestone, tracked separately)*
-- **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`; 476 per-declaration blocking rows)
+- **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`; 476 per-declaration blocking rows, 22 closed in TauCeti post-pin)
 - **Pending upstream sync (Needs Daniel on 2 extra conflicts):** `migration/tauceti` is **555 commits behind `upstream/main`**; dry-run merge conflicted on 2 additional already-migrated files beyond the 4 pre-approved ones (`Lib/ClassField/HeckeL/EulerProduct.lean`, `Lib/General/Algebra/CartanMap.lean`). Awaiting Daniel's approval for `--ours` on those 2 files; TauCeti `177c994bb76a` trial build is green (`analysis/TRIAL-177c994.md`), awaiting pin-bump decision.
 
 ## Per-Pillar Status
@@ -172,58 +172,60 @@
 
 ## Top 50 Blocking Declarations (by Waiting Consumers)
 
-| # | Waiting | Class | Pillar | Declaration | File | Roadmap |
-|---:|---:|---|---|---|---|---|
-| 1 | 505 | `ABSENT` | `Lib/Adelic` | `New.G` | `src/Lib/Adelic/Unitary/Defs.lean:251` | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 3 (§§3.1–3.9) |
-| 2 | 293 | `ABSENT` | `Lib/Cohomology` | `New.Variety.H` | `src/Lib/Cohomology/Etale/Basic.lean:148` | CohomologyOfFunctorsOnTestRings Layers 1–3 |
-| 3 | 196 | `ABSENT` | `Lib/Adelic` | `New.Space` | `src/Lib/Adelic/Unitary/Defs.lean:519` | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 3 (§§3.1–3.9) |
-| 4 | 165 | `ABSENT` | `Lib/Shimura` | `pairing` | `src/Lib/Shimura/AbelianScheme/Basic.lean:227` | AbelianSchemesWithThetaStructuresAndTheirCohomology Layers 2.2–2.3, 4 |
-| 5 | 161 | `SUBSTANTIVE-MISMATCH` | `New/Reduction` | `New.Data` | `src/New/Reduction/Data/AdmissibleData.lean:92` | OneSidedPrimeSumBoundsAndAdmissibleData §3.2 |
-| 6 | 104 | `ABSENT` | `Lib/LocalGL` | `New.Lift` | `src/Lib/LocalGL/Shintani/CosetDescent.lean:118` | IntegralRepresentationsOfGeneralLinearGroups §§5.1(a), 5.2, 5.4 |
-| 7 | 89 | `ABSENT` | `Lib/Adelic` | `New.Space.Form` | `src/Lib/Adelic/AutomorphicForms/Basic.lean:246` | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 5 (§§5.1–5.4) |
-| 8 | 85 | `ABSENT` | `Lib/Adelic` | `New.Adeles.IdeleModulus` | `src/Lib/Adelic/Adeles/StrongApproximation.lean` | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 2 (§§2.1–2.4) |
-| 9 | 85 | `ABSENT` | `Lib/Adelic` | `New.exists_eq_Φ_of_forall_sum_re_rat` | `src/Lib/Adelic/Adeles/StrongApproximation.lean` | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 2 (§§2.1–2.4) |
-| 10 | 85 | `ABSENT` | `Lib/Adelic` | `New.ψf` | `src/Lib/Adelic/Adeles/StrongApproximation.lean` | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 2 (§§2.1–2.4) |
-| 11 | 85 | `ABSENT` | `Lib/Adelic` | `New.𝔸` | `src/Lib/Adelic/Adeles/StrongApproximation.lean` | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 2 (§§2.1–2.4) |
-| 12 | 80 | `ABSENT` | `Lib/Adelic` | `New.Witt.IwasawaDecomposition` | `src/Lib/Adelic/Landherr.lean` | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 3 (§§3.1–3.9) |
-| 13 | 78 | `ABSENT` | `Lib/PadicComparison` | `New.Variety.IsDerivedComplete.cohomology` | `src/Lib/PadicComparison/Completion.lean:166` | PadicComparisonForFunctorCohomology §3.2 |
-| 14 | 67 | `ABSENT` | `Lib/General` | `New.BlockEmbeddings` | `src/Lib/General/LinearAlgebra/PartnerAlgebra.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (LinearAlgebra) |
-| 15 | 67 | `ABSENT` | `Lib/General` | `New.HermitianMatrices` | `src/Lib/General/LinearAlgebra/PartnerAlgebra.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (LinearAlgebra) |
-| 16 | 67 | `ABSENT` | `Lib/General` | `New.MatricesNearIdentity` | `src/Lib/General/LinearAlgebra/PartnerAlgebra.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (LinearAlgebra) |
-| 17 | 67 | `ABSENT` | `Lib/General` | `New.MinorProducts` | `src/Lib/General/LinearAlgebra/PartnerAlgebra.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (LinearAlgebra) |
-| 18 | 67 | `ABSENT` | `Lib/General` | `New.TensorChains` | `src/Lib/General/LinearAlgebra/PartnerAlgebra.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (LinearAlgebra) |
-| 19 | 65 | `ABSENT` | `Lib/GaloisRep` | `New.Weight.baseChange` | `src/Lib/GaloisRep/BaseChange/TwistedTraceIdentity.lean:360` | GaloisRepresentationsOfUnitaryEigenforms Layer 5 |
-| 20 | 59 | `ABSENT` | `Lib/DiscreteSeries` | `New.LeGramFiber.insert` | `src/Lib/DiscreteSeries/Haar/GramFibre.lean:374` | HolomorphicDiscreteSeriesOfUnitaryGroups Layers 1 §1.6 & 3 (§§3.1–3.7) |
-| 21 | 58 | `ABSENT` | `Lib/CM` | `sections` | `src/Lib/CM/Sigma/Basic.lean:693` | ThetaFunctionsAndUnitsOfCMLattices §§1.3–1.6, 2.3 |
-| 22 | 54 | `ABSENT` | `Lib/ClassField` | `New.IsPlaceOver` | `src/Lib/ClassField/Places/GaloisDefs.lean:128` | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 1 (§§1.1–1.5) |
-| 23 | 53 | `ABSENT` | `Lib/ClassField` | `New.decompGroup` | `src/Lib/ClassField/Places/GaloisDefs.lean:90` | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 1 (§§1.1–1.5) |
-| 24 | 52 | `ABSENT` | `Lib/Weil` | `New.pairWeil` | `src/Lib/Weil/DualPair/Defs.lean:196` | WeilRepresentationsOnBanachSpacesOfData Layer 6 (§§6.1–6.15) |
-| 25 | 51 | `ABSENT` | `Lib/General` | `New.AdicCompletion` | `src/Lib/General/Algebra/AdicCompletion.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Algebra) |
-| 26 | 51 | `ABSENT` | `Lib/General` | `New.CohomologyBaseChange` | `src/Lib/General/Algebra/AdicCompletion.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Algebra) |
-| 27 | 51 | `ABSENT` | `Lib/General` | `New.LevelModulus` | `src/Lib/General/Algebra/AdicCompletion.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Algebra) |
-| 28 | 51 | `ABSENT` | `Lib/General` | `New.LongExactSequences` | `src/Lib/General/Algebra/AdicCompletion.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Algebra) |
-| 29 | 51 | `ABSENT` | `Lib/General` | `New.PerfectAlgebras` | `src/Lib/General/Algebra/AdicCompletion.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Algebra) |
-| 30 | 51 | `ABSENT` | `Lib/General` | `New.SeriesBounds` | `src/Lib/General/Algebra/AdicCompletion.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Algebra) |
-| 31 | 50 | `ABSENT` | `Lib/Cohomology` | `New.Variety.TestCohomology` | `src/Lib/Cohomology/Etale/Basic.lean` | CohomologyOfFunctorsOnTestRings Layers 1–3 |
-| 32 | 49 | `ABSENT` | `Lib/General` | `New.CMFields` | `src/Lib/General/NumberTheory/LatticeCovolumes.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (NumberTheory) |
-| 33 | 49 | `ABSENT` | `Lib/General` | `New.EmbeddingsAndDifferent` | `src/Lib/General/NumberTheory/LatticeCovolumes.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (NumberTheory) |
-| 34 | 49 | `ABSENT` | `Lib/General` | `New.FrobeniusOrbits` | `src/Lib/General/NumberTheory/LatticeCovolumes.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (NumberTheory) |
-| 35 | 49 | `ABSENT` | `Lib/General` | `New.ImaginaryQuadraticField` | `src/Lib/General/NumberTheory/LatticeCovolumes.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (NumberTheory) |
-| 36 | 47 | `ABSENT` | `Lib/ClassField` | `New.inertiaGroup` | `src/Lib/ClassField/Places/GaloisDefs.lean:270` | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 1 (§§1.1–1.5) |
-| 37 | 47 | `ABSENT` | `New/UpperBound` | `New.raises` | `src/New/UpperBound/Kernels/ThetaLiftGauge.lean:81` | ThetaLiftChainsAndTheSeesawIdentity Layer 1 |
-| 38 | 45 | `ABSENT` | `Lib/ClassField` | `New.IsFrob` | `src/Lib/ClassField/Places/GaloisDefs.lean:123` | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 1 (§§1.1–1.5) |
-| 39 | 45 | `ABSENT` | `New/Reduction` | `New.Data.Twist` | `src/New/Reduction/Data/LevelAndTwists.lean:296` | OneSidedPrimeSumBoundsAndAdmissibleData §3.4 |
-| 40 | 44 | `ABSENT` | `Lib/ClassField` | `New.U1Char.HasWeight` | `src/Lib/ClassField/HeckeCharacter/Basic.lean:150` | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 7 (§§7.1–7.6) |
-| 41 | 43 | `ABSENT` | `Lib/ClassField` | `New.CMSplittingCharacters` | `src/Lib/ClassField/HeckeCharacter/Basic.lean` | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 7 (§§7.1–7.6) |
-| 42 | 43 | `ABSENT` | `Lib/ClassField` | `New.WeilData.upsilonU1_hasWeight` | `src/Lib/ClassField/HeckeCharacter/Basic.lean` | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 7 (§§7.1–7.6) |
-| 43 | 43 | `ABSENT` | `New/Reduction` | `New.Data.TameChar` | `src/New/Reduction/Data/LevelAndTwists.lean:275` | OneSidedPrimeSumBoundsAndAdmissibleData §3.4 |
-| 44 | 40 | `ABSENT` | `Lib/PadicHodge` | `New.Period.IsAdmissible` | `src/Lib/PadicHodge/Crystalline/Basic.lean:108` | CrystallineRepresentationsAndKisinModules Layer 3 |
-| 45 | 40 | `ABSENT` | `Lib/Shimura` | `New.Variety.Model` | `src/Lib/Shimura/HeckeTower/Model.lean:88` | AbelianSchemesWithThetaStructuresAndTheirCohomology Layer 8 |
-| 46 | 39 | `ABSENT` | `Lib/Weil` | `New.DualPair.Flip` | `src/Lib/Weil/DualPair/KernelDecay.lean` | WeilRepresentationsOnBanachSpacesOfData Layer 6 (§§6.1–6.15) |
-| 47 | 39 | `ABSENT` | `Lib/Weil` | `New.DualPair.GaloisLaw` | `src/Lib/Weil/DualPair/KernelDecay.lean` | WeilRepresentationsOnBanachSpacesOfData Layer 6 (§§6.1–6.15) |
-| 48 | 36 | `ABSENT` | `Lib/Adelic` | `New.SemilocalField` | `src/Lib/Adelic/Adeles/LocalFactors.lean:369` | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 2 (§§2.1–2.4) |
-| 49 | 36 | `ABSENT` | `Lib/General` | `New.FourierTransforms` | `src/Lib/General/Analysis/PackingAndSobolev.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Analysis/Combinatorics/Topology) |
-| 50 | 36 | `ABSENT` | `Lib/General` | `New.MeanValueAndTaylor` | `src/Lib/General/Analysis/PackingAndSobolev.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Analysis/Combinatorics/Topology) |
+*(From `analysis/gaps.json` @ `a2203fb269`, 476 total per-declaration rows, 22 closed in TauCeti post-pin `1fb0789b2d`)*
+
+| # | Waiting | Class | Pillar | Declaration | File | Closed at TauCeti | Roadmap |
+|---:|---:|---|---|---|---|---|---|
+| 1 | 318 | `ABSENT` | `Lib/Adelic` | `New.G` | `src/Lib/Adelic/Unitary/Defs.lean:251` | — | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 3 (§§3.1–3.9) |
+| 2 | 188 | `ABSENT` | `Lib/Adelic` | `New.Space` | `src/Lib/Adelic/Unitary/Defs.lean:519` | — | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 3 (§§3.1–3.9) |
+| 3 | 143 | `ABSENT` | `Lib/Cohomology` | `New.Variety.H` | `src/Lib/Cohomology/Etale/Basic.lean:148` | — | CohomologyOfFunctorsOnTestRings Layers 1–3 |
+| 4 | 126 | `ABSENT` | `Lib/General` | `New.ThePrime` | `src/Lib/General/Algebra/AdicCompletion.lean:80` | — | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Algebra) |
+| 5 | 111 | `ABSENT` | `Lib/Adelic` | `New.𝔸` | `src/Lib/Adelic/Adeles/Basic.lean:139` | — | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 2 (§§2.1–2.4) |
+| 6 | 101 | `SUBSTANTIVE-MISMATCH` | `New/Reduction` | `New.Data` | `src/New/Reduction/Data/AdmissibleData.lean:92` | — | OneSidedPrimeSumBoundsAndAdmissibleData §3.2 |
+| 7 | 69 | `ABSENT` | `Lib/General` | `New.inclMatrix` | `src/Lib/General/Groups/CongruenceSubgroups.lean:139` | — | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Groups) |
+| 8 | 64 | `ABSENT` | `Lib/Weil` | `New.Space.ω` | `src/Lib/Weil/Construction/AdelicRepresentation.lean:290` | — | WeilRepresentationsOnBanachSpacesOfData Layer 3 (§§3.2–3.8) |
+| 9 | 63 | `ABSENT` | `Lib/Adelic` | `New.Space.quotMeasure` | `src/Lib/Adelic/Reduction/FiniteVolume.lean:413` | — | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 4 (§§4.1–4.4) |
+| 10 | 62 | `ABSENT` | `Lib/General` | `New.Core.numInfPlaces` | `src/Lib/General/NumberTheory/EmbeddingsAndDifferent.lean:90` | — | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (NumberTheory) |
+| 11 | 54 | `ABSENT` | `Lib/ClassField` | `New.IsPlaceOver` | `src/Lib/ClassField/Places/GaloisDefs.lean:128` | — | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 1 (§§1.1–1.5) |
+| 12 | 53 | `ABSENT` | `Lib/ClassField` | `New.decompGroup` | `src/Lib/ClassField/Places/GaloisDefs.lean:90` | — | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 1 (§§1.1–1.5) |
+| 13 | 49 | `ABSENT` | `Lib/Weil` | `New.pairWeil` | `src/Lib/Weil/DualPair/Defs.lean:196` | — | WeilRepresentationsOnBanachSpacesOfData Layer 6 (§§6.1–6.15) |
+| 14 | 47 | `ABSENT` | `Lib/ClassField` | `New.inertiaGroup` | `src/Lib/ClassField/Places/GaloisDefs.lean:270` | — | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 1 (§§1.1–1.5) |
+| 15 | 45 | `ABSENT` | `Lib/ClassField` | `New.IsFrob` | `src/Lib/ClassField/Places/GaloisDefs.lean:123` | — | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 1 (§§1.1–1.5) |
+| 16 | 45 | `ABSENT` | `Lib/CM` | `New.CMLattice.θ` | `src/Lib/CM/Sigma/Basic.lean:415` | — | ThetaFunctionsAndUnitsOfCMLattices §§1.3–1.6, 2.3 |
+| 17 | 44 | `ABSENT` | `Lib/ClassField` | `New.U1Char.HasWeight` | `src/Lib/ClassField/HeckeCharacter/Basic.lean:150` | — | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 7 (§§7.1–7.6) |
+| 18 | 42 | `ABSENT` | `New/Reduction` | `New.Data.TameChar` | `src/New/Reduction/Data/LevelAndTwists.lean:275` | `177c994bb76a` | OneSidedPrimeSumBoundsAndAdmissibleData §3.4 |
+| 19 | 36 | `ABSENT` | `Lib/Adelic` | `New.SemilocalField` | `src/Lib/Adelic/Adeles/LocalFactors.lean:369` | — | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 2 (§§2.1–2.4) |
+| 20 | 35 | `ABSENT` | `Lib/Weil` | `New.Space.finitePart` | `src/Lib/Weil/Construction/VacuumProjections.lean:782` | — | WeilRepresentationsOnBanachSpacesOfData Layer 3 (§§3.2–3.8) |
+| 21 | 35 | `ABSENT` | `New/Reduction` | `New.Data.Twist` | `src/New/Reduction/Data/LevelAndTwists.lean:296` | — | OneSidedPrimeSumBoundsAndAdmissibleData §3.4 |
+| 22 | 34 | `ABSENT` | `Lib/Weil` | `New.pairThetaKer` | `src/Lib/Weil/DualPair/WeilAction.lean:550` | — | WeilRepresentationsOnBanachSpacesOfData Layer 6 (§§6.1–6.15) |
+| 23 | 33 | `ABSENT` | `Lib/GaloisRep` | `New.placesDividing` | `src/Lib/GaloisRep/Main/SelmerModules.lean:81` | — | GaloisRepresentationsOfUnitaryEigenforms §9.2 |
+| 24 | 32 | `ABSENT` | `Lib/Weil` | `New.schrodingerOp` | `src/Lib/Weil/MixedModel/NamedData.lean:84` | — | WeilRepresentationsOnBanachSpacesOfData Layer 5 (§§5.1–5.7) |
+| 25 | 31 | `ABSENT` | `New/UpperBound` | `New.DescentPair` | `src/New/UpperBound/Objects/AuxiliaryPair.lean:170` | — | ThetaLiftChainsAndTheSeesawIdentity Layer 2 |
+| 26 | 29 | `ABSENT` | `Lib/Adelic` | `New.ideleAbs` | `src/Lib/Adelic/Adeles/IdeleModulus.lean:98` | — | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 2 (§§2.1–2.4) |
+| 27 | 28 | `ABSENT` | `Lib/General` | `New.IsHermitianInvolution` | `src/Lib/General/LinearAlgebra/HermitianMatrices.lean:280` | — | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (LinearAlgebra) |
+| 28 | 28 | `ABSENT` | `Lib/General` | `New.QuadField` | `src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean:118` | — | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (NumberTheory) |
+| 29 | 27 | `ABSENT` | `Lib/CM` | `New.CMLattice` | `src/Lib/CM/Sigma/Basic.lean:371` | — | ThetaFunctionsAndUnitsOfCMLattices §§1.3–1.6, 2.3 |
+| 30 | 26 | `ABSENT` | `Lib/DiscreteSeries` | `New.Shape.Form.floorGroup` | `src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean:223` | `177c994bb76a` | HolomorphicDiscreteSeriesOfUnitaryGroups Layer 2 (§§2.1–2.4) |
+| 31 | 26 | `ABSENT` | `Lib/Shimura` | `New.CMBase` | `src/Lib/Shimura/Uniformisation/AdelicFrames.lean:70` | — | AbelianSchemesWithThetaStructuresAndTheirCohomology Layers 3.1, 5 |
+| 32 | 25 | `ABSENT` | `Lib/General` | `New.levi` | `src/Lib/General/Groups/BesselGroups.lean:404` | `177c994bb76a` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Groups) |
+| 33 | 25 | `ABSENT` | `Lib/General` | `New.genIndex` | `src/Lib/General/Measure/HaarModulus.lean:233` | — | HolomorphicDiscreteSeriesOfUnitaryGroups Utility layer (Measure) |
+| 34 | 25 | `ABSENT` | `Lib/Adelic` | `New.Space.Form` | `src/Lib/Adelic/AutomorphicForms/Basic.lean:246` | — | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 5 (§§5.1–5.4) |
+| 35 | 24 | `ABSENT` | `Lib/DiscreteSeries` | `New.HCParam.dsCoeff` | `src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean:220` | — | HolomorphicDiscreteSeriesOfUnitaryGroups Layers 4–5 (§§4.1–5.5) |
+| 36 | 24 | `ABSENT` | `Lib/Adelic` | `New.AlgForm` | `src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean:121` | — | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 6 (§§6.1–6.6) |
+| 37 | 23 | `ABSENT` | `New/UpperBound` | `New.Data.descentPair` | `src/New/UpperBound/Objects/Rows.lean:334` | — | ThetaLiftChainsAndTheSeesawIdentity Layer 2 |
+| 38 | 22 | `ABSENT` | `Lib/Weil` | `New.Space.projOn` | `src/Lib/Weil/Construction/AdelicRepresentation.lean:1029` | — | WeilRepresentationsOnBanachSpacesOfData Layer 3 (§§3.2–3.8) |
+| 39 | 20 | `ABSENT` | `Lib/General` | `New.Variety.LineBundle` | `src/Lib/General/Geometry/LineBundles.lean:119` | — | CohomologyOfFunctorsOnTestRings Utility layer (Geometry) |
+| 40 | 20 | `ABSENT` | `New/Reduction` | `New.Data.MFoldTwist` | `src/New/Reduction/Data/LevelAndTwists.lean:385` | `177c994bb76a` | OneSidedPrimeSumBoundsAndAdmissibleData §3.4 |
+| 41 | 19 | `ABSENT` | `Lib/Adelic` | `New.ψf` | `src/Lib/Adelic/Adeles/AdditiveCharacter.lean:158` | — | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 2 (§§2.1–2.4) |
+| 42 | 19 | `ABSENT` | `Lib/ClassField` | `New.IsProGalois` | `src/Lib/ClassField/Places/GaloisDefs.lean:78` | `177c994bb76a` | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 1 (§§1.1–1.5) |
+| 43 | 19 | `ABSENT` | `Lib/PadicComparison` | `New.Variety.PadicTest` | `src/Lib/PadicComparison/Descent/TestCategory.lean:268` | — | PadicComparisonForFunctorCohomology §§1.1–1.3 |
+| 44 | 19 | `ABSENT` | `Lib/GaloisRep` | `New.conjGal` | `src/Lib/GaloisRep/Main/SelmerModules.lean:105` | — | GaloisRepresentationsOfUnitaryEigenforms §9.2 |
+| 45 | 19 | `ABSENT` | `Lib/PadicHodge` | `Bmax` | `src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean:83` | — | CrystallineRepresentationsAndKisinModules §§1.3–1.6 |
+| 46 | 18 | `ABSENT` | `Lib/Adelic` | `New.realConv` | `src/Lib/Adelic/AutomorphicForms/Basic.lean:90` | — | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 5 (§§5.1–5.4) |
+| 47 | 18 | `ABSENT` | `Lib/Shimura` | `New.Variety.PEL` | `src/Lib/Shimura/ThetaModuli/PELThetaTori.lean:101` | — | AbelianSchemesWithThetaStructuresAndTheirCohomology Layers 3.2–3.7, 6, 7, 8.4 |
+| 48 | 17 | `ABSENT` | `Lib/General` | `New.Shape.Form.besselU0` | `src/Lib/General/Groups/BesselGroups.lean:392` | `177c994bb76a` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Groups) |
+| 49 | 17 | `ABSENT` | `Lib/PadicHodge` | `IsWeilPair` | `src/Lib/PadicHodge/Crystalline/Basic.lean:140` | — | CrystallineRepresentationsAndKisinModules Layer 3 |
+| 50 | 16 | `ABSENT` | `Lib/DiscreteSeries` | `New.HCParam.dsKernel` | `src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean:228` | — | HolomorphicDiscreteSeriesOfUnitaryGroups Layers 4–5 (§§4.1–5.5) |
 
 ## Session Log
 
