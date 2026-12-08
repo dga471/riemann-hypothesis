@@ -1,12 +1,12 @@
 # GRH → TauCeti Migration Status
 
 - **Updated:** 2026-12-08
-- **Last migration commit:** `3a1a5c33fc4` (`migration/tauceti`)
+- **Last migration commit:** `1f259f6e86c` (`migration/tauceti`)
 - **TauCeti pin:** `1fb0789b2d6f` (Mathlib `31ce06eaadf4`)
-- **Progress:** **2.88% of surface migrated (132 / 4576 surface declarations), cone green** (secondary: 7,741 lines retired; 810 modules / 482,394 LOC current)
+- **Progress:** **2.88% of surface migrated (132 / 4576 surface declarations), cone green** (secondary: 7,998 lines retired; 810 modules / 482,137 LOC current)
 - **Final assembly milestone (GRH theorem on TauCeti):** `pending` *(binary milestone, tracked separately)*
 - **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`; 476 per-declaration blocking rows)
-- **Pending upstream sync (Daniel approved 2026-12-08):** `migration/tauceti` is **472 commits behind `upstream/main`**; dry-run merge shows conflicts/touches in 3 already-migrated modules (`Lib/LocalGL/Iwahori/HeckeDegrees.lean`, `New/Congruences/FirstOrder/OnePrime.lean`, `New/Reduction/OneSidedBound.lean`) plus `Lib/Adelic/TraceFormula/FibreIntegral.lean`. Executing approved upstream sync next session.
+- **Pending upstream sync (Needs Daniel on 2 extra conflicts):** `migration/tauceti` is **511 commits behind `upstream/main`**; dry-run merge conflicted on 2 additional already-migrated files beyond the 4 pre-approved ones (`Lib/ClassField/HeckeL/EulerProduct.lean`, `Lib/General/Algebra/CartanMap.lean`). Awaiting Daniel's approval for `--ours` on those 2 files; TauCeti `177c994bb76a` trial build is green (`analysis/TRIAL-177c994.md`), awaiting pin-bump decision.
 
 ## Per-Pillar Status
 
@@ -39,7 +39,7 @@
 | `New/OneLift` | `blocked` | 24 | 18,743 | 0 | 0/30 | 0.0% | 7 | NormsOfThetaLiftsAndExchangeIdentities |
 | `New/Reduction` | `in-progress` | 17 | 5,383 | 297 | 6/149 | 4.0% | 3 | OneSidedPrimeSumBoundsAndAdmissibleData |
 | `New/Spanning` | `blocked` | 89 | 60,094 | 0 | 0/16 | 0.0% | 6 | PairsOfFramesAtOnePlace, RemainingAndMainTermsOfSecondMoments, SecondMomentsOfPoincareSeries |
-| `New/UpperBound` | `blocked` | 55 | 35,117 | 1,003 | 0/199 | 0.0% | 6 | CompositeThetaLiftsAndShortForms, ThetaLiftChainsAndTheSeesawIdentity |
+| `New/UpperBound` | `blocked` | 55 | 34,860 | 1,260 | 0/199 | 0.0% | 6 | CompositeThetaLiftsAndShortForms, ThetaLiftChainsAndTheSeesawIdentity |
 | `Spine` | `unmigrated` | 2 | 46 | 0 | 0/0 | — | 0 | Spine (retained by design; no TauCeti imports) |
 
 ## Classified Gap Queue (Sorted by Waiting Consumers, Then Roadmap)
@@ -229,6 +229,7 @@
 
 | Date | Pin | RH Rev | Migrated / Actions | Build Results | Gaps |
 |---|---|---|---|---|---|
+| 2026-12-08 | `1fb0789b2d6f` | `1f259f6e86c` | New/UpperBound/Objects/LiftLawsModuloN.lean (Blueprint 34: 0 external surface decls, 1 pillar-internal decl [New.IsSplitLevel.compUpTo_gluedLift_eq_smul] delegated onto TauCeti.NumberTheory.ThetaLift.UpOperator [TauCeti.ThetaLift.gluedChain_eq_smul_directChain] via private datum/LiftLaw/IsUpFamily/IsRamified/upOperator/chain bridges; import kept private; 960→703 LOC, 257 net LOC retired; deleted 19 zero-caller helpers). | 85-file consumer cone + Main green (30,649 jobs, 368s, 0 warnings); 1/1 #check signature byte-for-byte identical; 1/1 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync awaiting Daniel on 2 extra conflicting migrated files: EulerProduct.lean, CartanMap.lean; TauCeti 177c994bb76a trial build green, awaiting decision). |
 | 2026-12-08 | `1fb0789b2d6f` | `3a1a5c33fc4` | Lib/CM/Sigma/Basic.lean (Blueprint 35: 0 external surface decls, 15 pillar-internal decls + PeriodPair.IsIsogeny.conj_self delegated onto TauCeti.Analysis.Complex.AppellHumbert.LatticeSigma, ReducedSigma, ComplexLattice, ZLattice.Complex, and Period.Pair; PeriodPair.σ = L.reducedSigma in non-@[expose] public section; 808→526 LOC, 282 net LOC retired; deleted 22 zero-caller helpers and dropped 4 unused private imports). | 146-file consumer cone + Main green (30,637 jobs, 417s, 0 warnings); 16/16 #check signatures byte-for-byte identical; 16/16 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync at 472 commits approved by Daniel for next session). |
 | 2026-12-08 | `1fb0789b2d6f` | `3411c78b0fe` | Lib/SiegelWeil/Mass.lean (Blueprint 32: 1 external surface decl [New.lintegral_gauss_sum_le_idealZeta], 0 internal delegated onto TauCeti.NumberTheory.NumberField.CMField.AdelicGaussSum [TauCeti.lintegral_enorm_adelicGaussSum_le_submoduleZeta] via private StarRing/selfAdjoint/Haar bridges; 441→381 LOC, 60 net LOC retired; deleted 6 zero-caller helpers in section GaussSums). | 68-file consumer cone + Main green (30,603 jobs, 216s, 0 warnings); 1/1 #check signature byte-for-byte identical; 1/1 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 457 commits for Daniel). |
 | 2026-12-08 | `1fb0789b2d6f` | `39317291914` | Lib/General/Algebra/CartanMap.lean (Blueprint 8: 1 external surface decl [New.DiscreteModule.IsMultiplicative.eq_one_of_eq_one_on_isHigmanProjective], 0 internal delegated onto TauCeti.RepresentationTheory.Induction.Artin.HigmanProjective [TauCeti.eq_one_of_multiplicative_of_eq_one_of_higman] via private ofQuotientModuleCat / homOfQuotientModuleCat bridges; 647→506 LOC, 141 net LOC retired; deleted 11 zero-caller affine-hyperplane helpers). | 279-file consumer cone + Main green (30,581 jobs, 92s, 0 warnings); 1/1 #check signature byte-for-byte identical; 1/1 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 434 commits for Daniel). |
