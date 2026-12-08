@@ -1,9 +1,9 @@
 # GRH → TauCeti Migration Status
 
 - **Updated:** 2026-12-08
-- **Branch HEAD:** `2322b93c787` (`migration/tauceti`)
+- **Branch HEAD:** `27e663f40ce` (`migration/tauceti`)
 - **TauCeti pin:** `1fb0789b2d6f` (Mathlib `31ce06eaadf4`)
-- **Progress:** **2.56% of surface migrated (117 / 4576 surface declarations), cone green** (secondary: 6,106 lines retired; 810 modules / 484,029 LOC current)
+- **Progress:** **2.62% of surface migrated (120 / 4576 surface declarations), cone green** (secondary: 6,376 lines retired; 810 modules / 483,759 LOC current)
 - **Final assembly milestone (GRH theorem on TauCeti):** `pending` *(binary milestone, tracked separately)*
 - **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`; 476 per-declaration blocking rows)
 - **Pending upstream sync (Needs Daniel):** `migration/tauceti` is **382 commits behind `upstream/main`**; dry-run merge shows conflicts/touches in 3 already-migrated modules (`Lib/LocalGL/Iwahori/HeckeDegrees.lean` @ `fa851d6a479`, `New/Congruences/FirstOrder/OnePrime.lean` @ `2fcadc49db1`, `New/Reduction/OneSidedBound.lean` @ `367434e2a41`). Holding merge for Daniel per brief.
@@ -27,7 +27,7 @@
 | `Lib/LocalGL` | `blocked` | 14 | 9,285 | 90 | 2/97 | 2.1% | 5 | IntegralRepresentationsOfGeneralLinearGroups |
 | `Lib/PadicComparison` | `blocked` | 19 | 13,100 | 0 | 0/87 | 0.0% | 7 | PadicComparisonForFunctorCohomology |
 | `Lib/PadicHodge` | `blocked` | 24 | 17,351 | 0 | 0/196 | 0.0% | 6 | CrystallineRepresentationsAndKisinModules |
-| `Lib/Shimura` | `blocked` | 43 | 32,426 | 0 | 0/90 | 0.0% | 6 | AbelianSchemesWithThetaStructuresAndTheirCohomology |
+| `Lib/Shimura` | `blocked` | 43 | 32,156 | 270 | 3/90 | 3.3% | 6 | AbelianSchemesWithThetaStructuresAndTheirCohomology |
 | `Lib/SiegelWeil` | `blocked` | 24 | 14,706 | 0 | 0/86 | 0.0% | 6 | SiegelWeilAndRallisFormulasOnUnitaryGroups |
 | `Lib/Speed` | `unmigrated` | 1 | 110 | 0 | 0/0 | — | 0 |  |
 | `Lib/Weil` | `blocked` | 58 | 34,752 | 187 | 53/583 | 9.1% | 7 | WeilRepresentationsOnBanachSpacesOfData |
@@ -229,6 +229,7 @@
 
 | Date | Pin | RH Rev | Migrated / Actions | Build Results | Gaps |
 |---|---|---|---|---|---|
+| 2026-12-08 | `1fb0789b2d6f` | `27e663f40ce` | Lib/Shimura/ComplexTheta/DimensionFormula.lean (Blueprint 17: 3 external surface decls [finrank_thetaSpace_sq, finrank_sq_eq_relIndex, exists_nsmul_mem_of_mem_dualLattice] + 3 internal [finite_thetaSpace, thetaSpace_le_of_thetaShift_mem, schur_lemma] delegated onto TauCeti.Analysis.Complex.AppellHumbert.Frobenius via private equality/conjugation bridges on toAppellHumbertData; 789→519 LOC, 270 net LOC retired; deleted 15 unused pairing/Frobenius helpers). | 279-file consumer cone + Main green (30,349 jobs); 6/6 #check signatures byte-for-byte identical; 6/6 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 382 commits for Daniel). |
 | 2026-12-08 | `1fb0789b2d6f` | `2322b93c787` | Lib/GaloisRep/Hilbert90/TameActions.lean (Blueprint 22: 3 external surface decls [isTameAtLevel_gal, hilbert90_gl, exists_prod_range_pow_apply_eq] + 3 internal [isTameAtLevel_one, of_sq_eq_one_of_isUnit_sub, hilbert90_unit] delegated onto TauCeti.RingTheory.Hilbert90.{TameLevel, Profinite} via private IsTameAtLevel.{toTauCeti, ofTauCeti}; 645→243 LOC, 402 net LOC retired; deleted 12 unused internal helpers). | 493-file consumer cone + Main green (30,349 jobs); 17/17 #check signatures byte-for-byte identical; 6/6 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 382 commits for Daniel). |
 | 2026-12-08 | `1fb0789b2d6f` | `bc5d728aec2` | Lib/DiscreteSeries/Bessel/Basic.lean (Blueprint 36: 4 external surface decls + 1 file-local [toBesselH_mem, exists_eq_toBesselH, exists_mem_besselU_frameMatrix_eq, norm_embedH_mul, embedH_eq_one_of_mem_besselU0] delegated onto TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Inclusion and TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.BesselInclusion via private toTauCetiG; 822→801 LOC, 21 net LOC retired; deleted 3 unused internal helpers). | 106-file consumer cone + Main green (30,349 jobs); 10/10 #check signatures byte-for-byte identical; 6/6 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 382 commits for Daniel). |
 | 2026-12-08 | `1fb0789b2d6f` | `1f2664361f3` | Lib/ClassField/HeckeL/EulerProduct.lean (Blueprint 21: 5 external surface decls + 10 internal delegated onto TauCeti.NumberTheory.ArithmeticDirichletSeries.{EulerProduct.BoundedCoefficients, DirichletDensity.PrimeDensity, ResidueDegree} and TauCeti.Analysis.SpecialFunctions.Complex.Exp.TendstoOfTendstoExp; 612→348 LOC, 264 net LOC retired; deleted 9 unused internal helpers). | 267-file consumer cone + Main green (30,345 jobs); 17/17 #check signatures byte-for-byte identical; 12/12 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 382 commits for Daniel). |

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-08",
-  "rh_rev": "2322b93c787",
+  "rh_rev": "27e663f40ce",
   "tauceti_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
   "mathlib_pin": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
   "final_assembly_milestone": {
@@ -12,11 +12,11 @@
   "summary": {
     "total_modules": 810,
     "total_pillars": 29,
-    "surface_migrated": 117,
+    "surface_migrated": 120,
     "surface_total": 4576,
-    "surface_percent": 2.56,
-    "loc_current": 484029,
-    "loc_retired": 6106,
+    "surface_percent": 2.62,
+    "loc_current": 483759,
+    "loc_retired": 6376,
     "gaps_total": 123,
     "gaps_substantive_mismatch": 2,
     "gaps_absent": 121
@@ -7450,10 +7450,10 @@
         "AbelianSchemesWithThetaStructuresAndTheirCohomology"
       ],
       "module_count": 43,
-      "loc_current": 32426,
-      "loc_retired": 0,
+      "loc_current": 32156,
+      "loc_retired": 270,
       "surface_total": 90,
-      "surface_migrated": 0,
+      "surface_migrated": 3,
       "adapter": null,
       "gaps": [
         {
@@ -7635,8 +7635,8 @@
         {
           "module": "Lib.Shimura.ComplexTheta.DimensionFormula",
           "path": "src/Lib/Shimura/ComplexTheta/DimensionFormula.lean",
-          "loc": 789,
-          "status": "blocked",
+          "loc": 519,
+          "status": "migrated",
           "imports_rh": [
             "Lib.General.Analysis.HolomorphicIntegrals",
             "Lib.Shimura.ComplexTheta.AppellHumbertData"
@@ -7645,9 +7645,11 @@
             "TauCeti.Analysis.Analytic.Uniqueness",
             "TauCeti.Analysis.Calculus.Bilinear",
             "TauCeti.Analysis.Complex.AppellHumbert.BasePoints",
+            "TauCeti.Analysis.Complex.AppellHumbert.Frobenius",
             "TauCeti.Analysis.Complex.AppellHumbert.Positive"
           ],
-          "direct_consumers": 7
+          "direct_consumers": 7,
+          "verified_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
         },
         {
           "module": "Lib.Shimura.CongruenceRelation.EichlerShimura",
@@ -15587,6 +15589,14 @@
     }
   },
   "session_log": [
+    {
+      "date": "2026-12-08",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "27e663f40ce",
+      "actions": "Lib/Shimura/ComplexTheta/DimensionFormula.lean (Blueprint 17: 3 external surface decls [finrank_thetaSpace_sq, finrank_sq_eq_relIndex, exists_nsmul_mem_of_mem_dualLattice] + 3 internal [finite_thetaSpace, thetaSpace_le_of_thetaShift_mem, schur_lemma] delegated onto TauCeti.Analysis.Complex.AppellHumbert.Frobenius via private equality/conjugation bridges on toAppellHumbertData; 789->519 LOC, 270 net LOC retired; deleted 15 unused pairing/Frobenius helpers).",
+      "build_results": "279-file consumer cone + Main green (30,349 jobs); 6/6 #check signatures byte-for-byte identical; 6/6 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
+      "gaps": "No new gaps (upstream sync still held at 382 commits for Daniel)."
+    },
     {
       "date": "2026-12-08",
       "pin": "1fb0789b2d6f",
