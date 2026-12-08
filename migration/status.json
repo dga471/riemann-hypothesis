@@ -19293,8 +19293,8 @@
           "what_is_missing": "Headline theorem of New/Spanning (58k LOC): translates D.goodPoincare s (s \u2208 D.chosenGL) satisfy TauCeti.IsSpread D.goodPoincare (3 / 2 * (8 * D.b ^ 2)\u207b\u00b9) (requires SecondMomentsOfPoincareSeries + RemainingAndMainTermsOfSecondMoments)."
         }
       ],
-      "loc_current": 60094,
-      "loc_retired": 0,
+      "loc_current": 59969,
+      "loc_retired": 125,
       "module_count": 89,
       "modules": [
         {
@@ -20052,12 +20052,13 @@
             "Lib.General.Measure.IntegralOperators"
           ],
           "imports_tauceti": [
-            "TauCeti.LinearAlgebra.Matrix.PosSemidef"
+            "TauCeti.MeasureTheory.Integral.SieveSystem"
           ],
-          "loc": 322,
+          "loc": 197,
           "module": "New.Spanning.MainTerm.SieveSystem",
           "path": "src/New/Spanning/MainTerm/SieveSystem.lean",
-          "status": "blocked"
+          "status": "migrated",
+          "verified_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
         },
         {
           "direct_consumers": 3,
@@ -21849,9 +21850,17 @@
       "verified_pin": null
     }
   },
-  "rh_rev": "1f259f6e86c",
+  "rh_rev": "da9c36281e3",
   "schema_version": 1,
   "session_log": [
+    {
+      "build_results": "96-file consumer cone + Main green (30,651 jobs, 253s, 0 warnings); 11/11 #check signatures byte-for-byte identical; 6/6 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
+      "date": "2026-12-08",
+      "gaps": "No new gaps (upstream sync at 551 commits behind awaiting Daniel on 2 extra conflicting migrated files: EulerProduct.lean, CartanMap.lean; TauCeti 177c994bb76a trial build green, awaiting decision).",
+      "migrated": "New/Spanning/MainTerm/SieveSystem.lean (Blueprint 33: 0 external surface decls, 6 pillar-internal decls [New.SieveSystem.{pi, integrable_sum_update, integral_sum_update, norm_integral_mul_sum_update_le, sum_nonneg, lowerSemicontinuousAt_sum}] delegated onto TauCeti.MeasureTheory.Integral.SieveSystem via private toTauCeti/ofTauCeti bridges; import kept private; 322->197 LOC, 125 net LOC retired; deleted 7 zero-caller helpers).",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "da9c36281e3"
+    },
     {
       "build_results": "85-file consumer cone + Main green (30,649 jobs, 368s, 0 warnings); 1/1 #check signature byte-for-byte identical; 1/1 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
       "date": "2026-12-08",
@@ -22065,8 +22074,8 @@
     "gaps_absent": 121,
     "gaps_substantive_mismatch": 2,
     "gaps_total": 123,
-    "loc_current": 482137,
-    "loc_retired": 7998,
+    "loc_current": 482012,
+    "loc_retired": 8123,
     "surface_migrated": 132,
     "surface_percent": 2.88,
     "surface_total": 4576,
