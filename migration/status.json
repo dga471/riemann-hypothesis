@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-08",
-  "rh_rev": "09e882fbc08",
+  "rh_rev": "be7fef968c9",
   "tauceti_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
   "mathlib_pin": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
   "final_assembly_milestone": {
@@ -12,11 +12,11 @@
   "summary": {
     "total_modules": 810,
     "total_pillars": 29,
-    "surface_migrated": 99,
+    "surface_migrated": 105,
     "surface_total": 4576,
-    "surface_percent": 2.16,
-    "loc_current": 484875,
-    "loc_retired": 5260,
+    "surface_percent": 2.29,
+    "loc_current": 484716,
+    "loc_retired": 5419,
     "gaps_total": 123,
     "gaps_substantive_mismatch": 2,
     "gaps_absent": 121
@@ -8833,10 +8833,10 @@
         "WeilRepresentationsOnBanachSpacesOfData"
       ],
       "module_count": 58,
-      "loc_current": 34911,
-      "loc_retired": 28,
+      "loc_current": 34752,
+      "loc_retired": 187,
       "surface_total": 583,
-      "surface_migrated": 47,
+      "surface_migrated": 53,
       "adapter": null,
       "gaps": [
         {
@@ -9138,15 +9138,22 @@
         {
           "module": "Lib.Weil.Construction.WeilOperators",
           "path": "src/Lib/Weil/Construction/WeilOperators.lean",
-          "loc": 887,
-          "status": "blocked",
+          "loc": 728,
+          "status": "migrated",
           "imports_rh": [
-            "Lib.General.Analysis.HolomorphicIntegrals",
-            "Lib.General.Measure.HaarNormalisation",
             "Lib.Weil.Construction.HeisenbergModel"
           ],
-          "imports_tauceti": [],
-          "direct_consumers": 2
+          "imports_tauceti": [
+            "TauCeti.Analysis.Complex.RingHomIsometric",
+            "TauCeti.Analysis.HeisenbergModel.OrthogonalSum",
+            "TauCeti.Analysis.HeisenbergModel.Transport",
+            "TauCeti.Analysis.HeisenbergModel.WeilOperators",
+            "TauCeti.Analysis.HeisenbergModel.Wiener"
+          ],
+          "direct_consumers": 2,
+          "verified_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
+          "surface_migrated": 6,
+          "loc_retired": 159
         },
         {
           "module": "Lib.Weil.DualPair.Defs",
@@ -15572,6 +15579,14 @@
     }
   },
   "session_log": [
+    {
+      "date": "2026-12-08",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "be7fef968c9",
+      "actions": "Lib/Weil/Construction/WeilOperators.lean (Blueprint 37: 6 external surface decls + 20 internal delegated onto TauCeti.Analysis.HeisenbergModel.{WeilOperators, Wiener, OrthogonalSum, Transport} via private IsVacuum.modelEquiv; 887->728 LOC, 159 net LOC retired; dropped HolomorphicIntegrals and HaarNormalisation imports).",
+      "build_results": "263-file consumer cone + Main green (30,339 jobs); 32/32 #check signatures byte-for-byte identical; 28/28 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
+      "gaps": "No new gaps (upstream sync still held at 382 commits for Daniel)."
+    },
     {
       "date": "2026-12-08",
       "pin": "1fb0789b2d6f",
