@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-08",
-  "rh_rev": "2e4280d6046",
+  "rh_rev": "09e882fbc08",
   "tauceti_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
   "mathlib_pin": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
   "final_assembly_milestone": {
@@ -12,11 +12,11 @@
   "summary": {
     "total_modules": 810,
     "total_pillars": 29,
-    "surface_migrated": 82,
+    "surface_migrated": 99,
     "surface_total": 4576,
-    "surface_percent": 1.79,
-    "loc_current": 484873,
-    "loc_retired": 5262,
+    "surface_percent": 2.16,
+    "loc_current": 484875,
+    "loc_retired": 5260,
     "gaps_total": 123,
     "gaps_substantive_mismatch": 2,
     "gaps_absent": 121
@@ -8833,10 +8833,10 @@
         "WeilRepresentationsOnBanachSpacesOfData"
       ],
       "module_count": 58,
-      "loc_current": 34909,
-      "loc_retired": 30,
+      "loc_current": 34911,
+      "loc_retired": 28,
       "surface_total": 583,
-      "surface_migrated": 30,
+      "surface_migrated": 47,
       "adapter": null,
       "gaps": [
         {
@@ -9049,14 +9049,19 @@
         {
           "module": "Lib.Weil.Construction.HeisenbergModel",
           "path": "src/Lib/Weil/Construction/HeisenbergModel.lean",
-          "loc": 758,
-          "status": "blocked",
+          "loc": 760,
+          "status": "migrated",
           "imports_rh": [
-            "Lib.General.Analysis.HolomorphicIntegrals",
             "Lib.Speed"
           ],
-          "imports_tauceti": [],
-          "direct_consumers": 2
+          "imports_tauceti": [
+            "TauCeti.Analysis.HeisenbergModel.Basic",
+            "TauCeti.Analysis.HeisenbergModel.Model"
+          ],
+          "direct_consumers": 2,
+          "verified_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
+          "surface_migrated": 17,
+          "loc_retired": -2
         },
         {
           "module": "Lib.Weil.Construction.ProductsAndTransport",
@@ -15567,6 +15572,14 @@
     }
   },
   "session_log": [
+    {
+      "date": "2026-12-08",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "09e882fbc08",
+      "actions": "Lib/Weil/Construction/HeisenbergModel.lean (Blueprint 39: 17 external surface decls + 14 internal delegated onto TauCeti.Analysis.HeisenbergModel.{Basic, Model} via private toTauCetiEquiv; 758->760 LOC, +2 net LOC).",
+      "build_results": "418-file consumer cone + Main green (30,327 jobs); 52/52 #check signatures byte-for-byte identical; 29/29 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
+      "gaps": "No new gaps (upstream sync still held at 375 commits for Daniel)."
+    },
     {
       "date": "2026-12-08",
       "pin": "1fb0789b2d6f",

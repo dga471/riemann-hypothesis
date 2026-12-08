@@ -1,12 +1,12 @@
 # GRH → TauCeti Migration Status
 
 - **Updated:** 2026-12-08
-- **Branch HEAD:** `2e4280d6046` (`migration/tauceti`)
+- **Branch HEAD:** `09e882fbc08` (`migration/tauceti`)
 - **TauCeti pin:** `1fb0789b2d6f` (Mathlib `31ce06eaadf4`)
-- **Progress:** **1.79% of surface migrated (82 / 4576 surface declarations), cone green** (secondary: 5,262 lines retired; 810 modules / 484,873 LOC current)
+- **Progress:** **2.16% of surface migrated (99 / 4576 surface declarations), cone green** (secondary: 5,260 lines retired; 810 modules / 484,875 LOC current)
 - **Final assembly milestone (GRH theorem on TauCeti):** `pending` *(binary milestone, tracked separately)*
 - **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`; 476 per-declaration blocking rows)
-- **Pending upstream sync (Needs Daniel):** `migration/tauceti` is **371 commits behind `upstream/main`**; dry-run merge shows conflicts/touches in 3 already-migrated modules (`Lib/LocalGL/Iwahori/HeckeDegrees.lean` @ `fa851d6a479`, `New/Congruences/FirstOrder/OnePrime.lean` @ `2fcadc49db1`, `New/Reduction/OneSidedBound.lean` @ `367434e2a41`). Holding merge for Daniel per brief.
+- **Pending upstream sync (Needs Daniel):** `migration/tauceti` is **375 commits behind `upstream/main`**; dry-run merge shows conflicts/touches in 3 already-migrated modules (`Lib/LocalGL/Iwahori/HeckeDegrees.lean` @ `fa851d6a479`, `New/Congruences/FirstOrder/OnePrime.lean` @ `2fcadc49db1`, `New/Reduction/OneSidedBound.lean` @ `367434e2a41`). Holding merge for Daniel per brief.
 
 ## Per-Pillar Status
 
@@ -30,7 +30,7 @@
 | `Lib/Shimura` | `blocked` | 43 | 32,426 | 0 | 0/90 | 0.0% | 6 | AbelianSchemesWithThetaStructuresAndTheirCohomology |
 | `Lib/SiegelWeil` | `blocked` | 24 | 14,706 | 0 | 0/86 | 0.0% | 6 | SiegelWeilAndRallisFormulasOnUnitaryGroups |
 | `Lib/Speed` | `unmigrated` | 1 | 110 | 0 | 0/0 | — | 0 |  |
-| `Lib/Weil` | `blocked` | 58 | 34,909 | 30 | 30/583 | 5.1% | 7 | WeilRepresentationsOnBanachSpacesOfData |
+| `Lib/Weil` | `blocked` | 58 | 34,911 | 28 | 47/583 | 8.1% | 7 | WeilRepresentationsOnBanachSpacesOfData |
 | `New/Appendix` | `blocked` | 8 | 3,724 | 0 | 0/10 | 0.0% | 2 | PairsOfFramesAtOnePlace |
 | `New/Congruences` | `blocked` | 56 | 35,598 | 662 | 0/3 | 0.0% | 1 | CongruencesOfTwistedThetaLifts, SelmerBoundsForAnticyclotomicTwists |
 | `New/Derivatives` | `blocked` | 23 | 12,159 | 257 | 0/50 | 0.0% | 3 | DivisibilityOfThetaDerivatives |
@@ -229,6 +229,7 @@
 
 | Date | Pin | RH Rev | Migrated / Actions | Build Results | Gaps |
 |---|---|---|---|---|---|
+| 2026-12-08 | `1fb0789b2d6f` | `09e882fbc08` | Lib/Weil/Construction/HeisenbergModel.lean (Blueprint 39: 17 external surface decls + 14 internal delegated onto TauCeti.Analysis.HeisenbergModel.{Basic, Model} via private toTauCetiEquiv; 758→760 LOC, +2 net LOC). | 418-file consumer cone + Main green (30,327 jobs); 52/52 #check signatures byte-for-byte identical; 29/29 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 375 commits for Daniel). |
 | 2026-12-08 | `1fb0789b2d6f` | `2e4280d6046` | Lib/Weil/MixedModel/IsotropicSplitting.lean (Blueprint 41: 30 external surface decls + 4 internal delegated onto TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting via private toAdelicTauCeti + G.toUnitary; 1,164→1,134 LOC, 30 net LOC retired). | 238-file consumer cone + Main green (30,327 jobs); 48/48 #check signatures byte-for-byte identical; 35/35 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 371 commits for Daniel). |
 | 2026-12-08 | `1fb0789b2d6f` | `816f1b62f07` | Lib/Cohomology/Hodge/CupProduct.lean (Blueprint 3: 21 external surface decls + 2 internal delegated onto TauCeti.objectwiseTensor / TotalExt / Ext.externalProduct / TotalExt.externalProduct / Functor.extComparison_externalProduct; 650→524 LOC, 126 net LOC retired). Recorded 371-commit upstream sync conflicts in already-migrated modules (HeckeDegrees, OnePrime, OneSidedBound) for Daniel. | 65-file consumer cone + Main green (30,327 jobs); 59/59 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps; added 476 per-declaration blocking_declarations from analysis/gaps.json (top 50 rendered below). |
 | 2026-12-07 | `1fb0789b2d6f` | `0e69f268582d` | New/UpperBound/ElementaryDivisors/TwistingData.lean (7 theorems delegated, 4 internal helpers deleted; 463→467 LOC, +4 net LOC due to a=a' defectWeight bridge) onto TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.{Basic,Parahoric}. | 15-file consumer cone + Main green (30,309 jobs); 7/7 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (New/UpperBound still blocked on Layer 1–5 theta-lift chain/seesaw layers). |
