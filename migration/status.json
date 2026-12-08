@@ -9579,8 +9579,8 @@
           "what_is_missing": "K-type multiplicity Laurent-polynomial expansion of c_λ, elliptic orbital integrals over the open orbit, and Harish-Chandra formal degree & stable orbital integral identity harish_chandra_degree_and_orbital (TauCeti DualWeylModule.WeylCharacter covers GL_N Schur trace only)."
         }
       ],
-      "loc_current": 26811,
-      "loc_retired": 159,
+      "loc_current": 26577,
+      "loc_retired": 393,
       "module_count": 40,
       "modules": [
         {
@@ -9868,12 +9868,13 @@
           ],
           "imports_tauceti": [
             "TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Dilation",
-            "TauCeti.Analysis.Normed.Algebra.Basic"
+            "TauCeti.MeasureTheory.Group.Convolution.IdempotentKernel.Vanishing"
           ],
-          "loc": 397,
+          "loc": 163,
           "module": "Lib.DiscreteSeries.CuspKernel",
           "path": "src/Lib/DiscreteSeries/CuspKernel.lean",
-          "status": "blocked"
+          "status": "migrated",
+          "verified_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
         },
         {
           "direct_consumers": 6,
@@ -10282,7 +10283,7 @@
         "HolomorphicDiscreteSeriesOfUnitaryGroups"
       ],
       "status": "blocked",
-      "surface_migrated": 6,
+      "surface_migrated": 7,
       "surface_total": 266,
       "verified_pin": null
     },
@@ -21794,9 +21795,17 @@
       "verified_pin": null
     }
   },
-  "rh_rev": "12980138836",
+  "rh_rev": "1f99c03a5e9",
   "schema_version": 1,
   "session_log": [
+    {
+      "build_results": "156-file consumer cone + Main green (30,455 jobs, 21s, 0 warnings); 2/2 #check signatures byte-for-byte identical; 2/2 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
+      "date": "2026-12-08",
+      "gaps": "No new gaps (upstream sync still held at 434 commits for Daniel).",
+      "migrated": "Lib/DiscreteSeries/CuspKernel.lean (Blueprint 18: 1 external surface decl [New.DiscreteSeries.integral_idempotentKernel_mul_eq_zero], 0 internal delegated onto TauCeti.MeasureTheory.Group.Convolution.IdempotentKernel.Vanishing [TauCeti.IsIdempotentKernel.integral_mul_comp_mul_left_eq_zero] via h_ker.toTauCeti; 397->163 LOC, 234 net LOC retired; deleted 11 zero-caller kernel-operator helpers and 8 unused private imports).",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "1f99c03a5e9"
+    },
     {
       "build_results": "165-file consumer cone + Main green (30,453 jobs, 2m22s); 1/1 #check signature byte-for-byte identical; 1/1 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
       "date": "2026-12-08",
@@ -21970,10 +21979,10 @@
     "gaps_absent": 121,
     "gaps_substantive_mismatch": 2,
     "gaps_total": 123,
-    "loc_current": 483111,
-    "loc_retired": 7024,
-    "surface_migrated": 129,
-    "surface_percent": 2.82,
+    "loc_current": 482877,
+    "loc_retired": 7258,
+    "surface_migrated": 130,
+    "surface_percent": 2.84,
     "surface_total": 4576,
     "total_modules": 810,
     "total_pillars": 29
