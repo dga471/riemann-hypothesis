@@ -12872,8 +12872,8 @@
           "what_is_missing": "Wang sequence / toric tower lines, p-complete divided-power envelope and Koszul-exactness, crystalline comparison on charts, and crystallinity + Frobenius congruence relation (TauCeti has FactorialDvdPowIdeal and RationalPreEnvelope.{Basic, Basis} only)."
         }
       ],
-      "loc_current": 13100,
-      "loc_retired": 0,
+      "loc_current": 13089,
+      "loc_retired": 11,
       "module_count": 19,
       "modules": [
         {
@@ -13022,12 +13022,13 @@
           "imports_tauceti": [
             "TauCeti.Algebra.Homology.Ext.FunctorCocycle",
             "TauCeti.Algebra.Homology.Ext.SignComm",
-            "TauCeti.LinearAlgebra.CliffordAlgebra.Contraction"
+            "TauCeti.LinearAlgebra.ExteriorAlgebra.Semilinear.Contraction"
           ],
-          "loc": 349,
+          "loc": 338,
           "module": "Lib.PadicComparison.HodgeTate.ExtCocycles",
           "path": "src/Lib/PadicComparison/HodgeTate/ExtCocycles.lean",
-          "status": "blocked"
+          "status": "migrated",
+          "verified_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
         },
         {
           "direct_consumers": 1,
@@ -21852,9 +21853,17 @@
       "verified_pin": null
     }
   },
-  "rh_rev": "e93ab28113b",
+  "rh_rev": "20e2ae3e312",
   "schema_version": 1,
   "session_log": [
+    {
+      "build_results": "55-file consumer cone + Main green (30,665 jobs, 142s, 0 warnings in touched files); 6/6 #check signatures byte-for-byte identical; 3/3 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
+      "date": "2026-12-08",
+      "gaps": "No new gaps (upstream sync at 555 commits behind awaiting Daniel on 2 extra conflicting migrated files: EulerProduct.lean, CartanMap.lean; TauCeti 177c994bb76a trial build green, awaiting decision; pin 1fb0789b queue now empty).",
+      "migrated": "Lib/PadicComparison/HodgeTate/ExtCocycles.lean (Blueprint 20: 0 external surface decls, 3 pillar-internal decls [New.Variety.{contraction_one, contraction_\u03b9_mul, contraction_mul}] delegated onto TauCeti.LinearAlgebra.ExteriorAlgebra.Semilinear.Contraction via private contraction_eq bridge; kept @[expose] contraction and exteriorMapSnd verbatim; replaced private CliffordAlgebra.Contraction import; deleted private map_snd_exteriorMap; 349->338 LOC, 11 net LOC retired).",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "20e2ae3e312"
+    },
     {
       "build_results": "43-file consumer cone + Main green (30,653 jobs, 122s, 0 warnings); 6/6 #check signatures byte-for-byte identical; 1/1 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
       "date": "2026-12-08",
@@ -22084,8 +22093,8 @@
     "gaps_absent": 121,
     "gaps_substantive_mismatch": 2,
     "gaps_total": 123,
-    "loc_current": 481929,
-    "loc_retired": 8206,
+    "loc_current": 481918,
+    "loc_retired": 8217,
     "surface_migrated": 132,
     "surface_percent": 2.88,
     "surface_total": 4576,
