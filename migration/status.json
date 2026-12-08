@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-08",
-  "rh_rev": "bc5d728aec2",
+  "rh_rev": "2322b93c787",
   "tauceti_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
   "mathlib_pin": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
   "final_assembly_milestone": {
@@ -12,11 +12,11 @@
   "summary": {
     "total_modules": 810,
     "total_pillars": 29,
-    "surface_migrated": 114,
+    "surface_migrated": 117,
     "surface_total": 4576,
-    "surface_percent": 2.49,
-    "loc_current": 484431,
-    "loc_retired": 5704,
+    "surface_percent": 2.56,
+    "loc_current": 484029,
+    "loc_retired": 6106,
     "gaps_total": 123,
     "gaps_substantive_mismatch": 2,
     "gaps_absent": 121
@@ -4358,10 +4358,10 @@
         "GaloisRepresentationsOfUnitaryEigenforms"
       ],
       "module_count": 31,
-      "loc_current": 20181,
-      "loc_retired": 0,
+      "loc_current": 19779,
+      "loc_retired": 402,
       "surface_total": 135,
-      "surface_migrated": 6,
+      "surface_migrated": 9,
       "adapter": null,
       "gaps": [
         {
@@ -4601,18 +4601,18 @@
         {
           "module": "Lib.GaloisRep.Hilbert90.TameActions",
           "path": "src/Lib/GaloisRep/Hilbert90/TameActions.lean",
-          "loc": 645,
-          "status": "blocked",
+          "loc": 243,
+          "status": "migrated",
           "imports_rh": [
             "Lib.Adelic.Adeles.AdditiveCharacter",
             "Lib.GaloisRep.BaseChange.Defs"
           ],
           "imports_tauceti": [
             "TauCeti.Algebra.BigOperators.Finset.Periodic",
-            "TauCeti.LinearAlgebra.Matrix.Determinant.IdealDivisibility",
-            "TauCeti.RingTheory.ProfiniteRing"
+            "TauCeti.RingTheory.Hilbert90.Profinite"
           ],
-          "direct_consumers": 6
+          "direct_consumers": 6,
+          "verified_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
         },
         {
           "module": "Lib.GaloisRep.Hilbert90.UnitaryGroups",
@@ -15587,6 +15587,14 @@
     }
   },
   "session_log": [
+    {
+      "date": "2026-12-08",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "2322b93c787",
+      "actions": "Lib/GaloisRep/Hilbert90/TameActions.lean (Blueprint 22: 3 external surface decls [isTameAtLevel_gal, hilbert90_gl, exists_prod_range_pow_apply_eq] + 3 internal [isTameAtLevel_one, of_sq_eq_one_of_isUnit_sub, hilbert90_unit] delegated onto TauCeti.RingTheory.Hilbert90.{TameLevel, Profinite} via private IsTameAtLevel.{toTauCeti, ofTauCeti}; 645->243 LOC, 402 net LOC retired; deleted 12 unused internal helpers).",
+      "build_results": "493-file consumer cone + Main green (30,349 jobs); 17/17 #check signatures byte-for-byte identical; 6/6 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
+      "gaps": "No new gaps (upstream sync still held at 382 commits for Daniel)."
+    },
     {
       "date": "2026-12-08",
       "pin": "1fb0789b2d6f",
