@@ -445,54 +445,80 @@ def iCoord : Matrix n₀ n (𝔸 E) := stdForm E s₀ * D.iAdelicᴴ * stdForm E
 `lAdelic a + iAdelic w + kAdelic b` to `a`. -/
 def lCoord : Matrix p n (𝔸 E) := D.kAdelicᴴ * stdForm E s
 
--- The coordinates are dual to the frames: each product is the adelic image of a Gram matrix
--- `Aᴴ J B` of two of `k`, `l`, `i` (`Space.gram_at_point_eq_map`), which a relation of `D` gives.
--- For `iCoord`, the frame `x₀` of `V₀` and the standard form `ε₀` of `V₀` stand on the left;
--- then `x₀ᴴ J₀ x₀ = ε₀` and `ε₀ ε₀ = 1`.
+/-- View the adelic frames of `D` as a `TauCeti.IsotropicSplitting` for `stdForm E s` over
+`stdForm E s₀`. -/
+private def toAdelicTauCeti : TauCeti.IsotropicSplitting (stdForm E s) (stdForm E s₀) p where
+  k := D.kAdelic
+  l := D.lAdelic
+  ι := D.iAdelic
+  isHermitian := conjTranspose_stdForm
+  isUnit_core := isUnit_stdForm
+  gram_kk := by simpa [kAdelic, D.gram_kk] using V.gram_at_point_eq_map D.k D.k
+  gram_ll := by simpa [lAdelic, D.gram_ll] using V.gram_at_point_eq_map D.l D.l
+  gram_lk := by simpa [lAdelic, kAdelic, D.gram_lk] using V.gram_at_point_eq_map D.l D.k
+  gram_ιι := by
+    have h := V.gram_at_point_eq_map D.i D.i
+    rw [D.gram_ii] at h
+    simpa [iAdelic, ratMap, Matrix.mul_assoc, ← V₀.gram_point] using
+      congrArg (fun M ↦ V₀.x.valᴴ * (M * V₀.x.val)) h
+  gram_ιk := by
+    simpa [iAdelic, kAdelic, ratMap, Matrix.mul_assoc, D.gram_ik] using
+      congrArg (V₀.x.valᴴ * ·) (V.gram_at_point_eq_map D.i D.k)
+  gram_ιl := by
+    simpa [iAdelic, lAdelic, ratMap, Matrix.mul_assoc, D.gram_il] using
+      congrArg (V₀.x.valᴴ * ·) (V.gram_at_point_eq_map D.i D.l)
+  card_eq := D.card_eq
+
+private lemma toAdelicTauCeti_k : D.toAdelicTauCeti.k = D.kAdelic := rfl
+private lemma toAdelicTauCeti_l : D.toAdelicTauCeti.l = D.lAdelic := rfl
+private lemma toAdelicTauCeti_ι : D.toAdelicTauCeti.ι = D.iAdelic := rfl
+
+private lemma toAdelicTauCeti_kCoord : D.toAdelicTauCeti.kCoord = D.kCoord :=
+  D.toAdelicTauCeti.kCoord_def
+
+private lemma toAdelicTauCeti_lCoord : D.toAdelicTauCeti.lCoord = D.lCoord :=
+  D.toAdelicTauCeti.lCoord_def
+
+private lemma toAdelicTauCeti_ιCoord : D.toAdelicTauCeti.ιCoord = D.iCoord := by
+  rw [TauCeti.IsotropicSplitting.ιCoord_def, iCoord, toAdelicTauCeti,
+    Matrix.inv_eq_right_inv stdForm_mul_self]
 
 /-- The coordinate matrix `kCoord` times the adelic frame `kAdelic` is the identity. -/
-lemma kCoord_mul_kAdelic : D.kCoord * D.kAdelic = 1 := by
-  simpa [kCoord, lAdelic, kAdelic, D.gram_lk] using V.gram_at_point_eq_map D.l D.k
+lemma kCoord_mul_kAdelic : D.kCoord * D.kAdelic = 1 :=
+  D.toAdelicTauCeti_kCoord ▸ D.toAdelicTauCeti.kCoord_mul_k
 
 /-- The coordinate matrix `kCoord` times the adelic frame `lAdelic` is zero. -/
-lemma kCoord_mul_lAdelic : D.kCoord * D.lAdelic = 0 := by
-  simpa [kCoord, lAdelic, D.gram_ll] using V.gram_at_point_eq_map D.l D.l
+lemma kCoord_mul_lAdelic : D.kCoord * D.lAdelic = 0 :=
+  D.toAdelicTauCeti_kCoord ▸ D.toAdelicTauCeti.kCoord_mul_l
 
 /-- The coordinate matrix `kCoord` times the adelic embedding `iAdelic` is zero. -/
-lemma kCoord_mul_iAdelic : D.kCoord * D.iAdelic = 0 := by
-  rw [kCoord, lAdelic, iAdelic, ratMap, ← Matrix.mul_assoc, V.gram_at_point_eq_map, D.gram_li]
-  simp
+lemma kCoord_mul_iAdelic : D.kCoord * D.iAdelic = 0 :=
+  D.toAdelicTauCeti_kCoord ▸ D.toAdelicTauCeti.kCoord_mul_ι
 
 /-- The coordinate matrix `lCoord` times the adelic frame `kAdelic` is zero. -/
 lemma lCoord_mul_kAdelic : D.lCoord * D.kAdelic = 0 :=
-  D.symm.kCoord_mul_lAdelic
+  D.toAdelicTauCeti_lCoord ▸ D.toAdelicTauCeti.lCoord_mul_k
 
 /-- The coordinate matrix `lCoord` times the adelic frame `lAdelic` is the identity. -/
 lemma lCoord_mul_lAdelic : D.lCoord * D.lAdelic = 1 :=
-  D.symm.kCoord_mul_kAdelic
+  D.toAdelicTauCeti_lCoord ▸ D.toAdelicTauCeti.lCoord_mul_l
 
 /-- The coordinate matrix `lCoord` times the adelic embedding `iAdelic` is zero. -/
 lemma lCoord_mul_iAdelic : D.lCoord * D.iAdelic = 0 :=
-  D.symm.kCoord_mul_iAdelic
+  D.toAdelicTauCeti_lCoord ▸ D.toAdelicTauCeti.lCoord_mul_ι
 
 /-- Orthogonality of the `V₀`-coordinate projection `D.iCoord` against the isotropic
 frame `D.kAdelic`, part of the duality relations for the Witt decomposition. -/
-lemma iCoord_mul_kAdelic : D.iCoord * D.kAdelic = 0 := by
-  simpa [iCoord, kAdelic, iAdelic, ratMap, Matrix.mul_assoc, D.gram_ik] using
-    congrArg (fun M ↦ stdForm E s₀ * (V₀.x.valᴴ * M)) (V.gram_at_point_eq_map D.i D.k)
+lemma iCoord_mul_kAdelic : D.iCoord * D.kAdelic = 0 :=
+  D.toAdelicTauCeti_ιCoord ▸ D.toAdelicTauCeti.ιCoord_mul_k
 
 lemma iCoord_mul_lAdelic : D.iCoord * D.lAdelic = 0 :=
-  D.symm.iCoord_mul_kAdelic
+  D.toAdelicTauCeti_ιCoord ▸ D.toAdelicTauCeti.ιCoord_mul_l
 
 /-- Normalization of the `V₀`-coordinate projection `D.iCoord` on the `V₀`-embedding
 `D.iAdelic`, completing the Witt-decomposition duality relations. -/
-lemma iCoord_mul_iAdelic : D.iCoord * D.iAdelic = 1 := by
-  have h := V.gram_at_point_eq_map D.i D.i
-  rw [D.gram_ii] at h
-  have h₀ : V₀.x.valᴴ * (V₀.J.map toAdele * V₀.x.val) = stdForm E s₀ := by
-    rw [← Matrix.mul_assoc, V₀.gram_point]
-  simpa [iCoord, iAdelic, ratMap, Matrix.mul_assoc, h₀] using
-    congrArg (fun M ↦ stdForm E s₀ * (V₀.x.valᴴ * (M * V₀.x.val))) h
+lemma iCoord_mul_iAdelic : D.iCoord * D.iAdelic = 1 :=
+  D.toAdelicTauCeti_ιCoord ▸ D.toAdelicTauCeti.ιCoord_mul_ι
 
 /-- For a splitting, the three coordinate matrices along k, l and V₀ are dual to the adelic frames
 k, l, ι: each times its own frame is the identity, and times either other frame is zero. -/
@@ -506,24 +532,18 @@ lemma coord_mul_frame :
     D.iCoord_mul_kAdelic, D.iCoord_mul_lAdelic, D.iCoord_mul_iAdelic⟩
 
 /-- The adjoint of `kCoord` is `ε * lAdelic`, with `ε = stdForm E s`. -/
+@[local simp]
 lemma conjTranspose_kCoord : D.kCoordᴴ = stdForm E s * D.lAdelic := by simp [kCoord]
 
 /-- The adjoint of `lCoord` is `ε * kAdelic`, with `ε = stdForm E s`. -/
+@[local simp]
 lemma conjTranspose_lCoord : D.lCoordᴴ = stdForm E s * D.kAdelic := by simp [lCoord]
 
 /-- The adjoint of `iCoord` is `ε * iAdelic * ε₀`, with `ε = stdForm E s` and
 `ε₀ = stdForm E s₀`. -/
+@[local simp]
 lemma conjTranspose_iCoord : D.iCoordᴴ = stdForm E s * D.iAdelic * stdForm E s₀ := by
   simp [iCoord, Matrix.mul_assoc]
-
-/-- The adjoints of the three coordinate matrices, written through the adelic frames and the
-standard forms. -/
-@[local simp]
-lemma conjTranspose_coord :
-    D.kCoordᴴ = stdForm E s * D.lAdelic ∧
-    D.lCoordᴴ = stdForm E s * D.kAdelic ∧
-    D.iCoordᴴ = stdForm E s * D.iAdelic * stdForm E s₀ :=
-  ⟨D.conjTranspose_kCoord, D.conjTranspose_lCoord, D.conjTranspose_iCoord⟩
 
 -- The relations above followed by a further factor `X`, in the right-bracketed form that `simp`
 -- meets: a coordinate matrix applied to a combination of the columns of one frame gives its
@@ -535,55 +555,48 @@ variable {m : Type*}
 
 /-- The coordinate matrix `kCoord` sends `kAdelic * X` to `X`. -/
 lemma kCoord_mul_kAdelic_mul (X : Matrix p m (𝔸 E)) :
-    D.kCoord * (D.kAdelic * X) = X := by simp [← Matrix.mul_assoc, D.kCoord_mul_kAdelic]
+    D.kCoord * (D.kAdelic * X) = X :=
+  D.toAdelicTauCeti_kCoord ▸ D.toAdelicTauCeti.kCoord_mul_k_mul X
 
 /-- The coordinate matrix `iCoord` sends `kAdelic * X` to zero. -/
 lemma iCoord_mul_kAdelic_mul (X : Matrix p m (𝔸 E)) :
-    D.iCoord * (D.kAdelic * X) = 0 := by simp [← Matrix.mul_assoc, D.iCoord_mul_kAdelic]
+    D.iCoord * (D.kAdelic * X) = 0 :=
+  D.toAdelicTauCeti_ιCoord ▸ D.toAdelicTauCeti.ιCoord_mul_k_mul X
 
 /-- The coordinate matrix `lCoord` sends `kAdelic * X` to zero. -/
 lemma lCoord_mul_kAdelic_mul (X : Matrix p m (𝔸 E)) :
-    D.lCoord * (D.kAdelic * X) = 0 := by simp [← Matrix.mul_assoc, D.lCoord_mul_kAdelic]
+    D.lCoord * (D.kAdelic * X) = 0 :=
+  D.toAdelicTauCeti_lCoord ▸ D.toAdelicTauCeti.lCoord_mul_k_mul X
 
 /-- The coordinate matrix `kCoord` sends `lAdelic * X` to zero. -/
 lemma kCoord_mul_lAdelic_mul (X : Matrix p m (𝔸 E)) :
-    D.kCoord * (D.lAdelic * X) = 0 := by simp [← Matrix.mul_assoc, D.kCoord_mul_lAdelic]
+    D.kCoord * (D.lAdelic * X) = 0 :=
+  D.toAdelicTauCeti_kCoord ▸ D.toAdelicTauCeti.kCoord_mul_l_mul X
 
 /-- The coordinate matrix `iCoord` sends `lAdelic * X` to zero. -/
 lemma iCoord_mul_lAdelic_mul (X : Matrix p m (𝔸 E)) :
-    D.iCoord * (D.lAdelic * X) = 0 := by simp [← Matrix.mul_assoc, D.iCoord_mul_lAdelic]
+    D.iCoord * (D.lAdelic * X) = 0 :=
+  D.toAdelicTauCeti_ιCoord ▸ D.toAdelicTauCeti.ιCoord_mul_l_mul X
 
 /-- The coordinate matrix `lCoord` sends `lAdelic * X` to `X`. -/
 lemma lCoord_mul_lAdelic_mul (X : Matrix p m (𝔸 E)) :
-    D.lCoord * (D.lAdelic * X) = X := by simp [← Matrix.mul_assoc, D.lCoord_mul_lAdelic]
+    D.lCoord * (D.lAdelic * X) = X :=
+  D.toAdelicTauCeti_lCoord ▸ D.toAdelicTauCeti.lCoord_mul_l_mul X
 
 /-- The coordinate matrix `kCoord` sends `iAdelic * X` to zero. -/
 lemma kCoord_mul_iAdelic_mul (X : Matrix n₀ m (𝔸 E)) :
-    D.kCoord * (D.iAdelic * X) = 0 := by simp [← Matrix.mul_assoc, D.kCoord_mul_iAdelic]
+    D.kCoord * (D.iAdelic * X) = 0 :=
+  D.toAdelicTauCeti_kCoord ▸ D.toAdelicTauCeti.kCoord_mul_ι_mul X
 
 /-- The coordinate matrix `iCoord` sends `iAdelic * X` to `X`. -/
 lemma iCoord_mul_iAdelic_mul (X : Matrix n₀ m (𝔸 E)) :
-    D.iCoord * (D.iAdelic * X) = X := by simp [← Matrix.mul_assoc, D.iCoord_mul_iAdelic]
+    D.iCoord * (D.iAdelic * X) = X :=
+  D.toAdelicTauCeti_ιCoord ▸ D.toAdelicTauCeti.ιCoord_mul_ι_mul X
 
 /-- The coordinate matrix `lCoord` sends `iAdelic * X` to zero. -/
 lemma lCoord_mul_iAdelic_mul (X : Matrix n₀ m (𝔸 E)) :
-    D.lCoord * (D.iAdelic * X) = 0 := by simp [← Matrix.mul_assoc, D.lCoord_mul_iAdelic]
-
--- The pairings of the frames with the standard form are coordinate matrices.
-
-/-- Pairing with `kAdelic` under the standard form is the `l`-coordinate matrix. -/
-lemma conjTranspose_kAdelic_mul_stdForm_mul (X : Matrix n m (𝔸 E)) :
-    D.kAdelicᴴ * (stdForm E s * X) = D.lCoord * X := by rw [lCoord, Matrix.mul_assoc]
-
-/-- Pairing with `lAdelic` under the standard form is the `k`-coordinate matrix. -/
-lemma conjTranspose_lAdelic_mul_stdForm_mul (X : Matrix n m (𝔸 E)) :
-    D.lAdelicᴴ * (stdForm E s * X) = D.kCoord * X := by rw [kCoord, Matrix.mul_assoc]
-
-/-- Pairing with `iAdelic` under the standard form is the `V₀`-coordinate matrix followed by the
-standard form of `V₀`. -/
-lemma conjTranspose_iAdelic_mul_stdForm_mul (X : Matrix n m (𝔸 E)) :
-    D.iAdelicᴴ * (stdForm E s * X) = stdForm E s₀ * (D.iCoord * X) := by
-  simp [iCoord, ← Matrix.mul_assoc, stdForm_mul_self]
+    D.lCoord * (D.iAdelic * X) = 0 :=
+  D.toAdelicTauCeti_lCoord ▸ D.toAdelicTauCeti.lCoord_mul_ι_mul X
 
 /-- The relations of `New.Space.Splitting.coord_mul_frame` followed by a further factor `X`, in the
 right-bracketed form that `simp` meets. The first two groups say that a coordinate matrix applied to
@@ -610,8 +623,9 @@ lemma coord_mul_frame_mul :
   ⟨fun X ↦ ⟨D.kCoord_mul_kAdelic_mul X, D.iCoord_mul_kAdelic_mul X, D.lCoord_mul_kAdelic_mul X,
       D.kCoord_mul_lAdelic_mul X, D.iCoord_mul_lAdelic_mul X, D.lCoord_mul_lAdelic_mul X⟩,
     fun X ↦ ⟨D.kCoord_mul_iAdelic_mul X, D.iCoord_mul_iAdelic_mul X, D.lCoord_mul_iAdelic_mul X⟩,
-    fun X ↦ ⟨D.conjTranspose_kAdelic_mul_stdForm_mul X, D.conjTranspose_lAdelic_mul_stdForm_mul X,
-      D.conjTranspose_iAdelic_mul_stdForm_mul X⟩⟩
+    fun X ↦ ⟨D.toAdelicTauCeti_lCoord ▸ D.toAdelicTauCeti.conjTranspose_k_mul_mul X,
+      D.toAdelicTauCeti_kCoord ▸ D.toAdelicTauCeti.conjTranspose_l_mul_mul X,
+      D.toAdelicTauCeti_ιCoord ▸ D.toAdelicTauCeti.conjTranspose_ι_mul_mul X⟩⟩
 
 end
 
@@ -619,16 +633,9 @@ end
 is the sum of its components along `kAdelic`, `iAdelic` and `lAdelic`. -/
 lemma sum_frame_mul_coord_eq_one :
     D.kAdelic * D.kCoord + D.iAdelic * D.iCoord + D.lAdelic * D.lCoord = 1 := by
-  -- The block matrices `(kAdelic iAdelic lAdelic)` and `(kCoord; iCoord; lCoord)` have product `1`
-  -- in the order coordinates times frames, by `coord_mul_frame`. They are square by `D.card_eq`,
-  -- so their product in the other order is `1` too, and that product is the sum in the claim.
-  have h_card : card ((p ⊕ n₀) ⊕ p) = card n := by simp +arith [D.card_eq]
-  have h_coord_frame : (D.kCoord.fromRows D.iCoord).fromRows D.lCoord *
-      (D.kAdelic.fromCols D.iAdelic).fromCols D.lAdelic = 1 := by
-    rw [fromRows_mul_fromCols, fromRows_mul_fromCols, fromRows_mul, mul_fromCols]
-    simp [coord_mul_frame]
-  rwa [mul_eq_one_comm_of_card_eq _ _ _ h_card, fromCols_mul_fromRows,
-    fromCols_mul_fromRows] at h_coord_frame
+  simpa only [toAdelicTauCeti_kCoord, toAdelicTauCeti_ιCoord, toAdelicTauCeti_lCoord,
+    toAdelicTauCeti_k, toAdelicTauCeti_ι, toAdelicTauCeti_l] using
+    D.toAdelicTauCeti.k_mul_kCoord_add_ι_mul_ιCoord_add_l_mul_lCoord
 
 /-- `g` acts on the isotropic frame `k` of the splitting by the matrix `c`: `g k = k c` in adelic
 coordinates. -/
@@ -657,16 +664,13 @@ lemma lCoord_mul_inv_adeleMatrix (hk : D.ActsOnFrame g a) :
 (`g k = k a`), then `g` multiplies the `l`-coordinate by `a⁻ᴴ`: `lCoord g = a⁻ᴴ lCoord`. -/
 lemma lCoord_mul_adeleMatrix {a : GL p (𝔸 E)} (hk : D.ActsOnFrame g a.val) :
     D.lCoord * g.adeleMatrix = a⁻¹.valᴴ * D.lCoord := by
-  simpa only [inv_inv] using D.lCoord_mul_inv_adeleMatrix (ActsOnFrame.inv D hk)
+  simpa only [toAdelicTauCeti_lCoord, Matrix.coe_units_inv, G.adeleMatrix] using
+    D.toAdelicTauCeti.lCoord_mul_of_mul_k g.toUnitary a hk
 
 /-- If an element `g` of `G E s` acts on the adelic frame `kAdelic` by a matrix `a`
 (`g k = k a`), then `a` is invertible. -/
-lemma ActsOnFrame.isUnit (hk : D.ActsOnFrame g a) : IsUnit a := by
-  -- `kCoord g⁻¹ k` is a left inverse of `a`: `kCoord g⁻¹ k a = kCoord g⁻¹ g k = kCoord k = 1`.
-  have h_left_inv : D.kCoord * g.adeleMatrix⁻¹ * D.kAdelic * a = 1 := by
-    rw [Matrix.mul_assoc, ← hk, Matrix.mul_assoc]
-    simp [adeleMatrix, coord_mul_frame]
-  exact .of_mul_eq_one_right _ h_left_inv
+lemma ActsOnFrame.isUnit (hk : D.ActsOnFrame g a) : IsUnit a :=
+  D.toAdelicTauCeti.isUnit_of_mul_k (g := g.toUnitary.val) hk
 
 /-! ### The Levi subgroup, and composition of splittings -/
 
@@ -689,31 +693,42 @@ def levi : GL p (𝔸 E) × G E s₀ →* G E s :=
       simp only [G.adeleMatrix_mul, adeleMatrix_ofMatrix]
       simp [Matrix.mul_assoc, conjTranspose_nonsing_inv, Matrix.mul_add, Matrix.add_mul]
 
+private lemma toUnitary_levi (x : GL p (𝔸 E) × G E s₀) :
+    (D.levi x).toUnitary = D.toAdelicTauCeti.levi (x.1, x.2.toUnitary) := by
+  refine Matrix.unitaryGroupOf.ext ?_
+  rw [TauCeti.IsotropicSplitting.val_levi, toAdelicTauCeti_kCoord, toAdelicTauCeti_ιCoord,
+    toAdelicTauCeti_lCoord, ← Matrix.coe_units_inv]
+  rfl
+
 /-- The adelic matrix of a Levi element acts on the three blocks `k`, `ι`, and `l` by
 `a`, `g₀`, and `(a⁻¹)ᴴ`, respectively. -/
 lemma adeleMatrix_levi (a : GL p (𝔸 E)) (g₀ : G E s₀) :
     (D.levi (a, g₀)).adeleMatrix =
       D.kAdelic * a.val * D.kCoord + D.iAdelic * g₀.adeleMatrix * D.iCoord +
         D.lAdelic * a⁻¹.valᴴ * D.lCoord := by
-  simp only [levi, MonoidHom.mk'_apply, adeleMatrix_ofMatrix]
+  simpa only [toAdelicTauCeti_kCoord, toAdelicTauCeti_ιCoord, toAdelicTauCeti_lCoord,
+    toAdelicTauCeti_k, toAdelicTauCeti_ι, toAdelicTauCeti_l, ← Matrix.coe_units_inv,
+    G.adeleMatrix] using
+    (congrArg (fun u : U (stdForm E s) ↦ u.val.val) (D.toUnitary_levi (a, g₀))).trans
+      (D.toAdelicTauCeti.val_levi (a, g₀.toUnitary))
 
 /-- The Levi element of `(a, g)` sends the adelic frame `l` to `l (a⁻¹)ᴴ`. -/
 lemma levi_mul_lAdelic (a : GL p (𝔸 E)) (g : G E s₀) :
     (D.levi (a, g)).adeleMatrix * D.lAdelic = D.lAdelic * a⁻¹.valᴴ := by
-  -- Rewrite to the block form first, so that `simp` does not rewrite inside `levi`.
-  rw [D.adeleMatrix_levi]
-  simp [Matrix.mul_assoc, Matrix.add_mul]
+  simpa only [toAdelicTauCeti_l, ← Matrix.coe_units_inv, G.adeleMatrix] using
+    (congrArg (fun u : U (stdForm E s) ↦ u.val.val * D.lAdelic) (D.toUnitary_levi (a, g))).trans
+      (D.toAdelicTauCeti.levi_mul_l (a, g.toUnitary))
 
 /-- The Levi element of `(a, g)` sends the embedded copy `ι` of `V₀` to `ι g`. -/
 lemma levi_mul_iAdelic (a : GL p (𝔸 E)) (g : G E s₀) :
-    (D.levi (a, g)).adeleMatrix * D.iAdelic = D.iAdelic * g.adeleMatrix := by
-  rw [D.adeleMatrix_levi]
-  simp [Matrix.mul_assoc, Matrix.add_mul]
+    (D.levi (a, g)).adeleMatrix * D.iAdelic = D.iAdelic * g.adeleMatrix :=
+  (congrArg (fun u : U (stdForm E s) ↦ u.val.val * D.iAdelic) (D.toUnitary_levi (a, g))).trans
+    (D.toAdelicTauCeti.levi_mul_ι (a, g.toUnitary))
 
 /-- The Levi element of `(a, g)` acts on the adelic frame `k` by `a`. -/
-lemma actsOnFrame_levi (a : GL p (𝔸 E)) (g : G E s₀) : D.ActsOnFrame (D.levi (a, g)) a.val := by
-  rw [ActsOnFrame, D.adeleMatrix_levi]
-  simp [Matrix.mul_assoc, Matrix.add_mul]
+lemma actsOnFrame_levi (a : GL p (𝔸 E)) (g : G E s₀) : D.ActsOnFrame (D.levi (a, g)) a.val :=
+  (congrArg (fun u : U (stdForm E s) ↦ u.val.val * D.kAdelic) (D.toUnitary_levi (a, g))).trans
+    (D.toAdelicTauCeti.levi_mul_k (a, g.toUnitary))
 
 /-- Composition of splittings. From a splitting `D` of `V` over `V₀` with frames of `p` columns and
 a splitting `D'` of `V₀` over `V₁` with frames of `q` columns, the splitting of `V` over `V₁` with
@@ -729,7 +744,7 @@ def comp [Fintype q] [DecidableEq q] (D' : V₀.Splitting V₁ q) : V.Splitting 
 
 end
 
-attribute [local simp] conjTranspose_coord levi
+attribute [local simp] conjTranspose_kCoord conjTranspose_lCoord conjTranspose_iCoord levi
 
 variable [WeilData E] (D : V.Splitting V₀ p) {a : Matrix p p (𝔸 E)} (c : Matrix n₀ p (𝔸 E))
   (b : Matrix p p (𝔸 E))
@@ -763,6 +778,28 @@ def radicalElement : G E s :=
     -- Each coefficient identity is a ring identity, except the one for `cᴴ * c`.
     match_scalars <;> first | ring1 | linear_combination -(toAdele_half_add_half (E := E))
 
+private local instance invertibleTwoAdele : Invertible (2 : 𝔸 E) where
+  invOf := toAdele (2⁻¹ : E)
+  invOf_mul_self := by
+    rw [← map_ofNat toAdele 2, ← toAdele.map_mul, inv_mul_cancel₀ two_ne_zero, toAdele.map_one]
+  mul_invOf_self := by
+    rw [← map_ofNat toAdele 2, ← toAdele.map_mul, mul_inv_cancel₀ two_ne_zero, toAdele.map_one]
+
+private def jAdeleUnit : (𝔸 E)ˣ :=
+  Units.map toAdele.toMonoidHom (Units.mk0 (j : E) j_ne_zero)
+
+private lemma coe_jAdeleUnit : (jAdeleUnit (E := E) : 𝔸 E) = toAdele j := rfl
+
+private lemma star_jAdeleUnit : star ((jAdeleUnit (E := E)) : 𝔸 E) = -(jAdeleUnit (E := E) : 𝔸 E) := by
+  simp [jAdeleUnit, star_toAdele, star_j]
+
+private lemma toUnitary_radicalElement :
+    (D.radicalElement c b).toUnitary =
+      D.toAdelicTauCeti.unipotent (star_jAdeleUnit (E := E)) c b := by
+  refine Matrix.unitaryGroupOf.ext ?_
+  rw [TauCeti.IsotropicSplitting.val_unipotent, toAdelicTauCeti_ιCoord, toAdelicTauCeti_lCoord]
+  rfl
+
 /-- The unipotent element `radicalElement c b` depends continuously on the pair `(c, b)`. -/
 @[fun_prop]
 lemma continuous_radicalElement :
@@ -774,14 +811,19 @@ lemma continuous_radicalElement :
 
 /-- The unipotent element `radicalElement c b` fixes the adelic frame `k`. -/
 lemma actsOnFrame_radicalElement : D.ActsOnFrame (D.radicalElement c b) 1 := by
-  simp [Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, Matrix.sub_mul]
+  simpa only [ActsOnFrame, Matrix.mul_one, toAdelicTauCeti_k, G.adeleMatrix] using
+    (congrArg (fun u : U (stdForm E s) ↦ u.val.val * D.kAdelic)
+      (D.toUnitary_radicalElement c b)).trans
+      (D.toAdelicTauCeti.unipotent_mul_k star_jAdeleUnit c b)
 
 /-- The unipotent element `radicalElement c b` sends the embedded copy `ι` of `V₀` to `ι + k cᴴ ε₀`,
 where `ε₀` is the standard form of `V₀`. -/
 lemma radicalElement_mul_iAdelic :
     (D.radicalElement c b).adeleMatrix * D.iAdelic =
-      D.iAdelic + D.kAdelic * (cᴴ * stdForm E s₀) := by
-  simp [Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, Matrix.sub_mul]
+      D.iAdelic + D.kAdelic * (cᴴ * stdForm E s₀) :=
+  (congrArg (fun u : U (stdForm E s) ↦ u.val.val * D.iAdelic)
+    (D.toUnitary_radicalElement c b)).trans
+    (D.toAdelicTauCeti.unipotent_mul_ι star_jAdeleUnit c b)
 
 /-- The Heisenberg group law of the unipotent elements: the parameters `c` add, and the parameters
 `b` add with the extra term `j cᴴ ε₀ c'`, where `ε₀` is the standard form of `V₀` and `j` the purely
@@ -789,37 +831,24 @@ imaginary element of the Weil data. -/
 @[local simp↓]
 lemma radicalElement_mul (c' : Matrix n₀ p (𝔸 E)) (b' : Matrix p p (𝔸 E)) :
     D.radicalElement c b * D.radicalElement c' b' =
-      D.radicalElement (c + c') (b + toAdele (j : E) • cᴴ * stdForm E s₀ * c' + b') := by
-  refine ext_adeleMatrix ?_
-  -- Expand both sides in the frames and coordinates, then compare the scalar coefficients of each
-  -- term.
-  simp [Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, Matrix.mul_sub, Matrix.sub_mul]
-  -- The coefficients agree by `j⁻¹ j = 1` and `2⁻¹ + 2⁻¹ = 1`.
-  have hj : toAdele (j⁻¹ : E) * toAdele (j : E) = 1 := by
-    rw [← toAdele.map_mul, inv_mul_cancel₀ j_ne_zero, toAdele.map_one]
-  match_scalars <;>
-    simp only [hj, mul_one, (toAdele_half_add_half (E := E)), neg_add_cancel, neg_zero]
+      D.radicalElement (c + c') (b + toAdele (j : E) • cᴴ * stdForm E s₀ * c' + b') :=
+  G.toUnitary.injective <| by
+    simpa only [map_mul, toUnitary_radicalElement, Matrix.smul_mul, coe_jAdeleUnit] using
+      D.toAdelicTauCeti.unipotent_mul_unipotent star_jAdeleUnit c c' b b'
 
 lemma radicalElement_inv : (D.radicalElement c b)⁻¹ = D.radicalElement (-c) (-b) :=
-  inv_eq_of_mul_eq_one_right (ext_adeleMatrix (by simp [Matrix.mul_assoc]))
+  G.toUnitary.injective <| by
+    simpa only [map_inv, toUnitary_radicalElement] using
+      D.toAdelicTauCeti.unipotent_inv star_jAdeleUnit c b
 
 /-- Conjugation by the Levi element of `(a, g)` sends `radicalElement c b` to
 `radicalElement (g c aᴴ) (a b aᴴ)`. -/
 lemma levi_conj_radicalElement (a : GL p (𝔸 E)) (g : G E s₀) :
     D.levi (a, g) * D.radicalElement c b =
-      D.radicalElement (g.adeleMatrix * c * a.valᴴ) (a.val * b * a.valᴴ) * D.levi (a, g) := by
-  refine ext_adeleMatrix ?_
-  -- `g` preserves the standard form of `V₀`; this removes `gᴴ ε₀ g` from the right side.
-  have h_pres (X : Matrix n₀ n (𝔸 E)) :
-      g.adeleMatrixᴴ * (stdForm E s₀ * (g.adeleMatrix * X)) = stdForm E s₀ * X := by
-    rw [← Matrix.mul_assoc, ← Matrix.mul_assoc,
-      g.conjTranspose_adeleMatrix_mul_stdForm_mul_adeleMatrix]
-  -- Unfold both elements to their matrices first, so that `simp` does not rewrite inside `levi`.
-  simp only [levi, radicalElement, MonoidHom.mk'_apply, G.adeleMatrix_mul, adeleMatrix_ofMatrix]
-  -- Both sides expand to the same sum of products of frames and coordinates.
-  simp [h_pres, Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, Matrix.mul_sub, Matrix.sub_mul,
-    conjTranspose_nonsing_inv]
-  abel
+      D.radicalElement (g.adeleMatrix * c * a.valᴴ) (a.val * b * a.valᴴ) * D.levi (a, g) :=
+  G.toUnitary.injective <| by
+    simpa only [map_mul, toUnitary_levi, toUnitary_radicalElement, G.adeleMatrix] using
+      D.toAdelicTauCeti.levi_mul_unipotent star_jAdeleUnit (a, g.toUnitary) c b
 
 /-- Every `radicalElement c b` is a commutator of a Levi element `m = levi (a, 1)` with a unipotent
 element `u = radicalElement c b'`: `m * u = u * radicalElement c b * m`. -/
@@ -847,17 +876,7 @@ lemma exists_levi_mul_radicalElement_eq :
 /-- For two unipotent elements, the first with `c = 0`, the product adds the parameters `b`. -/
 lemma radicalElement_zero_mul (b' : Matrix p p (𝔸 E)) :
     D.radicalElement 0 b * D.radicalElement c b' = D.radicalElement c (b + b') := by
-  simp [Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul]
-
-omit [WeilData E] in
-/-- Two adelic `n × n` matrices are equal when they agree on each of the three adelic frames `k`,
-`i` and `l` of a splitting. -/
-private lemma eq_of_mul_kAdelic_of_mul_iAdelic_of_mul_lAdelic {M N : Matrix n n (𝔸 E)}
-    (h_k : M * D.kAdelic = N * D.kAdelic) (h_i : M * D.iAdelic = N * D.iAdelic)
-    (h_l : M * D.lAdelic = N * D.lAdelic) : M = N := by
-  -- Multiply both by `1`, written as `k kCoord + i iCoord + l lCoord`.
-  rw [← M.mul_one, ← N.mul_one, ← D.sum_frame_mul_coord_eq_one]
-  simp only [Matrix.mul_add, ← Matrix.mul_assoc, h_k, h_i, h_l]
+  simp [radicalElement_mul]
 
 /-- Levi decomposition of the stabiliser of `range k`. Let `g` in `G` act on the adelic frame `k` by
 an adelic `p × p` matrix `a`, that is `g k = k a`. Then `g = radicalElement c b * levi (t, g₀)` for
@@ -868,56 +887,13 @@ lemma exists_eq_radicalElement_mul_levi (hk : D.ActsOnFrame g a) :
       g = D.radicalElement c b * D.levi (t, g₀) ∧
       t.val = a ∧
       g₀.adeleMatrix = D.iCoord * (g.adeleMatrix * D.iAdelic) := by
-  -- Expand `g` in the frames `k`, `i`, `l`; the relations saying that `g` preserves the form then
-  -- identify it with `radicalElement c b * levi (a, g₀)`.
-  obtain ⟨a, rfl⟩ : ∃ u : GL p (𝔸 E), u.val = a := hk.isUnit
-  obtain ⟨X, Y, hg⟩ : ∃ (X : Matrix p n (𝔸 E)) (Y : Matrix n₀ n (𝔸 E)),
-      g.adeleMatrix = D.kAdelic * X + D.iAdelic * Y + D.lAdelic * (a.valᴴ⁻¹ * D.lCoord) := by
-    refine ⟨D.kCoord * g.adeleMatrix, D.iCoord * g.adeleMatrix, ?_⟩
-    -- Resolve the identity; the `l`-component of `g` is known from `lCoord_mul_adeleMatrix`.
-    conv_lhs => rw [← g.adeleMatrix.one_mul, ← D.sum_frame_mul_coord_eq_one]
-    simp [D.lCoord_mul_adeleMatrix hk, Matrix.add_mul, Matrix.mul_assoc, conjTranspose_nonsing_inv]
-  -- `g` preserves the form; we use this on the columns `i` and `l`.
-  have h_pres : g.adeleMatrixᴴ * stdForm E s * g.adeleMatrix = stdForm E s :=
-    g.conjTranspose_adeleMatrix_mul_stdForm_mul_adeleMatrix
-  have h_form_i : Yᴴ * (stdForm E s₀ * (Y * D.iAdelic)) =
-      stdForm E s * D.iAdelic - stdForm E s * (D.kAdelic * (a.val⁻¹ * (X * D.iAdelic))) := by
-    simpa [hg, ← eq_sub_iff_add_eq', Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_add,
-      conjTranspose_nonsing_inv] using congrArg (· * D.iAdelic) h_pres
-  have h_form_l : Xᴴ * a.valᴴ⁻¹ = stdForm E s * D.lAdelic -
-      (stdForm E s * (D.kAdelic * (a.val⁻¹ * (X * D.lAdelic))) +
-        Yᴴ * (stdForm E s₀ * (Y * D.lAdelic))) := by
-    simpa [hg, ← eq_sub_iff_add_eq', Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_add,
-      conjTranspose_nonsing_inv] using congrArg (· * D.lAdelic) h_pres
-  let g₀ : G E s₀ :=
-    ofMatrix (Y * D.iAdelic) (by simp [h_form_i, Matrix.mul_assoc, Matrix.mul_sub])
-  refine ⟨-Y * D.lAdelic * a.valᴴ, -toAdele (j : E) • X * D.lAdelic * a.valᴴ, a, g₀,
-    ext_adeleMatrix ?_, rfl, ?_⟩
-  · -- Compare both sides on the frames `k`, `i` and `l`. On each frame the Levi factor acts
-    -- first, by `actsOnFrame_levi`, `levi_mul_iAdelic` and `levi_mul_lAdelic`.
-    rw [G.adeleMatrix_mul]
-    refine D.eq_of_mul_kAdelic_of_mul_iAdelic_of_mul_lAdelic ?_ ?_ ?_
-    · -- On `k` both act by `a`.
-      rw [Matrix.mul_assoc, D.actsOnFrame_levi, ← Matrix.mul_assoc, D.actsOnFrame_radicalElement,
-        Matrix.mul_one]
-      exact hk
-    · -- On `i`: by `h_form_i`, the `k`-part of the right side is `X i`, as on the left.
-      rw [Matrix.mul_assoc, D.levi_mul_iAdelic, ← Matrix.mul_assoc, D.radicalElement_mul_iAdelic]
-      simp [hg, g₀, h_form_i, Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_sub]
-      abel
-    · -- On `l`: `h_form_l` removes `Xᴴ`, which enters the right side through `bᴴ`.
-      rw [Matrix.mul_assoc, D.levi_mul_lAdelic, ← Matrix.mul_assoc]
-      simp [hg, h_form_l, Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_add, Matrix.sub_mul,
-        Matrix.mul_sub, conjTranspose_nonsing_inv]
-      -- The coefficients of `k X l` and `k a lᴴ Yᴴ ε₀ Y l` agree as `j⁻¹ j = 1` and
-      -- `2⁻¹ + 2⁻¹ = 1`.
-      have hj : toAdele (j⁻¹ : E) * toAdele (j : E) = 1 := by
-        rw [← toAdele.map_mul, inv_mul_cancel₀ j_ne_zero, toAdele.map_one]
-      match_scalars <;>
-        simp only [hj, mul_one, ← neg_add, neg_neg, (toAdele_half_add_half (E := E)),
-          neg_add_cancel, neg_zero]
-  · -- The matrix of `g₀` is the `V₀`-block of `g`.
-    simp [g₀, hg, Matrix.add_mul, Matrix.mul_assoc, Matrix.mul_add]
+  obtain ⟨c, b, ⟨t, u₀⟩, hg, ht, hu₀⟩ :=
+    D.toAdelicTauCeti.exists_eq_unipotent_mul_levi star_jAdeleUnit g.toUnitary hk
+  refine ⟨c, b, t, G.toUnitary.symm u₀, G.toUnitary.injective ?_, ht, ?_⟩
+  · simpa only [map_mul, toUnitary_radicalElement, toUnitary_levi, MulEquiv.apply_symm_apply]
+      using hg
+  · simpa only [G.adeleMatrix, MulEquiv.apply_symm_apply, toAdelicTauCeti_ιCoord,
+      toAdelicTauCeti_ι, Matrix.mul_assoc] using hu₀
 
 /-- The unipotent radical of the stabiliser of `A = range k` consists of the `radicalElement c b`:
 an element `g` of the adelic unitary group of `V` is of this form exactly when it fixes the frame
@@ -925,16 +901,10 @@ an element `g` of the adelic unitary group of `V` is of this form exactly when i
 lemma exists_eq_radicalElement_iff :
     (∃ (c : Matrix n₀ p (𝔸 E)) (b : Matrix p p (𝔸 E)), g = D.radicalElement c b) ↔
       D.ActsOnFrame g 1 ∧ D.iCoord * (g.adeleMatrix * D.iAdelic) = 1 := by
-  constructor
-  · rintro ⟨c, b, rfl⟩
-    exact ⟨D.actsOnFrame_radicalElement c b, by
-      simp [↓radicalElement_mul_iAdelic, Matrix.mul_add]⟩
-  · -- In the Levi decomposition of `g` both components of the Levi factor are `1`.
-    rintro ⟨hk, hi⟩
-    obtain ⟨c, b, t, g₀, hg, ht, hg₀⟩ := D.exists_eq_radicalElement_mul_levi hk
-    obtain rfl : t = 1 := Units.ext ht
-    obtain rfl : g₀ = 1 := ext_adeleMatrix (by rw [hg₀, hi, G.adeleMatrix_one])
-    exact ⟨c, b, by rw [hg, Prod.mk_one_one, map_one, mul_one]⟩
+  simpa only [← G.toUnitary.injective.eq_iff, toUnitary_radicalElement, ActsOnFrame,
+    Matrix.mul_one, toAdelicTauCeti_ιCoord, toAdelicTauCeti_k, toAdelicTauCeti_ι,
+    G.adeleMatrix, Matrix.mul_assoc] using
+    D.toAdelicTauCeti.exists_eq_unipotent_iff star_jAdeleUnit g.toUnitary
 
 /-! ### The law of the mixed model, and adapted points -/
 
