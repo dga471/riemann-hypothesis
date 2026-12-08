@@ -7544,8 +7544,8 @@
           "what_is_missing": "Construction of Galois conjugate CM lattices C.galConjugate σ with a₁(C^σ) = σ(a₁(C)) and the Main Theorem of Complex Multiplication giving a finite adele β ∈ 𝔸_f(K) describing the action of σ ∈ Gal(ℂ/K) on Taylor series of translates of θ_C."
         }
       ],
-      "loc_current": 7611,
-      "loc_retired": 0,
+      "loc_current": 7329,
+      "loc_retired": 282,
       "module_count": 16,
       "modules": [
         {
@@ -7799,12 +7799,15 @@
             "Lib.Shimura.ComplexTheta.DimensionFormula"
           ],
           "imports_tauceti": [
+            "TauCeti.Analysis.Complex.AppellHumbert.LatticeSigma",
+            "TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Pair",
             "TauCeti.Analysis.SpecialFunctions.Elliptic.Torsion"
           ],
-          "loc": 808,
+          "loc": 526,
           "module": "Lib.CM.Sigma.Basic",
           "path": "src/Lib/CM/Sigma/Basic.lean",
-          "status": "blocked"
+          "status": "migrated",
+          "verified_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
         },
         {
           "direct_consumers": 5,
@@ -21800,9 +21803,17 @@
       "verified_pin": null
     }
   },
-  "rh_rev": "3411c78b0fe",
+  "rh_rev": "3a1a5c33fc4",
   "schema_version": 1,
   "session_log": [
+    {
+      "build_results": "146-file consumer cone + Main green (30,637 jobs, 417s, 0 warnings); 16/16 #check signatures byte-for-byte identical; 16/16 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
+      "date": "2026-12-08",
+      "gaps": "No new gaps (upstream sync at 472 commits approved by Daniel for next session).",
+      "migrated": "Lib/CM/Sigma/Basic.lean (Blueprint 35: 0 external surface decls, 15 pillar-internal decls + PeriodPair.IsIsogeny.conj_self delegated onto TauCeti.Analysis.Complex.AppellHumbert.LatticeSigma, ReducedSigma, ComplexLattice, ZLattice.Complex, and Period.Pair; PeriodPair.σ = L.reducedSigma in non-@[expose] public section; 808->526 LOC, 282 net LOC retired; deleted 22 zero-caller helpers and dropped 4 unused private imports).",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "3a1a5c33fc4"
+    },
     {
       "build_results": "68-file consumer cone + Main green (30,603 jobs, 216s, 0 warnings); 1/1 #check signature byte-for-byte identical; 1/1 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
       "date": "2026-12-08",
@@ -22000,8 +22011,8 @@
     "gaps_absent": 121,
     "gaps_substantive_mismatch": 2,
     "gaps_total": 123,
-    "loc_current": 482676,
-    "loc_retired": 7459,
+    "loc_current": 482394,
+    "loc_retired": 7741,
     "surface_migrated": 132,
     "surface_percent": 2.88,
     "surface_total": 4576,
