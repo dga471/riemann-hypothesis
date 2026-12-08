@@ -1,9 +1,9 @@
 # GRH → TauCeti Migration Status
 
 - **Updated:** 2026-12-08
-- **Branch HEAD:** `be7fef968c9` (`migration/tauceti`)
+- **Branch HEAD:** `1f2664361f3` (`migration/tauceti`)
 - **TauCeti pin:** `1fb0789b2d6f` (Mathlib `31ce06eaadf4`)
-- **Progress:** **2.29% of surface migrated (105 / 4576 surface declarations), cone green** (secondary: 5,419 lines retired; 810 modules / 484,716 LOC current)
+- **Progress:** **2.40% of surface migrated (110 / 4576 surface declarations), cone green** (secondary: 5,683 lines retired; 810 modules / 484,452 LOC current)
 - **Final assembly milestone (GRH theorem on TauCeti):** `pending` *(binary milestone, tracked separately)*
 - **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`; 476 per-declaration blocking rows)
 - **Pending upstream sync (Needs Daniel):** `migration/tauceti` is **382 commits behind `upstream/main`**; dry-run merge shows conflicts/touches in 3 already-migrated modules (`Lib/LocalGL/Iwahori/HeckeDegrees.lean` @ `fa851d6a479`, `New/Congruences/FirstOrder/OnePrime.lean` @ `2fcadc49db1`, `New/Reduction/OneSidedBound.lean` @ `367434e2a41`). Holding merge for Daniel per brief.
@@ -17,7 +17,7 @@
 | `Lib/Base` | `unmigrated` | 1 | 21 | 0 | 0/0 | — | 0 |  |
 | `Lib/CM` | `blocked` | 16 | 7,611 | 0 | 0/105 | 0.0% | 5 | ThetaFunctionsAndUnitsOfCMLattices |
 | `Lib/Cite` | `unmigrated` | 4 | 1,104 | 0 | 0/0 | — | 0 |  |
-| `Lib/ClassField` | `blocked` | 47 | 25,685 | 0 | 0/310 | 0.0% | 8 | IdelicReciprocityCountsAndCyclotomicClassGroups |
+| `Lib/ClassField` | `blocked` | 47 | 25,421 | 264 | 5/310 | 1.6% | 8 | IdelicReciprocityCountsAndCyclotomicClassGroups |
 | `Lib/Cohomology` | `blocked` | 29 | 21,663 | 126 | 21/233 | 9.0% | 6 | CohomologyOfFunctorsOnTestRings |
 | `Lib/Cyclotomic` | `blocked` | 5 | 3,891 | 0 | 0/4 | 0.0% | 3 | IdelicReciprocityCountsAndCyclotomicClassGroups |
 | `Lib/DiscreteSeries` | `blocked` | 40 | 26,970 | 0 | 0/266 | 0.0% | 7 | HolomorphicDiscreteSeriesOfUnitaryGroups |
@@ -229,6 +229,7 @@
 
 | Date | Pin | RH Rev | Migrated / Actions | Build Results | Gaps |
 |---|---|---|---|---|---|
+| 2026-12-08 | `1fb0789b2d6f` | `1f2664361f3` | Lib/ClassField/HeckeL/EulerProduct.lean (Blueprint 21: 5 external surface decls + 10 internal delegated onto TauCeti.NumberTheory.ArithmeticDirichletSeries.{EulerProduct.BoundedCoefficients, DirichletDensity.PrimeDensity, ResidueDegree} and TauCeti.Analysis.SpecialFunctions.Complex.Exp.TendstoOfTendstoExp; 612→348 LOC, 264 net LOC retired; deleted 9 unused internal helpers). | 267-file consumer cone + Main green (30,345 jobs); 17/17 #check signatures byte-for-byte identical; 12/12 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 382 commits for Daniel). |
 | 2026-12-08 | `1fb0789b2d6f` | `be7fef968c9` | Lib/Weil/Construction/WeilOperators.lean (Blueprint 37: 6 external surface decls + 20 internal delegated onto TauCeti.Analysis.HeisenbergModel.{WeilOperators, Wiener, OrthogonalSum, Transport} via private IsVacuum.modelEquiv; 887→728 LOC, 159 net LOC retired; dropped HolomorphicIntegrals and HaarNormalisation imports). | 263-file consumer cone + Main green (30,339 jobs); 32/32 #check signatures byte-for-byte identical; 28/28 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 382 commits for Daniel). |
 | 2026-12-08 | `1fb0789b2d6f` | `09e882fbc08` | Lib/Weil/Construction/HeisenbergModel.lean (Blueprint 39: 17 external surface decls + 14 internal delegated onto TauCeti.Analysis.HeisenbergModel.{Basic, Model} via private toTauCetiEquiv; 758→760 LOC, +2 net LOC). | 418-file consumer cone + Main green (30,327 jobs); 52/52 #check signatures byte-for-byte identical; 29/29 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 375 commits for Daniel). |
 | 2026-12-08 | `1fb0789b2d6f` | `2e4280d6046` | Lib/Weil/MixedModel/IsotropicSplitting.lean (Blueprint 41: 30 external surface decls + 4 internal delegated onto TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting via private toAdelicTauCeti + G.toUnitary; 1,164→1,134 LOC, 30 net LOC retired). | 238-file consumer cone + Main green (30,327 jobs); 48/48 #check signatures byte-for-byte identical; 35/35 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 371 commits for Daniel). |
