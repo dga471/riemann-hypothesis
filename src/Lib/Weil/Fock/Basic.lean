@@ -1,16 +1,14 @@
 module
 
+import TauCeti.Analysis.HeisenbergModel.Fock.Differentiability
 import TauCeti.Analysis.HeisenbergModel.Fock.PolynomialVector
+import TauCeti.Analysis.HeisenbergModel.Fock.Tensor
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.RingTheory.Coalgebra.IsFrobenius
 public import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Mathlib.MeasureTheory.Integral.Pi
-import TauCeti.MeasureTheory.Constructions.Pi
-import TauCeti.Analysis.MvPolynomial.L1Norm
 import Mathlib.RingTheory.Coalgebra.CoassocSimps
 import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib.Topology.Separation.CompletelyRegular
@@ -19,8 +17,6 @@ public import Lib.General.LinearAlgebra.HermitianMatrices
 public import Lib.Weil.Construction.WeilOperators
 public import Lib.General.Analysis.GaussianIntegral
 import Lib.Base
-import Lib.General.Analysis.HolomorphicIntegrals
-import Lib.General.Topology
 
 /-!
 # The Fock model of the Weil representation of U(ε) at a real place
@@ -293,18 +289,10 @@ lemma norm_holomorphicCoord (y : ι → ℂ) : ‖holomorphicCoord ε y‖ = ‖
   ‖holomorphicCoord ε y i‖ = ‖y i‖ := by
   simp [norm, apply_ite, holomorphicCoord_eq]
 
-omit [DecidableEq ι] in
-/-- A complex polynomial P in the variables ι grows at most exponentially: there are k in ℕ and C
-in ℝ with ‖P(l)‖ ≤ |C| exp(k ‖l‖) for every l in ℂ^ι, where ‖l‖ is the maximum norm. -/
-lemma exists_norm_eval_le_exp (P : MvPolynomial ι ℂ) :
-    ∃ (k : ℕ) (C : ℝ), ∀ l : ι → ℂ, ‖eval l P‖ ≤ |C| * Real.exp (k * ‖l‖) := by
-  refine ⟨P.totalDegree, P.l1Norm, fun l ↦ ?_⟩
-  have h_exp : max 1 ‖l‖ ≤ Real.exp ‖l‖ :=
-    max_le (by simp)
-      ((le_add_of_nonneg_right zero_le_one).trans (Real.add_one_le_exp _))
-  rw [abs_of_nonneg P.l1Norm_nonneg, Real.exp_natCast_mul]
-  exact (P.norm_eval_le_l1Norm_mul_max_one_pow l).trans
-    (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) h_exp _) P.l1Norm_nonneg)
+private theorem holomorphicCoord_eq_tauCeti (x : ι → ℂ) :
+    holomorphicCoord ε x = TauCeti.Fock.holomorphicCoord ε x := by
+  ext i
+  simp [holomorphicCoord_eq, TauCeti.Fock.holomorphicCoord_apply]
 
 end New.Fock
 
@@ -348,6 +336,28 @@ def realCoordSum {ι₁ ι₂ : Type*} [Fintype ι₁] [DecidableEq ι₁] [Fint
 @[simp]
 lemma unitary_smul_eq_mulVec {ε : ι → ℤˣ} (g : USign ε) (x : ι → ℂ) : g • x = g.val.val *ᵥ x := rfl
 
+private def toTauCetiU {ε : ι → ℤˣ} : USign ε ≃* TauCeti.Fock.unitaryGroup ε where
+  toFun u := ⟨u.1, by
+    change u.1 ∈ Matrix.unitaryGroupOf (TauCeti.Fock.signMatrix ε)
+    rw [TauCeti.Fock.signMatrix_eq_diagonal]
+    exact u.2⟩
+  invFun u := ⟨u.1, by
+    change u.1 ∈ Matrix.unitaryGroupOf (signMatrix ε)
+    have h := u.2
+    change u.1 ∈ Matrix.unitaryGroupOf (TauCeti.Fock.signMatrix ε) at h
+    rw [TauCeti.Fock.signMatrix_eq_diagonal] at h
+    exact h⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_mul' _ _ := rfl
+
+private lemma toTauCetiU_coe {ε : ι → ℤˣ} (u : USign ε) :
+    (toTauCetiU u : GL ι ℂ) = (u : GL ι ℂ) := rfl
+
+private lemma negBlock_det_eq_principalMinor {ε : ι → ℤˣ} (x : Matrix ι ι ℂ) :
+    (TauCeti.Fock.negBlock ε x).det = principalMinor x (ε · = -1) := by
+  congr 1; ext i j; exact TauCeti.Fock.negBlock_apply (ε := ε) x i j
+
 /-- The cocycle identity for the multiplier `realMultiplier`: for g and h in U(ε), the product
 `realMultiplier g * realMultiplier h * realMultiplier (g * h)⁻¹` times the double integral
 ∫∫ e(h x) e(g h y) β(x, y) e(x + y) dx dy is 1. Here e is the Gaussian `New.Fock.realVac`, β the
@@ -357,21 +367,11 @@ lemma realMultiplier_mul_integral_eq_one {ε : ι → ℤˣ} (g h : USign ε) :
     realMultiplier g * realMultiplier h * realMultiplier (g * h)⁻¹ *
       ∫ x : ι → ℂ, ∫ y : ι → ℂ, realVac (h • x) * realVac ((g * h) • y) * (realHeisenberg ε).β x y *
         realVac (x + y) ∂normalizedVolume ι ∂normalizedVolume ι = 1 := by
-  have h_block (x : Matrix ι ι ℂ) :
-      (TauCeti.Fock.negBlock ε x).det = principalMinor x (ε · = -1) := by
-    congr 1
-    ext i j
-    exact TauCeti.Fock.negBlock_apply (ε := ε) x i j
-  let lift (u : USign ε) : TauCeti.Fock.unitaryGroup ε :=
-    ⟨u.val, by
-      change u.val ∈ Matrix.unitaryGroupOf (TauCeti.Fock.signMatrix ε)
-      rw [TauCeti.Fock.signMatrix_eq_diagonal]
-      exact u.property⟩
   simpa only [TauCeti.HeisenbergDatum.Multiplier.cocycle_def, TauCeti.Fock.multiplier_apply,
-    h_block, gaussian_eq_realVac, TauCeti.Fock.smul_def, heisenbergDatum_apply_eq_beta,
-    measure_eq_normalizedVolume, unitary_smul_eq_mulVec, realMultiplier, Subgroup.coe_mul,
-    Subgroup.coe_inv, lift] using
-    TauCeti.Fock.cocycle_multiplier (ε := ε) (lift g) (lift h)
+    negBlock_det_eq_principalMinor, gaussian_eq_realVac, TauCeti.Fock.smul_def,
+    heisenbergDatum_apply_eq_beta, measure_eq_normalizedVolume, unitary_smul_eq_mulVec,
+    realMultiplier, Subgroup.coe_mul, Subgroup.coe_inv, toTauCetiU_coe] using
+    TauCeti.Fock.cocycle_multiplier (ε := ε) (toTauCetiU g) (toTauCetiU h)
 
 /-- The linear action of the unitary group `U(ε)` on `ℂ^ι` preserves the bicharacter of
 `New.Fock.realHeisenberg ε` and the measure. Its multiplier is `New.Fock.realMultiplier g`, the
@@ -430,6 +430,66 @@ abbrev vacVector : fockSpace ε := vacElem
 (c, c′) ↦ ∫ c̄ c′ for the measure `New.Fock.normalizedVolume`. -/
 abbrev fockInner : fockSpace ε →L⋆[ℂ] fockSpace ε →L[ℂ] ℂ := modelInner
 
+/-! ### Bridge to `TauCeti.Fock.FockSpace` -/
+
+private def fockEquiv : fockSpace ε ≃ₗᵢ[ℂ] TauCeti.Fock.FockSpace ε where
+  toFun v := TauCeti.ReproducingModel.mk v.1
+    (by rw [measure_eq_normalizedVolume]; exact v.2.1)
+    (fun x ↦ by
+      simpa only [measure_eq_normalizedVolume, heisenbergDatum_apply_eq_beta, gaussian_eq_realVac]
+        using v.2.2 x)
+  invFun w := ⟨w, by rw [← measure_eq_normalizedVolume]; exact w.integrable, fun x ↦ by
+    simpa only [measure_eq_normalizedVolume, heisenbergDatum_apply_eq_beta, gaussian_eq_realVac]
+      using w.integral_mul_kernel x⟩
+  left_inv v := Subtype.ext <| funext fun x ↦ TauCeti.ReproducingModel.mk_apply ..
+  right_inv w := TauCeti.ReproducingModel.ext fun x ↦ TauCeti.ReproducingModel.mk_apply ..
+  map_add' u v := TauCeti.ReproducingModel.ext fun x ↦ by
+    simp only [TauCeti.ReproducingModel.add_apply, TauCeti.ReproducingModel.mk_apply]; rfl
+  map_smul' c v := TauCeti.ReproducingModel.ext fun x ↦ by
+    simp only [RingHom.id_apply, TauCeti.ReproducingModel.smul_apply,
+      TauCeti.ReproducingModel.mk_apply]; rfl
+  norm_map' v := by
+    rw [TauCeti.ReproducingModel.norm_eq_integral_norm]
+    refine (MeasureTheory.integral_congr_ae (g := fun x ↦ ‖v.1 x‖)
+      (.of_forall fun x ↦ congrArg norm (TauCeti.ReproducingModel.mk_apply ..))).trans ?_
+    rw [measure_eq_normalizedVolume, norm_eq_integral_norm]
+
+private lemma fockEquiv_apply (v : fockSpace ε) (x : ι → ℂ) : fockEquiv v x = v x :=
+  TauCeti.ReproducingModel.mk_apply ..
+
+private lemma fockEquiv_symm_apply (w : TauCeti.Fock.FockSpace ε) (x : ι → ℂ) :
+    (fockEquiv (ε := ε)).symm w x = w x := rfl
+
+private lemma fockEquiv_vacVector :
+    fockEquiv (vacVector : fockSpace ε) = TauCeti.ReproducingModel.vacuum :=
+  TauCeti.ReproducingModel.ext fun x ↦ by
+    rw [fockEquiv_apply, TauCeti.ReproducingModel.vacuum_apply, gaussian_eq_realVac]; rfl
+
+private lemma fockEquiv_realHeisenbergOp (x : ι → ℂ) (v : fockSpace ε) :
+    fockEquiv (realHeisenbergOp x v) = TauCeti.ReproducingModel.heisenbergRep x (fockEquiv v) :=
+  TauCeti.ReproducingModel.ext fun y ↦ by
+    rw [fockEquiv_apply, TauCeti.ReproducingModel.heisenbergRep_apply, fockEquiv_apply,
+      heisenbergDatum_apply_eq_beta]
+    exact heisenbergOp_apply y v x
+
+private lemma fockInner_eq_innerSL (u v : fockSpace ε) :
+    fockInner u v = TauCeti.ReproducingModel.innerSL (fockEquiv u) (fockEquiv v) := by
+  rw [TauCeti.ReproducingModel.innerSL_apply]
+  simp_rw [fockEquiv_apply]
+  rw [measure_eq_normalizedVolume]
+  rfl
+
+private lemma fockEquiv_realWeil (u : USign ε) (v : fockSpace ε) :
+    fockEquiv (realWeil u v) = TauCeti.Fock.weilRep ε (toTauCetiU u) (fockEquiv v) := by
+  refine TauCeti.ReproducingModel.ext fun x ↦ ?_
+  rw [fockEquiv_apply, TauCeti.ReproducingModel.weilRep_apply, TauCeti.Fock.multiplier_apply,
+    negBlock_det_eq_principalMinor, toTauCetiU_coe]
+  simp_rw [fockEquiv_apply, heisenbergDatum_apply_eq_beta, gaussian_eq_realVac,
+    TauCeti.Fock.smul_def, toTauCetiU_coe]
+  rw [measure_eq_normalizedVolume]
+  simp [realWeil, weilRep, realAction, integrated_apply_eq_integral, realMultiplier,
+    unitary_smul_eq_mulVec]
+
 /-! ### Differentiating the Heisenberg action -/
 
 /-- Let f(z, y) = (f₁, f₂) in ℂ^ι × ℂ be jointly continuous in z in the finite-dimensional space E
@@ -451,143 +511,27 @@ lemma differentiableAt_integral_smul_realHeisenbergOp (ε : ι → ℤˣ) {E : T
         ∫ x : ι → ℂ, (eval (f z (1, x)).1 P * exp (f z (1, x)).2) •
           realHeisenbergOp x (vacVector : fockSpace ε) ∂normalizedVolume ι)
       a := by
-  -- Differentiate under the integral sign in the complex variable `z` near `a`. The integrand is
-  -- dominated by `exp (k * ‖x‖)` times a Gaussian of twice the width: on the unit ball its exponent
-  -- is close to the one at `a`, and this extends to all `x` by homogeneity.
-  have h_eval_cont : Continuous fun l : ι → ℂ ↦ eval l P := P.continuous_eval
-  obtain ⟨k, A, h_eval_le⟩ :
-      ∃ (k : ℕ) (A : ℝ), ∀ l : ι → ℂ, ‖eval l P‖ ≤ |A| * Real.exp (k * ‖l‖) :=
-    exists_norm_eval_le_exp P
-  -- The expression below vanishes at `z = a` by `hf_base`, as `holomorphicCoord ε` keeps the norm;
-  -- so it is small near `a` (tube lemma).
-  have h_small_near_a : ∀ᶠ z in nhds a, ∀ y ∈ Metric.closedBall 0 1,
-      k * ‖y.1‖ * (‖(f z y).1‖ - ‖y.2‖) + (f z y - f a y).2.re ∈ Set.Iio 4⁻¹ :=
-    (isCompact_closedBall 0 1).eventually_forall_mem _ _ fun y _ ↦ Iio_mem_nhds (by simp [hf_base])
-  have h_major_int : MeasureTheory.Integrable
-      (fun x : ι → ℂ ↦ |A| * Real.exp 1 * ‖(vacVector : fockSpace ε)‖ *
-        (Real.exp (2 * k * ‖(1 / 2 : ℝ) • x‖) * ‖realVac ((1 / 2 : ℝ) • x)‖))
-      (normalizedVolume ι) :=
-    ((integrable_exp_mul_realVac (2 * k)).comp_smul one_half_pos.ne').const_mul _
-  refine (analyticAt_integral h_major_int (by fun_prop) ?_).differentiableAt
-  filter_upwards [h_small_near_a] with z hz_small x
-  refine ⟨by fun_prop, ?_⟩
-  -- Scale `(1, x)` into the unit ball; both terms of `hz_small` are homogeneous of degree two.
-  have h_scaled :
-      (k * (‖(f z (1, x)).1‖ - ‖x‖) * 2 + (2 * (f z (1, x)).2.re + (star x ⬝ᵥ x).re)) * 4 <
-        2 * (1 ⊔ ‖x‖) ^ 2 := by
-    have h_abs : |1 ⊔ ‖x‖| = 1 ⊔ ‖x‖ := abs_of_pos (by positivity)
-    have h_ball := hz_small ((1 ⊔ ‖x‖)⁻¹ • (1, x))
-    rw [hf_homog z, hf_homog a] at h_ball
-    simpa [hf_base, norm_smul, sq, field, h_abs] using h_ball
-  -- Compare with the exponent of the majorant, where `realVac (x / 2) = exp (-|x|² / 8)`.
-  have h_exponent_le :
-      k * ‖(f z (1, x)).1‖ + (f z (1, x)).2.re ≤ 1 + k * ‖x‖ - (star x ⬝ᵥ x).re / 8 := by
-    have h_sup_sq : (1 ⊔ ‖x‖) ^ 2 ≤ 1 + ‖x‖ ^ 2 := by
-      rcases le_total 1 ‖x‖ with h_le | h_le <;> simp [h_le]
-    linarith [norm_sq_le_re_star_dotProduct_self x, sq_nonneg ‖x‖]
-  calc
-    _ = ‖eval (f z (1, x)).1 P‖ * Real.exp (f z (1, x)).2.re * ‖(vacVector : fockSpace ε)‖ := by
-      simp [norm_smul, Rep.norm_map, norm_exp]
-    _ ≤ |A| * Real.exp (k * ‖(f z (1, x)).1‖ + (f z (1, x)).2.re) *
-        ‖(vacVector : fockSpace ε)‖ := by grw [h_eval_le, Real.exp_add, mul_assoc |A|]
-    _ ≤ |A| * Real.exp (1 + k * ‖x‖ - (star x ⬝ᵥ x).re / 8) * ‖(vacVector : fockSpace ε)‖ := by
-      gcongr
-    _ = _ := by
-      simp only [mul_right_comm _ ‖(vacVector : fockSpace ε)‖, mul_assoc |A|, realVac, norm_exp,
-        ← Real.exp_add]
-      congr 3
-      simp [norm_smul]
-      ring
-
-/-- For v and l in ℂ^ι and ζ = `New.Fock.holomorphicCoord` ε, the value at l of the polynomial
-`New.Fock.heisenbergDeriv` ε v P is (conj ζ(v) · l) P(l) − ∑_i ζ_i(v) (∂_i P)(l). -/
-private lemma eval_heisenbergDeriv (v l : ι → ℂ) (P : MvPolynomial ι ℂ) :
-    eval l (heisenbergDeriv ε v P) = star (holomorphicCoord ε v) ⬝ᵥ l * eval l P -
-      ∑ i : ι, holomorphicCoord ε v i * eval l (pderiv i P) := by
-  simp only [heisenbergDeriv, LinearMap.sum_apply, map_sum, dotProduct, sum_mul, ← sum_sub_distrib]
-  refine sum_congr rfl fun i _ ↦ ?_
-  rcases units_eq_one_or (ε i) with h_sign | h_sign <;>
-    simp [h_sign, holomorphicCoord_eq, raiseOp, lowerOp, mul_assoc, neg_add_eq_sub]
-
-/-- If v_P(x) = P(ζ(x))exp(−|x|²/2), ζ = `New.Fock.holomorphicCoord` ε, lies in the Fock space, then
-for v in ℂ^ι so does v_Q, Q = ∑_i (conj(ζ_i(v)) X_i − ζ_i(v) ∂_i)P, and v_Q is the derivative at t =
-0 of t ↦ `New.Fock.realHeisenbergOp`(tv)v_P, t real. Here `hP_mem` and `h_mem` are the memberships
-of v_P and v_Q in `New.Heisenberg.IsVacuum.modelSubmodule`, the subspace that is the Fock space. -/
-lemma exists_hasDerivAt_realHeisenbergOp {P : MvPolynomial ι ℂ} (v : ι → ℂ)
-    (hP_mem : (fun x : ι → ℂ ↦ eval (holomorphicCoord ε x) P) * realVac ∈ modelSubmodule
-      (realHeisenberg ε)) :
-    ∃ h_mem : (fun x : ι → ℂ ↦ eval (holomorphicCoord ε x) (heisenbergDeriv ε v P)) * realVac ∈
-        modelSubmodule (realHeisenberg ε),
-      HasDerivAt
-        (fun t : ℝ ↦
-          realHeisenbergOp (t • v) ⟨(fun x : ι → ℂ ↦ P.eval (holomorphicCoord ε x)) * realVac,
-            hP_mem⟩)
-        (⟨(fun x : ι → ℂ ↦ (heisenbergDeriv ε v P).eval (holomorphicCoord ε x)) * realVac, h_mem⟩ :
-          fockSpace ε)
-        0 := by
-  -- The values of `realHeisenbergOp (t • v) u` extend to complex `t`. By
-  -- `differentiableAt_integral_smul_realHeisenbergOp` the curve has some derivative `D` in the Fock
-  -- space, found by differentiating pointwise.
-  set u : fockSpace ε := ⟨(fun x ↦ P.eval (holomorphicCoord ε x)) * realVac, hP_mem⟩
-  -- `f t (1, w)` pairs the argument of `P` with the exponent of the Gaussian; the variable `s`
-  -- makes the two components homogeneous of degrees `1` and `2`.
-  let f (t : ℂ) : ℂ × (ι → ℂ) → (ι → ℂ) × ℂ := fun (s, w) ↦
-    (holomorphicCoord ε w + t • s • -holomorphicCoord ε v, -(star w ⬝ᵥ w) / 2 +
-      t * s * (star (holomorphicCoord ε v) ⬝ᵥ holomorphicCoord ε w - s * star v ⬝ᵥ v / 2 * t))
-  have h_val (t : ℝ) (w : ι → ℂ) :
-      realHeisenbergOp (t • v) u w = P.eval (f t (1, w)).1 * (f t (1, w)).2.exp := by
-    -- By `heisenbergOp_apply` the left side is `β (t • v) w * u (w - t • v)`; compare the
-    -- exponents.
-    have h_u : u (w - t • v) = eval (holomorphicCoord ε (w - t • v)) P * realVac (w - t • v) := rfl
-    have h_exponent : realVac w * realVac (t • v) *
-        exp (star (holomorphicCoord ε (t • v)) ⬝ᵥ holomorphicCoord ε w) = exp (f t (1, w)).2 := by
-      simp [star_trivial, f, realVac, ← exp_add]
-      ring_nf
-    rw [realHeisenbergOp, heisenbergOp_apply, h_u, mul_left_comm, beta_mul_realVac, h_exponent]
-    simp [f, sub_eq_add_neg]
-  obtain ⟨⟨D, h_mem⟩, hD⟩ :
-      ∃ D : fockSpace ε, HasDerivAt (fun t : ℝ ↦ realHeisenbergOp (t • v) u) D 0 := by
-    have hf_base (y : ℂ × (ι → ℂ)) :
-        f (0 : ℝ) y = (holomorphicCoord ε y.2, -(star y.2 ⬝ᵥ y.2) / 2) := by simp [f]
-    have hf_homog : ∀ (t : ℂ) (r : ℝ) (y : ℂ × (ι → ℂ)),
-        f t (r • y) = (r • (f t y).1, r ^ 2 • (f t y).2) := by
-      simp [star_trivial, f, _root_.funext_iff, field]
-    -- The integral is the reproducing formula `integrated_vacElem` for the vector
-    -- `realHeisenbergOp (t • v) u`.
-    have h_integral (t : ℝ) :
-        realHeisenbergOp (t • v) u = ∫ x : ι → ℂ, (eval (f t (1, x)).1 P * exp (f t (1, x)).2) •
-          realHeisenbergOp x (vacVector : fockSpace ε) ∂normalizedVolume ι := by
-      simp_rw [← h_val, ← Rep.integrated_apply, integrated_vacElem]
-    simp_rw [h_integral]
-    have h_diff :=
-      differentiableAt_integral_smul_realHeisenbergOp ε P f (by fun_prop) (by fun_prop) hf_base
-        hf_homog
-    -- Restrict the complex derivative of the integral to real `t`.
-    exact ⟨_, h_diff.hasDerivAt.scomp (0 : ℝ) (hasDerivAt_id 0).ofReal_comp⟩
-  obtain rfl : D = (fun x ↦ (heisenbergDeriv ε v P).eval (holomorphicCoord ε x)) * realVac := by
-    funext w
-    -- The argument of `P` moves along a line in the direction `-holomorphicCoord ε v`.
-    have h_poly : HasDerivAt (fun t : ℂ ↦ eval (f t (1, w)).1 P)
-        (-∑ i : ι, holomorphicCoord ε v i * eval (holomorphicCoord ε w) (pderiv i P)) 0 := by
-      simpa [f, HasLineDerivAt, mul_comm] using (hasFDerivAt_mvPolynomial_eval P
-        (holomorphicCoord ε w)).hasLineDerivAt (-holomorphicCoord ε v)
-    -- The exponent is a constant plus `t` times a differentiable function of `t`.
-    have h_exp : HasDerivAt (fun t : ℂ ↦ (f t (1, w)).2)
-        (star (holomorphicCoord ε v) ⬝ᵥ holomorphicCoord ε w) 0 := by
-      have h_diff : DifferentiableAt ℂ (fun t : ℂ ↦
-          star (holomorphicCoord ε v) ⬝ᵥ holomorphicCoord ε w - star v ⬝ᵥ v / 2 * t) 0 := by
-        fun_prop
-      simpa [f] using (hasDerivAt_id' (0 : ℂ)).fun_mul h_diff.hasDerivAt
-    -- The product rule for the two factors, at real `t`.
-    have h_deriv : HasDerivAt (fun t : ℝ ↦ eval (f t (1, w)).1 P * exp (f t (1, w)).2)
-        (eval (holomorphicCoord ε w) (heisenbergDeriv ε v P) * realVac w) 0 := by
-      refine (h_poly.mul h_exp.cexp).comp_ofReal.congr_deriv ?_
-      simp [f, realVac, eval_heisenbergDeriv]
-      ring
-    -- By `h_val` this is the derivative of the value of the curve at `w`, which is also `D w`.
-    simp_rw [← h_val] at h_deriv
-    exact (hD.map_clm (valueAt w)).unique h_deriv
-  exact ⟨h_mem, hD⟩
+  have h_an := (TauCeti.Fock.analyticAt_integral_smul_heisenbergRep (ε := ε) P f hf_diff hf_cont
+    (fun y ↦ by
+      rw [hf_base y, holomorphicCoord_eq_tauCeti, star_dotProduct_self_eq_sum]
+      simp)
+    hf_homog).differentiableAt
+  refine ((fockEquiv (ε := ε)).symm.toContinuousLinearEquiv.differentiableAt.comp a h_an
+    ).congr_of_eventuallyEq (.of_forall fun z ↦ ?_)
+  dsimp only [Function.comp_apply]
+  rw [← (fockEquiv (ε := ε)).symm.toContinuousLinearEquiv.integral_comp_comm]
+  have h_eq : ∀ x : ι → ℂ,
+      ((fockEquiv (ε := ε)).symm.toContinuousLinearEquiv
+        ((eval (f z (1, x)).1 P * exp (f z (1, x)).2) •
+          TauCeti.ReproducingModel.heisenbergRep x (TauCeti.ReproducingModel.vacuum :
+            TauCeti.Fock.FockSpace ε))) =
+      (eval (f z (1, x)).1 P * exp (f z (1, x)).2) •
+        realHeisenbergOp x (vacVector : fockSpace ε) := fun x ↦ by
+    change (fockEquiv (ε := ε)).symm _ = _
+    rw [map_smul, ← fockEquiv_vacVector, ← fockEquiv_realHeisenbergOp,
+      LinearIsometryEquiv.symm_apply_apply]
+  simp_rw [h_eq]
+  rw [measure_eq_normalizedVolume]
 
 /-! ### The polynomial vectors -/
 
@@ -597,24 +541,10 @@ def polyVector (ε : ι → ℤˣ) : MvPolynomial ι ℂ →ₗ[ℂ] fockSpace �
   LinearMap.codRestrict (modelSubmodule (realHeisenberg ε))
     (LinearMap.pi fun x ↦ (aeval (holomorphicCoord ε x)).toLinearMap.smulRight (realVac x))
     fun P ↦ by
-      induction P using induction_on with
-      | C c =>
-        convert (c • vacVector).property
-        ext
-        simp
-      | add => aesop
-      | mul_X P i hP =>
-        -- The derivative along `holomorphicCoord ε (Pi.single i c)` is the vector of the polynomial
-        -- `conj c • X i * P - c • pderiv i P`, for either sign of `i`. Multiply by `c / 2` and add
-        -- the cases `c = 1` and `c = I`: the terms `pderiv i P` cancel.
-        have h_deriv (c : ℂ) : (c / 2) • ((fun x : ι → ℂ ↦ eval (holomorphicCoord ε x)
-            (heisenbergDeriv ε (holomorphicCoord ε (Pi.single i c)) P)) * realVac) ∈
-              modelSubmodule (realHeisenberg ε) :=
-          (modelSubmodule _).smul_mem _ (exists_hasDerivAt_realHeisenbergOp _ hP).1
-        convert add_mem (h_deriv 1) (h_deriv I)
-        ext
-        simp_all [heisenbergDeriv, holomorphicCoord_eq, sum_eq_single i]
-        split <;> simp_all [units_ne_iff_eq_neg, raiseOp, lowerOp] <;> grind [I_sq]
+      convert ((fockEquiv (ε := ε)).symm (TauCeti.Fock.polyVector ε P)).property
+      ext x
+      simp [fockEquiv_symm_apply, TauCeti.Fock.polyVector_apply, holomorphicCoord_eq_tauCeti,
+        gaussian_eq_realVac]
 
 instance : Coe (MvPolynomial ι ℂ) (fockSpace ε) := ⟨polyVector ε⟩
 
@@ -625,6 +555,12 @@ x̄ᵢ if εᵢ = 1 and xᵢ otherwise, and exp(−|x|²/2) is `realVac x`. -/
 lemma polyVector_apply (P : MvPolynomial ι ℂ) (x : ι → ℂ) :
     polyVector ε P x = eval (holomorphicCoord ε x) P * realVac x :=
   rfl
+
+private lemma fockEquiv_polyVector (P : MvPolynomial ι ℂ) :
+    fockEquiv (polyVector ε P) = TauCeti.Fock.polyVector ε P :=
+  TauCeti.ReproducingModel.ext fun x ↦ by
+    rw [fockEquiv_apply, polyVector_apply, TauCeti.Fock.polyVector_apply,
+      holomorphicCoord_eq_tauCeti, gaussian_eq_realVac]
 
 @[simp]
 lemma polyVector_one : polyVector ε 1 = vacVector := by
@@ -637,21 +573,26 @@ the polynomial `New.Fock.heisenbergDeriv` ε v P = Σᵢ (conj(ζᵢ(v))·XᵢP 
 ζ = `holomorphicCoord ε`. Here `realHeisenbergOp x` is the Heisenberg operator on the Fock space
 sending c to z ↦ β(x,z)c(z − x), with β the bicharacter of `realHeisenberg ε`. -/
 lemma hasDerivAt_realHeisenbergOp (v : ι → ℂ) (P : MvPolynomial ι ℂ) :
-    HasDerivAt (fun t : ℝ ↦ realHeisenbergOp (t • v) (polyVector ε P)) (heisenbergDeriv ε v P) 0 :=
-  (exists_hasDerivAt_realHeisenbergOp (P := P) v (Subtype.prop (polyVector ε P))).choose_spec
+    HasDerivAt (fun t : ℝ ↦ realHeisenbergOp (t • v) (polyVector ε P)) (heisenbergDeriv ε v P) 0 := by
+  have h_hd : heisenbergDeriv ε v P = TauCeti.Fock.heisenbergDeriv ε v P := by
+    rw [TauCeti.Fock.heisenbergDeriv_apply]
+    simp only [heisenbergDeriv, LinearMap.sum_apply, LinearMap.sub_apply, LinearMap.smul_apply]
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    rcases units_eq_one_or (ε i) with h | h <;> simp [raiseOp, lowerOp, h]
+  have h := ((fockEquiv (ε := ε)).symm.toContinuousLinearEquiv.toContinuousLinearMap.restrictScalars
+    ℝ).hasFDerivAt.comp_hasDerivAt (0 : ℝ) (TauCeti.Fock.hasDerivAt_heisenbergRep_polyVector v P)
+  simpa only [Function.comp_def, ContinuousLinearMap.coe_restrictScalars',
+    ContinuousLinearEquiv.coe_coe, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    ← fockEquiv_polyVector, ← fockEquiv_realHeisenbergOp, ← h_hd,
+    LinearIsometryEquiv.symm_apply_apply] using h
 
 attribute [irreducible] polyVector
 
 /-- The map P ↦ v_P = `New.Fock.polyVector` ε P from polynomials to the Fock space is injective. -/
 @[simp]
-lemma polyVector_injective : (⇑(polyVector ε)).Injective := by
-  -- `holomorphicCoord ε` is an involution and `realVac` has no zero, so the two polynomials have
-  -- the same values.
-  refine fun P Q h_eq ↦ MvPolynomial.funext fun x ↦ ?_
-  have h_inv : holomorphicCoord ε (holomorphicCoord ε x) = x := by
-    ext i
-    by_cases h_sign : ε i = 1 <;> simp [holomorphicCoord_eq, h_sign]
-  simpa [h_inv, realVac] using congrArg (fun c : fockSpace ε ↦ c (holomorphicCoord ε x)) h_eq
+lemma polyVector_injective : (⇑(polyVector ε)).Injective := fun P Q h ↦
+  TauCeti.Fock.polyVector_injective <| by
+    simpa only [fockEquiv_polyVector] using congrArg fockEquiv h
 
 end FockSpace
 
@@ -682,60 +623,55 @@ Fock vectors c₁, c₂ to their external product x ↦ c₁(x ∘ e ∘ inl) c�
 space of ε. -/
 def realBoxProd : fockSpace ε₁ →L[ℂ] fockSpace ε₂ →L[ℂ] fockSpace ε := (realCoordSum he).tmul
 
-/-- Currying x : α × β → γ and evaluating at a gives the function b ↦ x (a, b). -/
-private lemma _root_.MeasurableEquiv.curry_apply_eq {α β γ : Type*} [MeasurableSpace γ]
-    (x : α × β → γ) (a : α) : MeasurableEquiv.curry α β γ x a = fun b : β ↦ x (a, b) := rfl
-
-omit [DecidableEq ι] [DecidableEq T] in
-/-- The product over T of copies of the measure `New.Fock.normalizedVolume` on ℂ^ι is the image of
-`New.Fock.normalizedVolume` on ℂ^(T × ι) under currying. -/
-@[local simp]
-lemma pi_normalizedVolume :
-    Measure.pi (fun _ : T ↦ normalizedVolume ι) =
-      (normalizedVolume (T × ι)).map (MeasurableEquiv.curry T ι ℂ) := by
-  refine Measure.pi_eq ?_
-  have h_curry : MeasurePreserving (MeasurableEquiv.curry T ι ℂ) :=
-    TauCeti.measurePreserving_curry fun _ _ ↦ (volume : Measure ℂ)
-  simp [normalizedVolume, pow_mul', -inv_pow, Measure.map_smul, h_curry.map_eq,
-    (MeasurableEquiv.measurable _).aemeasurable, prod_mul_distrib, ← volume_pi_pi]
-
 /-- The continuous multilinear map sending (for signs ε : ι → ℤˣ) a T-indexed family of Fock vectors
 v_τ to the product function x ↦ ∏ v_τ(x_τ) in the Fock space on T × ι. -/
 def piTensor :
     ContinuousMultilinearMap ℂ (fun _ : T ↦ fockSpace ε) (fockSpace fun p : T × ι ↦ ε p.2) :=
-  -- The multilinear map sending `v` to the function `x ↦ ∏ τ, v τ (x (τ, ·))`; it has norm `≤ 1`.
   MultilinearMap.mkContinuous
     (MultilinearMap.codRestrict
       (MultilinearMap.pi fun x : T × ι → ℂ ↦
         MultilinearMap.compLinearMap (MultilinearMap.mkPiAlgebra ℂ T ℂ) fun τ ↦
           (IsVacuum.valueAt (MeasurableEquiv.curry T ι ℂ x τ)).toLinearMap)
       (IsVacuum.modelSubmodule (realHeisenberg fun p ↦ ε p.2)) fun v ↦ by
-        -- Integrability and the reproducing identity hold factor by factor, by Fubini.
-        refine ⟨(integrable_map_equiv ..).1
-          (pi_normalizedVolume.subst (.fintype_prod fun τ ↦ (v τ).property.1)), ?_⟩
-        simpa [realHeisenberg, signMatrix, dotProduct, mulVec_diagonal, sum_prod_type, realVac,
-          ← integral_fintype_prod_eq_prod, prod_mul_distrib, ← exp_sum, ← sum_div,
-          integral_map_equiv] using! fun _ ↦ congr(∏ τ, $((v τ).property.2 _)))
+        convert ((fockEquiv (ε := fun p : T × ι ↦ ε p.2)).symm
+          (TauCeti.Fock.piTensor ε T fun τ ↦ fockEquiv (v τ))).property
+        ext x
+        simp only [MultilinearMap.pi_apply, MultilinearMap.compLinearMap_apply,
+          MultilinearMap.mkPiAlgebra_apply, ContinuousLinearMap.coe_coe, valueAt_apply,
+          fockEquiv_symm_apply, TauCeti.Fock.piTensor_apply, fockEquiv_apply]
+        rfl)
     1 fun v ↦ by
-      simp [norm_eq_integral_norm, integral_map_equiv, ← integral_fintype_prod_eq_prod, ← norm_prod,
-        MeasurableEquiv.curry_apply_eq]
-      rfl
+      calc ‖_‖
+          = ‖(fockEquiv (ε := fun p : T × ι ↦ ε p.2)).symm
+              (TauCeti.Fock.piTensor ε T fun τ ↦ fockEquiv (v τ))‖ :=
+            congrArg norm <| Subtype.ext <| funext fun x ↦ by
+              simp only [fockEquiv_symm_apply, TauCeti.Fock.piTensor_apply, fockEquiv_apply]
+              rfl
+        _ = 1 * ∏ τ, ‖v τ‖ := by
+            rw [LinearIsometryEquiv.norm_map, TauCeti.Fock.norm_piTensor, one_mul]
+            simp_rw [LinearIsometryEquiv.norm_map]
+        _ ≤ 1 * ∏ τ, ‖v τ‖ := le_rfl
 
 @[simp]
 lemma piTensor_apply (x : T × ι → ℂ) : piTensor v x = ∏ τ : T, v τ (x ⟨τ, ·⟩) := rfl
 
+private lemma fockEquiv_piTensor (v : T → fockSpace ε) :
+    fockEquiv (piTensor v) = TauCeti.Fock.piTensor ε T fun τ ↦ fockEquiv (v τ) :=
+  TauCeti.ReproducingModel.ext fun x ↦ by
+    simp only [fockEquiv_apply, piTensor_apply, TauCeti.Fock.piTensor_apply]
+
 /-- The product of the Fock vectors of the `P τ` is the Fock vector of their product, `P τ` being
 written in the variables of the block `τ`. -/
 lemma piTensor_polyVector (P : T → MvPolynomial ι ℂ) :
-    piTensor (fun τ : T ↦ polyVector ε (P τ)) = ∏ τ : T, rename (τ, ·) (P τ) := by
-  ext x
-  simp [holomorphicCoord_eq, realVac, dotProduct, prod_mul_distrib, eval_rename, sum_prod_type,
-    ← exp_sum, ← sum_div, comp_def]
+    piTensor (fun τ : T ↦ polyVector ε (P τ)) = ∏ τ : T, rename (τ, ·) (P τ) :=
+  fockEquiv.injective <| by
+    simpa only [fockEquiv_piTensor, fockEquiv_polyVector] using
+      TauCeti.Fock.piTensor_polyVector (ε := ε) P
 
 lemma fockInner_piTensor (w : T → fockSpace ε) :
     fockInner (piTensor v) (piTensor w) = ∏ τ : T, fockInner (v τ) (w τ) := by
-  simp [modelInner_apply, prod_mul_distrib, integral_map_equiv, ← integral_fintype_prod_eq_prod,
-    MeasurableEquiv.curry_apply_eq]
+  simpa only [fockInner_eq_innerSL, fockEquiv_piTensor] using
+    TauCeti.Fock.innerSL_piTensor (fun τ ↦ fockEquiv (v τ)) (fun τ ↦ fockEquiv (w τ))
 
 /-- The ring homomorphism sending a T-indexed family of complex ι × ι matrices to the block
 diagonal matrix with rows and columns indexed by T × ι. -/
@@ -772,16 +708,12 @@ lemma realMultiplier_blockU : realMultiplier (blockU u) = ∏ τ : T, realMultip
 `New.Fock.piTensor` v factor by factor: each v_τ is sent to `New.Fock.realWeil` (u_τ) v_τ. -/
 lemma realWeil_piTensor :
     realWeil (blockU u) (piTensor v) = piTensor fun τ : T ↦ realWeil (u τ) (v τ) := by
-  ext x
-  -- Both sides are a multiplier times an integral over `T × ι → ℂ` (on the right by Fubini and
-  -- `pi_normalizedVolume`).
-  simp [realAction, weilRep, realMultiplier, integrated_apply_eq_integral, realVac, dotProduct,
-    sum_prod_type, prod_mul_distrib, ← integral_fintype_prod_eq_prod, ← exp_sum, ← sum_div,
-    integral_map_equiv]
-  -- The block matrix acts on each block separately; with the curried coordinates written out,
-  -- the integrands agree.
-  simp [mulVec, blockDiagonal, realHeisenberg, diagonal, signMatrix, dotProduct, sum_prod_type,
-    ← exp_sum, ← sum_div, MeasurableEquiv.curry_apply_eq]
+  have h_u : toTauCetiU (blockU u) = TauCeti.Fock.blockDiagonalHom T (fun τ ↦ toTauCetiU (u τ)) :=
+    Subtype.ext <| Units.ext <| by
+      simp [toTauCetiU, blockU, blockMatrix, TauCeti.Fock.val_blockDiagonalHom]
+  refine fockEquiv.injective ?_
+  simpa only [fockEquiv_realWeil, fockEquiv_piTensor, h_u] using
+    TauCeti.Fock.weilRep_piTensor (fun τ ↦ toTauCetiU (u τ)) (fun τ ↦ fockEquiv (v τ))
 
 /-- For the splitting e : ι₁ ⊕ ι₂ ≃ ι and signs ε : ι → ℤˣ, ε₁ : ι₁ → ℤˣ, ε₂ : ι₂ → ℤˣ with ε ∘
 e = ε₁ ⊕ᵥ ε₂ (`he`), `New.Fock.realBoxProd` sends the Fock vectors of a polynomial P in the
