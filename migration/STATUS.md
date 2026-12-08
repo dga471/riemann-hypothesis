@@ -1,12 +1,12 @@
 # GRH → TauCeti Migration Status
 
 - **Updated:** 2026-12-08
-- **Last migration commit:** `da9c36281e3` (`migration/tauceti`)
+- **Last migration commit:** `e93ab28113b` (`migration/tauceti`)
 - **TauCeti pin:** `1fb0789b2d6f` (Mathlib `31ce06eaadf4`)
-- **Progress:** **2.88% of surface migrated (132 / 4576 surface declarations), cone green** (secondary: 8,123 lines retired; 810 modules / 482,012 LOC current)
+- **Progress:** **2.88% of surface migrated (132 / 4576 surface declarations), cone green** (secondary: 8,206 lines retired; 810 modules / 481,929 LOC current)
 - **Final assembly milestone (GRH theorem on TauCeti):** `pending` *(binary milestone, tracked separately)*
 - **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`; 476 per-declaration blocking rows)
-- **Pending upstream sync (Needs Daniel on 2 extra conflicts):** `migration/tauceti` is **551 commits behind `upstream/main`**; dry-run merge conflicted on 2 additional already-migrated files beyond the 4 pre-approved ones (`Lib/ClassField/HeckeL/EulerProduct.lean`, `Lib/General/Algebra/CartanMap.lean`). Awaiting Daniel's approval for `--ours` on those 2 files; TauCeti `177c994bb76a` trial build is green (`analysis/TRIAL-177c994.md`), awaiting pin-bump decision.
+- **Pending upstream sync (Needs Daniel on 2 extra conflicts):** `migration/tauceti` is **555 commits behind `upstream/main`**; dry-run merge conflicted on 2 additional already-migrated files beyond the 4 pre-approved ones (`Lib/ClassField/HeckeL/EulerProduct.lean`, `Lib/General/Algebra/CartanMap.lean`). Awaiting Daniel's approval for `--ours` on those 2 files; TauCeti `177c994bb76a` trial build is green (`analysis/TRIAL-177c994.md`), awaiting pin-bump decision.
 
 ## Per-Pillar Status
 
@@ -33,7 +33,7 @@
 | `Lib/Weil` | `blocked` | 58 | 34,536 | 403 | 57/583 | 9.8% | 7 | WeilRepresentationsOnBanachSpacesOfData |
 | `New/Appendix` | `blocked` | 8 | 3,724 | 0 | 0/10 | 0.0% | 2 | PairsOfFramesAtOnePlace |
 | `New/Congruences` | `blocked` | 56 | 35,598 | 662 | 0/3 | 0.0% | 1 | CongruencesOfTwistedThetaLifts, SelmerBoundsForAnticyclotomicTwists |
-| `New/Derivatives` | `blocked` | 23 | 12,159 | 257 | 0/50 | 0.0% | 3 | DivisibilityOfThetaDerivatives |
+| `New/Derivatives` | `blocked` | 23 | 12,076 | 340 | 0/50 | 0.0% | 3 | DivisibilityOfThetaDerivatives |
 | `New/Determinant` | `blocked` | 32 | 22,298 | 100 | 0/37 | 0.0% | 5 | DeterminantsOfThetaLiftChains |
 | `New/Main` | `unmigrated` | 1 | 48 | 0 | 0/0 | — | 0 | Assembly (retained by design) |
 | `New/OneLift` | `blocked` | 24 | 18,743 | 0 | 0/30 | 0.0% | 7 | NormsOfThetaLiftsAndExchangeIdentities |
@@ -229,6 +229,7 @@
 
 | Date | Pin | RH Rev | Migrated / Actions | Build Results | Gaps |
 |---|---|---|---|---|---|
+| 2026-12-08 | `1fb0789b2d6f` | `e93ab28113b` | New/Derivatives/FormalGroup/ThetaProducts.lean (Blueprint 31: 0 external surface decls, 1 pillar-internal decl [New.Parameters.exists_hasNormalForm] delegated onto TauCeti.NumberTheory.Padics.Coupling.{Resolution, NormalForm} [MvPowerSeries.C_dvd_sum_sub_coupling_pow, MvPowerSeries.HasNormalForm.mul_prod_subst_pow_of_norm_coeff_sub_le] via private seriesToCp_couplingSum/hasNormalForm_of_mvPowerSeries bridges; import kept private; 502→419 LOC, 83 net LOC retired; deleted 7 zero-caller helpers). | 43-file consumer cone + Main green (30,653 jobs, 122s, 0 warnings); 6/6 #check signatures byte-for-byte identical; 1/1 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync at 555 commits behind awaiting Daniel on 2 extra conflicting migrated files: EulerProduct.lean, CartanMap.lean; TauCeti 177c994bb76a trial build green, awaiting decision). |
 | 2026-12-08 | `1fb0789b2d6f` | `da9c36281e3` | New/Spanning/MainTerm/SieveSystem.lean (Blueprint 33: 0 external surface decls, 6 pillar-internal decls [New.SieveSystem.{pi, integrable_sum_update, integral_sum_update, norm_integral_mul_sum_update_le, sum_nonneg, lowerSemicontinuousAt_sum}] delegated onto TauCeti.MeasureTheory.Integral.SieveSystem via private toTauCeti/ofTauCeti bridges; import kept private; 322→197 LOC, 125 net LOC retired; deleted 7 zero-caller helpers). | 96-file consumer cone + Main green (30,651 jobs, 253s, 0 warnings); 11/11 #check signatures byte-for-byte identical; 6/6 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync at 551 commits behind awaiting Daniel on 2 extra conflicting migrated files: EulerProduct.lean, CartanMap.lean; TauCeti 177c994bb76a trial build green, awaiting decision). |
 | 2026-12-08 | `1fb0789b2d6f` | `1f259f6e86c` | New/UpperBound/Objects/LiftLawsModuloN.lean (Blueprint 34: 0 external surface decls, 1 pillar-internal decl [New.IsSplitLevel.compUpTo_gluedLift_eq_smul] delegated onto TauCeti.NumberTheory.ThetaLift.UpOperator [TauCeti.ThetaLift.gluedChain_eq_smul_directChain] via private datum/LiftLaw/IsUpFamily/IsRamified/upOperator/chain bridges; import kept private; 960→703 LOC, 257 net LOC retired; deleted 19 zero-caller helpers). | 85-file consumer cone + Main green (30,649 jobs, 368s, 0 warnings); 1/1 #check signature byte-for-byte identical; 1/1 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync awaiting Daniel on 2 extra conflicting migrated files: EulerProduct.lean, CartanMap.lean; TauCeti 177c994bb76a trial build green, awaiting decision). |
 | 2026-12-08 | `1fb0789b2d6f` | `3a1a5c33fc4` | Lib/CM/Sigma/Basic.lean (Blueprint 35: 0 external surface decls, 15 pillar-internal decls + PeriodPair.IsIsogeny.conj_self delegated onto TauCeti.Analysis.Complex.AppellHumbert.LatticeSigma, ReducedSigma, ComplexLattice, ZLattice.Complex, and Period.Pair; PeriodPair.σ = L.reducedSigma in non-@[expose] public section; 808→526 LOC, 282 net LOC retired; deleted 22 zero-caller helpers and dropped 4 unused private imports). | 146-file consumer cone + Main green (30,637 jobs, 417s, 0 warnings); 16/16 #check signatures byte-for-byte identical; 16/16 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync at 472 commits approved by Daniel for next session). |

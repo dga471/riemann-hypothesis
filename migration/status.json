@@ -17307,8 +17307,8 @@
           "what_is_missing": "Attainment of the CM formal-group rate \u03b3_p on the CM theta function and global 12-copy indicator-datum sharpness theorem bounding the valuation of a jet coefficient from above by S_p + v_p(t)."
         }
       ],
-      "loc_current": 12159,
-      "loc_retired": 257,
+      "loc_current": 12076,
+      "loc_retired": 340,
       "module_count": 23,
       "modules": [
         {
@@ -17475,13 +17475,15 @@
             "New.Derivatives.Vacuum.TightFrames"
           ],
           "imports_tauceti": [
+            "TauCeti.NumberTheory.Padics.Coupling.Resolution",
             "TauCeti.NumberTheory.Padics.Coupling.Scale",
             "TauCeti.RingTheory.PowerSeries.Rescale"
           ],
-          "loc": 502,
+          "loc": 419,
           "module": "New.Derivatives.FormalGroup.ThetaProducts",
           "path": "src/New/Derivatives/FormalGroup/ThetaProducts.lean",
-          "status": "blocked"
+          "status": "migrated",
+          "verified_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
         },
         {
           "direct_consumers": 1,
@@ -21850,9 +21852,17 @@
       "verified_pin": null
     }
   },
-  "rh_rev": "da9c36281e3",
+  "rh_rev": "e93ab28113b",
   "schema_version": 1,
   "session_log": [
+    {
+      "build_results": "43-file consumer cone + Main green (30,653 jobs, 122s, 0 warnings); 6/6 #check signatures byte-for-byte identical; 1/1 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
+      "date": "2026-12-08",
+      "gaps": "No new gaps (upstream sync at 555 commits behind awaiting Daniel on 2 extra conflicting migrated files: EulerProduct.lean, CartanMap.lean; TauCeti 177c994bb76a trial build green, awaiting decision).",
+      "migrated": "New/Derivatives/FormalGroup/ThetaProducts.lean (Blueprint 31: 0 external surface decls, 1 pillar-internal decl [New.Parameters.exists_hasNormalForm] delegated onto TauCeti.NumberTheory.Padics.Coupling.{Resolution, NormalForm} [MvPowerSeries.C_dvd_sum_sub_coupling_pow, MvPowerSeries.HasNormalForm.mul_prod_subst_pow_of_norm_coeff_sub_le] via private seriesToCp_couplingSum/hasNormalForm_of_mvPowerSeries bridges; import kept private; 502->419 LOC, 83 net LOC retired; deleted 7 zero-caller helpers).",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "e93ab28113b"
+    },
     {
       "build_results": "96-file consumer cone + Main green (30,651 jobs, 253s, 0 warnings); 11/11 #check signatures byte-for-byte identical; 6/6 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
       "date": "2026-12-08",
@@ -22074,8 +22084,8 @@
     "gaps_absent": 121,
     "gaps_substantive_mismatch": 2,
     "gaps_total": 123,
-    "loc_current": 482012,
-    "loc_retired": 8123,
+    "loc_current": 481929,
+    "loc_retired": 8206,
     "surface_migrated": 132,
     "surface_percent": 2.88,
     "surface_total": 4576,
