@@ -11312,8 +11312,8 @@
           "what_is_missing": "Hermitian quadric disintegration existence & uniqueness (QuadricDisintegration), pushforward Haar modulus of GL_n & generalized index (HaarModulus), and cocompact-subgroup / layer-cake / L^2 integral operator norm bounds (IntegralOperators); FibreMeasure, Group, HaarNormalisation, and IdempotentKernel are already adapted."
         }
       ],
-      "loc_current": 27112,
-      "loc_retired": 36,
+      "loc_current": 26971,
+      "loc_retired": 177,
       "module_count": 70,
       "modules": [
         {
@@ -11364,11 +11364,14 @@
           "imports_rh": [
             "Lib.ClassField.GaloisCohomology.ContinuousCocycles"
           ],
-          "imports_tauceti": [],
-          "loc": 647,
+          "imports_tauceti": [
+            "TauCeti.RepresentationTheory.Induction.Artin.HigmanProjective"
+          ],
+          "loc": 506,
           "module": "Lib.General.Algebra.CartanMap",
           "path": "src/Lib/General/Algebra/CartanMap.lean",
-          "status": "blocked"
+          "status": "migrated",
+          "verified_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
         },
         {
           "direct_consumers": 6,
@@ -12413,7 +12416,7 @@
         "HolomorphicDiscreteSeriesOfUnitaryGroups"
       ],
       "status": "blocked",
-      "surface_migrated": 5,
+      "surface_migrated": 6,
       "surface_total": 970,
       "verified_pin": null
     },
@@ -21795,9 +21798,17 @@
       "verified_pin": null
     }
   },
-  "rh_rev": "1f99c03a5e9",
+  "rh_rev": "39317291914",
   "schema_version": 1,
   "session_log": [
+    {
+      "build_results": "279-file consumer cone + Main green (30,581 jobs, 92s, 0 warnings); 1/1 #check signature byte-for-byte identical; 1/1 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
+      "date": "2026-12-08",
+      "gaps": "No new gaps (upstream sync still held at 434 commits for Daniel).",
+      "migrated": "Lib/General/Algebra/CartanMap.lean (Blueprint 8: 1 external surface decl [New.DiscreteModule.IsMultiplicative.eq_one_of_eq_one_on_isHigmanProjective], 0 internal delegated onto TauCeti.RepresentationTheory.Induction.Artin.HigmanProjective [TauCeti.eq_one_of_multiplicative_of_eq_one_of_higman] via private ofQuotientModuleCat / homOfQuotientModuleCat bridges; 647->506 LOC, 141 net LOC retired; deleted 11 zero-caller affine-hyperplane helpers).",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "39317291914"
+    },
     {
       "build_results": "156-file consumer cone + Main green (30,455 jobs, 21s, 0 warnings); 2/2 #check signatures byte-for-byte identical; 2/2 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
       "date": "2026-12-08",
@@ -21979,10 +21990,10 @@
     "gaps_absent": 121,
     "gaps_substantive_mismatch": 2,
     "gaps_total": 123,
-    "loc_current": 482877,
-    "loc_retired": 7258,
-    "surface_migrated": 130,
-    "surface_percent": 2.84,
+    "loc_current": 482736,
+    "loc_retired": 7399,
+    "surface_migrated": 131,
+    "surface_percent": 2.86,
     "surface_total": 4576,
     "total_modules": 810,
     "total_pillars": 29

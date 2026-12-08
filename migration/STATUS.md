@@ -1,9 +1,9 @@
 # GRH → TauCeti Migration Status
 
 - **Updated:** 2026-12-08
-- **Last migration commit:** `1f99c03a5e9` (`migration/tauceti`)
+- **Last migration commit:** `39317291914` (`migration/tauceti`)
 - **TauCeti pin:** `1fb0789b2d6f` (Mathlib `31ce06eaadf4`)
-- **Progress:** **2.84% of surface migrated (130 / 4576 surface declarations), cone green** (secondary: 7,258 lines retired; 810 modules / 482,877 LOC current)
+- **Progress:** **2.86% of surface migrated (131 / 4576 surface declarations), cone green** (secondary: 7,399 lines retired; 810 modules / 482,736 LOC current)
 - **Final assembly milestone (GRH theorem on TauCeti):** `pending` *(binary milestone, tracked separately)*
 - **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`; 476 per-declaration blocking rows)
 - **Pending upstream sync (Needs Daniel):** `migration/tauceti` is **434 commits behind `upstream/main`**; dry-run merge shows conflicts/touches in 3 already-migrated modules (`Lib/LocalGL/Iwahori/HeckeDegrees.lean` @ `fa851d6a479`, `New/Congruences/FirstOrder/OnePrime.lean` @ `2fcadc49db1`, `New/Reduction/OneSidedBound.lean` @ `367434e2a41`). Holding merge for Daniel per brief.
@@ -23,7 +23,7 @@
 | `Lib/DiscreteSeries` | `blocked` | 40 | 26,577 | 393 | 7/266 | 2.6% | 7 | HolomorphicDiscreteSeriesOfUnitaryGroups |
 | `Lib/GLn` | `blocked` | 12 | 8,123 | 0 | 0/153 | 0.0% | 5 | IntegralRepresentationsOfGeneralLinearGroups |
 | `Lib/GaloisRep` | `blocked` | 31 | 19,779 | 402 | 9/135 | 6.7% | 6 | GaloisRepresentationsOfUnitaryEigenforms |
-| `Lib/General` | `blocked` | 70 | 27,112 | 36 | 5/970 | 0.5% | 7 | AuxiliaryAlgebraAndAnalysisForThetaLifts, CohomologyOfFunctorsOnTestRings, HolomorphicDiscreteSeriesOfUnitaryGroups |
+| `Lib/General` | `blocked` | 70 | 26,971 | 177 | 6/970 | 0.6% | 7 | AuxiliaryAlgebraAndAnalysisForThetaLifts, CohomologyOfFunctorsOnTestRings, HolomorphicDiscreteSeriesOfUnitaryGroups |
 | `Lib/LocalGL` | `blocked` | 14 | 9,285 | 90 | 2/97 | 2.1% | 5 | IntegralRepresentationsOfGeneralLinearGroups |
 | `Lib/PadicComparison` | `blocked` | 19 | 13,100 | 0 | 0/87 | 0.0% | 7 | PadicComparisonForFunctorCohomology |
 | `Lib/PadicHodge` | `blocked` | 24 | 17,351 | 0 | 0/196 | 0.0% | 6 | CrystallineRepresentationsAndKisinModules |
@@ -229,6 +229,7 @@
 
 | Date | Pin | RH Rev | Migrated / Actions | Build Results | Gaps |
 |---|---|---|---|---|---|
+| 2026-12-08 | `1fb0789b2d6f` | `39317291914` | Lib/General/Algebra/CartanMap.lean (Blueprint 8: 1 external surface decl [New.DiscreteModule.IsMultiplicative.eq_one_of_eq_one_on_isHigmanProjective], 0 internal delegated onto TauCeti.RepresentationTheory.Induction.Artin.HigmanProjective [TauCeti.eq_one_of_multiplicative_of_eq_one_of_higman] via private ofQuotientModuleCat / homOfQuotientModuleCat bridges; 647→506 LOC, 141 net LOC retired; deleted 11 zero-caller affine-hyperplane helpers). | 279-file consumer cone + Main green (30,581 jobs, 92s, 0 warnings); 1/1 #check signature byte-for-byte identical; 1/1 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 434 commits for Daniel). |
 | 2026-12-08 | `1fb0789b2d6f` | `1f99c03a5e9` | Lib/DiscreteSeries/CuspKernel.lean (Blueprint 18: 1 external surface decl [New.DiscreteSeries.integral_idempotentKernel_mul_eq_zero], 0 internal delegated onto TauCeti.MeasureTheory.Group.Convolution.IdempotentKernel.Vanishing [TauCeti.IsIdempotentKernel.integral_mul_comp_mul_left_eq_zero] via h_ker.toTauCeti; 397→163 LOC, 234 net LOC retired; deleted 11 zero-caller kernel-operator helpers and 8 unused private imports). | 156-file consumer cone + Main green (30,455 jobs, 21s, 0 warnings); 2/2 #check signatures byte-for-byte identical; 2/2 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 434 commits for Daniel). |
 | 2026-12-08 | `1fb0789b2d6f` | `12980138836` | Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean (Blueprint 6: 1 external surface decl [New.integral_quotMeasure_iwasawa], 0 internal delegated onto TauCeti.MeasureTheory.Group.OrbitCutoff.Iwasawa [MeasureTheory.exists_integral_cutoffMeasure_iwasawa] via New.identDistrib_cutoffMeasure_quotMeasure; 592→334 LOC, 258 net LOC retired; deleted 8 zero-caller internal helpers). | 165-file consumer cone + Main green (30,453 jobs, 2m22s); 1/1 #check signature byte-for-byte identical; 1/1 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 434 commits for Daniel). |
 | 2026-12-08 | `1fb0789b2d6f` | `bf55cd1e22d` | Lib/General/LinearAlgebra/IntegralLattices.lean (Blueprint 11: 2 external surface decls [IsHeckeFunction.heckeFun_adjoint, IsHeckeFunction.heckeFun_comm], 0 internal delegated onto TauCeti.NumberTheory.HeckeRing.GLn.ValuationSubring via 3 private bridges [intGL_eq_integralGL, isHeckeFunction_iff_subgroup, heckeFun_apply_eq_heckeOp]; 963→927 LOC, 36 net LOC retired; deleted 3 zero-caller helpers). | 549-file consumer cone + Main green (30,439 jobs, 29m47s); 2/2 #check signatures byte-for-byte identical; 2/2 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 416 commits for Daniel). |
