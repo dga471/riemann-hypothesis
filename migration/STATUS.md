@@ -1,9 +1,9 @@
 # GRH → TauCeti Migration Status
 
 - **Updated:** 2026-12-07
-- **Branch HEAD:** `0e69f268582d` (`migration/tauceti`)
+- **Branch HEAD:** `01a5ccca05d` (`migration/tauceti`)
 - **TauCeti pin:** `1fb0789b2d6f` (Mathlib `31ce06eaadf4`)
-- **Progress:** **0.63% of surface migrated (29 / 4576 surface declarations), cone green** (secondary: 4,710 lines retired; 810 modules / 485,425 LOC current)
+- **Progress:** **0.68% of surface migrated (31 / 4576 surface declarations), cone green** (secondary: 5,106 lines retired; 810 modules / 485,029 LOC current)
 - **Final assembly milestone (GRH theorem on TauCeti):** `pending` *(binary milestone, tracked separately)*
 - **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`)
 
@@ -23,7 +23,7 @@
 | `Lib/GLn` | `blocked` | 12 | 8,123 | 0 | 0/153 | 0.0% | 5 | IntegralRepresentationsOfGeneralLinearGroups |
 | `Lib/GaloisRep` | `blocked` | 31 | 20,181 | 0 | 6/135 | 4.4% | 6 | GaloisRepresentationsOfUnitaryEigenforms |
 | `Lib/General` | `blocked` | 70 | 27,148 | 0 | 3/970 | 0.3% | 7 | AuxiliaryAlgebraAndAnalysisForThetaLifts, CohomologyOfFunctorsOnTestRings, HolomorphicDiscreteSeriesOfUnitaryGroups |
-| `Lib/LocalGL` | `blocked` | 14 | 9,375 | 0 | 0/97 | 0.0% | 5 | IntegralRepresentationsOfGeneralLinearGroups |
+| `Lib/LocalGL` | `blocked` | 14 | 9,285 | 90 | 2/97 | 2.1% | 5 | IntegralRepresentationsOfGeneralLinearGroups |
 | `Lib/PadicComparison` | `blocked` | 19 | 13,100 | 0 | 0/87 | 0.0% | 7 | PadicComparisonForFunctorCohomology |
 | `Lib/PadicHodge` | `blocked` | 24 | 17,351 | 0 | 0/196 | 0.0% | 6 | CrystallineRepresentationsAndKisinModules |
 | `Lib/Shimura` | `blocked` | 43 | 32,426 | 0 | 0/90 | 0.0% | 6 | AbelianSchemesWithThetaStructuresAndTheirCohomology |
@@ -32,13 +32,13 @@
 | `Lib/Weil` | `blocked` | 58 | 34,939 | 0 | 0/583 | 0.0% | 7 | WeilRepresentationsOnBanachSpacesOfData |
 | `New/Appendix` | `blocked` | 8 | 3,724 | 0 | 0/10 | 0.0% | 2 | PairsOfFramesAtOnePlace |
 | `New/Congruences` | `blocked` | 56 | 35,598 | 662 | 0/3 | 0.0% | 1 | CongruencesOfTwistedThetaLifts, SelmerBoundsForAnticyclotomicTwists |
-| `New/Derivatives` | `blocked` | 23 | 12,416 | 0 | 0/50 | 0.0% | 3 | DivisibilityOfThetaDerivatives |
+| `New/Derivatives` | `blocked` | 23 | 12,159 | 257 | 0/50 | 0.0% | 3 | DivisibilityOfThetaDerivatives |
 | `New/Determinant` | `blocked` | 32 | 22,298 | 100 | 0/37 | 0.0% | 5 | DeterminantsOfThetaLiftChains |
 | `New/Main` | `unmigrated` | 1 | 48 | 0 | 0/0 | — | 0 | Assembly (retained by design) |
 | `New/OneLift` | `blocked` | 24 | 18,743 | 0 | 0/30 | 0.0% | 7 | NormsOfThetaLiftsAndExchangeIdentities |
 | `New/Reduction` | `in-progress` | 17 | 5,383 | 297 | 6/149 | 4.0% | 3 | OneSidedPrimeSumBoundsAndAdmissibleData |
 | `New/Spanning` | `blocked` | 89 | 60,094 | 0 | 0/16 | 0.0% | 6 | PairsOfFramesAtOnePlace, RemainingAndMainTermsOfSecondMoments, SecondMomentsOfPoincareSeries |
-| `New/UpperBound` | `blocked` | 55 | 35,166 | 954 | 0/199 | 0.0% | 6 | CompositeThetaLiftsAndShortForms, ThetaLiftChainsAndTheSeesawIdentity |
+| `New/UpperBound` | `blocked` | 55 | 35,117 | 1,003 | 0/199 | 0.0% | 6 | CompositeThetaLiftsAndShortForms, ThetaLiftChainsAndTheSeesawIdentity |
 | `Spine` | `unmigrated` | 2 | 46 | 0 | 0/0 | — | 0 | Spine (retained by design; no TauCeti imports) |
 
 ## Classified Gap Queue (Sorted by Waiting Consumers, Then Roadmap)
@@ -173,6 +173,9 @@
 
 | Date | Pin | RH Rev | Migrated / Actions | Build Results | Gaps |
 |---|---|---|---|---|---|
+| 2026-12-07 | `1fb0789b2d6f` | `01a5ccca05d` | New/UpperBound/Objects/InsertBlock.lean (3 main theorems delegated, 14 interface decls preserved, 11 internal helpers deleted; 343→294 LOC, 49 net LOC retired) onto TauCeti.RepresentationTheory.DiscreteSeries.CenterSystem. | 57-file consumer cone + Main green (30,317 jobs); 14/14 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (New/UpperBound still blocked on Layer 1–5 theta-lift chain/seesaw layers). |
+| 2026-12-07 | `1fb0789b2d6f` | `0b77cb8f3f0` | New/Derivatives/Divisibility/NullFrames.lean (exists_newDirection_dvd delegated, 4 interface decls preserved, 14 zero-caller decls deleted; 519→262 LOC, 257 net LOC retired) onto TauCeti.NumberTheory.ThetaLift.Direction.NormBudget. | 37-file consumer cone + Main green (30,315 jobs); 4/4 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (New/Derivatives still blocked on jetSeries / standardData / predictedDivisibility). |
+| 2026-12-07 | `1fb0789b2d6f` | `f5655b5f9e1` | Lib/LocalGL/Iwahori/HeckeDegrees.lean (§6.5(a): 2 external surface decls, heckeFun_iwahoriDoubleCoset_eq_iwahoriDegree_smul delegated, 4 private helpers deleted; 902→812 LOC, 90 net LOC retired) onto TauCeti.RepresentationTheory.Smooth.UOperator.Iwahori. | 26-file consumer cone + Main green (30,309 jobs); 2/2 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (Lib/LocalGL still blocked on §6.5(b)–(d) partialHecke / Satake formula). |
 | 2026-12-07 | `1fb0789b2d6f` | `0e69f268582d` | New/UpperBound/ElementaryDivisors/TwistingData.lean (7 theorems delegated, 4 internal helpers deleted; 463→467 LOC, +4 net LOC due to a=a' defectWeight bridge) onto TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.{Basic,Parahoric}. | 15-file consumer cone + Main green (30,309 jobs); 7/7 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (New/UpperBound still blocked on Layer 1–5 theta-lift chain/seesaw layers). |
 | 2026-12-07 | `1fb0789b2d6f` | `83a3d4935a7e` | Lib/Adelic/TraceFormula/FibreIntegral.lean (IsInvariantDistribution.eq_zero_of_isImage delegated, 18 internal lemmas deleted; 537→250 LOC, 287 net LOC retired) onto TauCeti.RepresentationTheory.Smooth.SliceDescent. | 18-file consumer cone + Main green (30,307 jobs); 19/19 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (Lib/Adelic still blocked on Layers 2–6 adelic/unitary/automorphic layers). |
 | 2026-12-07 | `1fb0789b2d6f` | `46f76797c45e` | New/Congruences/Selmer/OneSystem.lean (9 interface decls preserved, exists_sharp_polynomial delegated, 14 internal decls deleted; 476→282 LOC, 194 net LOC retired) onto TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Selmer.System. | 12-file consumer cone + Main green (30,295 jobs); 9/9 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (New/Congruences still blocked on headline New.exists_isRegularFamily). |

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-07",
-  "rh_rev": "0e69f268582de70f2fa3fa233b74f019ec84dc95",
+  "rh_rev": "01a5ccca05d",
   "tauceti_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
   "mathlib_pin": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
   "final_assembly_milestone": {
@@ -12,11 +12,11 @@
   "summary": {
     "total_modules": 810,
     "total_pillars": 29,
-    "surface_migrated": 29,
+    "surface_migrated": 31,
     "surface_total": 4576,
-    "surface_percent": 0.63,
-    "loc_current": 485425,
-    "loc_retired": 4710,
+    "surface_percent": 0.68,
+    "loc_current": 485029,
+    "loc_retired": 5106,
     "gaps_total": 123,
     "gaps_substantive_mismatch": 2,
     "gaps_absent": 121
@@ -6207,10 +6207,10 @@
         "IntegralRepresentationsOfGeneralLinearGroups"
       ],
       "module_count": 14,
-      "loc_current": 9375,
-      "loc_retired": 0,
+      "loc_current": 9285,
+      "loc_retired": 90,
       "surface_total": 97,
-      "surface_migrated": 0,
+      "surface_migrated": 2,
       "adapter": null,
       "gaps": [
         {
@@ -10985,8 +10985,8 @@
         "DivisibilityOfThetaDerivatives"
       ],
       "module_count": 23,
-      "loc_current": 12416,
-      "loc_retired": 0,
+      "loc_current": 12159,
+      "loc_retired": 257,
       "surface_total": 50,
       "surface_migrated": 0,
       "adapter": null,
@@ -14559,8 +14559,8 @@
         "ThetaLiftChainsAndTheSeesawIdentity"
       ],
       "module_count": 55,
-      "loc_current": 35166,
-      "loc_retired": 954,
+      "loc_current": 35117,
+      "loc_retired": 1003,
       "surface_total": 199,
       "surface_migrated": 0,
       "adapter": null,
