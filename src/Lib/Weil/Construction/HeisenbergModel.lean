@@ -2,15 +2,9 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.RingTheory.PiTensorProduct
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Algebra.Ring.IsFormallyReal
-import Mathlib.Analysis.Normed.Group.Completeness
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
-import Mathlib.RingTheory.SimpleRing.Principal
-import Mathlib.Tactic.Monotonicity.Lemmas
 public import Lib.Speed
-import Lib.General.Analysis.HolomorphicIntegrals
+import TauCeti.Analysis.HeisenbergModel.Basic
+import TauCeti.Analysis.HeisenbergModel.Model
 
 /-!
 # Heisenberg cocycles, vacua, the reproducing model and Schur's lemma
@@ -154,70 +148,70 @@ variable {W : Type*} [AddCommGroup W] [TopologicalSpace W] {H : Heisenberg W}
 
 attribute [fun_prop] cont Rep.cont
 
+private def toTauCeti (H : Heisenberg W) : TauCeti.HeisenbergDatum W where
+  toFun := H.β
+  map_add_left' := H.add_left
+  map_add_right' := H.add_right
+  apply_self' := H.self_eq_one
+  norm_apply' := H.norm_eq_one
+  continuous_uncurry' := H.cont
+
+private lemma toTauCeti_apply (H : Heisenberg W) (x y : W) : H.toTauCeti x y = H.β x y := rfl
+
+private def Rep.toTauCeti (R : H.Rep X) : H.toTauCeti.Representation X where
+  toFun := R.ρ
+  apply_apply' := R.mul
+  norm_apply' := R.norm_map
+  continuous_uncurry' := R.cont
+
+private lemma Rep.toTauCeti_apply (R : H.Rep X) (x : W) (v : X) : R.toTauCeti x v = R.ρ x v := rfl
+
+private lemma IsVacuum.toTauCeti (he : H.IsVacuum μ e) : H.toTauCeti.IsVacuum μ e where
+  continuous := he.cont
+  integrable := he.integrable
+  apply_zero := he.apply_zero
+  apply_neg := he.apply_neg
+  conj_apply := he.conj_apply
+  integral_mul_apply := he.twisted_conv
+
 /-- The cocycle coefficient `H.β x y` is nonzero for all elements `x, y`. -/
 @[simp]
-lemma beta_ne_zero : H.β x y ≠ 0 := by simp [← norm_pos_iff, norm_eq_one]
+lemma beta_ne_zero : H.β x y ≠ 0 := H.toTauCeti.apply_ne_zero x y
 
 /-- The cocycle `H.β 0 y` evaluated at zero on the left equals 1. -/
 @[simp]
-lemma beta_zero_left : H.β 0 y = 1 := by simpa using H.add_left 0 0 y
+lemma beta_zero_left : H.β 0 y = 1 := H.toTauCeti.zero_apply y
 
 /-- The product relation `H.β x y * H.β y x = 1` for the Heisenberg cocycle. -/
 @[simp]
-lemma beta_mul_beta : H.β x y * H.β y x = 1 := by
-  -- Expand `β (x + y) (x + y) = 1` in both variables.
-  have h_diag : H.β (x + y) (x + y) = 1 := H.self_eq_one _
-  simpa [H.add_left, H.add_right, H.self_eq_one] using h_diag
+lemma beta_mul_beta : H.β x y * H.β y x = 1 := H.toTauCeti.apply_mul_apply_swap x y
 
 /-- The cocycle `H.β y 0` evaluated at zero on the right equals 1. -/
 @[simp]
-lemma beta_zero_right : H.β y 0 = 1 := by simpa using beta_mul_beta 0 y
+lemma beta_zero_right : H.β y 0 = 1 := H.toTauCeti.apply_zero y
 
 /-- Negating the first argument flips the multiplier: `H.β (-x) y = H.β y x`. -/
 @[simp]
-lemma beta_neg_left : H.β (-x) y = H.β y x := by
-  -- Both sides are inverse to `β x y`.
-  have h_inv : H.β x y * H.β (-x) y = 1 := by
-    rw [← H.add_left, add_neg_cancel, beta_zero_left]
-  exact inv_unique h_inv (beta_mul_beta x y)
+lemma beta_neg_left : H.β (-x) y = H.β y x := H.toTauCeti.neg_apply x y
 
 @[simp]
-lemma beta_neg_right : H.β x (-y) = H.β y x := by rw [← beta_neg_left, neg_neg]
+lemma beta_neg_right : H.β x (-y) = H.β y x := H.toTauCeti.apply_neg x y
 
 /-- Complex conjugation of `H.β x y` yields the transposed multiplier `H.β y x`. -/
 @[simp]
-lemma conj_beta : starRingEnd ℂ (H.β x y) = H.β y x := by
-  rw [← Complex.inv_eq_conj (H.norm_eq_one x y)]
-  exact inv_eq_of_mul_eq_one_right (beta_mul_beta x y)
+lemma conj_beta : starRingEnd ℂ (H.β x y) = H.β y x := H.toTauCeti.conj_apply x y
 
 /-- In a Heisenberg representation, `ρ 0` is the identity. -/
 @[simp]
-lemma Rep.rho_zero_apply : R.ρ 0 w = w := by
-  -- `ρ 0` is idempotent by the Heisenberg relation and an isometry, so it is the identity.
-  have h_idem : R.ρ 0 (R.ρ 0 w) = R.ρ 0 w := by rw [R.mul, beta_zero_left, one_smul, add_zero]
-  rw [← sub_eq_zero, ← norm_eq_zero, ← R.norm_map 0, map_sub, h_idem, sub_self, norm_zero]
+lemma Rep.rho_zero_apply : R.ρ 0 w = w := R.toTauCeti.zero_apply w
 
 /-- A vacuum has `L²` norm one. -/
-lemma IsVacuum.integral_norm_sq_eq_one (he : H.IsVacuum μ e) : ∫ x : W, ‖e x‖ ^ 2 ∂μ = 1 := by
-  -- Take the convolution identity at `x = y = 0`: `e` is even and real, with `e 0 = 1`.
-  have h_conv : ∫ z : W, e z * e z ∂μ = 1 := by
-    simpa [he.apply_zero, he.apply_neg] using he.twisted_conv 0 0
-  have h_sq (z : W) : e z * e z = (‖e z‖ : ℂ) ^ 2 := by rw [← mul_conj', he.conj_apply]
-  rw [← ofReal_inj, ← integral_complex_ofReal]
-  simpa [← h_sq] using h_conv
+lemma IsVacuum.integral_norm_sq_eq_one (he : H.IsVacuum μ e) : ∫ x : W, ‖e x‖ ^ 2 ∂μ = 1 :=
+  he.toTauCeti.integral_norm_sq_eq_one
 
 /-- A vacuum is bounded by one in absolute value. -/
-lemma IsVacuum.norm_le_one (he : H.IsVacuum μ e) : ‖e x‖ ≤ 1 := by
-  -- `e x * e x` is the integral of a function of norm `‖e z‖ ^ 2`, whose integral is one.
-  have h_integrand (z : W) :
-      ‖e z * (H.β z x * (H.β (z + x) x * e (x - (z + x))))‖ = ‖e z‖ ^ 2 := by
-    simp [norm_eq_one, he.apply_neg, sq]
-  refine (sq_le_one_iff₀ (norm_nonneg _)).1 ?_
-  calc ‖e x‖ ^ 2 = ‖∫ z : W, e z * (H.β z x * (H.β (z + x) x * e (x - (z + x)))) ∂μ‖ := by
-        rw [he.twisted_conv, norm_mul, sq]
-    _ ≤ ∫ z : W, ‖e z * (H.β z x * (H.β (z + x) x * e (x - (z + x))))‖ ∂μ :=
-      norm_integral_le_integral_norm _
-    _ = 1 := by simpa only [h_integrand] using he.integral_norm_sq_eq_one
+lemma IsVacuum.norm_le_one (he : H.IsVacuum μ e) : ‖e x‖ ≤ 1 :=
+  he.toTauCeti.norm_le_one x
 
 end New.Heisenberg
 
@@ -279,36 +273,23 @@ variable {W : Type*} [AddCommGroup W] [TopologicalSpace W]
 
 /-! ### The space and its norm -/
 
-variable {H} in
-include he in
-/-- The kernel β(y, x) e(x - y) of the reproducing identity of a vacuum e has norm at most one. -/
-lemma IsVacuum.norm_beta_mul_le_one (x y : W) : ‖H.β y x * e (x - y)‖ ≤ 1 := by
-  simpa [H.norm_eq_one] using he.norm_le_one (x - y)
-
-variable {H} in
-include he in
-/-- Multiplication by the kernel β(y, x) e(x - y) does not increase the absolute value. -/
-lemma IsVacuum.norm_mul_beta_mul_le (x y : W) (a : ℂ) : ‖a * (H.β y x * e (x - y))‖ ≤ ‖a‖ := by
-  rw [norm_mul]
-  exact mul_le_of_le_one_right (norm_nonneg a) (norm_beta_mul_le_one x y)
-
 variable [IsTopologicalAddGroup W] [BorelSpace W] [SecondCountableTopology W]
-
-/-- For an integrable f, the function y ↦ f(y) β(y, x) e(x - y) (f times the kernel of the
-reproducing identity) is integrable: the kernel is continuous and has norm at most one. -/
-lemma IsVacuum.integrable_mul_kernel (x : W) {f : W → ℂ} (hf : Integrable f μ) :
-    Integrable (fun y : W ↦ f y * (H.β y x * e (x - y))) μ := by
-  -- The kernel `H.β y x * e (x - y)` is continuous and of norm at most one.
-  have h_cont : Continuous e := he.cont
-  exact hf.mono (by fun_prop) (.of_forall fun y ↦ norm_mul_beta_mul_le x y (f y))
-
 variable [μ.IsAddHaarMeasure]
 
 /-- The complex subspace of integrable functions v on W satisfying the reproducing identity v(x) = ∫
 v(y) β(y,x) e(x−y) dμ(y) for every x. -/
 def IsVacuum.modelSubmodule : Submodule ℂ (W → ℂ) where
   carrier := {v : W → ℂ | Integrable v μ ∧ ∀ x : W, ∫ y : W, v y * (H.β y x * e (x - y)) ∂μ = v x}
-  add_mem' := by simp_all [add_mul, integrable_mul_kernel, integral_add]
+  add_mem' := by
+    let _ := ‹SecondCountableTopology W›
+    intro u v hu hv
+    refine ⟨hu.1.add hv.1, fun x ↦ ?_⟩
+    simp only [Pi.add_apply, add_mul]
+    have h1 : Integrable (fun y : W ↦ u y * (H.β y x * e (x - y))) μ :=
+      he.toTauCeti.integrable_mul_kernel x hu.1
+    have h2 : Integrable (fun y : W ↦ v y * (H.β y x * e (x - y))) μ :=
+      he.toTauCeti.integrable_mul_kernel x hv.1
+    rw [integral_add h1 h2, hu.2, hv.2]
   zero_mem' := by simp
   smul_mem' := by simp_all [mul_assoc, Integrable.smul, integral_const_mul]
 
@@ -366,18 +347,60 @@ lemma Model.integrable : Integrable (⇑v) μ := And.left v.prop
 lemma Model.integral_mul_beta_mul_eq : ∫ y : W, v y * (H.β y x * e (x - y)) ∂μ = v x :=
   And.right v.prop x
 
+private local instance : H.toTauCeti.IsVacuum μ e := he.toTauCeti
+
+private def toTauCetiEquiv :
+    he.Model ≃ₗᵢ[ℂ] TauCeti.ReproducingModel H.toTauCeti μ e where
+  toFun v := TauCeti.ReproducingModel.mk (⇑v) v.integrable v.integral_mul_beta_mul_eq
+  invFun v := ⟨v, v.integrable, v.integral_mul_kernel⟩
+  left_inv v := ext fun x ↦ TauCeti.ReproducingModel.mk_apply ..
+  right_inv v := TauCeti.ReproducingModel.ext fun x ↦ TauCeti.ReproducingModel.mk_apply ..
+  map_add' u v := TauCeti.ReproducingModel.ext fun x ↦ by
+    rw [TauCeti.ReproducingModel.add_apply]
+    exact (TauCeti.ReproducingModel.mk_apply ..).trans <|
+      (add_apply x u v).trans <|
+        congrArg₂ (· + ·) (TauCeti.ReproducingModel.mk_apply ..).symm
+          (TauCeti.ReproducingModel.mk_apply ..).symm
+  map_smul' c v := TauCeti.ReproducingModel.ext fun x ↦ by
+    rw [RingHom.id_apply, TauCeti.ReproducingModel.smul_apply]
+    exact (TauCeti.ReproducingModel.mk_apply ..).trans <|
+      (smul_apply x v c).trans <|
+        congrArg (c * ·) (TauCeti.ReproducingModel.mk_apply ..).symm
+  norm_map' v := by
+    change ‖TauCeti.ReproducingModel.mk (⇑v) v.integrable v.integral_mul_beta_mul_eq‖ = ‖v‖
+    rw [TauCeti.ReproducingModel.norm_eq_integral_norm, norm_eq_integral_norm]
+    exact integral_congr_ae (.of_forall fun x ↦ congrArg (‖·‖)
+      (TauCeti.ReproducingModel.mk_apply x (⇑v) v.integrable v.integral_mul_beta_mul_eq))
+
+private lemma toTauCetiEquiv_apply : he.toTauCetiEquiv v x = v x :=
+  TauCeti.ReproducingModel.mk_apply ..
+
+private lemma toTauCetiEquiv_symm_apply (u : TauCeti.ReproducingModel H.toTauCeti μ e) :
+    he.toTauCetiEquiv.symm u x = u x := rfl
+
+private abbrev toTauCetiCLM :
+    he.Model →L[ℂ] TauCeti.ReproducingModel H.toTauCeti μ e :=
+  he.toTauCetiEquiv.toLinearIsometry.toContinuousLinearMap
+
+private abbrev symmTauCetiCLM :
+    TauCeti.ReproducingModel H.toTauCeti μ e →L[ℂ] he.Model :=
+  he.toTauCetiEquiv.symm.toLinearIsometry.toContinuousLinearMap
+
+private lemma toTauCetiCLM_apply : he.toTauCetiCLM v = he.toTauCetiEquiv v := rfl
+
+private lemma symmTauCetiCLM_apply (u : TauCeti.ReproducingModel H.toTauCeti μ e) :
+    he.symmTauCetiCLM u = he.toTauCetiEquiv.symm u := rfl
+
 end
+
+private local instance : H.toTauCeti.IsVacuum μ e := he.toTauCeti
 
 omit [μ.IsAddHaarMeasure] in
 /-- An element of the model is bounded by its L¹ norm. -/
 @[local simp]
 lemma norm_apply_le : ‖v x‖ ≤ ‖v‖ := by
-  -- `v x` is the integral of `v` against a kernel of norm at most one
-  calc ‖v x‖ = ‖∫ y : W, v y * (H.β y x * e (x - y)) ∂μ‖ := by rw [v.integral_mul_beta_mul_eq x]
-    _ ≤ ∫ y : W, ‖v y‖ ∂μ :=
-      norm_integral_le_of_norm_le v.integrable.norm
-        (.of_forall fun y ↦ norm_mul_beta_mul_le x y (v y))
-    _ = ‖v‖ := (norm_eq_integral_norm v).symm
+  simpa only [toTauCetiEquiv_apply, he.toTauCetiEquiv.norm_map] using
+    (he.toTauCetiEquiv v).norm_apply_le x
 
 section
 
@@ -387,17 +410,8 @@ omit [μ.IsAddHaarMeasure]
 integrable v with v(x) = ∫ v(y) β(y,x) e(x−y) dμ(y), is a continuous function on `W`. -/
 @[fun_prop]
 lemma continuous : Continuous v := by
-  -- Dominated convergence in the reproducing identity, whose kernel is continuous in `x`.
-  have h_cont : Continuous e := he.cont
-  have h_repr (x : W) : ∫ y : W, v y * (H.β y x * e (x - y)) ∂μ = v x :=
-    v.integral_mul_beta_mul_eq x
-  have h_bound (x : W) : ∀ᵐ y ∂μ, ‖v y * (H.β y x * e (x - y))‖ ≤ ‖v y‖ :=
-    .of_forall fun y ↦ norm_mul_beta_mul_le x y (v y)
-  have h_meas (x : W) : AEStronglyMeasurable (fun y : W ↦ v y * (H.β y x * e (x - y))) μ :=
-    (integrable_mul_kernel H x v.integrable).aestronglyMeasurable
-  have h_integral : Continuous fun x : W ↦ ∫ y : W, v y * (H.β y x * e (x - y)) ∂μ :=
-    continuous_of_dominated h_meas h_bound v.integrable.norm (.of_forall fun y ↦ by fun_prop)
-  exact h_integral.congr h_repr
+  have h : (⇑(he.toTauCetiEquiv v) : W → ℂ) = ⇑v := funext fun x ↦ toTauCetiEquiv_apply x v
+  simpa only [h] using (he.toTauCetiEquiv v).continuous
 
 /-! ### The representation, the vacuum vector and the inner product -/
 
@@ -408,37 +422,50 @@ def heisenbergRep : H.Rep he.Model :=
   let ρ (y : W) : he.Model →ₗᵢ[ℂ] he.Model :=
     { toFun v :=
         ⟨fun x ↦ H.β y x * v.val (x - y),
-          (v.property.1.comp_sub_right y).bdd_mul (c := 1) (by fun_prop) (by simp [norm_eq_one]),
+          by
+            have h := (TauCeti.ReproducingModel.heisenbergRep (β := H.toTauCeti) (μ := μ)
+              (e := e) y (he.toTauCetiEquiv v)).integrable
+            refine h.congr (.of_forall fun x ↦ ?_)
+            rw [TauCeti.ReproducingModel.heisenbergRep_apply, toTauCeti_apply,
+              toTauCetiEquiv_apply],
           fun x ↦ by
-            -- translate the variable of integration by `y` and use the equation of `v` at `x - y`
-            rw [← integral_add_right_eq_self _ y]
-            simp only [↓← v.property.2 (x - _), ← integral_const_mul, sub_eq_add_neg, add_right,
-              self_eq_one, add_left, mul_one, add_neg_cancel_right, neg_add_rev, beta_neg_right]
-            ac_nf⟩
+            have h := (TauCeti.ReproducingModel.heisenbergRep (β := H.toTauCeti) (μ := μ)
+              (e := e) y (he.toTauCetiEquiv v)).integral_mul_kernel x
+            simpa only [TauCeti.ReproducingModel.heisenbergRep_apply, toTauCeti_apply,
+              toTauCetiEquiv_apply] using h⟩
       map_add' v w := ext fun x ↦ mul_add (H.β y x) (v (x - y)) (w (x - y))
       map_smul' c v := ext fun x ↦ mul_left_comm (H.β y x) c (v (x - y))
-      norm_map' v := by simp [↓norm_eq_integral_norm, coe, integral_sub_right_eq_self (‖v.val ·‖),
-        norm_eq_one] }
+      norm_map' v := by
+        have h := (TauCeti.ReproducingModel.heisenbergRep (β := H.toTauCeti) (μ := μ)
+          (e := e)).norm_apply y (he.toTauCetiEquiv v)
+        rw [TauCeti.ReproducingModel.norm_eq_integral_norm, he.toTauCetiEquiv.norm_map] at h
+        rw [norm_eq_integral_norm]
+        change ∫ x : W, ‖H.β y x * v (x - y)‖ ∂μ = ‖v‖
+        simpa only [TauCeti.ReproducingModel.heisenbergRep_apply, toTauCeti_apply,
+          toTauCetiEquiv_apply] using h }
   { ρ y := (ρ y).toContinuousLinearMap
-    mul := by
-      simp [↓he.ext_iff, ↓smul_apply, ρ, coe, sub_eq_add_neg, add_right, add_left]
-      grind
+    mul x y v := ext fun z ↦ by
+      have h := DFunLike.congr_fun
+        ((TauCeti.ReproducingModel.heisenbergRep (β := H.toTauCeti) (μ := μ) (e := e)).apply_apply
+          x y (he.toTauCetiEquiv v)) z
+      change H.β x z * (H.β y (z - x) * v (z - x - y)) =
+        H.β x y * (H.β (x + y) z * v (z - (x + y)))
+      simpa only [TauCeti.ReproducingModel.heisenbergRep_apply, TauCeti.ReproducingModel.smul_apply,
+        toTauCeti_apply, toTauCetiEquiv_apply] using h
     norm_map y := (ρ y).norm_map
     cont := by
-      -- each `ρ y` is an isometry, so continuity in `y` for each fixed `v` suffices
-      refine continuous_prod_of_continuous_lipschitzWith' _ _ (fun y ↦ (ρ y).lipschitzWith) fun v ↦
-        continuous_iff_continuousAt.2 fun a ↦ tendsto_iff_norm_sub_tendsto_zero.2 ?_
-      have h_int (w : he.Model) : Integrable (‖w ·‖) μ := w.property.1.norm
-      -- Scheffé's trick: this integrand is dominated by `‖ρ a v x‖` and continuous in `t`; its
-      -- integral is `‖v‖ - ‖ρ t v - ρ a v‖`, which is `‖v‖` at `t = a`
-      have h_cont : Continuous fun t : W ↦ ∫ x : W, ‖ρ t v x‖ - ‖(ρ t v + -ρ a v) x‖ ∂μ := by
-        refine continuous_of_dominated (fun t ↦ ((h_int _).sub (h_int _)).1) ?_ (h_int (-ρ a v))
-          (.of_forall ?_)
-        · simp [(abs_norm_sub_norm_le ..).trans]
-        · simp only [↓add_apply, ρ, coe, Complex.norm_mul]
-          fun_prop
-      simpa [norm_map, integral_sub, h_int, ← norm_eq_integral_norm, ← sub_eq_add_neg] using
-        (h_cont.tendsto a).const_sub ‖v‖ }
+      have hcont := (TauCeti.ReproducingModel.heisenbergRep (β := H.toTauCeti) (μ := μ)
+        (e := e)).continuous_uncurry
+      have h_eq : (fun p : W × he.Model ↦ (ρ p.1).toContinuousLinearMap p.2) =
+          fun p ↦ he.toTauCetiEquiv.symm
+            (TauCeti.ReproducingModel.heisenbergRep p.1 (he.toTauCetiEquiv p.2)) := by
+        ext ⟨y, v⟩ x
+        rw [toTauCetiEquiv_symm_apply, TauCeti.ReproducingModel.heisenbergRep_apply,
+          toTauCeti_apply, toTauCetiEquiv_apply]
+        rfl
+      rw [h_eq]
+      exact he.toTauCetiEquiv.symm.continuous.comp
+        (hcont.comp (continuous_fst.prodMk (he.toTauCetiEquiv.continuous.comp continuous_snd))) }
 
 /-- For `x` in `W`, the bounded operator on the reproducing space sending `v` to the function
 `z ↦ β x z * v (z - x)`. -/
@@ -489,102 +516,77 @@ lemma heisenbergOp_apply (y : W) : heisenbergOp y v x = H.β y x * v (x - y) := 
 
 attribute [irreducible] heisenbergRep
 
+private lemma toTauCetiEquiv_heisenbergOp (y : W) (v : Model H) :
+    he.toTauCetiEquiv (heisenbergOp y v) =
+      TauCeti.ReproducingModel.heisenbergRep y (he.toTauCetiEquiv v) :=
+  TauCeti.ReproducingModel.ext fun x ↦ by
+    rw [toTauCetiEquiv_apply, heisenbergOp_apply, TauCeti.ReproducingModel.heisenbergRep_apply,
+      toTauCeti_apply, toTauCetiEquiv_apply]
+
+omit [μ.IsAddHaarMeasure] in
+private lemma toTauCetiEquiv_vacElem :
+    he.toTauCetiEquiv vacElem = TauCeti.ReproducingModel.vacuum :=
+  TauCeti.ReproducingModel.ext fun x ↦ by
+    rw [toTauCetiEquiv_apply, vacElem_apply, TauCeti.ReproducingModel.vacuum_apply]
+
 omit [μ.IsAddHaarMeasure] in
 /-- The function ‖v(·)‖² is integrable for v in the model: v is integrable and bounded by its
 norm. -/
 lemma integrable_norm_sq : Integrable (‖v ·‖ ^ 2) μ := by
-  have h_bound (y : W) : ‖‖v y‖ ^ 2‖ ≤ ‖‖v‖ • v y‖ := by
-    simpa [sq, norm_smul] using mul_le_mul_of_nonneg_right (norm_apply_le y v) (norm_nonneg (v y))
-  exact (v.integrable.smul ‖v‖).mono (by fun_prop) (.of_forall h_bound)
+  simpa only [toTauCetiEquiv_apply] using (he.toTauCetiEquiv v).integrable_norm_sq
 
 omit [μ.IsAddHaarMeasure] in
 @[local simp]
 lemma modelInner_apply : modelInner v w = ∫ x : W, conj (v x) * w x ∂μ := rfl
 
 omit [μ.IsAddHaarMeasure] in
+private lemma modelInner_eq_innerSL :
+    modelInner v w =
+      TauCeti.ReproducingModel.innerSL (he.toTauCetiEquiv v) (he.toTauCetiEquiv w) := by
+  simpa only [modelInner_apply, toTauCetiEquiv_apply] using
+    (TauCeti.ReproducingModel.innerSL_apply (he.toTauCetiEquiv v) (he.toTauCetiEquiv w)).symm
+
+omit [μ.IsAddHaarMeasure] in
 /-- The inner product is Hermitian: conj ⟨v, w⟩ = ⟨w, v⟩. -/
 lemma conj_modelInner : conj (modelInner v w) = modelInner w v := by
-  simp [← integral_conj, mul_comm]
+  simpa only [modelInner_eq_innerSL] using
+    TauCeti.ReproducingModel.conj_innerSL (he.toTauCetiEquiv v) (he.toTauCetiEquiv w)
 
 /-- The Heisenberg operators preserve the inner product of the model. -/
 lemma modelInner_heisenbergOp :
     modelInner (heisenbergOp x v) (heisenbergOp x w) = modelInner v w := by
-  -- β(x, y) has modulus one, and the integral is invariant under translation by `x`
-  have h_point (y : W) : conj (H.β x y * v (y - x)) * (H.β x y * w (y - x)) =
-      conj (v (y - x)) * w (y - x) := by simp [mul_mul_mul_comm]
-  simp only [modelInner_apply, heisenbergOp_apply, h_point]
-  exact integral_sub_right_eq_self (fun y : W ↦ conj (v y) * w y) x
+  simpa only [modelInner_eq_innerSL, toTauCetiEquiv_heisenbergOp] using
+    TauCeti.ReproducingModel.innerSL_heisenbergRep (he.toTauCetiEquiv v) (he.toTauCetiEquiv w) x
 
 /-- Reproducing property: for v in the reproducing space of a vacuum e and x in W, the inner
 product ⟨ρ(x)vac, v⟩ equals v(x). -/
 @[simp]
 lemma modelInner_heisenbergOp_vacElem : modelInner (heisenbergOp x vacElem) v = v x := by
-  -- The integrand is that of the reproducing identity of `v` at `x`, as `e` is real and even.
-  have h_point (y : W) : conj (H.β x y * e (y - x)) * v y = v y * (H.β y x * e (x - y)) := by
-    rw [map_mul, conj_beta, he.conj_apply, ← he.apply_neg (y - x), neg_sub]
-    ring
-  simp only [modelInner_apply, heisenbergOp_apply, vacElem_apply, h_point]
-  exact v.integral_mul_beta_mul_eq x
+  simpa only [modelInner_eq_innerSL, toTauCetiEquiv_heisenbergOp, toTauCetiEquiv_vacElem,
+    toTauCetiEquiv_apply] using
+    TauCeti.ReproducingModel.innerSL_heisenbergRep_vacuum (he.toTauCetiEquiv v) x
 
 omit [μ.IsAddHaarMeasure] in
 /-- Expresses `modelInner v v` as the real `L²` integral `∫ x, ‖v x‖ ^ 2 ∂μ`, used in
 `eq_zero_of_modelInner_self` to prove definiteness. -/
 lemma modelInner_self : modelInner v v = ∫ x : W, ‖v x‖ ^ 2 ∂μ := by
-  simp only [modelInner_apply, RCLike.conj_mul]
-  -- The integrand is the real function `‖v x‖ ^ 2`, cast to `ℂ`.
-  norm_cast
+  simpa only [modelInner_eq_innerSL, toTauCetiEquiv_apply] using
+    TauCeti.ReproducingModel.innerSL_self (he.toTauCetiEquiv v)
 
 /-- The inner product of the model is definite: if ⟨v, v⟩ = 0, then v = 0. -/
 lemma eq_zero_of_modelInner_self {v : he.Model} (h : he.modelInner v v = 0) : v = 0 := by
-  ext x
-  -- If `v x ≠ 0`, the integral of the continuous function `‖v ·‖ ^ 2` is positive.
-  by_contra hx_ne
-  have h_pos : 0 < ∫ y : W, ‖v y‖ ^ 2 ∂μ :=
-    integral_pos_of_integrable_nonneg_ne_zero (x := x) (by fun_prop) (integrable_norm_sq v)
-      (fun y ↦ sq_nonneg ‖v y‖) (by simpa using hx_ne)
-  exact h_pos.ne' (mod_cast (modelInner_self v).symm.trans h)
+  let _ := ‹μ.IsAddHaarMeasure›
+  rw [modelInner_eq_innerSL] at h
+  exact he.toTauCetiEquiv.injective
+    ((TauCeti.ReproducingModel.eq_zero_of_innerSL_self h).trans (map_zero _).symm)
 
 end IsVacuum
 
-omit [μ.IsAddHaarMeasure] in
-/-- If a sequence `u : ℕ → he.Model` has summable norms, then its pointwise sum satisfies the
-reproducing identity `∫ y, (∑' n, u n y) * (H.β y x * e (x - y)) = ∑' n, u n x` at every `x`. -/
-private lemma tsum_reproducing_of_summable_norm {u : ℕ → he.Model}
-    (hu : Summable fun n : ℕ ↦ ‖u n‖) (x : W) :
-    ∫ y : W, (∑' n : ℕ, u n y) * (H.β y x * e (x - y)) ∂μ = ∑' n : ℕ, u n x := by
-  -- Exchange the sum and the integral, then use the reproducing identity of each `u n`.
-  have h_int_n (n : ℕ) : Integrable (fun y : W ↦ u n y * (H.β y x * e (x - y))) μ :=
-    IsVacuum.integrable_mul_kernel H x (u n).integrable
-  have h_norm_le (n : ℕ) : ∫ y : W, ‖u n y * (H.β y x * e (x - y))‖ ∂μ ≤ ‖u n‖ := by
-    rw [IsVacuum.norm_eq_integral_norm (u n)]
-    exact integral_mono (h_int_n n).norm (u n).integrable.norm
-      fun y ↦ IsVacuum.norm_mul_beta_mul_le x y (u n y)
-  have h_summable : Summable fun n : ℕ ↦ ∫ y : W, ‖u n y * (H.β y x * e (x - y))‖ ∂μ :=
-    Summable.of_nonneg_of_le (fun n ↦ integral_nonneg fun y ↦ norm_nonneg _) h_norm_le hu
-  calc ∫ y : W, (∑' n : ℕ, u n y) * (H.β y x * e (x - y)) ∂μ
-      = ∫ y : W, ∑' n : ℕ, u n y * (H.β y x * e (x - y)) ∂μ := by simp_rw [tsum_mul_right]
-    _ = ∑' n : ℕ, ∫ y : W, u n y * (H.β y x * e (x - y)) ∂μ :=
-      (integral_tsum_of_summable_integral_norm h_int_n h_summable).symm
-    _ = ∑' n : ℕ, u n x := tsum_congr fun n ↦ (u n).integral_mul_beta_mul_eq x
+private local instance : H.toTauCeti.IsVacuum μ e := he.toTauCeti
 
 /-- The model is complete, hence a Banach space. -/
-instance : CompleteSpace he.Model := by
-  -- An absolutely summable series has a sum in `L¹`, which is represented by the pointwise sum;
-  -- that function satisfies the reproducing identity, term by term.
-  refine NormedAddCommGroup.completeSpace_of_summable_imp_tendsto fun u hu ↦ ?_
-  have h_ae : ⇑(∑' n : ℕ, IsVacuum.toL1 H (u n)) =ᵐ[μ] fun x : W ↦ ∑' n : ℕ, u n x :=
-    (Lp.coeFn_tsum (tsum_eNorm_ne_top_iff_summable_norm.mpr hu)).trans
-      ((ae_all_iff.mpr fun n ↦ (u n).integrable.coeFn_toL1).mono fun _ ↦ tsum_congr)
-  have h_int : Integrable (fun x : W ↦ ∑' n : ℕ, u n x) μ := .congr (by fun_prop) h_ae
-  let v : he.Model := ⟨fun x : W ↦ ∑' n : ℕ, u n x, h_int,
-    tsum_reproducing_of_summable_norm H hu⟩
-  have h_tsum_eq : ∑' n : ℕ, IsVacuum.toL1 H (u n) = IsVacuum.toL1 H v :=
-    Lp.ext (h_ae.trans h_int.coeFn_toL1.symm)
-  have h_sum : HasSum (fun n : ℕ ↦ IsVacuum.toL1 H (u n)) (IsVacuum.toL1 H v) := by
-    rw [← h_tsum_eq]
-    exact (Summable.of_norm (f := fun n ↦ IsVacuum.toL1 H (u n)) hu).hasSum
-  -- The topology of the model is induced from `L¹`.
-  exact ⟨v, ((Topology.IsInducing.hasSum_iff ⟨rfl⟩ u v).mp h_sum).tendsto_sum_nat⟩
+instance : CompleteSpace he.Model :=
+  he.toTauCetiEquiv.toIsometryEquiv.completeSpace_iff.mpr inferInstance
 
 variable {H} [CompleteSpace X]
   (R : H.Rep X) (T : X →L[ℂ] Y) (x : W) (v w : IsVacuum.Model H) (f : X) [CompleteSpace Y]
@@ -599,30 +601,33 @@ def Rep.integrated : he.Model →L[ℂ] X →L[ℂ] X :=
 omit [μ.IsAddHaarMeasure] [CompleteSpace X] in
 lemma Rep.integrated_apply : R.integrated v f = ∫ y : W, v y • R.ρ y f ∂μ := rfl
 
+omit [μ.IsAddHaarMeasure] [CompleteSpace X] in
+private lemma Rep.integrated_eq_tauCeti :
+    R.integrated v f = R.toTauCeti.integrated μ e (he.toTauCetiEquiv v) f := by
+  simpa only [Rep.integrated_apply, IsVacuum.toTauCetiEquiv_apply, Rep.toTauCeti_apply] using
+    (R.toTauCeti.integrated_apply (μ := μ) (e := e) (he.toTauCetiEquiv v) f).symm
+
 omit [μ.IsAddHaarMeasure] in
 /-- A bounded operator T passes under the integral that defines the integrated action. -/
 lemma Rep.map_integrated_eq_integral : T (R.integrated v f) = ∫ y : W, v y • T (R.ρ y f) ∂μ := by
-  have h_int : Integrable (fun y : W ↦ v y • R.ρ y f) μ :=
-    v.integrable.smul_bdd ‖f‖ (by fun_prop) (.of_forall fun y ↦ (R.norm_map y f).le)
-  simp_rw [integrated_apply, ← T.integral_comp_comm h_int, map_smul]
+  simpa only [Rep.integrated_eq_tauCeti, IsVacuum.toTauCetiEquiv_apply, Rep.toTauCeti_apply] using
+    R.toTauCeti.map_integrated T (he.toTauCetiEquiv v) f
 
 /-- The integrated action turns the operator ρ(x) of the model into the operator R.ρ x. -/
 @[simp]
 lemma Rep.integrated_heisenbergOp :
     R.integrated (he.heisenbergOp x v) f = R.ρ x (R.integrated v f) := by
-  -- After translating the variable of integration by `x`, the integrands agree.
-  have h_point (y : W) :
-      he.heisenbergOp x v (x + y) • R.ρ (x + y) f = v y • R.ρ x (R.ρ y f) := by
-    simp [H.add_right, H.self_eq_one, R.mul, smul_smul, mul_comm (H.β x y)]
-  rw [map_integrated_eq_integral, integrated_apply, ← integral_add_left_eq_self _ x]
-  exact integral_congr_ae (.of_forall h_point)
+  simpa only [Rep.integrated_eq_tauCeti, IsVacuum.toTauCetiEquiv_heisenbergOp,
+    Rep.toTauCeti_apply] using
+    R.toTauCeti.integrated_heisenbergRep (he.toTauCetiEquiv v) f x
 
 omit [μ.IsAddHaarMeasure] in
 /-- A bounded operator T from X to Y that intertwines the representations R and R' commutes with
 their integrated actions. -/
 lemma Rep.map_integrated {R' : H.Rep Y} (hT : ∀ (y : W) (f : X), T (R.ρ y f) = R'.ρ y (T f)) :
     T (R.integrated v f) = R'.integrated v (T f) := by
-  simp_rw [map_integrated_eq_integral, hT, integrated_apply]
+  simpa only [Rep.integrated_eq_tauCeti] using
+    R.toTauCeti.map_integrated_of_intertwines T (he.toTauCetiEquiv v) f (ϱ' := R'.toTauCeti) hT
 
 namespace IsVacuum
 
@@ -638,24 +643,34 @@ lemma integrated_apply_eq_integral (R : H.Rep (Model H)) :
 /-- Integrating the translates ρ(y) vac of the vacuum against v gives back v: the reproducing
 identity in operator form. -/
 lemma integrated_vacElem : he.heisenbergRep.integrated v vacElem = v := by
-  ext x
-  rw [integrated_apply_eq_integral]
-  change ∫ y : W, v y * heisenbergOp y vacElem x ∂μ = v x
-  simp only [heisenbergOp_apply, vacElem_apply]
-  exact v.integral_mul_beta_mul_eq x
+  apply he.toTauCetiEquiv.injective
+  have h := he.heisenbergRep.map_integrated_eq_integral he.toTauCetiCLM v vacElem
+  rw [toTauCetiCLM_apply] at h
+  rw [h]
+  simpa only [toTauCetiCLM_apply, toTauCetiEquiv_heisenbergOp, toTauCetiEquiv_vacElem,
+    ← toTauCetiEquiv_apply, ← TauCeti.HeisenbergDatum.Representation.integrated_apply] using
+    TauCeti.ReproducingModel.integrated_vacuum (he.toTauCetiEquiv v)
 
 /-- Superposition: for a bounded linear map T from the reproducing space to a complex Banach space
 and any v in the reproducing space, Tv = ∫ v(y) T(ρ(y)vac) dμ(y). -/
 lemma map_eq_integral (T : Model H →L[ℂ] Y) :
     T v = ∫ y : W, v y • T (heisenbergOp y vacElem) ∂μ := by
-  rw [← Rep.map_integrated_eq_integral, integrated_vacElem]
+  simpa only [ContinuousLinearMap.comp_apply, symmTauCetiCLM_apply, toTauCetiEquiv_apply,
+    ← toTauCetiEquiv_vacElem, ← toTauCetiEquiv_heisenbergOp,
+    LinearIsometryEquiv.symm_apply_apply] using
+    TauCeti.ReproducingModel.map_eq_integral (he.toTauCetiEquiv v) (T.comp he.symmTauCetiCLM)
 
 /-- Two bounded operators from the model to a Banach space that agree on the translates ρ(y) vac
 of the vacuum are equal. -/
 lemma hom_ext {L L' : Model H →L[ℂ] Y}
     (h : ∀ y : W, L (heisenbergOp y vacElem) = L' (heisenbergOp y vacElem)) : L = L' := by
+  have h' : L.comp he.symmTauCetiCLM = L'.comp he.symmTauCetiCLM :=
+    TauCeti.ReproducingModel.hom_ext fun y ↦ by
+      simpa only [ContinuousLinearMap.comp_apply, symmTauCetiCLM_apply, ← toTauCetiEquiv_vacElem,
+        ← toTauCetiEquiv_heisenbergOp, LinearIsometryEquiv.symm_apply_apply] using h y
   ext v
-  simp_rw [map_eq_integral v, h]
+  simpa only [ContinuousLinearMap.comp_apply, symmTauCetiCLM_apply,
+    LinearIsometryEquiv.symm_apply_apply] using DFunLike.congr_fun h' (he.toTauCetiEquiv v)
 
 /-- For v, w in the reproducing space of a vacuum e, with its Heisenberg representation ρ, one
 has ∫ v(y) ρ(y)w dμ(y) = w(0)·v.
@@ -664,27 +679,37 @@ A special case of the Moyal identity (orthogonality relations for the Heisenberg
 operator form with one vector the vacuum. -/
 @[simp]
 lemma integrated_eq_smul : he.heisenbergRep.integrated v w = w 0 • v := by
-  -- Both sides are bounded linear in `v` and in `w`, so by `hom_ext` it is enough to treat
-  -- translates of the vacuum, `v = heisenbergOp y vacElem` and `w = heisenbergOp z vacElem`.
-  have h_integrated :
-      he.heisenbergRep.integrated = ContinuousLinearMap.smulRightL ℂ ℂ ℂ (Model H) (Model H)
-        (valueAt 0) := by
-    refine hom_ext fun y ↦ hom_ext fun z ↦ ext fun x ↦ ?_
-    -- The value at `x` is `H.β y x` times the integral in the vacuum identity at `z`, `x - y`.
-    simp [integrated_apply_eq_integral, he.apply_neg, he.twisted_conv, field, Rep.mul]
-  rw [h_integrated]
-  simp
+  apply he.toTauCetiEquiv.injective
+  have h := he.heisenbergRep.map_integrated_eq_integral he.toTauCetiCLM v w
+  rw [toTauCetiCLM_apply] at h
+  rw [h, map_smul]
+  simpa only [toTauCetiCLM_apply, toTauCetiEquiv_heisenbergOp, ← toTauCetiEquiv_apply,
+    ← TauCeti.HeisenbergDatum.Representation.integrated_apply] using
+    TauCeti.ReproducingModel.integrated_eq_smul (he.toTauCetiEquiv v) (he.toTauCetiEquiv w)
+
+private lemma symm_heisenbergRep (y : W) (u : TauCeti.ReproducingModel H.toTauCeti μ e) :
+    he.toTauCetiEquiv.symm (TauCeti.ReproducingModel.heisenbergRep y u) =
+      heisenbergOp y (he.toTauCetiEquiv.symm u) :=
+  he.toTauCetiEquiv.injective (by simp [toTauCetiEquiv_heisenbergOp])
 
 /-- Schur's lemma for the model: a bounded operator that commutes with the Heisenberg operators is a
 scalar, namely the value at `0` of the image of the vacuum. -/
 lemma eq_smul_one_of_commute (T : Model H →L[ℂ] Model H)
     (hT : ∀ y : W, Commute T (heisenbergOp y)) :
     T = T vacElem 0 • 1 := by
+  let T' := he.toTauCetiCLM.comp (T.comp he.symmTauCetiCLM)
+  have hT' : ∀ y : W, Commute T' (TauCeti.ReproducingModel.heisenbergRep y) := fun y ↦ by
+    ext1 u
+    have hc := DFunLike.congr_fun (hT y).eq (he.toTauCetiEquiv.symm u)
+    simpa only [mul_apply_eq_comp, T', ContinuousLinearMap.comp_apply, toTauCetiCLM_apply,
+      symmTauCetiCLM_apply, symm_heisenbergRep, ← toTauCetiEquiv_heisenbergOp,
+      LinearIsometryEquiv.symm_apply_apply] using congrArg he.toTauCetiEquiv hc
+  have h := TauCeti.ReproducingModel.eq_smul_one_of_commute T' hT'
   ext1 v
-  calc T v = T (he.heisenbergRep.integrated v vacElem) := by rw [integrated_vacElem]
-    _ = he.heisenbergRep.integrated v (T vacElem) :=
-      Rep.map_integrated _ T v vacElem fun y f ↦ DFunLike.congr_fun (hT y).eq f
-    _ = T vacElem 0 • v := integrated_eq_smul v (T vacElem)
+  apply he.toTauCetiEquiv.injective
+  simpa only [T', ContinuousLinearMap.comp_apply, toTauCetiCLM_apply, symmTauCetiCLM_apply,
+    ← toTauCetiEquiv_vacElem, LinearIsometryEquiv.symm_apply_apply, toTauCetiEquiv_apply,
+    _root_.smul_apply, one_apply_eq_self, map_smul] using DFunLike.congr_fun h (he.toTauCetiEquiv v)
 
 /-- A bounded continuous K from W to a Banach space X yields a bounded linear map L from the model
 to X (in the proof, L v = ∫ v y • K y) that behaves as if it sent the translate
@@ -693,15 +718,15 @@ M (K y) = N (heisenbergOp y vacElem) for all y, then M ∘ L = N. -/
 lemma exists_lift {K : W → X} (hK : Continuous K) {C : ℝ} (hC : ∀ y : W, ‖K y‖ ≤ C) :
     ∃ L : Model H →L[ℂ] X, ∀ (M : X →L[ℂ] Y) (N : Model H →L[ℂ] Y),
       (∀ y : W, M (K y) = N (heisenbergOp y vacElem)) → ∀ v : Model H, M (L v) = N v := by
-  -- `L v = ∫ v y • K y`; the integrand is integrable because `v` is and `K` is bounded.
-  have h_int (v : Model H) : Integrable (fun y ↦ (valueAt y).smulRight (K y) v) μ :=
-    v.integrable.smul_bdd C (by fun_prop) (.of_forall hC)
-  refine ⟨strongIntegral μ fun y ↦ (valueAt y).smulRight (K y), fun M N hMN v ↦ ?_⟩
-  -- `M` passes under the integral, and `N v = ∫ v y • N (heisenbergOp y vacElem)`.
-  have h_point (y : W) : M ((valueAt y).smulRight (K y) v) = v y • N (heisenbergOp y vacElem) := by
-    rw [ContinuousLinearMap.smulRight_apply, valueAt_apply, map_smul, hMN y]
-  rw [strongIntegral_apply _ _ h_int, ← M.integral_comp_comm (h_int v), map_eq_integral]
-  exact integral_congr_ae (.of_forall h_point)
+  obtain ⟨L', hL'⟩ := TauCeti.ReproducingModel.exists_lift (β := H.toTauCeti) (μ := μ) (e := e)
+    (Y := Y) hK hC
+  refine ⟨L'.comp he.toTauCetiCLM, fun M N hMN v ↦ ?_⟩
+  simpa only [ContinuousLinearMap.comp_apply, toTauCetiCLM_apply, symmTauCetiCLM_apply,
+    LinearIsometryEquiv.symm_apply_apply] using
+    hL' M (N.comp he.symmTauCetiCLM) (fun y ↦ by
+      simpa only [ContinuousLinearMap.comp_apply, symmTauCetiCLM_apply, ← toTauCetiEquiv_vacElem,
+        ← toTauCetiEquiv_heisenbergOp, LinearIsometryEquiv.symm_apply_apply] using hMN y)
+      (he.toTauCetiEquiv v)
 
 /-- Uniqueness of the invariant form, a form of Schur's lemma for the Heisenberg representation. Let
 W be a locally compact, second countable abelian group with Haar measure μ, and let e be a vacuum
@@ -716,38 +741,15 @@ lemma integral_form_eq_mul_modelInner [LocallyCompactSpace W] {Z : Type*} {m : M
       ∫ z : Z, B z (heisenbergOp x f) (heisenbergOp x g) ∂ν = ∫ z : Z, B z f g ∂ν)
     (v w : Model H) :
     ∫ z : Z, B z v w ∂ν = (∫ z : Z, B z vacElem vacElem ∂ν) * modelInner v w := by
-  -- Write `B(f, u) = ∫ B z f u ∂ν`. Expanding the vacuum into its translates and using invariance
-  -- and `integrated_eq_smul` gives `B(f, vacElem) = B(vacElem, vacElem) * conj (f 0)`. Translating
-  -- this gives the claim for `w = heisenbergOp y vacElem`, which suffices by `hom_ext`.
-  have h_right (f u : Model H) : strongIntegral ν (B · f) u = ∫ z : Z, B z f u ∂ν :=
-    strongIntegral_apply _ _ (hB_int f) u
-  -- By invariance a translation moves from the second argument to the first.
-  have h_move (x : W) (f u : Model H) :
-      ∫ z : Z, B z f (heisenbergOp x u) ∂ν = ∫ z : Z, B z (heisenbergOp (-x) f) u ∂ν := by
-    simpa [Rep.mul, self_eq_one] using hB_inv x (heisenbergOp (-x) f) u
-  obtain ⟨T, hT⟩ :
-      ∃ T : Model H →L[ℂ] ℂ, ∀ f : Model H, T f = conj (∫ z : Z, B z f vacElem ∂ν) := by
-    refine ⟨strongIntegral ν fun z ↦ innerSLFlip ℂ 1 ∘SL (B z).flip vacElem, fun f ↦ ?_⟩
-    rw [strongIntegral_apply _ _ fun f ↦ (hB_int f vacElem).inner_const _]
-    simp [← integral_conj]
-  have h_vac (f : Model H) :
-      ∫ z : Z, B z f vacElem ∂ν = (∫ z : Z, B z vacElem vacElem ∂ν) * conj (f 0) := by
-    apply (starRingEnd ℂ).injective
-    calc conj (∫ z : Z, B z f vacElem ∂ν)
-      _ = conj (∫ y : W, e y * ∫ z : Z, B z (heisenbergOp y f) vacElem ∂ν ∂μ) := by
-        rw [← h_right, map_eq_integral, ← integral_neg_eq_self]
-        simp [h_right, h_move, he.apply_neg]
-      _ = T (he.heisenbergRep.integrated vacElem f) := by
-        rw [Rep.map_integrated_eq_integral, ← integral_conj]
-        simp [hT, he.conj_apply]
-      _ = conj ((∫ z : Z, B z vacElem vacElem ∂ν) * conj (f 0)) := by
-        simp [hT, mul_comm, integral_const_mul]
-  have h_form :
-      strongIntegral ν (B · v) = (∫ z : Z, B z vacElem vacElem ∂ν) • modelInner v := by
-    refine hom_ext fun y ↦ ?_
-    rw [h_right, h_move, h_vac]
-    simp [← conj_modelInner (heisenbergOp y vacElem)]
-  rw [← h_right v w, h_form, _root_.smul_apply, smul_eq_mul]
+  let B' (z : Z) :=
+    (ContinuousLinearMap.precomp ℂ he.symmTauCetiCLM).comp ((B z).comp he.symmTauCetiCLM)
+  have hB'_apply (z : Z) (u₁ u₂) :
+      B' z u₁ u₂ = B z (he.toTauCetiEquiv.symm u₁) (he.toTauCetiEquiv.symm u₂) := rfl
+  simpa only [hB'_apply, ← toTauCetiEquiv_vacElem, LinearIsometryEquiv.symm_apply_apply,
+    modelInner_eq_innerSL] using TauCeti.ReproducingModel.integral_form_eq_mul_innerSL B'
+    (fun u₁ u₂ ↦ by simpa only [hB'_apply] using hB_int _ _)
+    (fun x f g ↦ by simpa only [hB'_apply, symm_heisenbergRep] using hB_inv x _ _)
+    (he.toTauCetiEquiv v) (he.toTauCetiEquiv w)
 
 end IsVacuum
 
