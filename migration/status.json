@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-08",
-  "rh_rev": "816f1b62f07",
+  "rh_rev": "2e4280d6046",
   "tauceti_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
   "mathlib_pin": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
   "final_assembly_milestone": {
@@ -12,11 +12,11 @@
   "summary": {
     "total_modules": 810,
     "total_pillars": 29,
-    "surface_migrated": 52,
+    "surface_migrated": 82,
     "surface_total": 4576,
-    "surface_percent": 1.14,
-    "loc_current": 484903,
-    "loc_retired": 5232,
+    "surface_percent": 1.79,
+    "loc_current": 484873,
+    "loc_retired": 5262,
     "gaps_total": 123,
     "gaps_substantive_mismatch": 2,
     "gaps_absent": 121
@@ -8833,10 +8833,10 @@
         "WeilRepresentationsOnBanachSpacesOfData"
       ],
       "module_count": 58,
-      "loc_current": 34939,
-      "loc_retired": 0,
+      "loc_current": 34909,
+      "loc_retired": 30,
       "surface_total": 583,
-      "surface_migrated": 0,
+      "surface_migrated": 30,
       "adapter": null,
       "gaps": [
         {
@@ -9497,8 +9497,8 @@
         {
           "module": "Lib.Weil.MixedModel.IsotropicSplitting",
           "path": "src/Lib/Weil/MixedModel/IsotropicSplitting.lean",
-          "loc": 1164,
-          "status": "blocked",
+          "loc": 1134,
+          "status": "migrated",
           "imports_rh": [
             "Lib.Adelic.Adeles.StrongApproximation",
             "Lib.Adelic.Unitary.GramMatrix",
@@ -9510,7 +9510,10 @@
           "imports_tauceti": [
             "TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.SiegelParabolic"
           ],
-          "direct_consumers": 3
+          "direct_consumers": 3,
+          "verified_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
+          "surface_migrated": 30,
+          "loc_retired": 30
         },
         {
           "module": "Lib.Weil.MixedModel.NamedData",
@@ -15564,6 +15567,14 @@
     }
   },
   "session_log": [
+    {
+      "date": "2026-12-08",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "2e4280d6046",
+      "actions": "Lib/Weil/MixedModel/IsotropicSplitting.lean (Blueprint 41: 30 external surface decls + 4 internal delegated onto TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting via private toAdelicTauCeti + existing G.toUnitary; 1,164->1,134 LOC, 30 net LOC retired).",
+      "build_results": "238-file consumer cone + Main green (30,327 jobs); 48/48 #check signatures byte-for-byte identical; 35/35 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
+      "gaps": "No new gaps (upstream sync still held at 371 commits for Daniel)."
+    },
     {
       "date": "2026-12-08",
       "pin": "1fb0789b2d6f",
