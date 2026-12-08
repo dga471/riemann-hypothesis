@@ -7,6 +7,7 @@ public import Lib.Shimura.ThetaModuli.PELThetaTori
 import Lib.Adelic.Adeles.StrongApproximation
 import Lib.GaloisRep.Main.QuadraticStep
 import Lib.Shimura.HeckeTower.Model
+import TauCeti.LinearAlgebra.SesquilinearForm.Isotropic
 
 /-!
 # Existence of PEL data at levels good at all safe places, with the form ξ and a Lagrangian
@@ -47,27 +48,20 @@ lemma exists_lagrangian {V G : Type*} [AddCommGroup V] [CommGroup G] (e : V → 
     (h_sub_div : ∀ x y z : V, e (x - y) z = e x z / e y z ∧ e z (x - y) = e z x / e z y)
     (h_alt : ∀ x : V, e x x = 1) (S : Set V) (hS : IsChain (fun x y : V ↦ e x y = 1) S) :
     ∃ Λ : AddSubgroup V, S ⊆ Λ ∧ ∀ x : V, x ∈ Λ ↔ ∀ y ∈ Λ, e x y = 1 := by
-  -- Take a maximal isotropic set `M` containing `S` (Zorn); it is its own annihilator.
-  obtain ⟨M, h_max, hSM⟩ := hS.exists_maxChain
-  have mem_iff (x : V) : x ∈ M ↔ ∀ y ∈ M, e x y = 1 := by
-    refine ⟨fun hx y hy ↦ ?_, fun hx ↦ ?_⟩
-    · -- A chain gives `e x y = 1` or `e y x = 1`; expanding `e (x - y) (x - y) = 1` links the two.
-      by_cases hxy : x = y
-      · exact hxy ▸ h_alt x
-      · rcases h_max.isChain hx hy hxy with h | h
-        · exact h
-        · have h0 := h_alt (x - y)
-          rw [(h_sub_div x y (x - y)).1, (h_sub_div x y x).2, (h_sub_div x y y).2,
-            h_alt x, h_alt y, h, _root_.div_one, _root_.div_one, one_div] at h0
-          exact inv_eq_one.mp h0
-    · -- An `x` that pairs trivially with `M` can be added to the chain, so lies in it already.
-      exact (h_max.2 (h_max.isChain.insert fun y hy _ ↦ .inl (hx y hy))
-        (M.subset_insert x)).ge (M.mem_insert x)
-  -- An annihilator is closed under subtraction, since `e` is multiplicative.
-  have h_sub : ∀ x ∈ M, ∀ y ∈ M, x + -y ∈ M := fun x hx y hy ↦ (mem_iff _).mpr fun z hz ↦ by
-    rw [← sub_eq_add_neg, (h_sub_div x y z).1, (mem_iff x).mp hx z hz, (mem_iff y).mp hy z hz,
-      _root_.div_one]
-  exact ⟨.ofSub M (h_max.nonempty_iff.mp ⟨0⟩) h_sub, hSM, mem_iff⟩
+  -- Bundle the transpose so that the right annihilator is the stated left annihilator.
+  let b : V →+ V →+ Additive G := AddMonoidHom.ofMapSub
+    (fun x ↦ AddMonoidHom.ofMapSub (fun y ↦ Additive.ofMul (e y x)) (fun y z ↦ (h_sub_div y z x).1))
+    (fun x y ↦ AddMonoidHom.ext fun z ↦ (h_sub_div x y z).2)
+  have hb (x y : V) : b x y = 0 ↔ e y x = 1 := ofMul_eq_zero
+  have diag (x : V) : b x x = 0 := (hb x x).2 (h_alt x)
+  have swap (x y : V) (h : b x y = 0) : b y x = 0 := by
+    simpa only [map_add, AddMonoidHom.add_apply, diag, h, add_zero, zero_add] using diag (x + y)
+  obtain ⟨Λ, hSΛ, hΛ⟩ := b.exists_subset_addSubgroup_mem_iff_forall_apply_eq_zero
+    diag (s := S) fun x hx y hy ↦ by
+      obtain rfl | hxy := eq_or_ne x y
+      · exact diag x
+      · exact (hS hx hy hxy).elim (fun h ↦ swap y x ((hb y x).2 h)) (hb x y).2
+  exact ⟨Λ, hSΛ, fun x ↦ (hΛ x).trans <| forall₂_congr fun y _ ↦ hb y x⟩
 
 open Filter Fin Finset in
 /-- For every integer `c` of the CM field `E`, all large enough natural numbers `r` admit a padding

@@ -7,6 +7,7 @@ import Mathlib.Topology.Algebra.Ring.Compact
 import Mathlib.Topology.Connected.Separation
 import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
 import TauCeti.Algebra.Order.GroupWithZero.WithZeroInt
+import TauCeti.Analysis.Matrix.DeterminantBound.L2OpNorm
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.LinearAlgebra.End.CyclicNorm
 import TauCeti.NumberTheory.ModularForms.ThetaLift.RamifiedCodimension
@@ -237,7 +238,7 @@ lemma weylNormSq_det_smul_weylRep_mulVec_weylEval_le [Nonempty n] {R B : ℝ} {M
       _ ≤ R ^ 6 := by grw [hn_le, ← pow_add]
   -- `|det Y| ≤ ‖Y‖ ^ n ≤ (n² R) ^ n ≤ (R ^ 3) ^ n`.
   have det_le (τ : InfinitePlace E) : ‖(Y τ).val.det‖ ^ 2 ≤ (R ^ 6) ^ card n := by
-    grw [norm_det_le_norm_pow, l2_opNorm_le_of_apply (hY τ), ← sq, hn_le]
+    grw [Matrix.norm_det_le_l2_opNorm_pow, l2_opNorm_le_of_apply (hY τ), ← sq, hn_le]
     exact le_of_eq (by ring)
   have h_dets : ‖∏ τ, (Y τ).val.det‖ ^ 2 ≤ (R ^ 6) ^ (card n * card (InfinitePlace E)) := by
     simpa [← pow_mul, ← prod_pow, mul_assoc] using
@@ -618,6 +619,8 @@ lemma algFormCentralRep_scalingGenerator_pow {P : Parameters} (D : Data P) {j : 
   rw [coe_algFormCentralRep_apply]
   simpa using mem_levelSpace.1 φ.property ⟨_, h_mem⟩
 
+/-- Shows `D.centralRep (D.scalingGenerator w)` has order dividing `D.N - 1`, used in
+`ramifiedSourceForms_eq_range` and `le_finrank_ramifiedSourceForms`. -/
 lemma centralRep_scalingGenerator_pow_eq_one {P : Parameters} (D : Data P) (w : D.piNPlaces) :
     D.centralRep (D.scalingGenerator w) ^ (D.N - 1) = 1 :=
   D.algFormCentralRep_scalingGenerator_pow w

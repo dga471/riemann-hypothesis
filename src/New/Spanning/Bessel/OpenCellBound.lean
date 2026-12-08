@@ -1,6 +1,7 @@
 module
 
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.OpenCell
+import TauCeti.Analysis.Matrix.DeterminantBound.L2OpNorm
 import TauCeti.Analysis.Matrix.L2OpNorm
 import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Algebra.Order.Star.Real
@@ -86,7 +87,7 @@ lemma l2_opNorm_le_pow_four {l : ℕ} {M : ℝ} (hl : l ≤ M) {A : Matrix (Fin 
 
 private lemma norm_det_le_of_entry_bound {l : ℕ} {M : ℝ} (hl : l ≤ M) {A : Matrix (Fin l) (Fin l) ℂ}
     (hA : ∀ a b, ‖A a b‖ ≤ M ^ 2) : ‖A.det‖ ≤ (M ^ 4) ^ l := by
-  refine norm_det_le_norm_pow.trans ?_
+  refine (Matrix.norm_det_le_l2_opNorm_pow _).trans ?_
   rw [card_fin]
   exact pow_le_pow_left₀ (norm_nonneg A) (l2_opNorm_le_pow_four hl hA) l
 
@@ -132,6 +133,8 @@ lemma gramDiscReal_div_two_le_and_isBoundedInCell {M P : ℝ} {Z' : 𝔰.FrameMa
   rw [gramDiscReal_eq_gramDisc, gramDiscReal_eq_gramDisc]
   exact ⟨h_disc', isBoundedInCell_of_matrix h_cell⟩
 
+/-- Expands `‖u‖ₑ ^ 2` coordinatewise on `EuclideanSpace ℂ I`, used in
+`sum_enorm_sq_integral_mul_star` and `OpenCellPairing.lean`. -/
 theorem euclidean_enorm_sq_eq_sum {I : Type*} [Fintype I] (u : EuclideanSpace ℂ I) :
     ‖u‖ₑ ^ 2 = ∑ i : I, ‖u i‖ₑ ^ 2 := by
   simp [eNorm_eq_nnNorm, u.nnNorm_eq, ← ENNReal.coe_pow]

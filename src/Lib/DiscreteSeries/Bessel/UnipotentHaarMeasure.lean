@@ -728,6 +728,8 @@ end
 lemma eichlerVectors_unipotentOf (q : 𝔰.UnipotentParams) : eichlerVectors (unipotentOf q) = q.1ᴴ :=
   eichlerVectors_eq_of_coe_eq (coe_unipotentOf_eq_eichlerMatrix q)
 
+/-- Recovers the `eichlerScalars` block of `unipotentOf q`, used in
+`coe_eq_eichlerMatrix_of_mem_besselU0` and `besselHaar₀_homogeneousBall`. -/
 lemma eichlerScalars_unipotentOf (q : 𝔰.UnipotentParams) :
     eichlerScalars (unipotentOf q) = (2⁻¹ : ℂ) • (q.1 * q.1ᴴ) - skewOfReal q.2 :=
   eichlerScalars_eq_of_coe_eq (coe_unipotentOf_eq_eichlerMatrix q)
@@ -847,6 +849,8 @@ lemma norm_le_of_mem_homogeneousBall {ρ : ℝ} {u : (𝔰.middleGram (1 : ℂ))
     _ ≤ 1 + ρ + ρ + ρ ^ 2 := by grw [l2_opNorm_conjTranspose, hu_ω, hu_μ]
     _ = (1 + ρ) ^ 2 := by ring
 
+/-- Compactness of `homogeneousBall ρ`, used in `exists_tube` to supply the compact
+domain `Ω` for the tube. -/
 lemma isCompact_homogeneousBall (ρ : ℝ) : IsCompact (homogeneousBall (𝔰 := 𝔰) ρ) :=
   .of_isClosed_subset ((isCompact_U_norm_le ((1 + ρ) ^ 2)).preimage_val
     (isClosed_of_entries_eq_one mem_besselU0_iff_apply)) (isClosed_homogeneousBall ρ)

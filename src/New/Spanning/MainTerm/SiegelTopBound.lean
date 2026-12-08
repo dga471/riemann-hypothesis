@@ -92,6 +92,7 @@ noncomputable def localFrequency (z : selfAdjoint (𝔸f E)) : skewAdjoint (LocP
 @[fun_prop] lemma continuous_localFrequency : Continuous (S.localFrequency T) :=
   .subtype_mk (by fun_prop) _
 
+/-- Additivity of `S.adelicFrequency T`, used in `ψf_quadric_eq_mul`. -/
 lemma adelicFrequency_add (b b' : skewAdjoint (LocProd T)) :
     S.adelicFrequency T (b + b') = S.adelicFrequency T b + S.adelicFrequency T b' :=
   Subtype.ext (by simp [adelicFrequency, mul_add])
@@ -236,6 +237,9 @@ variable (S T) in
 /-- The finite idele `π = S.piN`, with `π π̄ = N`, read at the places of `T`. -/
 noncomputable abbrev piNAt : (LocProd T)ˣ := S.piN.map (evalPlaces T)
 
+/-- Norm relation `S.piNAt T * star (S.piNAt T).val = S.N`, used in
+`IsFillingData.posSemidef_lastEntryDensity` (`FiniteSieveSystem.lean`) and
+`skewUnit_inv_mul_lastEntrySphereIndex_piNAt`. -/
 lemma piNAt_mul_star : S.piNAt T * star (S.piNAt T).val = (S.N : LocProd T) := by
   simpa [star_evalPlaces] using congrArg (evalPlaces T) S.piN_mul_star
 

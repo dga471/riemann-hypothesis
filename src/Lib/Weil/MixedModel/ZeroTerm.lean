@@ -187,6 +187,8 @@ lemma zeroTerm_rho_iAdelic : D.zeroTerm (V.ϱ (D.iAdelic *ᵥ x) f) = V₀.ϱ x 
 zero term `New.Space.Splitting.zeroTerm`. -/
 noncomputable def slice (x : p → 𝔸 E) : 𝒮 V →L[ℂ] 𝒮 V₀ := D.zeroTerm ∘L V.ϱ (D.lAdelic *ᵥ x)
 
+/-- Identifies the zero slice `D.slice 0` with `D.zeroTerm`, used in
+`norm_zeroTerm_vacElem_pos`, `eq_of_integrated_zeroTerm_eq`, and `ThetaInvariance.lean`. -/
 lemma slice_zero : D.slice 0 = D.zeroTerm := by
   ext
   simp [slice]
@@ -714,6 +716,8 @@ lemma tsum_enorm_slice_le :
   have h_fin : (φ ⁻¹' B).Finite := isCovolOneLattice_ratVectors.finite_preimage hB
   exact ⟨(φ ⁻¹' B).ncard * M, fun f ↦ by simpa [← h_fin.cast_ncard_eq] using! hM φ f⟩
 
+/-- Norm-summability of the rational slices `D.slice (toAdele ∘ ξ) f`, used in
+`hasSum_theta_slice` and `hasSum_constTermAt` (`ConstantTerm.lean`). -/
 lemma summable_norm_slice : Summable fun ξ : p → E ↦ ‖D.slice (toAdele ∘ ξ) f‖ := by
   obtain ⟨M, hM⟩ := D.tsum_enorm_slice_le
   exact (ENNReal.summable_toReal ((hM f).trans_lt (by finiteness)).ne :)

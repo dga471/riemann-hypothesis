@@ -249,7 +249,7 @@ lemma cube_add_one_le_tailScale {E : Type} [Field E] [CMType E] {𝔰 : Shape} (
 /-- Weight assigned to a near pair `q` at corank `l` when bounding the sum of products of term
 sizes against budget `B`: `(B / (τ ^ (l + 2) * pairCountScale)) * pairDiscriminant(q) ^ (-k)`. -/
 private noncomputable abbrev corankPairWeight {E : Type} [Field E] [CMType E] {𝔰 : Shape}
-    (S : Filling E 𝔰) [HasEnoughRootsOfUnity E 5040] (B : ℝ) (l : ℕ) (c c' : S.Classes)
+    (S : Filling E 𝔰) (B : ℝ) (l : ℕ) (c c' : S.Classes)
     (q : S.G E × S.G E) : ℝ≥0∞ :=
   .ofReal (B / (S.tailScale ^ (l + 2) * S.pairCountScale)) *
     .ofReal (S.pairDiscriminant c c' q.1 q.2 ^ 𝔰.k)⁻¹
@@ -735,7 +735,7 @@ lemma enorm_amplitudeSum_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S
     · exact fun p ↦ enorm_amplitudeSum_mul_le (hT.inter_piece p.val.1) (hT.inter_piece p.val.2)
         (Set.inter_subset_left.trans h_sub) (Set.inter_subset_left.trans h_sub)
   calc
-    _ ≤ (∑' κ, part κ) ^ 2 := by grw [enorm_amplitudeSum_le_tsum_fibre S.piece]
+    _ ≤ (∑' κ, part κ) ^ 2 := by grw [enorm_amplitudeSum_le_tsum_fiber S.piece]
     _ = ∑' p : Piece E 𝔰 × Piece E 𝔰, product p := by
       simp_rw [product, sq, ← ENNReal.tsum_mul_right, ← ENNReal.tsum_mul_left, ← tsum_prod]
     _ = ∑' p : diagonal, product p + ∑' p : ↥diagonalᶜ, product p :=

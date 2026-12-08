@@ -4,7 +4,6 @@ public import Aesop.BuiltinRules
 public import TauCeti.Analysis.Normed.Ring.Ultra
 public import Lib.General.Algebra.AdicCompletion
 public import Lib.General.NumberTheory.ImaginaryQuadraticField
-import TauCeti.Data.Nat.GCD
 import TauCeti.NumberTheory.ComplexMultiplication.NumbersAtPrime
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Basic
 import Lib.General.NumberTheory.PadicLimitsValuation
@@ -63,9 +62,9 @@ noncomputable def piPrime (d p : ℕ) : ℂ := if p = d then .I * √d else p
 /-- The prime norm `primeNorm d p` is a positive power of `p` (in fact `p` or `p ^ 2`). -/
 lemma exists_primeNorm_eq_pow (d p : ℕ) [Fact d.Prime] :
     ∃ e : ℕ, e ≠ 0 ∧ primeNorm d p = p ^ e := by
-  by_cases h : chiK d p = -1
-  · exact ⟨2, two_ne_zero, by simp [primeNorm, h]⟩
-  · exact ⟨1, one_ne_zero, by simp [primeNorm, h]⟩
+  simpa only [primeNorm, chiK_eq_legendreSym, TauCeti.ComplexMultiplication.primeNorm_def,
+    Nat.pos_iff_ne_zero] using
+    TauCeti.ComplexMultiplication.exists_primeNorm_eq_pow (d := d) (p := p)
 
 /-- The prime norm `primeNorm d p` is strictly greater than 1 for any prime `p`. -/
 lemma one_lt_primeNorm (d p : ℕ) [Fact d.Prime] [Fact p.Prime] : 1 < primeNorm d p := by
@@ -74,8 +73,8 @@ lemma one_lt_primeNorm (d p : ℕ) [Fact d.Prime] [Fact p.Prime] : 1 < primeNorm
 /-- For primes `d` and `p`, the prime `p` is coprime to `q_p - 1`, where `q_p = primeNorm d p`. -/
 lemma coprime_primeNorm_sub_one (d p : ℕ) [Fact d.Prime] [Fact p.Prime] :
     p.Coprime (primeNorm d p - 1) := by
-  obtain ⟨e, he, h_eq⟩ := exists_primeNorm_eq_pow d p
-  exact h_eq ▸ Nat.coprime_pow_sub_one (Fact.out : p.Prime).ne_zero he
+  simpa only [primeNorm, chiK_eq_legendreSym, TauCeti.ComplexMultiplication.primeNorm_def] using
+    TauCeti.ComplexMultiplication.coprime_primeNorm_sub_one (d := d) (Fact.out : p.Prime).ne_zero
 
 instance (d p : ℕ) [Fact d.Prime] [Fact p.Prime] : NeZero (primeNorm d p - 1) :=
   ⟨Nat.sub_ne_zero_of_lt (one_lt_primeNorm d p)⟩
@@ -391,9 +390,8 @@ lemma QuadField.star_ne_of_chiK_eq_one {d p : ℕ} [PrimeSevenModEight d] [Fact 
   have h_sqrt : sqrtNegDInt d ∈ w.asIdeal := by
     simpa [star_betaK, sqrtNegDInt, two_mul, sub_sub_eq_add_sub] using
       w.sub_star_mem_of_prime_norm (hq ▸ Fact.out) h_star (betaK d)
-  have h_dvd : p ∣ d := (w.natCast_mem_iff_dvd hw).1
+  exact w.natCast_prime_notMem_of_ne hw (ne_of_chiK_eq_one hp)
     (by simpa only [sqrtNegDInt_sq, neg_mem_iff] using w.asIdeal.pow_mem_of_mem h_sqrt 2 two_pos)
-  exact ne_of_chiK_eq_one hp ((Nat.prime_dvd_prime_iff_eq Fact.out Fact.out).1 h_dvd)
 
 /-- Let `d ≡ 7 mod 8` and `p` be primes with Legendre symbol `chiK d p = (p / d) = 1`, and let
 `ιₚ : ℂ →+* ℂ_[p]` be the embedding given by a `p`-adic place. Then there are an exponent `h` and

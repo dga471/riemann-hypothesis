@@ -1,6 +1,9 @@
 module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousMap
+import Mathlib.RingTheory.Coalgebra.IsFrobenius
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.PiTensorProduct
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Dilation
 import TauCeti.MeasureTheory.Group.Convolution.IdempotentKernel.Vanishing
 public import Lib.Adelic.Reduction.FirstMinimumShortBases
@@ -29,8 +32,8 @@ The imported notions used in the statements are:
 ## Relation to the literature
 
 Known result: coefficients of integrable discrete series are cusp forms. The vanishing of constant
-terms is proved for any continuous self-adjoint integrable minimal idempotent `e` with `‖e‖ * ℓ`
-integrable, tested on bounded continuous functions invariant under the radical, under the
+terms is proved for any continuous self-adjoint integrable minimal idempotent `e`, tested on bounded
+continuous functions invariant under the radical, under the
 hypotheses on `H`, `ℓ` and `D` stated below. Source: R. Godement, C. R. Acad. Sci. Paris 225
 (1947) 521-523, 657-659; N. Wallach, Real Reductive Groups I (1988), ch. 7; the closest to the proof
 here are B. Barnes, Proc. Edinburgh Math. Soc. 23 (1980), and A. Valette, Math. Ann. 294 (1992)
@@ -55,7 +58,7 @@ namespace New.DiscreteSeries
 
 /-- Vanishing of constant terms. Let `G` be a second countable locally compact group with left Haar
 measure and let `e` be a minimal idempotent kernel (continuous, integrable, self-adjoint, with
-`e * δ_x * e` a multiple of `e`) with `‖e‖ * ℓ` integrable, where `H` is a continuous function with
+`e * δ_x * e` a multiple of `e`), and let `H` be a continuous function with
 `|H (x * g) - H x| ≤ ℓ g`. Let `D` be a subgroup of `G × ℂˣ` such that `H (r * g) = H g - log ‖c‖`
 for `(r, c) ∈ D`. Suppose that every neighbourhood `W` of `1` has a `c` with `log ‖c‖ ≠ 0` such that
 for every `x` some `b ∈ W` has `(x * b * x⁻¹, c) ∈ D`. Then `∫ e g * f (x * g) = 0` for every
@@ -69,15 +72,14 @@ theorem integral_idempotentKernel_mul_eq_zero {G : Type*} [Group G] [Topological
     [IsTopologicalGroup G]
     [SecondCountableTopology G] [LocallyCompactSpace G] [MeasureSpace G] [BorelSpace G]
     [(volume (α := G)).IsHaarMeasure] {e : G → ℂ} (H ℓ : G → ℝ) (D : Subgroup (G × ℂˣ))
-    (h_ker : IsIdempotentKernel e) (hℓ : Integrable fun g : G ↦ ‖e g‖ * ℓ g) (hH : Continuous H)
+    (h_ker : IsIdempotentKernel e) (hH : Continuous H)
     (hH_lip : ∀ x g : G, |H (x * g) - H x| ≤ ℓ g)
     (hD_shift : ∀ z ∈ D, ∀ g : G, H (z.1 * g) = -Real.log ‖(z.2 : ℂ)‖ + H g)
     (hD_near : ∀ W ∈ nhds (1 : G), ∃ c : ℂˣ,
       Real.log ‖(c : ℂ)‖ ≠ 0 ∧ ∀ x : G, ∃ b ∈ W, (x * b * x⁻¹, c) ∈ D)
     (f : G →ᵇ ℂ) (hf : ∀ r : G, (r, 1) ∈ D → ∀ g : G, f (r * g) = f g) (x : G) :
-    ∫ g : G, e g * f (x * g) = 0 := by
-  have _ := hℓ
-  exact h_ker.toTauCeti.integral_mul_comp_mul_left_eq_zero hH hH_lip
+    ∫ g : G, e g * f (x * g) = 0 :=
+  h_ker.toTauCeti.integral_mul_comp_mul_left_eq_zero hH hH_lip
     (fun z hz g ↦ by rw [hD_shift z hz g, neg_add_eq_sub]) hD_near f hf x
 
 end New.DiscreteSeries

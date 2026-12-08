@@ -7,7 +7,7 @@ import TauCeti.LinearAlgebra.Matrix.Range
 import TauCeti.LinearAlgebra.Matrix.SmithNormalForm.ValuationPair
 import TauCeti.LinearAlgebra.Matrix.Defs
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
-import TauCeti.NumberTheory.HeckeRing.GLn.ValuationSubring
+import TauCeti.RepresentationTheory.HeckeAlgebra.GelfandTrick
 public import Lib.Adelic.Hecke.Basic
 public import Lib.General.Groups.BesselGroups
 public import TauCeti.RingTheory.Valuation.Pair
@@ -238,34 +238,29 @@ variable {A W W' F : Type*} [CommSemiring A] [AddCommMonoid W] [Module A W] [Add
 
 /-! ### Gelfand's trick -/
 
-private lemma intGL_eq_integralGL (O : ValuationSubring F) :
-    intGL n O.toSubring = HeckeRing.GLn.integralGL O F n := by
-  ext g
-  rw [mem_intGL]
-  constructor
-  · rintro ⟨hg, hginv⟩
-    refine ⟨⟨Matrix.of fun i j ↦ ⟨g.val i j, hg i j⟩,
-      Matrix.of fun i j ↦ ⟨(g⁻¹).val i j, hginv i j⟩, ?_, ?_⟩, Units.ext (by ext i j; rfl)⟩
-    · ext i j
-      simpa [Matrix.mul_apply, Matrix.one_apply, apply_ite Subtype.val] using
-        congr_fun (congr_fun g.mul_inv i) j
-    · ext i j
-      simpa [Matrix.mul_apply, Matrix.one_apply, apply_ite Subtype.val] using
-        congr_fun (congr_fun g.inv_mul i) j
-  · rintro ⟨u, rfl⟩
-    exact ⟨fun i j ↦ (u.val i j).2, fun i j ↦ by rw [← map_inv]; exact (u⁻¹.val i j).2⟩
+/-- `IsHeckeFunction K f` implies Tau Ceti's `K.IsHeckeFunction f`. -/
+private lemma IsHeckeFunction.toTauCeti {K : Subgroup (GL n F)} (hf : IsHeckeFunction K f) :
+    K.IsHeckeFunction f :=
+  Subgroup.isHeckeFunction_iff.2 ⟨hf.1, fun g k hk ↦ (hf.2 g k hk).symm⟩
 
-private lemma isHeckeFunction_iff_subgroup {K : Subgroup (GL n F)} :
-    IsHeckeFunction K f ↔ K.IsHeckeFunction f := by
-  rw [Subgroup.isHeckeFunction_iff]
-  exact and_congr_right fun _ ↦ forall₃_congr fun _ _ _ ↦ and_comm
-
-private lemma heckeFun_apply_eq_heckeOp {K : Subgroup (GL n F)} (hf : HasFiniteCosets K f) :
+/-- `heckeFun π K f v` agrees with Tau Ceti's `π.heckeOp K f v`. -/
+private lemma heckeFun_eq_heckeOp {K : Subgroup (GL n F)} (hf : HasFiniteCosets K f) :
     heckeFun π K f v = π.heckeOp K f v := by
-  rw [heckeFun_eq_sum_toFinset hf, Representation.heckeOp_def,
-    finsum_eq_sum_of_support_subset _ (s := hf.toFinset)]
-  intro q hq
-  exact hf.mem_toFinset.2 fun h0 ↦ hq (by simp [h0])
+  rw [heckeFun_eq_sum_toFinset hf, Representation.heckeOp_def]
+  exact (finsum_eq_sum_of_support_subset _ (s := hf.toFinset) fun q hq ↦
+    hf.mem_toFinset.2 fun h0 ↦ hq (by simp [h0])).symm
+
+/-- `invTransposeGL g⁻¹` lies in the double coset `K g K` for `K = GL n O`. -/
+private lemma exists_invTransposeGL_inv_mem_doubleCoset (g : GL n F) :
+    ∃ a ∈ intGL n O.toSubring, ∃ b ∈ intGL n O.toSubring, invTransposeGL g⁻¹ = a * g * b :=
+  let ⟨k, hk, h⟩ := exists_invTransposeGL_inv_eq (isValuationPair_valuationSubring O) g
+  ⟨invTransposeGL k, (invTransposeGL_mem_intGL k).2 hk, k, hk, h⟩
+
+/-- Inversion followed by a scalar homomorphism preserves spherical Hecke functions. -/
+lemma IsHeckeFunction.dual (hf : IsHeckeFunction (intGL n O.toSubring) f) (σ : A →+* A) :
+    IsHeckeFunction (intGL n O.toSubring) (fun g ↦ σ (f g⁻¹)) := by
+  have h := hf.toTauCeti.dual σ invTransposeGL exists_invTransposeGL_inv_mem_doubleCoset
+  exact ⟨h.finite_support, fun g k hk ↦ ⟨h.mul_right g hk, h.mul_left g hk⟩⟩
 
 /-- The adjoint of `f` is `g ↦ σ (f g⁻¹)`. Let `O` be a valuation subring of a field `F` and
 `K = GL n O` in `GL n F`. Let `π`, `π'` be representations of `GL n F` over a commutative semiring
@@ -283,16 +278,11 @@ lemma IsHeckeFunction.heckeFun_adjoint (hf : IsHeckeFunction (intGL n O.toSubrin
     letI K : Subgroup (GL n F) := intGL n O.toSubring
     IsHeckeFunction K (fun g : GL n F ↦ σ (f g⁻¹)) ∧
       B (heckeFun π K f v) v' = B v (heckeFun π' K (fun g : GL n F ↦ σ (f g⁻¹)) v') := by
-  have hK : intGL n O.toSubring = HeckeRing.GLn.integralGL O F n := intGL_eq_integralGL O
-  have hf_tc : (HeckeRing.GLn.integralGL O F n).IsHeckeFunction f :=
-    hK ▸ isHeckeFunction_iff_subgroup.1 hf
-  have hdual : IsHeckeFunction (intGL n O.toSubring) (fun g : GL n F ↦ σ (f g⁻¹)) :=
-    isHeckeFunction_iff_subgroup.2 (hK.symm ▸ hf_tc.dual_integralGL O σ)
+  have hdual := hf.dual σ
   refine ⟨hdual, ?_⟩
-  rw [heckeFun_apply_eq_heckeOp hf.1, heckeFun_apply_eq_heckeOp hdual.1, hK]
-  exact hf_tc.heckeOp_adjoint_integralGL O B
-    (fun k hk ↦ by simpa using mem_levelSpace.1 hv ⟨k, hK.symm ▸ hk⟩)
-    (fun k hk ↦ by simpa using mem_levelSpace.1 hv' ⟨k, hK.symm ▸ hk⟩) hB
+  rw [heckeFun_eq_heckeOp hf.1, heckeFun_eq_heckeOp hdual.1]
+  exact hf.toTauCeti.heckeOp_adjoint invTransposeGL exists_invTransposeGL_inv_mem_doubleCoset B
+    (fun k hk ↦ by simpa using hv ⟨k, hk⟩) (fun k hk ↦ by simpa using hv' ⟨k, hk⟩) hB
 
 /-- Gelfand's trick. Let `O` be a valuation subring of a field `F`, `K = GL n O` in `GL n F`, and
 `π` a representation of `GL n F` over a commutative semiring `A` on `W`. For `f : GL n F → A`,
@@ -307,15 +297,9 @@ lemma IsHeckeFunction.heckeFun_comm (hf : IsHeckeFunction (intGL n O.toSubring) 
     (hv : v ∈ levelSpace (A := A) π (intGL n O.toSubring)) :
     letI T : (GL n F → A) → Module.End A W := heckeFun π (intGL n O.toSubring)
     T f (T f' v) = T f' (T f v) := by
-  have hK : intGL n O.toSubring = HeckeRing.GLn.integralGL O F n := intGL_eq_integralGL O
-  have hf_tc : (HeckeRing.GLn.integralGL O F n).IsHeckeFunction f :=
-    hK ▸ isHeckeFunction_iff_subgroup.1 hf
-  have hf'_tc : (HeckeRing.GLn.integralGL O F n).IsHeckeFunction f' :=
-    hK ▸ isHeckeFunction_iff_subgroup.1 hf'
-  rw [heckeFun_apply_eq_heckeOp hf.1, heckeFun_apply_eq_heckeOp hf'.1,
-    heckeFun_apply_eq_heckeOp hf'.1, heckeFun_apply_eq_heckeOp hf.1, hK]
-  exact hf_tc.heckeOp_comm_integralGL O hf'_tc
-    (fun k hk ↦ by simpa using mem_levelSpace.1 hv ⟨k, hK.symm ▸ hk⟩)
+  simp only [heckeFun_eq_heckeOp hf.1, heckeFun_eq_heckeOp hf'.1]
+  exact hf.toTauCeti.heckeOp_comm hf'.toTauCeti (fun k hk ↦ by simpa using hv ⟨k, hk⟩)
+    invTransposeGL exists_invTransposeGL_inv_mem_doubleCoset
 
 end New
 

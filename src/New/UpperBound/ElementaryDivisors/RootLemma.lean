@@ -1,16 +1,48 @@
 module
 
-import TauCeti.RingTheory.MvPolynomial.GaussFiltration
 import TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Root.Lemma
+import TauCeti.RingTheory.MvPolynomial.GaussFiltration
 public import Mathlib.LinearAlgebra.Matrix.Swap
 public import New.UpperBound.ElementaryDivisors.TwistingData
 
 /-!
-# Gauss filtrations, Stepanov's count and the root lemma
+# Gauss filtrations and the root lemma
 
-Adapter delegating the Gauss filtration and root lemma to
-`TauCeti.RingTheory.MvPolynomial.GaussFiltration` and
-`TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.Root.Lemma`.
+The group GL_k(W) acts on polynomials over R in variables x_{b,s} (b < k, s ∈ ℤ/N) through a
+`New.FrobeniusCycle`: a power P of a prime p, ring maps ι_s : W → R with ι_{s+1} ≡ ι_s^P mod p,
+and w in R with w² = p. The indices s ∈ ℤ/N are called letters and are alternately even and odd.
+This file bridges `New.FrobeniusCycle` to the Gauss filtration and root lemma in Tau Ceti.
+
+* `New.IsRealFiltration`, `New.adicFiltration`, `New.gaussFiltration`: multiplicative filtrations
+  indexed by ℝ, the w-adic one, and the Gauss filtration on polynomials with weighted variables.
+* `New.rootSL`: the subgroup `SL₂(W)` placed in rows and columns `a`, `a'` of `GL_k(W)`.
+* `New.FrobeniusCycle.mem_gaussFiltration_sub_defect_div_three`: a large defect forces a divisible
+  coefficient in `SL₂(W)`-invariant Gauss filtration levels.
+* `New.FrobeniusCycle.weight_defectWeight_nonpos_of_least`: the root lemma over a field of
+  characteristic `T.p`.
+
+Notions from other files:
+* `New.FrobeniusCycle.polyAction`: the action of GL_k(W) on polynomials in the variables x_{b,s}; g
+  sends x_{b,s} to ∑_c (g_s)_{cb} x_{c,s}, where g_s is ι_s(g) for even letters s and ι_s of the
+  inverse transpose of g for odd s.
+* `New.levi`: the Levi subgroup of a labelling τ of the indices, the matrices in GL_k(W) whose (i,j)
+  entry vanishes whenever τ(i) ≠ τ(j).
+* `New.FrobeniusCycle.rootVar`: for indices a, a' and a letter s, the variable (a',s) if s is even
+  and (a,s) if s is odd.
+* `New.FrobeniusCycle.defectWeight`: at a letter i along a root (a, a'), the weight of x_{b,s} is a
+  signed multiple of P^((s - i) mod N) / (q - 1) at the variables X_s, Y_s and 0 elsewhere, plus 1
+  at Y_i; the sum of these weights over a monomial is its defect.
+
+## Relation to the literature
+
+The group SL₂(W), placed in two rows and columns of GL_k(W), acts on polynomials in a circle of
+variable sets, alternately by Frobenius twists and by inverse transposes, and a term that is least
+for valuation plus a suitable weight among all translates has exponents obeying linear inequalities.
+Other files use them to bound the elementary divisors of the Hecke operator. Twisted Dickson forms
+on Frobenius twists of symmetric powers, weight inequalities via the Lang map, and the count of
+zeros against degree are known in the literature. Related work: Ghate–Jana, Modular representations
+of GL2(F_q) using calculus, 2025; Imai–Koskivirta, Automorphic vector bundles on the stack of
+G-zips, 2021; Bombieri, Counting points on curves over finite fields, Sém. Bourbaki 430, 1973.
 -/
 
 @[expose] public section
@@ -26,7 +58,7 @@ class IsRealFiltration {R : Type} [CommRing R] (F : ℝ → AddSubgroup R) exten
   /-- The filtration is decreasing: `F t ≤ F s` for `s ≤ t`. -/
   antitone : Antitone F
 
-open MvPolynomial Matrix Finsupp SetLike Nat Ideal.Quotient IsRealFiltration AddSubgroup
+open MvPolynomial Matrix Finsupp IsRealFiltration
 
 section Filtration
 
@@ -101,7 +133,12 @@ instance {σ R : Type} [CommRing R] {F : ℝ → AddSubgroup R} {c : σ → ℝ}
   antitone := (gaussFiltration_eq F c).symm ▸
     TauCeti.antitone_gaussFiltration IsRealFiltration.antitone
 
-/-- Substitution preserves any nonnegative gain `δ`. -/
+/-- Substitution preserves any nonnegative gain `δ`.
+Let `G` be a filtration of the `R`-algebra `A` such that the
+algebra map sends `F t` into `G t`, and let `f` lie in the level `t` of the Gauss filtration for
+`F` and the weights `c` of the variables. Let `χ`, `ψ` be substitutions with `χ X_i` in `G (c i)`
+and `ψ X_i - χ X_i` in `G (c i + δ)`. Then `ψ f` lies in `G t` and `ψ f - χ f` in
+`G (t + δ)`. -/
 lemma algHom_sub_mem_gaussFiltration_of_gain {δ : ℝ} (hδ : 0 ≤ δ)
     (χ : MvPolynomial σ R →ₐ[R] A) (G : ℝ → AddSubgroup A)
     [IsRealFiltration G] {f : MvPolynomial σ R} (hf : f ∈ gaussFiltration F c t)
@@ -112,23 +149,13 @@ lemma algHom_sub_mem_gaussFiltration_of_gain {δ : ℝ} (hδ : 0 ≤ δ)
   TauCeti.algHom_sub_mem_of_mem_gaussFiltration χ G IsRealFiltration.antitone
     (TauCeti.mem_gaussFiltration_iff.mpr (mem_gaussFiltration_iff.mp hf)) hχ ψ hδ hψ hF
 
-/-- The `1 / 20` gain for the substitutions used at the root and at its finite translates. -/
-lemma algHom_sub_mem_of_mem_gaussFiltration (χ : MvPolynomial σ R →ₐ[R] A) (G : ℝ → AddSubgroup A)
-    [IsRealFiltration G] {f : MvPolynomial σ R} (hf : f ∈ gaussFiltration F c t)
-    (hχ : ∀ i : σ, χ (X i) ∈ G (c i)) (ψ : MvPolynomial σ R →ₐ[R] A)
-    (hψ : ∀ i : σ, ψ (X i) - χ (X i) ∈ G (c i + 20⁻¹))
-    (hF : ∀ {s : ℝ} {x : R}, x ∈ F s → algebraMap R A x ∈ G s) :
-    ψ f ∈ G t ∧ ψ f - χ f ∈ G (t + 20⁻¹) :=
-  algHom_sub_mem_gaussFiltration_of_gain (by norm_num) χ G hf hχ ψ hψ hF
-
 end Filtration
 
 /-! ### One root and one letter -/
 
 section Root
 
-variable {R : Type} {N k : ℕ} {W : Type} [CommRing R] [CommRing W] [IsLocalRing W]
-  {a a' : Fin k}
+variable {k : ℕ} {W : Type} [CommRing W] {a a' : Fin k}
 
 /-- The group `SL₂(W)` placed in the rows and columns `a`, `a'` of `GL_k(W)`: the matrices of
 determinant `1` that agree with the identity matrix at `(i, j)` unless both `i` and `j` are among
@@ -137,7 +164,6 @@ def rootSL (W : Type) [CommRing W] (a a' : Fin k) : Subgroup (GL (Fin k) W) :=
   agreeWithOneOn (fun i j : Fin k ↦ (i ≠ a ∧ i ≠ a') ∨ (j ≠ a ∧ j ≠ a')) W
     (fun _ _ _ hij ↦ hij.imp .inl .inr) ⊓ GeneralLinearGroup.det.ker
 
-omit [IsLocalRing W] in
 /-- Under `τ a = τ a'`, the subgroup `rootSL W a a'` lies in the Levi subgroup `levi W τ`. -/
 lemma rootSL_le_levi {τ : Fin k → ℕ} (hτ : τ a = τ a') : rootSL W a a' ≤ levi W τ :=
   fun _ hg i j hij ↦ (hg.1 i j <| by
@@ -146,90 +172,16 @@ lemma rootSL_le_levi {τ : Fin k → ℕ} (hτ : τ a = τ a') : rootSL W a a' �
         rcases hi with rfl | rfl <;> subst h <;> first | rfl | exact hτ | exact hτ.symm
     · exact .inl (not_or.1 hi)).trans (one_apply_ne (ne_of_apply_ne τ hij))
 
-private lemma rootSL_eq (W : Type) [CommRing W] (a a' : Fin k) :
-    rootSL W a a' = TauCeti.rootSL W a a' := by
-  ext g
-  rw [TauCeti.mem_rootSL_iff]
-  simp only [rootSL, Subgroup.mem_inf, mem_agreeWithOneOn, MonoidHom.mem_ker, Units.ext_iff,
-    GeneralLinearGroup.val_det_apply, Units.val_one]
-
-private def FrobeniusCycle.toTauCeti (T : FrobeniusCycle N W R) :
-    TauCeti.FrobeniusCycle W R N where
-  p := T.p
-  prime := T.prime
-  e := T.frobExp
-  five_le_pow := T.five_le_P
-  ι := T.embedding
-  isEven := T.isEven
-  isEven_add_one := T.isEven_succ
-  w := T.sqrtPrime
-  w_sq := T.sqrtPrime_sq
-  card_residueField := T.card_residueField
-  dvd_ι_add_one_sub_pow := T.frobenius_congr
-
-private lemma FrobeniusCycle.toTauCeti_polyAction [NeZero N] (T : FrobeniusCycle N W R)
-    (g : GL (Fin k) W) : T.polyAction g = T.toTauCeti.twistedAction g := by
-  refine MvPolynomial.algHom_ext fun ⟨c, s⟩ ↦ ?_
-  rw [polyAction_X, TauCeti.FrobeniusCycle.twistedAction_X_eq_sum_C_mul]
-  refine Finset.sum_congr rfl fun b _ ↦ ?_
-  cases h : T.isEven s <;>
-    simp [toTauCeti, letterMatrix_apply, h, GeneralLinearGroup.coe_inverseTranspose]
-
-private lemma FrobeniusCycle.toTauCeti_posIndex (T : FrobeniusCycle N W R) (a a' : Fin k)
-    (s : ZMod N) : T.rootVar a a' s = (T.toTauCeti.posIndex a a' s, s) := by
-  cases h : T.isEven s <;> simp [rootVar, toTauCeti, h]
-
-private lemma FrobeniusCycle.toTauCeti_negIndex (T : FrobeniusCycle N W R) (a a' : Fin k)
-    (s : ZMod N) : T.rootVar a' a s = (T.toTauCeti.negIndex a a' s, s) := by
-  cases h : T.isEven s <;> simp [rootVar, toTauCeti, h]
-
-private lemma FrobeniusCycle.toTauCeti_defectWeight [NeZero N] (T : FrobeniusCycle N W R)
-    {a a' : Fin k} (ha : a ≠ a') (i : ZMod N) :
-    T.defectWeight i a a' = T.toTauCeti.defectWeight a a' i := by
-  funext ⟨b, s⟩
-  have hne : T.toTauCeti.negIndex a a' s ≠ T.toTauCeti.posIndex a a' s :=
-    mt T.toTauCeti.negIndex_eq_posIndex_iff.mp ha
-  have hP : T.toTauCeti.P = T.P := T.toTauCeti.P_def
-  have hq : T.toTauCeti.q = T.q := T.toTauCeti.q_def.trans (by rw [hP])
-  rw [TauCeti.FrobeniusCycle.defectWeight_def, defectWeight,
-    T.toTauCeti_posIndex a a' s, T.toTauCeti_negIndex a a' s, hP, hq]
-  by_cases hb1 : b = T.toTauCeti.posIndex a a' s
-  · subst hb1; simp [hne.symm]
-  · by_cases hb2 : b = T.toTauCeti.negIndex a a' s
-    · subst hb2; simp [ha, neg_div]
-    · simp [hb1, hb2]
-
 end Root
 
-variable {R : Type} {N k : ℕ} {W : Type} [CommRing R] [NeZero N] [CommRing W] [IsLocalRing W]
-
-/-- The root lemma, delegated to `TauCeti.FrobeniusCycle.defect_nonpos_of_extreme_term`. -/
-theorem FrobeniusCycle.defect_nonpos_of_extreme_term (T : FrobeniusCycle N W R) {a a' : Fin k}
-    (i : ZMod N) {c : Fin k × ZMod N → ℝ}
-    (hc : ∀ s : ZMod N, c (T.rootVar a a' s) - c (T.rootVar a' a s) ∈ Set.Icc 2⁻¹ 1)
-    {f : MvPolynomial (Fin k × ZMod N) R} {α : Fin k × ZMod N →₀ ℕ} {l : ℕ}
-    (h_least : ∀ g ∈ rootSL W a a',
-      T.polyAction g f ∈ gaussFiltration (adicFiltration T.sqrtPrime) c (l + weight c α))
-    (h_not_dvd : ¬T.sqrtPrime ^ (l + 1) ∣ f.coeff α) : weight (T.defectWeight i a a') α ≤ 0 := by
-  have ha : a ≠ a' := by
-    rintro rfl
-    have h_lower := (hc i).1
-    norm_num at h_lower
-  rw [T.toTauCeti_defectWeight ha i, ← T.toTauCeti.coe_defect a a' i]
-  refine T.toTauCeti.defect_nonpos_of_extreme_term i
-    (fun s ↦ by
-      have h := hc s
-      rwa [T.toTauCeti_posIndex a a' s, T.toTauCeti_negIndex a a' s] at h)
-    (fun g hg ↦ ?_) h_not_dvd
-  rw [← T.toTauCeti_polyAction g, ← gaussFiltration_eq, ← adicFiltration_eq]
-  exact h_least g (by rwa [rootSL_eq])
-
 /-! ### Consequences -/
+
+variable {R : Type} {N k : ℕ} {W : Type} [CommRing R] [NeZero N] [CommRing W] [IsLocalRing W]
 
 /-- The translate of a polynomial `f` by `g` in `GL_k(W)` has total degree at most that of `f`. -/
 lemma FrobeniusCycle.totalDegree_polyAction_le (T : FrobeniusCycle N W R) (g : GL (Fin k) W)
     (f : MvPolynomial (Fin k × ZMod N) R) : (T.polyAction g f).totalDegree ≤ f.totalDegree := by
-  rw [T.toTauCeti_polyAction g]
+  rw [← T.twistedAction_toTauCeti g]
   exact T.toTauCeti.totalDegree_twistedAction_le g f
 
 /-- For the variable weights `fun x ↦ depth x - T.defectWeight i a a' x / 3`, the weight of `α` is
@@ -241,8 +193,13 @@ lemma FrobeniusCycle.weight_sub_defectWeight_div_three (T : FrobeniusCycle N W R
   simp only [weight_eq_sum, nsmul_eq_mul, mul_sub, mul_div, Finset.sum_sub_distrib,
     ← Finset.sum_div]
 
-/-- A large defect forces a divisible coefficient, delegated to
-`TauCeti.FrobeniusCycle.mem_gaussFiltration_sub_defect_div_three`. -/
+/-- A large defect forces a divisible coefficient. In each letter `s ∈ ℤ/N` let
+`Y_s = T.rootVar a a' s` be the variable `(a', s)` for even and `(a, s)` for odd `s`, and
+`X_s = T.rootVar a' a s` the other of the two. Let `depth` be weights of the variables that rise by
+`1` from `X_s` to `Y_s` in each letter. If in all translates of `f` by `SL₂(W)` in the rows and
+columns `a`, `a'` each term has order for `w = T.sqrtPrime` plus depth at least `v₀`, then each term
+of `f` has order plus depth at least `v₀` plus a third of its defect at the letter `i` along the
+root `(a, a')`. -/
 theorem FrobeniusCycle.mem_gaussFiltration_sub_defect_div_three (T : FrobeniusCycle N W R)
     {a a' : Fin k} (i : ZMod N) {depth : Fin k × ZMod N → ℝ}
     (h_step : ∀ s : ZMod N, depth (T.rootVar a a' s) - depth (T.rootVar a' a s) = 1)
@@ -253,18 +210,24 @@ theorem FrobeniusCycle.mem_gaussFiltration_sub_defect_div_three (T : FrobeniusCy
       (fun x : Fin k × ZMod N ↦ depth x - T.defectWeight i a a' x / 3) v₀ := by
   have ha : a ≠ a' := by
     rintro rfl
-    linarith [h_step i]
-  rw [gaussFiltration_eq, adicFiltration_eq, T.toTauCeti_defectWeight ha i]
-  refine T.toTauCeti.mem_gaussFiltration_sub_defect_div_three i
-    (fun s ↦ by
-      have h := h_step s
-      rwa [T.toTauCeti_posIndex a a' s, T.toTauCeti_negIndex a a' s] at h)
-    fun g hg ↦ ?_
-  rw [← T.toTauCeti_polyAction g, ← gaussFiltration_eq, ← adicFiltration_eq]
-  exact hf g (by rwa [rootSL_eq])
+    have := h_step 0
+    linarith
+  -- Transfer the hypothesis and conclusion along `T.toTauCeti`.
+  have h_res := T.toTauCeti.mem_gaussFiltration_sub_defect_div_three i (v₀ := v₀) (f := f)
+    (fun s ↦ by rw [T.toTauCeti.posIndex_eq_ite, T.toTauCeti.negIndex_eq_ite]; exact h_step s)
+    fun g hg ↦ by
+      have hg' : g ∈ rootSL W a a' :=
+        ⟨(TauCeti.mem_rootSL_iff.mp hg).1, Units.ext (TauCeti.mem_rootSL_iff.mp hg).2⟩
+      rw [T.twistedAction_toTauCeti]
+      simpa only [gaussFiltration_eq, adicFiltration_eq, FrobeniusCycle.toTauCeti] using hf g hg'
+  simp_rw [← T.defectWeight_eq_toTauCeti ha] at h_res
+  simpa only [gaussFiltration_eq, adicFiltration_eq, FrobeniusCycle.toTauCeti] using h_res
 
-/-- The root lemma for weights that rise by `1`, over a field of characteristic `T.p`, delegated to
-`TauCeti.FrobeniusCycle.defect_nonpos_of_least`. -/
+/-- The root lemma for weights that rise by `1`, over a field of characteristic `T.p`.
+Let `height` be weights of the variables that rise by `1` from `X_s = T.rootVar a' a s` to
+`Y_s = T.rootVar a a' s` in each letter `s ∈ ℤ/N`; these are the variables with index `a`, `a'` for
+even `s` and in reverse order for odd `s`. A term of `f` whose height is least among the terms of
+all translates of `f` by `SL₂(W)` in the rows and columns `a`, `a'` has defect at most `0`. -/
 lemma FrobeniusCycle.weight_defectWeight_nonpos_of_least {a a' : Fin k} {K : Type} [Field K]
     (T : FrobeniusCycle N W K) [CharP K T.p] (i : ZMod N)
     {height : Fin k × ZMod N → ℝ}
@@ -273,23 +236,14 @@ lemma FrobeniusCycle.weight_defectWeight_nonpos_of_least {a a' : Fin k} {K : Typ
     (h_least : ∀ g ∈ rootSL W a a',
       T.polyAction g f ∈ gaussFiltration (adicFiltration T.sqrtPrime) height (weight height α))
     (hα : f.coeff α ≠ 0) : weight (T.defectWeight i a a') α ≤ 0 := by
-  have ha : a ≠ a' := by
-    rintro rfl
-    linarith [h_step i]
   have w_zero : T.sqrtPrime = 0 := (pow_eq_zero_iff two_ne_zero).1
     (T.sqrtPrime_sq.trans (CharP.cast_eq_zero K _))
-  rw [T.toTauCeti_defectWeight ha i, ← T.toTauCeti.coe_defect a a' i]
-  refine T.toTauCeti.defect_nonpos_of_least i
-    (fun s ↦ by
-      have h := h_step s
-      rwa [T.toTauCeti_posIndex a a' s, T.toTauCeti_negIndex a a' s] at h)
-    (fun g hg β hβ ↦ ?_) hα
-  have hmem := (h_least g (by rwa [rootSL_eq]) β)
-  rw [mem_adicFiltration_iff, T.toTauCeti_polyAction g] at hmem
-  by_contra hlt
-  push Not at hlt
-  have hpos : 0 < ⌈weight height α - weight height β⌉₊ := Nat.ceil_pos.mpr (sub_pos.mpr hlt)
-  rw [w_zero, zero_pow hpos.ne', zero_dvd_iff] at hmem
-  exact hβ hmem
+  -- At a least-weight term, positive defect would force its coefficient to be divisible by zero.
+  have hmem := T.mem_gaussFiltration_sub_defect_div_three i h_step h_least α
+  rw [mem_adicFiltration_iff, w_zero, T.weight_sub_defectWeight_div_three] at hmem
+  by_contra! hpos
+  have hceil : 0 < ⌈weight height α - (weight height α - weight (T.defectWeight i a a') α / 3)⌉₊ :=
+    Nat.ceil_pos.2 (by linarith)
+  exact hα (by simpa only [zero_pow hceil.ne', zero_dvd_iff] using hmem)
 
 end New

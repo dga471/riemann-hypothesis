@@ -4,7 +4,6 @@ public import TauCeti.Analysis.Complex.AppellHumbert.Positive
 import TauCeti.Analysis.Complex.AppellHumbert.BasePoints
 import TauCeti.Analysis.Complex.AppellHumbert.Frobenius
 import TauCeti.Analysis.Analytic.Uniqueness
-import TauCeti.Analysis.Calculus.Bilinear
 import Mathlib.Algebra.Azumaya.Basic
 import Mathlib.Algebra.Central.End
 import Mathlib.Algebra.Module.StablyFree.Basic
@@ -252,42 +251,73 @@ lemma IsAppellHumbert.finite_dualLattice_quotient :
   simp [ZLattice.rank ℝ, (submoduleOfEquivOfLe hB.le_dualLattice).finrank_eq]
 
 omit [IsFullRankLattice L] hp in
-private lemma IsAppellHumbert.thetaSpace_eq_toAppellHumbertData :
-    B.thetaSpace χ = hB.toAppellHumbertData.thetaSpace :=
-  Submodule.ext fun _ ↦ hB.mem_thetaSpace_toAppellHumbertData.symm
-
-omit [IsFullRankLattice L] hp in
-private lemma IsAppellHumbert.dualLattice_eq_toAppellHumbertData :
-    B.dualLattice = hB.toAppellHumbertData.riemannForm.dualSubmodule L := by
-  ext v
-  change (∀ l ∈ L, ∃ n : ℤ, B.riemannForm v l = n) ↔ _
-  simp only [LinearMap.BilinForm.mem_dualSubmodule, Submodule.mem_one, algebraMap_int_eq,
-    eq_intCast, hB.toAppellHumbertData_riemannForm, riemannForm_swap (B := B) v]
-  exact forall₂_congr fun l _ ↦
-    ⟨fun ⟨n, hn⟩ ↦ ⟨-n, by push_cast; linarith⟩, fun ⟨n, hn⟩ ↦ ⟨-n, by push_cast; linarith⟩⟩
-
-omit [IsFullRankLattice L] hp in
-private lemma IsAppellHumbert.thetaShift_eq_twistedTranslate (a : V) :
-    B.thetaShift a = hB.toAppellHumbertData.twistedTranslate a :=
-  LinearMap.ext fun _ ↦ funext fun _ ↦ by
-    simp [thetaShift_apply_apply, TauCeti.AppellHumbertData.twistedTranslate_apply,
-      IsAppellHumbert.toAppellHumbertData]
-
-omit [IsFullRankLattice L] hp in
-private lemma IsAppellHumbert.conj_thetaShiftEnd (a : B.dualLattice) :
-    (LinearEquiv.ofEq _ _ hB.thetaSpace_eq_toAppellHumbertData).conj (hB.thetaShiftEnd a) =
-      hB.toAppellHumbertData.twistedTranslateEnd
-        ⟨a, hB.dualLattice_eq_toAppellHumbertData ▸ a.prop⟩ := by
-  ext g z
-  simp only [LinearEquiv.conj_apply_apply, LinearEquiv.ofEq_symm, LinearEquiv.coe_ofEq_apply,
-    LinearMap.coe_restrict_apply, TauCeti.AppellHumbertData.coe_twistedTranslateEnd_apply]
-  exact congrFun (congrArg (· (g : V → ℂ)) (hB.thetaShift_eq_twistedTranslate a)) z
+/-- The theta space of `hB.toAppellHumbertData` equals `B.thetaSpace χ`. -/
+private lemma IsAppellHumbert.toAppellHumbertData_thetaSpace :
+    hB.toAppellHumbertData.thetaSpace = B.thetaSpace χ :=
+  Submodule.ext fun _ ↦ hB.mem_thetaSpace_toAppellHumbertData
 
 /-- For Appell–Humbert data with positive Riemann form, the space of theta functions has finite
 dimension. -/
-lemma IsAppellHumbert.finite_thetaSpace : Module.Finite ℂ (B.thetaSpace χ) :=
-  hB.thetaSpace_eq_toAppellHumbertData ▸
-    (hB.isPositive_toAppellHumbertData hp).finiteDimensional_thetaSpace
+lemma IsAppellHumbert.finite_thetaSpace : Module.Finite ℂ (B.thetaSpace χ) := by
+  rw [← hB.toAppellHumbertData_thetaSpace]
+  exact (hB.isPositive_toAppellHumbertData hp).finiteDimensional_thetaSpace
+
+/-- For Appell–Humbert data with positive Riemann form, the space of theta functions has positive
+dimension. -/
+lemma IsAppellHumbert.finrank_thetaSpace_pos : 0 < finrank ℂ (B.thetaSpace χ) := by
+  obtain ⟨f, hf, hf_ne⟩ : ∃ f ∈ B.thetaSpace χ, f ≠ 0 := hB.exists_mem_thetaSpace_ne_zero
+  have h_finite : Module.Finite ℂ (B.thetaSpace χ) := hB.finite_thetaSpace
+  exact finrank_pos_iff_exists_ne_zero.mpr ⟨⟨f, hf⟩, by simpa using hf_ne⟩
+
+omit [IsFullRankLattice L] hB hp in
+/-- Transport linear independence of quotient-indexed endomorphisms across equalities of the
+ambient submodule, subspace, and underlying linear action. -/
+private lemma linearIndependent_quotient_of_eq {M₁ M₂ : Submodule ℤ V}
+    {Θ₁ Θ₂ : Submodule ℂ (V → ℂ)} {T₁ T₂ : V → (V → ℂ) →ₗ[ℂ] V → ℂ}
+    {f₁ : M₁ → End ℂ Θ₁} {f₂ : M₂ → End ℂ Θ₂}
+    (hM : M₁ = M₂) (hΘ : Θ₁ = Θ₂) (hT : T₁ = T₂)
+    (hf₁ : ∀ a x, (f₁ a x : V → ℂ) = T₁ a x) (hf₂ : ∀ a x, (f₂ a x : V → ℂ) = T₂ a x)
+    (h : LinearIndependent ℂ (fun q : M₁ ⧸ (L.submoduleOf M₁).toAddSubgroup ↦ f₁ q.out)) :
+    LinearIndependent ℂ (fun q : M₂ ⧸ (L.submoduleOf M₂).toAddSubgroup ↦ f₂ q.out) := by
+  subst hM hΘ hT
+  have hf : f₁ = f₂ :=
+    funext fun a ↦ LinearMap.ext fun x ↦ Subtype.ext ((hf₁ a x).trans (hf₂ a x).symm)
+  rwa [← hf]
+
+/-- For Appell–Humbert data with positive Riemann form, the twisted translations
+`New.IsAppellHumbert.thetaShiftEnd` by representatives of the dual lattice modulo `L` are linearly
+independent endomorphisms of the space of theta functions. -/
+lemma IsAppellHumbert.linearIndependent_thetaShiftEnd_out :
+    LinearIndependent ℂ fun q : B.dualLattice ⧸ B.latticeInDual ↦
+      hB.thetaShiftEnd q.out :=
+  linearIndependent_quotient_of_eq hB.toAppellHumbertData_dualSubmodule
+    hB.toAppellHumbertData_thetaSpace
+    (funext hB.toAppellHumbertData_twistedTranslate)
+    (fun a x ↦ TauCeti.AppellHumbertData.coe_twistedTranslateEnd_apply a x)
+    (fun _ _ ↦ rfl)
+    (hB.isPositive_toAppellHumbertData hp).linearIndependent_twistedTranslateEnd_out
+
+/-- For Appell–Humbert data with positive Riemann form, the index of `L` in its dual lattice is the
+dimension of the endomorphism algebra of the space of theta functions. -/
+lemma IsAppellHumbert.relIndex_dualLattice_eq_finrank_end :
+    L.toAddSubgroup.relIndex B.dualLattice.toAddSubgroup =
+      finrank ℂ (End ℂ (B.thetaSpace χ)) := by
+  rw [← hB.toAppellHumbertData_dualSubmodule, ← hB.toAppellHumbertData_thetaSpace]
+  exact (hB.isPositive_toAppellHumbertData hp).relIndex_eq_finrank_end
+
+/-- For Appell–Humbert data with positive Riemann form, the twisted translations by the dual lattice
+span the endomorphisms of the space of theta functions.
+
+Known result: irreducibility of the action of the theta group. -/
+lemma IsAppellHumbert.span_range_thetaShiftEnd_eq_top :
+    span ℂ (Set.range hB.thetaShiftEnd) = ⊤ := by
+  -- The translations by representatives modulo `L` are independent and as many as the dimension.
+  have := hB.finite_dualLattice_quotient
+  let h_fintype_quot : Fintype (B.dualLattice ⧸ B.latticeInDual) := Fintype.ofFinite _
+  have card_eq : card (B.dualLattice ⧸ B.latticeInDual) = finrank ℂ (End ℂ (B.thetaSpace χ)) :=
+    card_eq_nat_card.trans hB.relIndex_dualLattice_eq_finrank_end
+  exact eq_top_mono (span_mono (Set.range_comp_subset_range out hB.thetaShiftEnd))
+    (hB.linearIndependent_thetaShiftEnd_out.span_eq_top_of_card_eq_finrank card_eq)
 
 /-- For Appell–Humbert data with positive Riemann form, the square of the dimension of the space of
 theta functions is the index of `L` in its dual lattice.
@@ -295,8 +325,8 @@ theta functions is the index of `L` in its dual lattice.
 Known result: Frobenius' dimension formula. -/
 lemma IsAppellHumbert.finrank_thetaSpace_sq :
     finrank ℂ (B.thetaSpace χ) ^ 2 = L.toAddSubgroup.relIndex B.dualLattice.toAddSubgroup := by
-  rw [hB.thetaSpace_eq_toAppellHumbertData, hB.dualLattice_eq_toAppellHumbertData]
-  exact (hB.isPositive_toAppellHumbertData hp).finrank_thetaSpace_sq
+  have := hB.finite_thetaSpace
+  simp [hB.relIndex_dualLattice_eq_finrank_end, sq, finrank_linearMap]
 
 /-- Let `(B, χ)` be Appell–Humbert data for `L` with positive Riemann form. (a) The translations by
 the dual lattice span the endomorphisms of the space of theta functions. (b) The square of its
@@ -306,26 +336,8 @@ Known result: Frobenius' dimension formula and irreducibility of the action of t
 lemma IsAppellHumbert.finrank_sq_eq_relIndex :
     span ℂ (Set.range hB.thetaShiftEnd) = ⊤ ∧
     finrank ℂ (B.thetaSpace χ) ^ 2 = L.toAddSubgroup.relIndex B.dualLattice.toAddSubgroup ∧
-    0 < finrank ℂ (B.thetaSpace χ) := by
-  refine ⟨?_, hB.finrank_thetaSpace_sq, hB.thetaSpace_eq_toAppellHumbertData ▸
-    (hB.isPositive_toAppellHumbertData hp).finrank_thetaSpace_pos⟩
-  let e := (LinearEquiv.ofEq _ _ hB.thetaSpace_eq_toAppellHumbertData).conj
-  have hrange : (e : End ℂ (B.thetaSpace χ) →ₗ[ℂ] _) '' Set.range hB.thetaShiftEnd =
-      Set.range hB.toAppellHumbertData.twistedTranslateEnd := by
-    ext T
-    constructor
-    · rintro ⟨_, ⟨a, rfl⟩, rfl⟩
-      exact ⟨⟨a, hB.dualLattice_eq_toAppellHumbertData ▸ a.prop⟩, (hB.conj_thetaShiftEnd a).symm⟩
-    · rintro ⟨a, rfl⟩
-      exact ⟨_, ⟨⟨a, hB.dualLattice_eq_toAppellHumbertData.symm ▸ a.prop⟩, rfl⟩,
-        hB.conj_thetaShiftEnd _⟩
-  have hmap : (span ℂ (Set.range hB.thetaShiftEnd)).map e.toLinearMap = ⊤ := by
-    rw [Submodule.map_span, hrange]
-    exact (hB.isPositive_toAppellHumbertData hp).span_range_twistedTranslateEnd_eq_top
-  exact eq_top_iff.mpr fun T _ ↦ by
-    obtain ⟨T', hT', hEq⟩ := (Submodule.mem_map.mp (hmap.ge Submodule.mem_top) : _ )
-    have : T' = T := e.injective hEq
-    exact this ▸ hT'
+    0 < finrank ℂ (B.thetaSpace χ) :=
+  ⟨hB.span_range_thetaShiftEnd_eq_top, hB.finrank_thetaSpace_sq, hB.finrank_thetaSpace_pos⟩
 
 /-- Irreducibility: for Appell–Humbert data with positive Riemann form, a complex space of
 functions that contains all twisted translates, by the dual lattice, of one non-zero theta
@@ -333,10 +345,10 @@ function contains every theta function. -/
 lemma IsAppellHumbert.thetaSpace_le_of_thetaShift_mem (hf : f ∈ B.thetaSpace χ) (h_ne : f ≠ 0)
     (S : Submodule ℂ (V → ℂ)) (hS : ∀ a ∈ B.dualLattice, B.thetaShift a f ∈ S) :
     B.thetaSpace χ ≤ S := by
-  rw [hB.thetaSpace_eq_toAppellHumbertData]
-  exact (hB.isPositive_toAppellHumbertData hp).thetaSpace_le_of_twistedTranslate_mem
-    (hB.mem_thetaSpace_toAppellHumbertData.mpr hf) h_ne S fun a ha ↦
-      hB.thetaShift_eq_twistedTranslate a ▸ hS a (hB.dualLattice_eq_toAppellHumbertData.symm ▸ ha)
+  rw [← hB.toAppellHumbertData_thetaSpace] at hf ⊢
+  rw [← hB.toAppellHumbertData_dualSubmodule] at hS
+  exact (hB.isPositive_toAppellHumbertData hp).thetaSpace_le_of_twistedTranslate_mem hf h_ne S
+    fun a ha ↦ by rw [hB.toAppellHumbertData_twistedTranslate]; exact hS a ha
 
 /-- Schur's lemma: for Appell–Humbert data (L, B, χ) with positive Riemann form, a linear
 endomorphism of the theta functions of type (B, χ) that commutes with the twisted
@@ -344,25 +356,20 @@ translations `New.RealComplexForm.thetaShift` by the dual lattice is a scalar. -
 lemma IsAppellHumbert.schur_lemma {Q : End ℂ (B.thetaSpace χ)}
     (h_comm : ∀ a : B.dualLattice, Commute (hB.thetaShiftEnd a) Q) :
     ∃ c : ℂ, Q = c • 1 := by
-  let e := LinearEquiv.conjAlgEquiv ℂ (LinearEquiv.ofEq _ _ hB.thetaSpace_eq_toAppellHumbertData)
-  have hcomm' : ∀ a : hB.toAppellHumbertData.riemannForm.dualSubmodule L,
-      Commute (hB.toAppellHumbertData.twistedTranslateEnd a) (e Q) := fun a ↦ by
-    let a' : B.dualLattice := ⟨a, hB.dualLattice_eq_toAppellHumbertData.symm ▸ a.prop⟩
-    have he : e (hB.thetaShiftEnd a') = hB.toAppellHumbertData.twistedTranslateEnd a :=
-      hB.conj_thetaShiftEnd a'
-    rw [← he]
-    exact (h_comm a').map e.toRingHom
-  obtain ⟨c, hc⟩ := (hB.isPositive_toAppellHumbertData hp).exists_eq_smul_one_of_commute hcomm'
-  refine ⟨c, e.injective ?_⟩
-  rw [hc, map_smul, map_one]
+  -- `Q` commutes with the span of the translations, which is everything, so it is central.
+  have central (A : End ℂ (B.thetaSpace χ)) : Commute A Q :=
+    Commute.span_left (Set.forall_mem_range.mpr h_comm) A
+      (hB.span_range_thetaShiftEnd_eq_top.ge mem_top)
+  exact (Algebra.IsCentral.mem_center_iff ℂ).mp (Subring.mem_center_iff.mpr central)
 
 /-- For Appell–Humbert data with positive Riemann form, some positive integer `N` multiplies every
 vector of the dual lattice into `L`. -/
 lemma IsAppellHumbert.exists_nsmul_mem_of_mem_dualLattice :
     ∃ N ≠ (0 : ℕ), ∀ a ∈ B.dualLattice, N • a ∈ L := by
-  have h := hB.toAppellHumbertData.relIndex_ne_zero_and_nsmul_relIndex_mem
-    (hB.isPositive_toAppellHumbertData hp).nondegenerate
-  exact ⟨_, h.1, fun a ha ↦ h.2 a (hB.dualLattice_eq_toAppellHumbertData ▸ ha)⟩
+  -- The index is the cardinality of the finite quotient of the dual lattice.
+  exact ⟨L.toAddSubgroup.relIndex B.dualLattice.toAddSubgroup,
+    Nat.card_ne_zero.mpr ⟨inferInstance, hB.finite_dualLattice_quotient⟩,
+    fun a ha ↦ L.toAddSubgroup.nsmul_relIndex_mem ha⟩
 
 end New
 

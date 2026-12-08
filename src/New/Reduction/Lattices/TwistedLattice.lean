@@ -4,6 +4,7 @@ import Mathlib.RingTheory.PiTensorProduct
 import TauCeti.Analysis.InnerProductSpace.Gram.NormDet
 public import TauCeti.NumberTheory.GeometryOfNumbers.Covolume.Basic
 import TauCeti.Analysis.Normed.Ring.Ultra
+import TauCeti.NumberTheory.Height.FamilyOverPairs.ProductFormula
 public import Lib.General.LinearAlgebra.GramDeterminant
 public import New.Reduction.Lattices.Colength
 public import New.Reduction.Lattices.Heights
@@ -357,6 +358,8 @@ def volume (ξ : T) : ℂ := (L.lift ξ).normDet ^ 2
 
 variable {L}
 
+/-- Nonvanishing of `L.volume ξ` for injective `L.lift ξ`, used in
+`covolume_add_index_nonneg_of_auxiliary_extension` and `covolume_add_index_nonneg`. -/
 lemma volume_ne_zero {ξ : T} (h_inj : Function.Injective (L.lift ξ)) : L.volume ξ ≠ 0 := by
   simp [volume, LinearMap.normDet_eq_zero_iff_ker_ne_bot, LinearMap.ker_eq_bot.2 h_inj]
 

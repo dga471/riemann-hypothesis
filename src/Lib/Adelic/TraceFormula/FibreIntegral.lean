@@ -1,9 +1,9 @@
 module
 
 import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
-public import Lib.Adelic.TraceFormula.TestFunction
 import TauCeti.RepresentationTheory.Smooth.SliceDescent
 import TauCeti.Topology.Algebra.Support
+public import Lib.Adelic.TraceFormula.TestFunction
 
 /-!
 # Integration over the fibres of a conjugation map
@@ -11,8 +11,21 @@ import TauCeti.Topology.Algebra.Support
 A group `Γ` acts on a group `G` by conjugation through `j : Γ → G`. Let `X` be a slice of a closed
 set `C ⊆ G` (`IsSlice`): the map `(g, y) ↦ g y g⁻¹` from `Γ × X` onto `C` is open in the sense of
 `IsSlice.eventually_exists_conj_mem`, and its fibres are the orbits of a closed subgroup `H` of `Γ`.
-The descent of invariant distributions (`IsInvariantDistribution.eq_zero_of_isImage`) is delegated
-to `TauCeti.IsSlice.map_eq_zero_of_integral_eq_zero_of_eq_fiberIntegral`.
+The file proves two steps of the descent of invariant distributions from `C` to `X`.
+
+* Step 1, images. Integration over the fibres takes a test function `Ψ` on `Γ × G` to a test
+  function on `C`. A test function on `G` that extends it is an image of `Ψ` (`IsImage`), and one
+  exists (`IsSlice.exists_isImage`).
+* Step 2, Haar measure. An invariant distribution on `C` kills the image of `Ψ` as soon as the
+  integrals of `Ψ (·, y)` over `Γ` vanish for all `y ∈ X`
+  (`IsInvariantDistribution.eq_zero_of_isImage`).
+
+Functions on `Γ × X` and on `C` are handled as restrictions of test functions on `Γ × G` and on `G`.
+
+Notions from other files:
+* `TestFunction G`: the locally constant functions of compact support from `G` to `ℂ`.
+* `TestFunction.translate (a, b) f`: the test function `x ↦ f (a⁻¹ * x * b)`.
+* `compactMean ρ L x`: the mean of the orbit of the vector `x` under a compact subgroup `L`.
 
 ## Relation to the literature
 
@@ -72,25 +85,6 @@ lemma TestFunction.integrable [MeasurableSpace Y] [OpensMeasurableSpace Y] (f : 
     (μ : Measure Y) [IsFiniteMeasureOnCompacts μ] : Integrable f.val μ :=
   (isLocallyConstant f).continuous.integrable_of_hasCompactSupport (hasCompactSupport f)
 
-/-- The product `(y, z) ↦ a y * b z` of two test functions. -/
-def TestFunction.tensor (a : TestFunction Y) (b : TestFunction Z) : TestFunction (Y × Z) :=
-  ⟨fun p : Y × Z ↦ a.val p.1 * b.val p.2,
-    ((isLocallyConstant a).comp_continuous continuous_fst).mul
-      ((isLocallyConstant b).comp_continuous continuous_snd),
-    ((hasCompactSupport a).isCompact.prod (hasCompactSupport b).isCompact).of_isClosed_subset
-      (isClosed_tsupport _) (by
-        simpa only [smul_eq_mul, mul_comm] using TauCeti.tsupport_snd_smul_fst_subset b.val a.val),
-    subset_univ _⟩
-
-/-- The product of the test functions `a` and `b` takes the value `a y * b z` at `(y, z)`. -/
-lemma TestFunction.tensor_apply (a : TestFunction Y) (b : TestFunction Z) (y : Y) (z : Z) :
-    (tensor a b).val (y, z) = a.val y * b.val z := rfl
-
-/-- The test function `z ↦ Ψ (y, z)`. -/
-def TestFunction.partialApply (Ψ : TestFunction (Y × Z)) (y : Y) : TestFunction Z :=
-  ⟨fun z : Z ↦ Ψ.val (y, z), (isLocallyConstant Ψ).comp_continuous (.prodMk_right y),
-    by exact HasCompactSupport.comp_prodMk_right (hasCompactSupport Ψ) y, subset_univ _⟩
-
 /-- For a test function `Ψ` on `Y × Z`, the function `y ↦ Ψ (y, z)` is integrable for every measure
 that is finite on compact sets. -/
 lemma TestFunction.integrable_prodMk_left [MeasurableSpace Y] [OpensMeasurableSpace Y]
@@ -99,6 +93,19 @@ lemma TestFunction.integrable_prodMk_left [MeasurableSpace Y] [OpensMeasurableSp
   TestFunction.integrable ⟨fun y : Y ↦ Ψ.val (y, z),
     (isLocallyConstant Ψ).comp_continuous (.prodMk_left z),
     HasCompactSupport.comp_prodMk_left (hasCompactSupport Ψ) z, subset_univ _⟩ μ
+
+/-- Convert a `TestFunction` to Tau Ceti's `LocallyConstant.compactlySupported`. -/
+private def TestFunction.toCompactlySupported (f : TestFunction Y) :
+    LocallyConstant.compactlySupported ℂ Y ℂ :=
+  ⟨⟨f.val, isLocallyConstant f⟩, LocallyConstant.mem_compactlySupported.2 (hasCompactSupport f)⟩
+
+/-- Convert Tau Ceti's `LocallyConstant.compactlySupported` to a `TestFunction`. -/
+private def TestFunction.ofCompactlySupported :
+    LocallyConstant.compactlySupported ℂ Y ℂ →ₗ[ℂ] TestFunction Y where
+  toFun f := ⟨f.val, f.val.isLocallyConstant, LocallyConstant.mem_compactlySupported.1 f.property,
+    subset_univ _⟩
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
 
 end Space
 
@@ -133,6 +140,7 @@ lemma TestFunction.sum_compactMean_conjugate_eq_zero [IsTopologicalGroup Γ]
     {ι : Type} [Fintype ι] {κ : ι → Γ}
     {φ : TestFunction G} (h_sum : ∀ k ∈ K, ∑ i : ι, translate (1, j (κ i * k)) φ = 0) (x : G) :
     ∑ i : ι, (compactMean (conjugate j) K φ).val (x * j (κ i)) = 0 := by
+  -- The sum of the values at the points `x * j (κ i)` kills every conjugate of `φ` under `K`.
   have h_mean : (∑ i : ι, eval (x * j (κ i))) (compactMean (conjugate j) K φ) = 0 := by
     refine map_compactMean_of_const _ fun k hk ↦ ?_
     have h_eval : ∑ i : ι, eval ((j k)⁻¹ * x) (translate (1, j (κ i * k)) φ) = 0 := by
@@ -144,7 +152,7 @@ lemma TestFunction.sum_compactMean_conjugate_eq_zero [IsTopologicalGroup Γ]
 
 end Mean
 
-/-! ### Slices, fibre integrals, and descent of invariant distributions -/
+/-! ### Slices, images, and descent of invariant distributions -/
 
 /-- `X` is a slice of the closed set `C ⊆ G` for conjugation by `Γ` through `j`: the map
 `(g, y) ↦ g y g⁻¹` takes `Γ × X` onto `C`, its fibres are the orbits `{(g h, h⁻¹ y h) | h ∈ H}` of
@@ -162,6 +170,22 @@ structure IsSlice (j : Γ →ₜ* G) (H : Subgroup Γ) (C X : Set G) : Prop wher
   into `X` by elements of `O`. -/
   eventually_exists_conj_mem :
     ∀ O ∈ 𝓝 (1 : Γ), ∀ y ∈ X, ∀ᶠ x : G in 𝓝[C] y, ∃ o ∈ O, (j o)⁻¹ * x * j o ∈ X
+
+omit [IsTopologicalGroup G] [T2Space G] in
+/-- Convert `New.IsSlice` to `TauCeti.IsSlice`. -/
+private lemma IsSlice.toTauCeti {j : Γ →ₜ* G} {H : Subgroup Γ} {C X : Set G}
+    (hX : IsSlice j H C X) : TauCeti.IsSlice j.toMonoidHom H X C where
+  isClosed := hX.isClosed
+  mem_iff c := by
+    rw [hX.mem_iff]
+    refine ⟨fun ⟨g, hg⟩ ↦ ⟨g, (j g)⁻¹ * c * j g, hg, by simp [mul_assoc]⟩, ?_⟩
+    rintro ⟨g, y, hy, rfl⟩
+    exact ⟨g, by simpa [mul_assoc] using hy⟩
+  conj_mem_iff g y hy := by
+    simpa [map_inv] using hX.conj_mem_iff y hy g⁻¹
+  eventually_exists_conj y hy O hO := by
+    filter_upwards [hX.eventually_exists_conj_mem O hO y hy] with c ⟨o, ho, hoc⟩
+    exact ⟨o, ho, (j o)⁻¹ * c * j o, hoc, by simp [mul_assoc]⟩
 
 variable {G Γ : Type} [Group G] [TopologicalSpace G]
   [Group Γ] [TopologicalSpace Γ] [MeasurableSpace Γ]
@@ -185,65 +209,42 @@ variable {Γ : Type} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] [M
   {G : Type} [Group G] [TopologicalSpace G] [NonarchimedeanGroup G] [T2Space G]
   [WeaklyLocallyCompactSpace G] {j : Γ →ₜ* G} {C X : Set G}
 
-private def TestFunction.toCompactlySupported {Y : Type} [TopologicalSpace Y] :
-    TestFunction Y ≃ₗ[ℂ] LocallyConstant.compactlySupported ℂ Y ℂ where
-  toFun f := ⟨⟨f.val, isLocallyConstant f⟩,
-    LocallyConstant.mem_compactlySupported.2 (hasCompactSupport f)⟩
-  invFun f := ⟨f.val, f.val.isLocallyConstant,
-    LocallyConstant.mem_compactlySupported.1 f.property, subset_univ _⟩
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-  left_inv _ := rfl
-  right_inv _ := rfl
+/-- **Images.** Let `X` be a slice of `C` for conjugation by `Γ`: the map `(g, y) ↦ g y g⁻¹` from
+`Γ × X` onto `C` is open, and its fibres are the orbits of the closed subgroup `H` of `Γ`. For a
+Haar measure `ν` on `H`, every test function `Ψ` on `Γ × G` has an image: a test function `f` on `G`
+whose value at `g y g⁻¹`, for `y ∈ X`, is the integral of `Ψ` over the orbit of `(g, y)`. -/
+theorem IsSlice.exists_isImage (hX : IsSlice j H C X) (ν : Measure H) [ν.IsHaarMeasure]
+    (Ψ : TestFunction (Γ × G)) : ∃ f : TestFunction G, IsImage j ν X Ψ f := by
+  obtain ⟨f, hf⟩ := hX.toTauCeti.exists_eq_fiberIntegral j.continuous ν (toCompactlySupported Ψ)
+  refine ⟨ofCompactlySupported f, fun g y hy ↦ ?_⟩
+  exact (hf g y hy).trans (TauCeti.fiberIntegral_apply ..)
 
-omit [IsTopologicalGroup Γ] [MeasurableSpace Γ] [BorelSpace Γ] [NonarchimedeanGroup G] [T2Space G]
-  [WeaklyLocallyCompactSpace G] in
-private lemma IsSlice.toTauCeti (hX : IsSlice j H C X) :
-    TauCeti.IsSlice j.toMonoidHom H X C where
-  isClosed := hX.isClosed
-  mem_iff c := by
-    rw [hX.mem_iff]
-    refine ⟨fun ⟨g, hg⟩ ↦ ⟨g, _, hg, by show j g * ((j g)⁻¹ * c * j g) * (j g)⁻¹ = c; group⟩,
-      fun ⟨γ, y, hy, hc⟩ ↦ ⟨γ, ?_⟩⟩
-    rw [← hc]
-    simpa [mul_assoc] using hy
-  conj_mem_iff γ y hy := by
-    simpa [map_inv] using (hX.conj_mem_iff y hy γ⁻¹).trans inv_mem_iff
-  eventually_exists_conj y hy U hU :=
-    (hX.eventually_exists_conj_mem U hU y hy).mono fun c ⟨o, ho, hox⟩ ↦
-      ⟨o, ho, (j o)⁻¹ * c * j o, hox, by show j o * ((j o)⁻¹ * c * j o) * (j o)⁻¹ = c; group⟩
-
-/-- **Descent to a slice.** Let `Γ` have a compact open subgroup `K` and let `μ` and `ν` be Haar
-measures on `Γ` and on `H`. Let `X` be a slice of `C` with the fibres of `Γ × X → C` the orbits of
-`H`, and let `I` be an invariant distribution on `C`: a linear form on the test functions on `G`
-that is invariant under conjugation by `Γ` and depends only on the restriction to `C`. If the
-integral of `Ψ (·, y)` over `Γ` vanishes for each `y ∈ X`, then `I f = 0` for every image `f` of
-`Ψ`: a test function whose value at `g y g⁻¹`, for `g ∈ Γ` and `y ∈ X`, is the integral of `Ψ` over
-the orbit of `(g, y)`. -/
-theorem IsInvariantDistribution.eq_zero_of_isImage [T2Space Γ] {K : Subgroup Γ}
+/-- **Descent to a slice.** Let `μ` and `ν` be Haar measures on `Γ` and on `H`. Let `X` be a slice
+of `C` with the fibres of `Γ × X → C` the orbits of `H`, and let `I` be an invariant distribution
+on `C`: a linear form on the test functions on `G` that is invariant under conjugation by `Γ` and
+depends only on the restriction to `C`. If the integral of `Ψ (·, y)` over `Γ` vanishes for each
+`y ∈ X`, then `I f = 0` for every image `f` of `Ψ`: a test function whose value at `g y g⁻¹`, for
+`g ∈ Γ` and `y ∈ X`, is the integral of `Ψ` over the orbit of `(g, y)`. -/
+theorem IsInvariantDistribution.eq_zero_of_isImage
     {I : TestFunction G →ₗ[ℂ] ℂ} (hI : IsInvariantDistribution j C I) (hX : IsSlice j H C X)
-    (_hK_open : IsOpen (K : Set Γ)) (_hK_compact : IsCompact (K : Set Γ))
     (μ : Measure Γ) [μ.IsHaarMeasure] {ν : Measure H} [ν.IsHaarMeasure]
     {Ψ : TestFunction (Γ × G)} (hΨ : ∀ y ∈ X, ∫ g : Γ, Ψ.val (g, y) ∂μ = 0)
     {f : TestFunction G} (hf : IsImage j ν X Ψ f) : I f = 0 := by
-  have hI_conj : ∀ γ (g : LocallyConstant.compactlySupported ℂ G ℂ),
-      (I.comp toCompactlySupported.symm.toLinearMap)
-        (TauCeti.compactlySupportedRep ℂ (ConjAct G) G ℂ (ConjAct.toConjAct (j γ)) g) =
-      (I.comp toCompactlySupported.symm.toLinearMap) g := fun γ g ↦ by
-    have h_eq : toCompactlySupported.symm
-        (TauCeti.compactlySupportedRep ℂ (ConjAct G) G ℂ (ConjAct.toConjAct (j γ)) g) =
-        conjugate j γ (toCompactlySupported.symm g) := by
-      ext x
-      simp [toCompactlySupported, conjugate_apply, ConjAct.smul_def, mul_assoc]
-    simpa [LinearMap.comp_apply, h_eq] using hI.map_conjugate γ (toCompactlySupported.symm g)
-  have hI_zero : ∀ g : LocallyConstant.compactlySupported ℂ G ℂ,
-      (∀ c ∈ C, (g : LocallyConstant G ℂ) c = 0) →
-      (I.comp toCompactlySupported.symm.toLinearMap) g = 0 := fun g hg ↦
-    hI.eq_zero (toCompactlySupported.symm g) hg
-  exact hX.toTauCeti.map_eq_zero_of_integral_eq_zero_of_eq_fiberIntegral
-    j.continuous hX.isClosed_subgroup μ ν (I.comp toCompactlySupported.symm.toLinearMap)
-    hI_conj hI_zero (toCompactlySupported Ψ) hΨ (toCompactlySupported f)
-    fun γ y hy ↦ by rw [TauCeti.fiberIntegral_apply]; exact hf γ y hy
+  refine hX.toTauCeti.map_eq_zero_of_integral_eq_zero_of_eq_fiberIntegral j.continuous
+    hX.isClosed_subgroup μ ν (I.comp ofCompactlySupported)
+    (fun γ g ↦ ?_)
+    (fun g hg ↦ hI.eq_zero (ofCompactlySupported g) hg)
+    (toCompactlySupported Ψ) hΨ (toCompactlySupported f)
+    (fun g y hy ↦ (hf g y hy).trans (TauCeti.fiberIntegral_apply ..).symm)
+  have h_eq : ofCompactlySupported
+      (TauCeti.compactlySupportedRep ℂ (ConjAct G) G ℂ (ConjAct.toConjAct (j γ)) g) =
+      conjugate j γ (ofCompactlySupported g) := by
+    ext x
+    change ((TauCeti.compactlySupportedRep ℂ (ConjAct G) G ℂ (ConjAct.toConjAct (j γ)) g :
+      LocallyConstant G ℂ) x) = (g : LocallyConstant G ℂ) ((j γ)⁻¹ * x * j γ)
+    simp only [TauCeti.compactlySupportedRep_apply_coe, ConjAct.smul_def,
+      ConjAct.ofConjAct_toConjAct, map_inv, inv_inv]
+  exact (congrArg I h_eq).trans (hI.map_conjugate γ (ofCompactlySupported g))
 
 end Main
 
