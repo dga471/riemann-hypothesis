@@ -14559,8 +14559,8 @@
           "what_is_missing": "Weil-representation vacuum coefficients mc_{M,b}, series-of-translates operator rallisSeries on automorphic forms, and its injectivity/surjectivity (TauCeti has Kneser neighbor steps and abstract walk summability, not the adelic Weil multiplier or automorphic translate series)."
         }
       ],
-      "loc_current": 14706,
-      "loc_retired": 0,
+      "loc_current": 14646,
+      "loc_retired": 60,
       "module_count": 24,
       "modules": [
         {
@@ -14642,12 +14642,14 @@
           ],
           "imports_tauceti": [
             "TauCeti.MeasureTheory.Integral.Lebesgue.SubmoduleZeta",
+            "TauCeti.NumberTheory.NumberField.CMField.AdelicGaussSum",
             "TauCeti.NumberTheory.NumberField.Global.Adeles.IdealZeta"
           ],
-          "loc": 441,
+          "loc": 381,
           "module": "Lib.SiegelWeil.Mass",
           "path": "src/Lib/SiegelWeil/Mass.lean",
-          "status": "blocked"
+          "status": "migrated",
+          "verified_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
         },
         {
           "direct_consumers": 2,
@@ -15015,7 +15017,7 @@
         "SiegelWeilAndRallisFormulasOnUnitaryGroups"
       ],
       "status": "blocked",
-      "surface_migrated": 0,
+      "surface_migrated": 1,
       "surface_total": 86,
       "verified_pin": null
     },
@@ -21798,9 +21800,17 @@
       "verified_pin": null
     }
   },
-  "rh_rev": "39317291914",
+  "rh_rev": "3411c78b0fe",
   "schema_version": 1,
   "session_log": [
+    {
+      "build_results": "68-file consumer cone + Main green (30,603 jobs, 216s, 0 warnings); 1/1 #check signature byte-for-byte identical; 1/1 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
+      "date": "2026-12-08",
+      "gaps": "No new gaps (upstream sync still held at 457 commits for Daniel).",
+      "migrated": "Lib/SiegelWeil/Mass.lean (Blueprint 32: 1 external surface decl [New.lintegral_gauss_sum_le_idealZeta], 0 internal delegated onto TauCeti.NumberTheory.NumberField.CMField.AdelicGaussSum [TauCeti.lintegral_enorm_adelicGaussSum_le_submoduleZeta] via private StarRing/selfAdjoint/Haar bridges; 441->381 LOC, 60 net LOC retired; deleted 6 zero-caller helpers in section GaussSums).",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "3411c78b0fe"
+    },
     {
       "build_results": "279-file consumer cone + Main green (30,581 jobs, 92s, 0 warnings); 1/1 #check signature byte-for-byte identical; 1/1 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
       "date": "2026-12-08",
@@ -21990,10 +22000,10 @@
     "gaps_absent": 121,
     "gaps_substantive_mismatch": 2,
     "gaps_total": 123,
-    "loc_current": 482736,
-    "loc_retired": 7399,
-    "surface_migrated": 131,
-    "surface_percent": 2.86,
+    "loc_current": 482676,
+    "loc_retired": 7459,
+    "surface_migrated": 132,
+    "surface_percent": 2.88,
     "surface_total": 4576,
     "total_modules": 810,
     "total_pillars": 29
