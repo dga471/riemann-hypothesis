@@ -1,12 +1,12 @@
 # GRH → TauCeti Migration Status
 
 - **Updated:** 2026-12-08
-- **Branch HEAD:** `27e663f40ce` (`migration/tauceti`)
+- **Branch HEAD:** `e0a8abffedc` (`migration/tauceti`)
 - **TauCeti pin:** `1fb0789b2d6f` (Mathlib `31ce06eaadf4`)
-- **Progress:** **2.62% of surface migrated (120 / 4576 surface declarations), cone green** (secondary: 6,376 lines retired; 810 modules / 483,759 LOC current)
+- **Progress:** **2.67% of surface migrated (122 / 4576 surface declarations), cone green** (secondary: 6,514 lines retired; 810 modules / 483,621 LOC current)
 - **Final assembly milestone (GRH theorem on TauCeti):** `pending` *(binary milestone, tracked separately)*
 - **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`; 476 per-declaration blocking rows)
-- **Pending upstream sync (Needs Daniel):** `migration/tauceti` is **382 commits behind `upstream/main`**; dry-run merge shows conflicts/touches in 3 already-migrated modules (`Lib/LocalGL/Iwahori/HeckeDegrees.lean` @ `fa851d6a479`, `New/Congruences/FirstOrder/OnePrime.lean` @ `2fcadc49db1`, `New/Reduction/OneSidedBound.lean` @ `367434e2a41`). Holding merge for Daniel per brief.
+- **Pending upstream sync (Needs Daniel):** `migration/tauceti` is **395 commits behind `upstream/main`**; dry-run merge shows conflicts/touches in 3 already-migrated modules (`Lib/LocalGL/Iwahori/HeckeDegrees.lean` @ `fa851d6a479`, `New/Congruences/FirstOrder/OnePrime.lean` @ `2fcadc49db1`, `New/Reduction/OneSidedBound.lean` @ `367434e2a41`). Holding merge for Daniel per brief.
 
 ## Per-Pillar Status
 
@@ -20,7 +20,7 @@
 | `Lib/ClassField` | `blocked` | 47 | 25,421 | 264 | 5/310 | 1.6% | 8 | IdelicReciprocityCountsAndCyclotomicClassGroups |
 | `Lib/Cohomology` | `blocked` | 29 | 21,663 | 126 | 21/233 | 9.0% | 6 | CohomologyOfFunctorsOnTestRings |
 | `Lib/Cyclotomic` | `blocked` | 5 | 3,891 | 0 | 0/4 | 0.0% | 3 | IdelicReciprocityCountsAndCyclotomicClassGroups |
-| `Lib/DiscreteSeries` | `blocked` | 40 | 26,949 | 21 | 4/266 | 1.5% | 7 | HolomorphicDiscreteSeriesOfUnitaryGroups |
+| `Lib/DiscreteSeries` | `blocked` | 40 | 26,811 | 159 | 6/266 | 2.3% | 7 | HolomorphicDiscreteSeriesOfUnitaryGroups |
 | `Lib/GLn` | `blocked` | 12 | 8,123 | 0 | 0/153 | 0.0% | 5 | IntegralRepresentationsOfGeneralLinearGroups |
 | `Lib/GaloisRep` | `blocked` | 31 | 19,779 | 402 | 9/135 | 6.7% | 6 | GaloisRepresentationsOfUnitaryEigenforms |
 | `Lib/General` | `blocked` | 70 | 27,148 | 0 | 3/970 | 0.3% | 7 | AuxiliaryAlgebraAndAnalysisForThetaLifts, CohomologyOfFunctorsOnTestRings, HolomorphicDiscreteSeriesOfUnitaryGroups |
@@ -229,6 +229,7 @@
 
 | Date | Pin | RH Rev | Migrated / Actions | Build Results | Gaps |
 |---|---|---|---|---|---|
+| 2026-12-08 | `1fb0789b2d6f` | `e0a8abffedc` | Lib/DiscreteSeries/Haar/{GramPolar, TotalMass}.lean (Blueprint 23: 2 external surface decls [IsGramSection.lintegral_eq, isProbabilityMeasure_haarU], 0 internal delegated onto TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Gram.Polar and TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Haar.TotalMass via shared private coordinate-measure bridge [hermEquiv, skewEquiv, reindexU, lintegral_reindexU]; GramPolar 406→456 LOC, TotalMass 469→281 LOC, 138 net LOC retired; deleted 16 unused helpers). | 304-file consumer cone + Main green (30,401 jobs, 9m7s); 20/20 #check signatures byte-for-byte identical; 2/2 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 395 commits for Daniel). |
 | 2026-12-08 | `1fb0789b2d6f` | `27e663f40ce` | Lib/Shimura/ComplexTheta/DimensionFormula.lean (Blueprint 17: 3 external surface decls [finrank_thetaSpace_sq, finrank_sq_eq_relIndex, exists_nsmul_mem_of_mem_dualLattice] + 3 internal [finite_thetaSpace, thetaSpace_le_of_thetaShift_mem, schur_lemma] delegated onto TauCeti.Analysis.Complex.AppellHumbert.Frobenius via private equality/conjugation bridges on toAppellHumbertData; 789→519 LOC, 270 net LOC retired; deleted 15 unused pairing/Frobenius helpers). | 279-file consumer cone + Main green (30,349 jobs); 6/6 #check signatures byte-for-byte identical; 6/6 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 382 commits for Daniel). |
 | 2026-12-08 | `1fb0789b2d6f` | `2322b93c787` | Lib/GaloisRep/Hilbert90/TameActions.lean (Blueprint 22: 3 external surface decls [isTameAtLevel_gal, hilbert90_gl, exists_prod_range_pow_apply_eq] + 3 internal [isTameAtLevel_one, of_sq_eq_one_of_isUnit_sub, hilbert90_unit] delegated onto TauCeti.RingTheory.Hilbert90.{TameLevel, Profinite} via private IsTameAtLevel.{toTauCeti, ofTauCeti}; 645→243 LOC, 402 net LOC retired; deleted 12 unused internal helpers). | 493-file consumer cone + Main green (30,349 jobs); 17/17 #check signatures byte-for-byte identical; 6/6 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 382 commits for Daniel). |
 | 2026-12-08 | `1fb0789b2d6f` | `bc5d728aec2` | Lib/DiscreteSeries/Bessel/Basic.lean (Blueprint 36: 4 external surface decls + 1 file-local [toBesselH_mem, exists_eq_toBesselH, exists_mem_besselU_frameMatrix_eq, norm_embedH_mul, embedH_eq_one_of_mem_besselU0] delegated onto TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Inclusion and TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.BesselInclusion via private toTauCetiG; 822→801 LOC, 21 net LOC retired; deleted 3 unused internal helpers). | 106-file consumer cone + Main green (30,349 jobs); 10/10 #check signatures byte-for-byte identical; 6/6 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 382 commits for Daniel). |
