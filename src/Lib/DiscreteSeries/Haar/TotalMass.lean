@@ -8,13 +8,14 @@ import Mathlib.Topology.Algebra.Group.Units
 import Mathlib.Topology.ExtremallyDisconnected
 import Mathlib.Topology.Separation.CompletelyRegular
 import Mathlib.Topology.Separation.Connected
+import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Haar.TotalMass
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.NormBall
 import TauCeti.MeasureTheory.Measure.Lebesgue.HalfSqRadius
 import TauCeti.Topology.Instances.Matrix
 public import Lib.DiscreteSeries.Haar.CayleyChart
 public import Lib.DiscreteSeries.Haar.GramCoordinates
 import Lib.Adelic.Witt.WittTheorem
-import Lib.DiscreteSeries.Haar.GramPolar
+import all Lib.DiscreteSeries.Haar.GramPolar
 import Lib.General.Analysis.GaussianIntegral
 import Lib.General.Measure.IntegralOperators
 
@@ -108,219 +109,30 @@ lemma measurePreserving_normSq_sphereDensity [Nonempty κ] :
     ring
   simpa only [h_fn, h_dens] using TauCeti.measurePreserving_sum_norm_sq (ι := κ)
 
-/-- The real coordinates of the hermitian matrix `w wᴴ` of rank at most one, in the same convention
-as `New.gramCoords`. -/
-noncomputable def outerCoords (w : n → ℂ) : Matrix n n ℝ := skewCoords (I • vecMulVec w (star w))
-
-@[fun_prop]
-theorem continuous_outerCoords : Continuous (outerCoords : (n → ℂ) → Matrix n n ℝ) :=
-  skewCoords.continuous_of_finiteDimensional.comp (by fun_prop)
-
-/-- The Gram map `Y ↦ gramCoords 1 Y`, the real coordinates of `Yᴴ Y` for square matrices `Y`, has
-density `c` on the set `W` of real matrices: on `W` it carries Lebesgue measure to `c` times
-Lebesgue measure. -/
-def HasGramDensity (W : Set (Matrix n n ℝ)) (c : ENNReal) : Prop :=
-  ∀ G : Matrix n n ℝ → ENNReal, Measurable G → G.support ⊆ W →
-    ∫⁻ Y : Matrix n n ℂ, G (gramCoords 1 Y) = c * ∫⁻ t : Matrix n n ℝ, G t
-
-/-- Let the index set `n` consist of `n'` and one further index, fix a vector `v` of squared norm
-`r > 0` in `ℂ ^ n`, and let the Gram map in size `n'` have the density `c` on `W`. Let `k` be the
-number of elements of `n'`. The map that sends `k` vectors `Y` of `ℂ ^ n` to the coordinates `t` of
-their Gram matrix and their products `w` with `v` carries Lebesgue measure to `c / r ^ k` times
-Lebesgue measure, on the set where `t - outerCoords w / r`, the coordinates of the Gram matrix
-minus `w wᴴ / r`, lies in `W`. -/
-theorem HasGramDensity.lintegral_conjTranspose_mulVec {W : Set (Matrix n' n' ℝ)} {c : ENNReal}
-    (hW : HasGramDensity W c) (e : n' ⊕ Unit ≃ n) {v : n → ℂ} {r : ℝ} (hr : 0 < r)
-    (hv : star v ⬝ᵥ v = r) {F : Matrix n' n' ℝ × (n' → ℂ) → ENNReal} (hF : Measurable F)
-    (h_supp : ∀ p ∈ F.support, p.1 - r⁻¹ • outerCoords p.2 ∈ W) :
-    ENNReal.ofReal (r ^ card n') * ∫⁻ Y : Matrix n n' ℂ, F (gramCoords 1 Y, Yᴴ *ᵥ v) =
-      c * ∫⁻ p : Matrix n' n' ℝ × (n' → ℂ), F p := by
-  -- Rotate `v` to `√r` times a basis vector. Then `Y` consists of a square matrix `X` and a row
-  -- `wᴴ`; its Gram matrix is `Xᴴ X + w wᴴ` and its products with `v` are `√r w`.
-  let v₀ : n → ℂ := √r • Pi.single (e (.inr ())) 1
-  obtain ⟨u, hu⟩ : ∃ u : U (1 : Matrix n n ℂ), (u : Matrix n n ℂ) *ᵥ v₀ = v :=
-    exists_unitary_mulVec_eq v₀ (by simp [v₀, hv, star_trivial, ← ofReal_mul, hr.le])
-  let rows : Matrix n' n' ℂ × (n' → ℂ) → Matrix n n' ℂ := fun (X, w) ↦ (joinCol e (Xᴴ, w))ᴴ
-  have h_rows : MeasurePreserving fun p ↦ (u : Matrix n n ℂ) * rows p :=
-    (measurePreserving_U_mul u).comp <| measurePreserving_conjTranspose.comp <|
-      (measurePreserving_joinCol e).comp (measurePreserving_conjTranspose.prod (.id _))
-  have h_gram (X : Matrix n' n' ℂ) (w : n' → ℂ) :
-      gramCoords 1 ((u : Matrix n n ℂ) * rows (X, w)) = gramCoords 1 X + outerCoords w := by
-    have h_sum : (rows (X, w))ᴴ * rows (X, w) = Xᴴ * X + vecMulVec w (star w) := by
-      simp [← ext_iff, rows, Matrix.mul_apply, ← e.sum_comp, vecMulVec_apply]
-    rw [gramCoords_U_mul]
-    simp [gramCoords, outerCoords, h_sum]
-  have h_prod (X : Matrix n' n' ℂ) (w : n' → ℂ) :
-      ((u : Matrix n n ℂ) * rows (X, w))ᴴ *ᵥ v = √r • w := by
-    have h_unitary : (u : Matrix n n ℂ)ᴴ * u = 1 := by
-      simpa [star_eq_conjTranspose] using mem_unitaryGroupOf_iff.1 u.property
-    rw [← hu, mulVec_mulVec, conjTranspose_mul, Matrix.mul_assoc, h_unitary]
-    simp [funext_iff, v₀, rows, mulVec_smul]
-  have h_outer (w : n' → ℂ) : r⁻¹ • outerCoords (√r • w) = outerCoords w := by
-    simp [outerCoords, star_trivial, smul_comm I, smul_smul, hr.le, hr.ne']
-  -- For fixed `w`, the translate of `F` by `outerCoords w` is supported in `W`.
-  have h_inner (w : n' → ℂ) : ∫⁻ X : Matrix n' n' ℂ, F (gramCoords 1 X + outerCoords w, √r • w) =
-      c * ∫⁻ t, F (t, √r • w) := by
-    rw [hW (fun t ↦ F (t + outerCoords w, √r • w)) (by fun_prop)
-        fun t ht ↦ by simpa [h_outer] using h_supp _ ht,
-      lintegral_add_right_eq_self fun t ↦ F (t, √r • w)]
-  let T : (n' → ℂ) →ₗ[ℝ] n' → ℂ := √r • .id
-  have hT : T.det = r ^ card n' := by simp [T, Module.finrank_pi_fintype, pow_mul', hr.le]
-  calc _ = ENNReal.ofReal (r ^ card n') *
-          ∫⁻ w, ∫⁻ X : Matrix n' n' ℂ, F (gramCoords 1 X + outerCoords w, √r • w) := by
-        rw [← h_rows.lintegral_comp (hF.fun_comp (Continuous.measurable (by fun_prop)))]
-        simp only [h_gram, h_prod]
-        rw [volume_eq_prod, lintegral_prod_symm' _ (by fun_prop)]
-    _ = ENNReal.ofReal (r ^ card n') * ∫⁻ w, c * ∫⁻ t, F (t, √r • w) := by simp only [h_inner]
-    _ = ∫⁻ w, c * ∫⁻ t, F (t, w) := by
-        rw [eq_comm, lintegral_eq_abs_det_mul_comp volume (hT.trans_ne (by positivity)) _, hT]
-        simp [T, abs_of_pos hr]
-    _ = c * ∫⁻ p, F p := by
-        rw [volume_eq_prod, lintegral_prod_symm' _ hF, lintegral_const_mul c (by fun_prop)]
-
-/-- The step from size `n'` to size `n`, one more than `n'`. Let `φ` be a volume-preserving
-homeomorphism that splits the coordinates of the Gram matrix of the columns `(Y, v)` (joined by
-`joinCol e`, which puts column `a` of `Y` at index `e (.inl a)` and `v` at index `e (.inr ())`) into
-the block `t = gramCoords 1 Y`, the column `w = Yᴴ v` and the corner `r = |v|²`. Suppose the Gram
-map `Y ↦ gramCoords 1 Y` (real coordinates of `Yᴴ Y`) carries Lebesgue measure on `W` to `c` times
-Lebesgue measure in size `n'`. Then in size `n` it does so with constant `sphereDensity (card n)
-1 / 2 * c = (π^k / (k−1)!) c`, where `k = card n`, on the set where `r > 0` and
-`t - outerCoords w / r` lies in `W`; here `outerCoords w` is the real coordinates of `w wᴴ`. -/
-theorem HasGramDensity.succ {W : Set (Matrix n' n' ℝ)} {c : ENNReal} (hW : HasGramDensity W c)
-    (e : n' ⊕ Unit ≃ n) {φ : Matrix n n ℝ ≃ₜ Matrix n' n' ℝ × (n' → ℂ) × ℝ}
-    (φ_vol : MeasurePreserving φ)
-    (φ_gram : ∀ (Y : Matrix n n' ℂ) (v : n → ℂ),
-      φ (gramCoords 1 (joinCol e (Y, v))) = (gramCoords 1 Y, Yᴴ *ᵥ v, ‖star v ⬝ᵥ v‖)) :
-    HasGramDensity (φ ⁻¹' {p : Matrix n' n' ℝ × (n' → ℂ) × ℝ |
-        0 < p.2.2 ∧ p.1 - p.2.2⁻¹ • outerCoords p.2.1 ∈ W})
-      (ENNReal.ofReal (sphereDensity (card n) 1 / 2) * c) := by
-  -- Let `m = card n'`. One column `v` ranges over the sphere `|v|² = r`, whose mass
-  -- `π ^ (m + 1) r ^ m / m!` cancels the power of `r` that comes from the other `m` columns.
-  intro G hG h_supp
-  have : Nonempty n := ⟨e (.inr ())⟩
-  let F (r : ℝ) (p : Matrix n' n' ℝ × (n' → ℂ)) : ENNReal := G (φ.symm (p.1, p.2, r))
-  have hF_supp (r : ℝ) (p : Matrix n' n' ℝ × (n' → ℂ)) (hp : F r p ≠ 0) :
-      0 < r ∧ p.1 - r⁻¹ • outerCoords p.2 ∈ W := by simpa using h_supp hp
-  let H (r : ℝ) : ENNReal := ENNReal.ofReal (r ^ card n')⁻¹ * (c * ∫⁻ p, F r p)
-  have h_column (v : n → ℂ) (hv : v ≠ 0) :
-      ∫⁻ Y : Matrix n n' ℂ, G (gramCoords 1 (joinCol e (Y, v))) = H ‖star v ⬝ᵥ v‖ := by
-    have hr : 0 < ‖star v ⬝ᵥ v‖ := by simpa using hv
-    simp only [H]
-    rw [← hW.lintegral_conjTranspose_mulVec e hr
-      (norm_of_nonneg' (dotProduct_star_self_nonneg v)).symm (by fun_prop)
-      fun p hp ↦ (hF_supp _ p hp).right, ← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
-    simp [F, ← φ_gram, hv]
-  have h_mass (r : ℝ) (hr : 0 < r) :
-      sphereDensity (card n) r / 2 * (r ^ card n')⁻¹ = sphereDensity (card n) 1 / 2 := by
-    simp [← card_congr e, field]
-  have hF_subset : (fun r : ℝ ↦ ∫⁻ p, F r p).support ⊆ Ioi 0 := fun r hr ↦ by
-    obtain ⟨p, hp⟩ : ∃ p, F r p ≠ 0 := by_contra fun h ↦ hr (by simp_all)
-    exact (hF_supp r p hp).left
-  calc ∫⁻ Y, G (gramCoords 1 Y) = ∫⁻ v : n → ℂ, H ‖star v ⬝ᵥ v‖ := by
-        rw [← (measurePreserving_joinCol e).lintegral_comp (by fun_prop), volume_eq_prod,
-          lintegral_prod_symm' _ (by fun_prop)]
-        exact lintegral_congr_ae ((ae_ne volume 0).mono h_column)
-    _ = ∫⁻ r in Ioi 0, ENNReal.ofReal (sphereDensity (card n) r / 2) * H r := by
-        rw [measurePreserving_normSq_sphereDensity.lintegral_comp (by fun_prop)]
-        exact lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) (by fun_prop)
-    _ = ∫⁻ r in Ioi 0, ENNReal.ofReal (sphereDensity (card n) 1 / 2) * c * ∫⁻ p, F r p := by
-        refine setLIntegral_congr_fun measurableSet_Ioi fun r (hr : 0 < r) ↦ ?_
-        simp (disch := positivity) only [H, ← h_mass r hr, ENNReal.ofReal_mul, mul_assoc]
-    _ = ENNReal.ofReal (sphereDensity (card n) 1 / 2) * c * ∫⁻ r, ∫⁻ p, F r p := by
-        rw [lintegral_const_mul _ (by fun_prop), setLIntegral_eq_of_support_subset hF_subset]
-    _ = ENNReal.ofReal (sphereDensity (card n) 1 / 2) * c * ∫⁻ t : Matrix n n ℝ, G t := by
-        rw [← (φ_vol.symm φ.toMeasurableEquiv).lintegral_comp hG,
-          ← volume_preserving_prodAssoc.lintegral_comp (by fun_prop), volume_eq_prod _ ℝ,
-          lintegral_prod_symm' _ (by fun_prop)]
-        rfl
-
-omit [Fintype n'] in
-/-- The Gram matrix of columns `(Y, v)`, joined by `joinCol e`, in the coordinates `φ` of block,
-column and corner, where the column entries are read from `hermOfReal t`, the hermitian matrix with
-real coordinates `t`: they are `gramCoords 1 Y`, `Yᴴ v` and `|v|²`. -/
-lemma apply_gramCoords_joinCol (e : n' ⊕ Unit ≃ n)
-    {φ : Matrix n n ℝ ≃ₜ Matrix n' n' ℝ × (n' → ℂ) × ℝ}
-    (φ_apply : ∀ t : Matrix n n ℝ, φ t = (t.submatrix (e ∘ Sum.inl) (e ∘ Sum.inl),
-      fun a : n' ↦ hermOfReal t (e (.inl a)) (e (.inr ())), t (e (.inr ())) (e (.inr ()))))
-    (Y : Matrix n n' ℂ) (v : n → ℂ) :
-    φ (gramCoords 1 (joinCol e (Y, v))) = (gramCoords 1 Y, Yᴴ *ᵥ v, ‖star v ⬝ᵥ v‖) := by
-  have h_corner : ((joinCol e (Y, v))ᴴ * joinCol e (Y, v)) (e (.inr ())) (e (.inr ())) =
-      ‖star v ⬝ᵥ v‖ := by
-    rw [norm_of_nonneg' (dotProduct_star_self_nonneg v)]
-    simp [Matrix.mul_apply, dotProduct]
-  rw [φ_apply, hermOfReal_gramCoords isHermitian_one]
-  refine Prod.ext ?_ (Prod.ext ?_ ?_)
-  · simp [← ext_iff, gramCoords, skewCoords, Matrix.mul_apply]
-  · simp [funext_iff, Matrix.mul_apply, mulVec, dotProduct]
-  · simp [gramCoords, skewCoords, h_corner]
-
-/-- There is an open set `W` of real `n × n` matrices containing `gramCoords 1 1` on which the Gram
-map `Y ↦ gramCoords 1 Y` has density `volU (card n) / 2 ^ card n`. Here `gramCoords 1 Y` is the
-vector of real coordinates, in the sense of `hermOfReal` (which takes real coordinates back to the
-hermitian matrix), of `Yᴴ Y` for complex square matrices `Y`. Having this density means that on `W`
-the map carries Lebesgue measure to that constant times Lebesgue measure, where
-`volU j = ∏ i < j, 2 π ^ (i + 1) / i!`. -/
-theorem exists_hasGramDensity :
-    ∃ W : Set (Matrix n n ℝ), IsOpen W ∧ gramCoords 1 (1 : Matrix n n ℂ) ∈ W ∧
-      HasGramDensity W (ENNReal.ofReal (volU (card n) / 2 ^ card n)) := by
-  induction hk : card n generalizing n with
-  | zero =>
-    rw [card_eq_zero_iff] at hk
-    refine ⟨univ, isOpen_univ, trivial, fun G _ _ ↦ ?_⟩
-    simp [volU, volume_eq_dirac_of_isEmpty (1 : Matrix n n ℂ),
-      volume_eq_dirac_of_isEmpty (gramCoords 1 (1 : Matrix n n ℂ))]
-  | succ k ih =>
-    obtain ⟨k₀⟩ : Nonempty n := card_pos_iff.1 (by lia)
-    let n' : Type := {a : n // a ≠ k₀}
-    let e : n' ⊕ Unit ≃ n := (Equiv.optionEquivSumPUnit n').symm.trans (Equiv.optionSubtypeNe k₀)
-    obtain ⟨W, hW_open, hW_one, hW⟩ := ih (n := n') (by simp [n', hk])
-    -- `φ` splits the coordinates of a hermitian matrix into block, column and corner.
-    obtain ⟨φ, φ_vol, φ_apply⟩ := exists_measurePreserving_hermCorner e
-    have h_const : ENNReal.ofReal (volU (k + 1) / 2 ^ (k + 1)) =
-        ENNReal.ofReal (sphereDensity (card n) 1 / 2) * ENNReal.ofReal (volU k / 2 ^ k) := by
-      rw [← ENNReal.ofReal_mul (by positivity), hk, volU, Finset.prod_range_succ_comm, ← volU,
-        pow_succ', mul_div_mul_comm]
-    have h_open : IsOpen {p : Matrix n' n' ℝ × (n' → ℂ) × ℝ |
-        0 < p.2.2 ∧ p.1 - p.2.2⁻¹ • outerCoords p.2.1 ∈ W} := by
-      refine ContinuousOn.isOpen_inter_preimage (fun p hp ↦ ContinuousAt.continuousWithinAt ?_)
-        (isOpen_Ioi.preimage continuous_snd.snd) hW_open
-      fun_prop (disch := exact ne_of_gt hp)
-    have h_one : φ (gramCoords 1 (1 : Matrix n n ℂ)) =
-        (gramCoords 1 (1 : Matrix n' n' ℂ), 0, 1) := by
-      rw [φ_apply, hermOfReal_gramCoords isHermitian_one]
-      simp [← ext_iff, funext_iff, gramCoords, skewCoords, Matrix.one_apply]
-    exact ⟨_, h_open.preimage φ.continuous, by simpa [h_one, outerCoords] using hW_one,
-      by simpa only [h_const] using hW.succ e φ_vol (apply_gramCoords_joinCol e φ_apply)⟩
-
 /-- The compact unitary group `U(n)` has total mass one for the measure `New.haarU 1`, which is
 the `volume` of `U 1`. -/
 instance isProbabilityMeasure_haarU :
     IsProbabilityMeasure (volume : Measure (U (1 : Matrix n n ℂ))) where
   measure_univ := by
-    -- Compute the volume of the matrices with Gram matrix in a small open set `S` in two ways: by
-    -- the polar formula over a section `σ`, and by the density of the Gram map near the identity.
-    obtain ⟨W, hW_open, hW_one, hW⟩ := exists_hasGramDensity (n := n)
-    obtain ⟨V, σ, hσ, hV_one, -⟩ := exists_isGramSection (1 : Matrix n n ℂ)
-    obtain ⟨O, hO_one, hO_open, hO_fin⟩ :=
-      exists_isOpen_measure_lt_top volume (gramCoords 1 (1 : Matrix n n ℂ))
-    let S : Set (Matrix n n ℝ) := V ∩ W ∩ O
-    have hS : IsOpen S := (hσ.isOpen.inter hW_open).inter hO_open
-    have hS_pos : volume S ≠ 0 := hS.measure_ne_zero volume ⟨_, ⟨hV_one, hW_one⟩, hO_one⟩
-    have hS_fin : volume S ≠ ⊤ := ((measure_mono inter_subset_right).trans_lt hO_fin).ne
-    set c : ENNReal := ENNReal.ofReal (volU (card n) / 2 ^ card n)
-    have hc : c ≠ 0 := by simp [c, volU_pos]
-    rw [← ENNReal.mul_left_inj hS_pos hS_fin, ← ENNReal.mul_right_inj hc ENNReal.ofReal_ne_top]
-    calc c * (volume (univ : Set (U (1 : Matrix n n ℂ))) * volume S)
-        = c * ∫⁻ t : Matrix n n ℝ in S, ∫⁻ g : U (1 : Matrix n n ℂ), 1 := by
-          simp [Set.univ_inter]
-      _ = ∫⁻ Y : Matrix n n ℂ in gramCoords 1 ⁻¹' S, 1 :=
-          ((hσ.mono hS (by grind)).lintegral_eq measurable_const).symm
-      _ = ∫⁻ Y : Matrix n n ℂ, S.indicator 1 (gramCoords 1 Y) :=
-          (lintegral_indicator ((continuous_gramCoords 1).measurable hS.measurableSet) _).symm
-      _ = c * (1 * volume S) := by
-          simpa [hS.measurableSet, Set.univ_inter] using
-            hW _ (measurable_one.indicator hS.measurableSet)
-              (support_indicator_subset.trans (by grind))
+    let e : n ≃ Fin (card n) := Fintype.equivFin n
+    have h_vol : ∀ k, volU k = TauCeti.unitaryGroupVolume k := fun k ↦ by
+      induction k with
+      | zero => simp [volU, TauCeti.unitaryGroupVolume_zero]
+      | succ k ih =>
+        rw [volU, Finset.prod_range_succ, ← volU, ih, TauCeti.unitaryGroupVolume_succ]
+        simp [sphereDensity]
+    have h_re_one : (1 : Matrix n n ℂ).reindex e e = 1 :=
+      map_one (Matrix.reindexAlgEquiv ℂ ℂ e)
+    have h_mass : Matrix.unitaryGroupOf.cayleyMeasure ((1 : Matrix n n ℂ).reindex e e)
+        (TauCeti.skewHermitianLebesgue (card n)) univ =
+        ENNReal.ofReal (TauCeti.unitaryGroupVolume (card n)) := by
+      rw! [h_re_one]
+      exact Matrix.unitaryGroupOf.cayleyMeasure_one_univ
+    have h_int := lintegral_reindexU (J := (1 : Matrix n n ℂ)) e
+      (F := fun _ ↦ (1 : ENNReal)) measurable_const
+    simp only [lintegral_const, one_mul] at h_int
+    rw [h_int, h_mass, ← h_vol (card n),
+      ENNReal.inv_mul_cancel (ENNReal.ofReal_pos.2 (volU_pos _)).ne' ENNReal.ofReal_ne_top]
 
 /-- For all signs equal to one, the unitary group of the sign matrix `signMatrix 1`, which equals
 `1` by `signMatrix_one`, has total mass one. -/

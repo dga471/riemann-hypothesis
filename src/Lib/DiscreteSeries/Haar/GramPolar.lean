@@ -1,14 +1,11 @@
 module
 
-import Mathlib.Algebra.Ring.IsFormallyReal
-import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
-import Mathlib.RingTheory.Coalgebra.CoassocSimps
 import Mathlib.RingTheory.SimpleRing.Principal
 import Mathlib.Topology.Algebra.Group.Units
-import Mathlib.Topology.Separation.CompletelyRegular
-import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Gram.Section
+import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Gram.Polar
 import TauCeti.MeasureTheory.Measure.Haar.Matrix.Complex
+import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Topology.Instances.Matrix
 public import Lib.DiscreteSeries.Haar.GramCoordinates
 public import Lib.DiscreteSeries.Haar.CayleyChart
@@ -77,16 +74,6 @@ theorem measurePreserving_U_mul (g : U J) :
     MeasurePreserving fun y : Matrix ι n ℂ ↦ (g : Matrix ι ι ℂ) * y :=
   measurePreserving_mul_left_of_norm_det_eq_one (U.norm_det g)
 
-/-- Almost every element `g` of `U(J)`, for its Haar measure, has no eigenvalue `-1`. -/
-theorem ae_isUnit_add_one : ∀ᵐ g : U J, IsUnit ((g : Matrix ι ι ℂ) + 1) := by
-  have h_chart : ∀ᵐ g : U J, ∃ y, (cayleyDenom J y).det ≠ 0 ∧ cayleyChart J y = g :=
-    measurableEmbedding_cayleyChart.ae_map_iff.2 (.of_forall fun ⟨y, hy⟩ ↦ ⟨y, hy, rfl⟩)
-  filter_upwards [h_chart]
-  rintro _ ⟨y, hy, rfl⟩
-  have h_eq : (cayleyChart J y : Matrix ι ι ℂ) + 1 = (2 : ℂ) • (cayleyDenom J y)⁻¹ :=
-    sub_add_cancel _ _
-  simp [h_eq, isUnit_iff_isUnit_det, hy]
-
 variable (J) in
 /-- The map `σ` is a differentiable section of the Gram map over the open set `V` of real
 coordinates `t` of hermitian matrices, and its values there are bases. -/
@@ -136,118 +123,15 @@ namespace IsGramSection
 
 variable {V S : Set (Matrix ι ι ℝ)} {σ : Matrix ι ι ℝ → Matrix ι ι ℂ}
 
-/-- The identity `gramCoords J (σ t) = t` of a section, differentiated at `t ∈ V` in the
-direction `v`. -/
-theorem skewCoords_fderiv_gram (hσ : IsGramSection J V σ) {t : Matrix ι ι ℝ} (ht : t ∈ V)
-    (v : Matrix ι ι ℝ) :
-    skewCoords (I • ((σ t)ᴴ * J * fderiv ℝ σ t v + (fderiv ℝ σ t v)ᴴ * J * σ t)) = v := by
-  obtain ⟨T, hT, hT_apply⟩ := hasFDerivAt_gramCoords J (hσ.differentiableAt ht).hasFDerivAt
-  have hT_id : T = .id ℝ (Matrix ι ι ℝ) :=
-    hT.unique ((hasFDerivAt_id t).congr_of_eventuallyEq
-      (eventually_of_mem (hσ.isOpen.mem_nhds ht) fun _ ↦ hσ.gramCoords_eq))
-  rw [← hT_apply, hT_id, ContinuousLinearMap.id_apply]
-
 /-- A section of the Gram map over `V` restricts to a section over each open subset of `V`. -/
 theorem mono (hσ : IsGramSection J V σ) (hS : IsOpen S) (hSV : S ⊆ V) : IsGramSection J S σ :=
   ⟨hS, hσ.measurable, fun ht ↦ hσ.differentiableAt (hSV ht), fun ht ↦ hσ.gramCoords_eq (hSV ht),
     fun ht ↦ hσ.isUnit (hSV ht)⟩
 
-/-- Multiplying the values of a linear map `D` on the left by `P` multiplies its Jacobian, read in
-the coordinates `skewAddHerm.symm`, by `‖det P‖ ^ (2 r)`, where `r` is the size of the matrices. -/
-theorem abs_det_skewAddHerm_mulLeft_comp (P : Matrix ι ι ℂ)
-    (D : Matrix ι ι ℝ × Matrix ι ι ℝ →ₗ[ℝ] Matrix ι ι ℂ) :
-    |(skewAddHerm.symm.toLinearMap ∘ₗ LinearMap.mulLeft ℝ P ∘ₗ D).det| =
-      ‖P.det‖ ^ (2 * card ι) * |(skewAddHerm.symm.toLinearMap ∘ₗ D).det| := by
-  let L : Matrix ι ι ℂ →ₗ[ℝ] Matrix ι ι ℂ := mulRightLinearMap ι ℝ 1 ∘ₗ mulLeftLinearMap ι ℝ P
-  have h_factor : skewAddHerm.symm.toLinearMap ∘ₗ LinearMap.mulLeft ℝ P ∘ₗ D =
-      (skewAddHerm.symm.toLinearMap ∘ₗ L ∘ₗ skewAddHerm.toLinearMap) *
-        (skewAddHerm.symm.toLinearMap ∘ₗ D) :=
-    LinearMap.ext fun p ↦ by simp [L]
-  have h_conj : (skewAddHerm.symm.toLinearMap ∘ₗ L ∘ₗ skewAddHerm.toLinearMap).det = L.det :=
-    LinearMap.det_conj L skewAddHerm.symm
-  rw [h_factor, map_mul, h_conj, det_mulLeft_mulRight_real]
-  simp
-
 variable [IsHermitianInvolution J]
-
-/-- Let `σ` be a differentiable section of the Gram map over the open set `V` (`IsGramSection`), and
-let `γ = cayleyChart J`, with `cayleyDenom J y` invertible. At `t ∈ V`, let
-`T(t', s) = σᴴ (γᴴ J dγ_y s) σ + σᴴ J dσ_t t'`. In coordinates via `skewAddHerm.symm`
-(`Z ↦ (Z + Zᴴ, (Z - Zᴴ)/2)`), `|det T| = ‖det σ t‖ ^ (2 card ι) · cayleyDensity J y`. -/
-theorem abs_det_skewAddHerm_symm_comp (hσ : IsGramSection J V σ) {t y : Matrix ι ι ℝ}
-    (ht : t ∈ V) (hy : (cayleyDenom J y).det ≠ 0)
-    {T : Matrix ι ι ℝ × Matrix ι ι ℝ →ₗ[ℝ] Matrix ι ι ℂ}
-    (hT : ∀ p : Matrix ι ι ℝ × Matrix ι ι ℝ, T p =
-      (σ t)ᴴ * logDerivU (cayleyChart J) y p.2 * σ t + (σ t)ᴴ * J * fderiv ℝ σ t p.1) :
-    |(skewAddHerm.symm.toLinearMap ∘ₗ T).det| =
-      ‖(σ t).det‖ ^ (2 * card ι) * cayleyDensity J y := by
-  -- The first summand is skew-hermitian and the hermitian part of the second is `dt / 2`.
-  obtain ⟨h_diff, h_density⟩ := abs_det_logDerivU_cayleyChart hy
-  let W (v : Matrix ι ι ℝ) : Matrix ι ι ℂ := (σ t)ᴴ * logDerivU (cayleyChart J) y v * σ t
-  have h_skew (v : Matrix ι ι ℝ) : (W v)ᴴ = -W v := by
-    simp [W, conjTranspose_logDerivU h_diff, Matrix.mul_assoc]
-  have h_herm (p : Matrix ι ι ℝ × Matrix ι ι ℝ) : (skewAddHerm.symm (T p)).1 = p.1 := by
-    have h_sum : T p + (T p)ᴴ =
-        (σ t)ᴴ * J * fderiv ℝ σ t p.1 + (fderiv ℝ σ t p.1)ᴴ * J * σ t := by
-      rw [hT, conjTranspose_add, h_skew]
-      simp only [W, conjTranspose_mul, conjTranspose_conjTranspose,
-        IsHermitianInvolution.isHermitian.eq, Matrix.mul_assoc]
-      abel
-    rw [skewAddHerm_symm_apply, h_sum]
-    exact hσ.skewCoords_fderiv_gram ht p.1
-  let B : Matrix ι ι ℝ →ₗ[ℝ] Matrix ι ι ℝ := skewCoords ∘ₗ LinearMap.mulLeftRight ℝ ((σ t)ᴴ, σ t) ∘ₗ
-    skewOfReal ∘ₗ skewCoords ∘ₗ logDerivU (cayleyChart J) y
-  have h_second (v : Matrix ι ι ℝ) : (skewAddHerm.symm (T (0, v))).2 = B v := by
-    have h_half : (2⁻¹ : ℂ) • (T (0, v) - (T (0, v))ᴴ) = W v := by
-      simp [hT, h_skew, ← two_smul ℂ, smul_smul, W]
-    simp [B, W, skewAddHerm_symm_apply, h_half,
-      skewOfReal_skewCoords (conjTranspose_logDerivU h_diff v)]
-  rw [Haar.det_eq_mul_of_fst_eq_of_snd_eq LinearMap.id B h_herm h_second, LinearMap.det_id,
-    one_mul, ← h_density]
-  exact abs_det_skew_congruence (.refl ℝ (Matrix ι ι ℝ)) (σ t)
-    (skewCoords ∘ₗ logDerivU (cayleyChart J) y)
 
 variable (hσ : IsGramSection J V σ)
 include hσ
-
-/-- Let `J` be a hermitian involution, `σ` a section of the Gram map over `V`, `t ∈ V`, and `y` real
-with `det (cayleyDenom J y) ≠ 0`. Then the map `(t, y) ↦ γ(y) σ(t)`, with `γ = cayleyChart J` the
-Cayley chart, is differentiable at `(t, y)`. The absolute value of its Jacobian is the density
-`New.cayleyDensity J y`, which is the absolute Jacobian of `J γ⁻¹ dγ`. The Jacobian is read in the
-real coordinates `skewAddHerm.symm`, which send a complex matrix `Z` to the coordinates of the
-hermitian matrix `Z + Zᴴ` and of the skew-hermitian matrix `(Z - Zᴴ) / 2`. -/
-theorem exists_hasFDerivAt_cayleyChart_mul {t y : Matrix ι ι ℝ}
-    (ht : t ∈ V) (hy : (cayleyDenom J y).det ≠ 0) :
-    ∃ D : (Matrix ι ι ℝ × Matrix ι ι ℝ) →L[ℝ] Matrix ι ι ℂ,
-      HasFDerivAt
-        (fun p : Matrix ι ι ℝ × Matrix ι ι ℝ ↦ (cayleyChart J p.2 : Matrix ι ι ℂ) * σ p.1) D
-        (t, y) ∧
-      |(skewAddHerm.symm.toLinearMap ∘ₗ D.toLinearMap).det| = cayleyDensity J y := by
-  -- Multiplication by `Yᴴ J`, with `Y = γ(y) σ(t)`, has the Jacobian `‖det σ‖ ^ (2 r)`, which is
-  -- also the factor in the Jacobian of `Yᴴ J dY`.
-  let g : Matrix ι ι ℂ := cayleyChart J y
-  have h_fst := (hσ.differentiableAt ht).hasFDerivAt.comp (f := Prod.fst) (t, y) hasFDerivAt_fst
-  have h_snd := (differentiableAtU_cayleyChart hy).hasFDerivAt.comp (f := Prod.snd) (t, y)
-    hasFDerivAt_snd
-  obtain ⟨D, hD, hD_apply⟩ : ∃ D, HasFDerivAt
-      (fun p : Matrix ι ι ℝ × Matrix ι ι ℝ ↦ (cayleyChart J p.2 : Matrix ι ι ℂ) * σ p.1) D (t, y) ∧
-      ∀ p, D p = g * fderiv ℝ σ t p.1 +
-        fderiv ℝ (fun x ↦ (cayleyChart J x : Matrix ι ι ℂ)) y p.2 * σ t :=
-    ⟨_, h_snd.mul' h_fst, fun _ ↦ rfl⟩
-  refine ⟨D, hD, ?_⟩
-  set P : Matrix ι ι ℂ := (g * σ t)ᴴ * J
-  have h_tangent (p : Matrix ι ι ℝ × Matrix ι ι ℝ) : P * D p =
-      (σ t)ᴴ * logDerivU (cayleyChart J) y p.2 * σ t + (σ t)ᴴ * J * fderiv ℝ σ t p.1 := by
-    rw [hD_apply, Matrix.mul_add, U.gram_invariant, add_comm]
-    -- By definition the logarithmic derivative is v ↦ γᴴ * J * dγ v.
-    simp [P, g, logDerivU, conjTranspose_mul, Matrix.mul_assoc]
-  have h_block : |(skewAddHerm.symm.toLinearMap ∘ₗ LinearMap.mulLeft ℝ P ∘ₗ D.toLinearMap).det| =
-      ‖(σ t).det‖ ^ (2 * card ι) * cayleyDensity J y :=
-    hσ.abs_det_skewAddHerm_symm_comp ht hy h_tangent
-  rw [abs_det_skewAddHerm_mulLeft_comp,
-    show ‖P.det‖ = ‖(σ t).det‖ by simp [P, g, IsHermitianInvolution.norm_det]] at h_block
-  have h_det : (σ t).det ≠ 0 := ((isUnit_iff_isUnit_det _).1 (hσ.isUnit ht)).ne_zero
-  exact mul_left_cancel₀ (pow_ne_zero _ (norm_ne_zero_iff.2 h_det)) h_block
 
 /-- Let `J` be a hermitian involution, and let `σ` be a differentiable section over the open set `V`
 of the Gram map `gramCoords J` (the real coordinates of `Yᴴ J Y`), whose values `σ t` are
@@ -263,111 +147,199 @@ theorem exists_mul_eq {Y : Matrix ι ι ℂ} (hY : gramCoords J Y ∈ V) :
     conjTranspose_mul_inv_mul_mul_mul_inv h_unit h_gram.symm
   exact ⟨U.of IsHermitianInvolution.isUnit _ h_mem, nonsing_inv_mul_cancel_right Z Y h_unit⟩
 
-/-- Let `J` be a hermitian involution (`Jᴴ = J`, `J² = 1`). Let `σ` be a section of the Gram map
-`gramCoords J` over the open set `V`: a differentiable map with invertible values, where
-`gramCoords J Y` is the real coordinates, in the sense of `hermOfReal`, of `Yᴴ J Y`. For
-Lebesgue-almost every complex matrix `Y` with `t = gramCoords J Y` in `V`, written `Y = γ σ(t)` with
-`γ` in `U(J)`, the matrix `Y + σ(t) = (γ + 1) σ(t)` is invertible; that is, `γ` has no eigenvalue
-`-1`. -/
-theorem ae_isUnit_add :
-    ∀ᵐ Y : Matrix ι ι ℂ, gramCoords J Y ∈ V → IsUnit (Y + σ (gramCoords J Y)) := by
-  -- For each `Y` the claim holds at `g Y` for almost every `g` in `U(J)`. By Fubini's theorem it
-  -- holds at almost every `g Y` for some `g`, and `g` preserves Lebesgue measure.
-  let B : Set (Matrix ι ι ℂ) := {Y | gramCoords J Y ∈ V → IsUnit (Y + σ (gramCoords J Y))}
-  have h_gram : Measurable (gramCoords J) := (continuous_gramCoords (n := ι) J).measurable
-  have hB : MeasurableSet B := (h_gram hσ.isOpen.measurableSet).imp
-    ((measurable_id.add (hσ.measurable.comp h_gram)) Units.isOpen.measurableSet)
-  have h_orbit (Y : Matrix ι ι ℂ) : ∀ᵐ g : U J, (g : Matrix ι ι ℂ) * Y ∈ B := by
-    by_cases hY : gramCoords J Y ∈ V
-    · obtain ⟨γ, hγ⟩ := hσ.exists_mul_eq hY
-      have h_translate : ∀ᵐ g : U J, IsUnit (((g * γ : U J) : Matrix ι ι ℂ) + 1) :=
-        (measurePreserving_mul_right volume γ).quasiMeasurePreserving.ae ae_isUnit_add_one
-      filter_upwards [h_translate] with g hg _
-      have h_factor : (g : Matrix ι ι ℂ) * Y + σ (gramCoords J Y) =
-          (((g * γ : U J) : Matrix ι ι ℂ) + 1) * σ (gramCoords J Y) := by
-        simp [Matrix.add_mul, Matrix.mul_assoc, hγ]
-      rw [gramCoords_U_mul, h_factor]
-      exact hg.mul (hσ.isUnit hY)
-    · simp [B, gramCoords_U_mul, hY]
-  have h_comm : ∀ᵐ g : U J, ∀ᵐ Y : Matrix ι ι ℂ, (g : Matrix ι ι ℂ) * Y ∈ B :=
-    (ae_ae_comm (p := fun Y (g : U J) ↦ (g : Matrix ι ι ℂ) * Y ∈ B)
-      (((isClosedEmbedding_U.measurable.comp measurable_snd).mul measurable_fst) hB)).1
-        (.of_forall h_orbit)
-  obtain ⟨g, hg⟩ := h_comm.exists
-  rw [← (measurePreserving_U_mul g).map_eq]
-  exact (ae_map_iff (measurePreserving_U_mul g).measurable.aemeasurable hB).2 hg
+end IsGramSection
 
-/-- On `V` times the domain of the Cayley chart the map `(t, y) ↦ γ(y) σ(t)`, with `γ` the Cayley
-chart, is injective. -/
-theorem injOn_cayleyChart_mul :
-    (V ×ˢ {y : Matrix ι ι ℝ | (cayleyDenom J y).det ≠ 0}).InjOn
-      fun p : Matrix ι ι ℝ × Matrix ι ι ℝ ↦ (cayleyChart J p.2 : Matrix ι ι ℂ) * σ p.1 := by
-  rintro ⟨t, y⟩ ⟨ht, hy⟩ ⟨t', y'⟩ ⟨ht', hy'⟩ h_image
-  obtain rfl : t = t' := by
-    simpa only [gramCoords_U_mul, hσ.gramCoords_eq ht, hσ.gramCoords_eq ht'] using
-      congrArg (gramCoords J) h_image
-  exact Prod.ext rfl (cayleyChart_injOn hy hy'
-    (Subtype.ext (Units.ext ((hσ.isUnit ht).mul_right_cancel h_image))))
+/-! ### Private bridge to TauCeti's Hermitian/skew-Hermitian Lebesgue and Cayley measures -/
 
-/-- Up to a null set, the matrices `Y` with `gramCoords J Y` in `V` are the products `γ(y) σ(t)`
-with `t` in `V` and `y` in the domain of the Cayley chart `γ`. -/
-theorem preimage_gramCoords_ae_eq_image :
-    gramCoords J ⁻¹' V =ᵐ[volume]
-      (fun p : Matrix ι ι ℝ × Matrix ι ι ℝ ↦ (cayleyChart J p.2 : Matrix ι ι ℂ) * σ p.1) ''
-        (V ×ˢ {y : Matrix ι ι ℝ | (cayleyDenom J y).det ≠ 0}) := by
-  refine eventuallyEqSet_iff.2 ?_
-  filter_upwards [hσ.ae_isUnit_add] with Y h_unit
-  refine ⟨fun hY ↦ ?_, ?_⟩
-  · obtain ⟨γ, hγ⟩ := hσ.exists_mul_eq hY
-    have hγ_unit : IsUnit ((γ : Matrix ι ι ℂ) + 1) :=
-      isUnit_of_mul_isUnit_left (y := σ (gramCoords J Y))
-        (by simpa only [Matrix.add_mul, hγ, Matrix.one_mul] using h_unit hY)
-    obtain ⟨h_dom, h_chart⟩ := cayleyChart_cayleyChartInv γ hγ_unit
-    exact ⟨(gramCoords J Y, cayleyChartInv γ), ⟨hY, h_dom⟩, by simp only [h_chart, hγ]⟩
-  · rintro ⟨⟨t, y⟩, ⟨ht, -⟩, rfl⟩
-    simpa only [Set.mem_preimage, gramCoords_U_mul, hσ.gramCoords_eq ht] using ht
+section TauCetiBridge
 
-/-- The polar formula in the Cayley chart. Let `J` be a hermitian involution, `gramCoords J Y` the
-real coordinates of the Gram matrix `Yᴴ J Y`, and `σ` a section of the Gram map over `V`. For
-`K ≥ 0`, the integral of `K` over all of `gramCoords J ⁻¹' V` equals `2 ^ (-r)`, with
-`r = card ι`, times the integral of `cayleyDensity J y * K (cayleyChart J y * σ t)` over `t ∈ V` and
-`y` with `det (cayleyDenom J y) ≠ 0`. Here `cayleyDensity J y` is the Jacobian of the Cayley chart
-`γ = cayleyChart J`. -/
-theorem lintegral_eq_cayleyChart_mul (K : Matrix ι ι ℂ → ℝ≥0∞) :
-    ∫⁻ Y : Matrix ι ι ℂ in gramCoords J ⁻¹' V, K Y =
-      (2 ^ card ι)⁻¹ * ∫⁻ p : Matrix ι ι ℝ × Matrix ι ι ℝ in
-          V ×ˢ {y : Matrix ι ι ℝ | (cayleyDenom J y).det ≠ 0},
-        ENNReal.ofReal (cayleyDensity J p.2) * K ((cayleyChart J p.2 : Matrix ι ι ℂ) * σ p.1) := by
-  -- The map `(t, y) ↦ γ(y) σ(t)` is injective on `A` and its image is the domain of integration up
-  -- to a null set. Change variables along it, in the coordinates `skewAddHerm.symm`.
-  set A : Set (Matrix ι ι ℝ × Matrix ι ι ℝ) := V ×ˢ {y | (cayleyDenom J y).det ≠ 0}
-  let Φ (p : Matrix ι ι ℝ × Matrix ι ι ℝ) : Matrix ι ι ℂ :=
-    (cayleyChart J p.2 : Matrix ι ι ℂ) * σ p.1
-  have hA : MeasurableSet A :=
-    (hσ.isOpen.prod continuous_cayleyDenom.matrix_det.isOpen_support).measurableSet
-  have h_inj : A.InjOn Φ := hσ.injOn_cayleyChart_mul
-  have h_jac : ∀ p ∈ A, ∃ D : (Matrix ι ι ℝ × Matrix ι ι ℝ) →L[ℝ] Matrix ι ι ℂ,
-      HasFDerivAt Φ D p ∧
-      |(skewAddHerm.symm.toLinearMap ∘ₗ D.toLinearMap).det| = cayleyDensity J p.2 :=
-    fun _ ⟨ht, hy⟩ ↦ hσ.exists_hasFDerivAt_cayleyChart_mul ht hy
-  choose! D hD hD_det using h_jac
-  let e : Matrix ι ι ℂ ≃L[ℝ] Matrix ι ι ℝ × Matrix ι ι ℝ := skewAddHerm.symm.toContinuousLinearEquiv
-  calc ∫⁻ Y in gramCoords J ⁻¹' V, K Y = ∫⁻ Y in Φ '' A, K Y :=
-        setLIntegral_congr hσ.preimage_gramCoords_ae_eq_image
-    _ = (2 ^ card ι)⁻¹ * ∫⁻ p in (e ∘ Φ) '' A, K (e.symm p) := by
-      have he : ⇑e.symm = ⇑(skewAddHerm (n := ι)) := rfl
-      rw [Set.image_comp, e.image_eq_preimage_symm, he]
-      simpa only [Measure.restrict_smul, lintegral_smul_measure, smul_eq_mul] using
-        (measurePreserving_skewAddHerm.setLIntegral_comp_preimage_emb
-          e.symm.toHomeomorph.measurableEmbedding K (Φ '' A)).symm
-    _ = (2 ^ card ι)⁻¹ * ∫⁻ p in A, ENNReal.ofReal (cayleyDensity J p.2) * K (Φ p) := by
-      rw [lintegral_image_eq_lintegral_abs_det_fderiv_mul volume hA (fun p hp ↦
-        (e.hasFDerivAt.comp p (hD p hp)).hasFDerivWithinAt) (e.injective.comp_injOn h_inj)]
-      congr 1
-      refine setLIntegral_congr_fun hA fun p hp ↦ ?_
-      rw [← hD_det p hp, Function.comp_apply, e.symm_apply_apply]
-      -- The two determinants are those of one linear map, once as a continuous map.
-      rfl
+private def hermEquiv (e : ι ≃ Fin (card ι)) :
+    Matrix ι ι ℝ ≃ₗ[ℝ] selfAdjoint.submodule ℝ (Matrix (Fin (card ι)) (Fin (card ι)) ℂ) where
+  toFun t := ⟨(hermOfReal t).reindex e e, by
+    change star ((hermOfReal t).reindex e e) = (hermOfReal t).reindex e e
+    rw [star_eq_conjTranspose, conjTranspose_reindex, conjTranspose_hermOfReal]⟩
+  invFun H := skewCoords (I • (H : Matrix (Fin (card ι)) (Fin (card ι)) ℂ).reindex e.symm e.symm)
+  map_add' t₁ t₂ := Subtype.ext (by simp [hermOfReal, reindex_apply, submatrix_add])
+  map_smul' c t := Subtype.ext (by ext i j; simp [hermOfReal, reindex_apply]; ring)
+  left_inv t := by simp [reindex_apply, submatrix_submatrix]
+  right_inv H := Subtype.ext <| by
+    have hH : ((H : Matrix _ _ ℂ).reindex e.symm e.symm).IsHermitian := by
+      rw [IsHermitian, conjTranspose_reindex, ← star_eq_conjTranspose, selfAdjoint.mem_iff.1 H.property]
+    have hskew : (I • (H : Matrix _ _ ℂ).reindex e.symm e.symm)ᴴ =
+        -(I • (H : Matrix _ _ ℂ).reindex e.symm e.symm) := by
+      simp [conjTranspose_smul]
+    simp [hermOfReal, smul_smul, reindex_apply, submatrix_submatrix]
+
+private theorem measurePreserving_hermEquiv (e : ι ≃ Fin (card ι)) :
+    MeasurePreserving (hermEquiv e) volume (TauCeti.hermitianLebesgue (card ι)) := by
+  let φ : Matrix ι ι ℝ ≃ₗ[ℝ] (Fin (card ι) × Fin (card ι) → ℝ) :=
+    (hermEquiv e).trans (TauCeti.hermitianCoordinates (card ι)).toLinearEquiv
+  have hφ_norm (t : Matrix ι ι ℝ) :
+      ∑ p : Fin (card ι) × Fin (card ι), (φ t p) ^ 2 = ∑ a, ∑ b, (t a b) ^ 2 := by
+    have h_pair (i j : Fin (card ι)) :
+        (φ t (i, j)) ^ 2 + (φ t (j, i)) ^ 2 =
+          (t (e.symm i) (e.symm j)) ^ 2 + (t (e.symm j) (e.symm i)) ^ 2 := by
+      rcases lt_trichotomy i j with hij | rfl | hji
+      · have hne : e.symm i ≠ e.symm j := fun h ↦ hij.ne (e.symm.injective h)
+        have h1 : φ t (i, j) = (t (e.symm i) (e.symm j) + t (e.symm j) (e.symm i)) / √2 := by
+          change TauCeti.hermitianCoordinates (card ι) (hermEquiv e t) (i, j) = _
+          rw [TauCeti.hermitianCoordinates_apply_of_le _ _ hij.le]
+          simp [hermEquiv, hermOfReal, skewOfReal, hne, Complex.div_ofReal_re]
+        have h2 : φ t (j, i) = (t (e.symm j) (e.symm i) - t (e.symm i) (e.symm j)) / √2 := by
+          change TauCeti.hermitianCoordinates (card ι) (hermEquiv e t) (j, i) = _
+          rw [TauCeti.hermitianCoordinates_apply_of_gt _ _ hij]
+          simp [hermEquiv, hermOfReal, skewOfReal, hne, Complex.div_ofReal_im]
+          ring
+        rw [h1, h2, div_pow, div_pow, Real.sq_sqrt zero_le_two]
+        ring
+      · have h1 : φ t (i, i) = t (e.symm i) (e.symm i) := by
+          change TauCeti.hermitianCoordinates (card ι) (hermEquiv e t) (i, i) = _
+          rw [TauCeti.hermitianCoordinates_apply_of_le _ _ le_rfl]
+          simp [hermEquiv, hermOfReal, skewOfReal]
+        rw [h1]
+      · have hne : e.symm j ≠ e.symm i := fun h ↦ hji.ne (e.symm.injective h)
+        have h1 : φ t (i, j) = (t (e.symm i) (e.symm j) - t (e.symm j) (e.symm i)) / √2 := by
+          change TauCeti.hermitianCoordinates (card ι) (hermEquiv e t) (i, j) = _
+          rw [TauCeti.hermitianCoordinates_apply_of_gt _ _ hji]
+          simp [hermEquiv, hermOfReal, skewOfReal, hne, Complex.div_ofReal_im]
+          ring
+        have h2 : φ t (j, i) = (t (e.symm j) (e.symm i) + t (e.symm i) (e.symm j)) / √2 := by
+          change TauCeti.hermitianCoordinates (card ι) (hermEquiv e t) (j, i) = _
+          rw [TauCeti.hermitianCoordinates_apply_of_le _ _ hji.le]
+          simp [hermEquiv, hermOfReal, skewOfReal, hne, Complex.div_ofReal_re]
+        rw [h1, h2, div_pow, div_pow, Real.sq_sqrt zero_le_two]
+        ring
+    have h_sum : ∑ i, ∑ j, ((φ t (i, j)) ^ 2 + (φ t (j, i)) ^ 2) =
+        ∑ i, ∑ j, ((t (e.symm i) (e.symm j)) ^ 2 + (t (e.symm j) (e.symm i)) ^ 2) :=
+      Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ h_pair i j
+    simp only [Finset.sum_add_distrib] at h_sum
+    have hL : ∑ i, ∑ j, (φ t (j, i)) ^ 2 = ∑ i, ∑ j, (φ t (i, j)) ^ 2 := Finset.sum_comm
+    have hR : ∑ i, ∑ j, (t (e.symm j) (e.symm i)) ^ 2 = ∑ i, ∑ j, (t (e.symm i) (e.symm j)) ^ 2 :=
+      Finset.sum_comm
+    rw [hL, hR] at h_sum
+    have h_eq : ∑ i, ∑ j, (φ t (i, j)) ^ 2 = ∑ i, ∑ j, (t (e.symm i) (e.symm j)) ^ 2 := by linarith
+    rw [Fintype.sum_prod_type, h_eq, e.symm.sum_comp (fun a ↦ ∑ j, t a (e.symm j) ^ 2)]
+    exact Finset.sum_congr rfl fun a _ ↦ e.symm.sum_comp (fun b ↦ t a b ^ 2)
+  have hφ_mp : MeasurePreserving φ volume volume :=
+    HasGaussianIntegral.measurePreserving φ hφ_norm
+  have h_comp : ⇑(hermEquiv e) = ⇑(TauCeti.hermitianCoordinates (card ι)).symm ∘ ⇑φ := by
+    funext t
+    simp [φ]
+  rw [h_comp]
+  exact (TauCeti.measurePreserving_hermitianCoordinates_symm (card ι)).comp hφ_mp
+
+private def skewEquiv (e : ι ≃ Fin (card ι)) :
+    Matrix ι ι ℝ ≃ₗ[ℝ] skewAdjoint.submodule ℝ (Matrix (Fin (card ι)) (Fin (card ι)) ℂ) :=
+  (hermEquiv e).trans
+    (TauCeti.skewAdjointEquivSelfAdjoint (-Units.mk0 I I_ne_zero)
+      (neg_mem Complex.val_mk0_I_mem_skewAdjoint)).symm
+
+private theorem coe_skewEquiv (e : ι ≃ Fin (card ι)) (y : Matrix ι ι ℝ) :
+    (skewEquiv e y : Matrix (Fin (card ι)) (Fin (card ι)) ℂ) = (skewOfReal y).reindex e e := by
+  ext i j
+  simp [skewEquiv, hermEquiv, hermOfReal, reindex_apply, ← mul_assoc]
+
+private theorem measurePreserving_skewEquiv (e : ι ≃ Fin (card ι)) :
+    MeasurePreserving (skewEquiv e) volume (TauCeti.skewHermitianLebesgue (card ι)) := by
+  have h_map : MeasurePreserving
+      (TauCeti.skewAdjointEquivSelfAdjoint (-Units.mk0 I I_ne_zero)
+        (neg_mem Complex.val_mk0_I_mem_skewAdjoint)).symm
+      (TauCeti.hermitianLebesgue (card ι)) (TauCeti.skewHermitianLebesgue (card ι)) :=
+    ⟨(TauCeti.skewAdjointEquivSelfAdjoint (-Units.mk0 I I_ne_zero)
+      (neg_mem Complex.val_mk0_I_mem_skewAdjoint)).symm.continuous_of_finiteDimensional.measurable,
+      (TauCeti.skewHermitianLebesgue_def (card ι)).symm⟩
+  exact h_map.comp (measurePreserving_hermEquiv e)
+
+private def reindexU (e : ι ≃ Fin (card ι)) (J : Matrix ι ι ℂ) :
+    U J → Matrix.unitaryGroupOf (J.reindex e e) := fun g ↦
+  ⟨Units.map (Matrix.reindexAlgEquiv ℂ ℂ e).toMonoidHom g.1, by
+    rw [Matrix.mem_unitaryGroupOf_iff]
+    change star ((g : Matrix ι ι ℂ).reindex e e) * J.reindex e e * (g : Matrix ι ι ℂ).reindex e e =
+      J.reindex e e
+    rw [star_eq_conjTranspose, conjTranspose_reindex]
+    have h_alg : ∀ A B : Matrix ι ι ℂ, A.reindex e e * B.reindex e e = (A * B).reindex e e :=
+      fun A B ↦ (map_mul (Matrix.reindexAlgEquiv ℂ ℂ e) A B).symm
+    rw [h_alg, h_alg]
+    exact congrArg (reindex e e) (by simpa [star_eq_conjTranspose] using
+      Matrix.mem_unitaryGroupOf_iff.1 g.property)⟩
+
+private theorem coe_reindexU (e : ι ≃ Fin (card ι)) (J : Matrix ι ι ℂ) (g : U J) :
+    ((reindexU e J g : GL (Fin (card ι)) ℂ) : Matrix (Fin (card ι)) (Fin (card ι)) ℂ) =
+      (g : Matrix ι ι ℂ).reindex e e := rfl
+
+private theorem lintegral_reindexU [IsHermitianInvolution J] (e : ι ≃ Fin (card ι))
+    {F : Matrix.unitaryGroupOf (J.reindex e e) → ℝ≥0∞} (hF : Measurable F) :
+    ∫⁻ g : U J, F (reindexU e J g) =
+      (ENNReal.ofReal (volU (card ι)))⁻¹ *
+        ∫⁻ γ, F γ ∂Matrix.unitaryGroupOf.cayleyMeasure (J.reindex e e)
+          (TauCeti.skewHermitianLebesgue (card ι)) := by
+  let reAlg := Matrix.reindexAlgEquiv ℂ ℂ e
+  have h_re_mul (A B : Matrix ι ι ℂ) : A.reindex e e * B.reindex e e = (A * B).reindex e e :=
+    (map_mul reAlg A B).symm
+  have h_re_one : (1 : Matrix ι ι ℂ).reindex e e = 1 := map_one reAlg
+  let J' : Matrix (Fin (card ι)) (Fin (card ι)) ℂ := J.reindex e e
+  have hJ'_herm : J'.IsHermitian := by
+    rw [IsHermitian, conjTranspose_reindex, IsHermitianInvolution.isHermitian.eq]
+  have hJ'_mul : J' * J' = 1 := by
+    rw [h_re_mul, IsHermitianInvolution.mul_self, h_re_one]
+  have hJ'_inv : J'⁻¹ = J⁻¹.reindex e e := by
+    have h1 : J'⁻¹ = J' := inv_eq_left_inv hJ'_mul
+    have h2 : J⁻¹ = J := inv_eq_left_inv IsHermitianInvolution.mul_self
+    rw [h1, h2]
+  have h_denom (y : Matrix ι ι ℝ) :
+      1 - (2 : ℂ)⁻¹ • (J'⁻¹ * (skewEquiv e y : Matrix (Fin (card ι)) (Fin (card ι)) ℂ)) =
+        (cayleyDenom J y).reindex e e := by
+    rw [hJ'_inv, coe_skewEquiv, h_re_mul]
+    simp [cayleyDenom, reindex_apply, submatrix_sub, submatrix_smul]
+  have h_src (y : Matrix ι ι ℝ) :
+      skewEquiv e y ∈ Matrix.unitaryGroupOf.cayleyChartSource J' ↔ (cayleyDenom J y).det ≠ 0 := by
+    rw [Matrix.unitaryGroupOf.mem_cayleyChartSource_iff_det_ne_zero, h_denom, det_reindex_self]
+  have h_chart (y : Matrix ι ι ℝ) (hy : (cayleyDenom J y).det ≠ 0) :
+      Matrix.unitaryGroupOf.cayleyChartUnitary J' (skewEquiv e y) = reindexU e J (cayleyChart J y) := by
+    apply Subtype.ext
+    apply Units.ext
+    rw [Matrix.unitaryGroupOf.coe_cayleyChartUnitary hJ'_herm ((h_src y).2 hy),
+      Matrix.unitaryGroupOf.cayleyChart_eq, h_denom, coe_reindexU, val_cayleyChart_coe]
+    have h_inv : ((cayleyDenom J y).reindex e e)⁻¹ = (cayleyDenom J y)⁻¹.reindex e e := by
+      have hu : IsUnit (cayleyDenom J y).det := isUnit_iff_ne_zero.2 hy
+      refine inv_eq_right_inv ?_
+      rw [h_re_mul, mul_nonsing_inv _ hu, h_re_one]
+    have h_lhs : 1 + (2 : ℂ)⁻¹ • (J'⁻¹ * (skewEquiv e y : Matrix _ _ ℂ)) =
+        ((2 : ℂ) • (1 : Matrix ι ι ℂ) - cayleyDenom J y).reindex e e := by
+      rw [hJ'_inv, coe_skewEquiv, h_re_mul]
+      simp [cayleyDenom, reindex_apply, submatrix_add, submatrix_smul, two_smul]
+    rw [h_inv, h_lhs, h_re_mul, sub_mul, smul_mul, one_mul,
+      mul_nonsing_inv _ (isUnit_iff_ne_zero.2 hy)]
+    simp [cayleyDenom, reindex_apply, submatrix_sub, submatrix_smul]
+  have h_dens (y : Matrix ι ι ℝ) :
+      Matrix.unitaryGroupOf.cayleyDensity J' (skewEquiv e y) =
+        ENNReal.ofReal (cayleyDensity J y) := by
+    rw [Matrix.unitaryGroupOf.cayleyDensity_def, h_denom, det_reindex_self, card_fin,
+      Complex.normSq_eq_norm_sq, cayleyDensity, IsHermitianInvolution.norm_det (J := J), one_mul]
+  rw [Matrix.unitaryGroupOf.lintegral_cayleyMeasure _ hJ'_herm hF,
+    ← (measurePreserving_skewEquiv e).lintegral_comp
+      (f := fun S ↦ Matrix.unitaryGroupOf.cayleyDensity J' S *
+        F (Matrix.unitaryGroupOf.cayleyChartUnitary J' S))
+      (Matrix.unitaryGroupOf.measurable_cayleyDensity.mul
+        (hF.comp (Matrix.unitaryGroupOf.measurable_cayleyChartUnitary hJ'_herm))),
+    lintegral_eq_cayleyChart (fun g ↦ F (reindexU e J g)),
+    ← lintegral_const_mul' _ _ (ENNReal.inv_ne_top.2 (ENNReal.ofReal_pos.2 (volU_pos _)).ne'),
+    ← lintegral_indicator measurableSet_det_cayleyDenom_ne_zero]
+  refine lintegral_congr fun y ↦ ?_
+  by_cases hy : (cayleyDenom J y).det ≠ 0
+  · simp only [Set.indicator_of_mem (show y ∈ {y | (cayleyDenom J y).det ≠ 0} from hy),
+      h_chart y hy, h_dens y, ← mul_assoc, ENNReal.ofReal_div_of_pos (volU_pos _),
+      ENNReal.div_eq_inv_mul]
+  · rw [Set.indicator_of_notMem (show y ∉ {y | (cayleyDenom J y).det ≠ 0} from hy),
+      Matrix.unitaryGroupOf.cayleyDensity_of_notMem (mt (h_src y).1 hy), zero_mul, mul_zero]
+
+end TauCetiBridge
+
+namespace IsGramSection
+
+variable {V : Set (Matrix ι ι ℝ)} {σ : Matrix ι ι ℝ → Matrix ι ι ℂ} [IsHermitianInvolution J]
+  (hσ : IsGramSection J V σ)
+include hσ
 
 /-- The polar formula. Let `J` be a hermitian involution, let `σ` be a differentiable section with
 invertible values over the open set `V` of the Gram map `gramCoords J` (the real coordinates, in the
@@ -380,24 +352,102 @@ theorem lintegral_eq {K : Matrix ι ι ℂ → ℝ≥0∞} (hK : Measurable K) :
     ∫⁻ Y : Matrix ι ι ℂ in gramCoords J ⁻¹' V, K Y =
       ENNReal.ofReal (volU (card ι) / 2 ^ card ι) *
         ∫⁻ t : Matrix ι ι ℝ in V, ∫⁻ g : U J, K ((g : Matrix ι ι ℂ) * σ t) := by
-  have hσ_meas : Measurable σ := hσ.measurable
-  have h_const (x : ℝ) : (2 ^ card ι)⁻¹ * ENNReal.ofReal x =
-      ENNReal.ofReal (volU (card ι) / 2 ^ card ι) * ENNReal.ofReal (x / volU (card ι)) := by
-    have h_vol : 0 < volU (card ι) := volU_pos _
-    rw [← ENNReal.ofReal_mul (by positivity),
-      show volU (card ι) / 2 ^ card ι * (x / volU (card ι)) = x / 2 ^ card ι by field_simp,
-      ENNReal.ofReal_div_of_pos (by positivity)]
-    simp [ENNReal.div_eq_inv_mul]
+  let e : ι ≃ Fin (card ι) := Fintype.equivFin ι
+  let reAlg := Matrix.reindexAlgEquiv ℂ ℂ e
+  have h_re_mul (A B : Matrix ι ι ℂ) : A.reindex e e * B.reindex e e = (A * B).reindex e e :=
+    (map_mul reAlg A B).symm
+  have h_re_one : (1 : Matrix ι ι ℂ).reindex e e = 1 := map_one reAlg
+  let J' : Matrix (Fin (card ι)) (Fin (card ι)) ℂ := J.reindex e e
+  have hJ'_herm : J'.IsHermitian := by
+    rw [IsHermitian, conjTranspose_reindex, IsHermitianInvolution.isHermitian.eq]
+  have hJ'_mul : J' * J' = 1 := by
+    rw [h_re_mul, IsHermitianInvolution.mul_self, h_re_one]
+  let V' : Set (selfAdjoint.submodule ℝ (Matrix (Fin (card ι)) (Fin (card ι)) ℂ)) :=
+    (hermEquiv e).symm ⁻¹' V
+  let σ' : selfAdjoint.submodule ℝ (Matrix (Fin (card ι)) (Fin (card ι)) ℂ) →
+      Matrix (Fin (card ι)) (Fin (card ι)) ℂ :=
+    fun T ↦ (σ ((hermEquiv e).symm T)).reindex e e
+  have hσ' : Matrix.IsGramSection J' V' σ' := by
+    have h_symm_cont : Continuous (hermEquiv e).symm :=
+      (hermEquiv e).symm.continuous_of_finiteDimensional
+    have h_re_cont : Continuous fun M : Matrix ι ι ℂ ↦ M.reindex e e :=
+      (Matrix.reindexLinearEquiv ℝ ℂ e e).continuous_of_finiteDimensional
+    refine ⟨hσ.isOpen.preimage h_symm_cont,
+      h_re_cont.measurable.comp (hσ.measurable.comp h_symm_cont.measurable),
+      fun {T} hT ↦ ?_, fun {T} hT ↦ ?_, fun {T} hT ↦ ?_⟩
+    · have h1 : DifferentiableAt ℝ σ ((hermEquiv e).symm T) := hσ.differentiableAt hT
+      let idL : Matrix ι ι ℂ →L[ℝ] Matrix (Fin (card ι)) (Fin (card ι)) ℂ :=
+        (Matrix.reindexLinearEquiv ℝ ℂ e e).toContinuousLinearMap
+      exact idL.differentiableAt.comp T
+        (h1.comp T (hermEquiv e).symm.toContinuousLinearMap.differentiableAt)
+    · change ((σ ((hermEquiv e).symm T)).reindex e e)ᴴ * J' *
+        (σ ((hermEquiv e).symm T)).reindex e e = T
+      rw [conjTranspose_reindex, h_re_mul, h_re_mul,
+        ← hermOfReal_gramCoords IsHermitianInvolution.isHermitian, hσ.gramCoords_eq hT]
+      exact congrArg Subtype.val ((hermEquiv e).apply_symm_apply T)
+    · exact (hσ.isUnit hT).map reAlg.toMonoidHom
+  let K' : Matrix (Fin (card ι)) (Fin (card ι)) ℂ → ℝ≥0∞ := fun Y' ↦ K (Y'.reindex e.symm e.symm)
+  have hK' : Measurable K' :=
+    hK.comp (Matrix.reindexLinearEquiv ℂ ℂ e.symm e.symm).continuous_of_finiteDimensional.measurable
+  have h_polar := hσ'.lintegral_eq_of_mul_self_eq_one hJ'_herm hJ'_mul hK'
+  have h_re_mp : MeasurePreserving (Matrix.reindexLinearEquiv ℝ ℂ e e) volume volume := by
+    refine HasGaussianIntegral.measurePreserving _ fun Y ↦ ?_
+    change ∑ i, ∑ j, ‖Y (e.symm i) (e.symm j)‖ ^ 2 = ∑ a, ∑ b, ‖Y a b‖ ^ 2
+    rw [e.symm.sum_comp (fun a ↦ ∑ j, ‖Y a (e.symm j)‖ ^ 2)]
+    exact Finset.sum_congr rfl fun a _ ↦ e.symm.sum_comp (fun b ↦ ‖Y a b‖ ^ 2)
+  have h_pre : (Matrix.reindexLinearEquiv ℝ ℂ e e) ⁻¹'
+      ((fun Y' : Matrix (Fin (card ι)) (Fin (card ι)) ℂ ↦ Y'ᴴ * J' * Y') ⁻¹' ((↑) '' V')) =
+      gramCoords J ⁻¹' V := by
+    ext Y
+    simp only [Set.mem_preimage, Set.mem_image, Matrix.coe_reindexLinearEquiv]
+    constructor
+    · rintro ⟨T, hT, h_eq⟩
+      have h_eq' : hermEquiv e (gramCoords J Y) = T := by
+        apply Subtype.ext
+        rw [h_eq, conjTranspose_reindex, h_re_mul, h_re_mul]
+        simp [hermEquiv, hermOfReal_gramCoords IsHermitianInvolution.isHermitian]
+      simpa [V', ← h_eq'] using hT
+    · intro hY
+      refine ⟨hermEquiv e (gramCoords J Y), by simpa [V'] using hY, ?_⟩
+      rw [conjTranspose_reindex, h_re_mul, h_re_mul]
+      simp [hermEquiv, hermOfReal_gramCoords IsHermitianInvolution.isHermitian]
+  have h_lhs : ∫⁻ Y : Matrix ι ι ℂ in gramCoords J ⁻¹' V, K Y =
+      ∫⁻ Y' in (fun Y' : Matrix (Fin (card ι)) (Fin (card ι)) ℂ ↦ Y'ᴴ * J' * Y') ⁻¹' ((↑) '' V'),
+        K' Y' := by
+    rw [← h_pre]
+    have h_emb :=
+      (Matrix.reindexLinearEquiv ℝ ℂ e e).toContinuousLinearEquiv.toHomeomorph.measurableEmbedding
+    simpa [K', Matrix.coe_reindexLinearEquiv, reindex_apply, submatrix_submatrix] using
+      h_re_mp.setLIntegral_comp_preimage_emb h_emb K' _
   have h_inner (t : Matrix ι ι ℝ) :
-      (2 ^ card ι)⁻¹ * ∫⁻ y : Matrix ι ι ℝ in {y | (cayleyDenom J y).det ≠ 0},
-          ENNReal.ofReal (cayleyDensity J y) * K ((cayleyChart J y : Matrix ι ι ℂ) * σ t) =
-        ENNReal.ofReal (volU (card ι) / 2 ^ card ι) *
-          ∫⁻ g : U J, K ((g : Matrix ι ι ℂ) * σ t) := by
-    simp (disch := finiteness) only [lintegral_eq_cayleyChart, ← lintegral_const_mul',
-      ← mul_assoc, h_const]
-  rw [hσ.lintegral_eq_cayleyChart_mul K, volume_eq_prod, ← prod_restrict,
-    lintegral_prod _ (by fun_prop)]
-  simp (disch := finiteness) only [← lintegral_const_mul', h_inner]
+      ∫⁻ γ, K' (((γ : GL (Fin (card ι)) ℂ) : Matrix (Fin (card ι)) (Fin (card ι)) ℂ) *
+            σ' (hermEquiv e t))
+          ∂Matrix.unitaryGroupOf.cayleyMeasure J' (TauCeti.skewHermitianLebesgue (card ι)) =
+        ENNReal.ofReal (volU (card ι)) * ∫⁻ g : U J, K ((g : Matrix ι ι ℂ) * σ t) := by
+    have hF : Measurable fun γ : Matrix.unitaryGroupOf J' ↦
+        K' (((γ : GL (Fin (card ι)) ℂ) : Matrix _ _ ℂ) * σ' (hermEquiv e t)) :=
+      hK'.comp ((Matrix.unitaryGroupOf.continuous_val.measurable).mul measurable_const)
+    have h_eq := lintegral_reindexU (J := J) e hF
+    have h_simp : ∀ g : U J,
+        K' (((reindexU e J g : GL (Fin (card ι)) ℂ) : Matrix _ _ ℂ) * σ' (hermEquiv e t)) =
+          K ((g : Matrix ι ι ℂ) * σ t) := fun g ↦ by
+      simp [K', σ', coe_reindexU, reindex_apply, submatrix_submatrix]
+    simp only [h_simp] at h_eq
+    rw [h_eq, ← mul_assoc,
+      ENNReal.mul_inv_cancel (ENNReal.ofReal_pos.2 (volU_pos _)).ne' ENNReal.ofReal_ne_top, one_mul]
+  have h_rhs :
+      ∫⁻ T in V', ∫⁻ γ, K' (((γ : GL (Fin (card ι)) ℂ) : Matrix _ _ ℂ) * σ' T)
+          ∂Matrix.unitaryGroupOf.cayleyMeasure J' (TauCeti.skewHermitianLebesgue (card ι))
+          ∂TauCeti.hermitianLebesgue (card ι) =
+        ENNReal.ofReal (volU (card ι)) *
+          ∫⁻ t : Matrix ι ι ℝ in V, ∫⁻ g : U J, K ((g : Matrix ι ι ℂ) * σ t) := by
+    have h_emb := (hermEquiv e).toContinuousLinearEquiv.toHomeomorph.measurableEmbedding
+    have h_preV : hermEquiv e ⁻¹' V' = V := by ext t; simp [V']
+    rw [← (measurePreserving_hermEquiv e).setLIntegral_comp_preimage_emb h_emb _ V', h_preV,
+      ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+    exact setLIntegral_congr_fun hσ.isOpen.measurableSet fun t _ ↦ h_inner t
+  rw [h_lhs, h_polar, h_rhs, ← mul_assoc, ENNReal.ofReal_div_of_pos (by positivity),
+    ENNReal.ofReal_pow zero_le_two, ENNReal.ofReal_ofNat, ENNReal.div_eq_inv_mul]
 
 end IsGramSection
 
