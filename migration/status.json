@@ -6197,7 +6197,7 @@
   },
   "mathlib_pin": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
   "pending_upstream_sync": {
-    "commits_behind": 371,
+    "commits_behind": 434,
     "conflicts_in_migrated_modules": [
       {
         "file": "src/Lib/LocalGL/Iwahori/HeckeDegrees.lean",
@@ -6294,8 +6294,8 @@
           "what_is_missing": "Geometric side of trace formula, convergence & kernel bounds, orbital unfolding, Selberg principle for cusp kernels, line-stabiliser Hecke relation, and headline trace comparison theorem trace_eq_of_isCuspidalAt across unitary groups differing in real signs (TraceFormula/LevelAlgebra.lean is 100% ADAPTER-TRIVIAL, and TauCeti has Cuspidal / ChangeOfSigns / EllipticSimilitude / LevelCut / TraceCoordinates / SliceDescent)."
         }
       ],
-      "loc_current": 27022,
-      "loc_retired": 287,
+      "loc_current": 26764,
+      "loc_retired": 545,
       "module_count": 54,
       "modules": [
         {
@@ -6689,12 +6689,14 @@
             "Lib.Adelic.QuotientMeasure.Basic"
           ],
           "imports_tauceti": [
+            "TauCeti.MeasureTheory.Group.OrbitCutoff.Iwasawa",
             "TauCeti.MeasureTheory.Group.OrbitCutoff.OrbitSum"
           ],
-          "loc": 592,
+          "loc": 334,
           "module": "Lib.Adelic.QuotientMeasure.IwasawaUnfolding",
           "path": "src/Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean",
-          "status": "blocked"
+          "status": "migrated",
+          "verified_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
         },
         {
           "direct_consumers": 1,
@@ -7279,7 +7281,7 @@
         "AdelicUnitaryGroupsAndAlgebraicModularForms"
       ],
       "status": "blocked",
-      "surface_migrated": 0,
+      "surface_migrated": 1,
       "surface_total": 753,
       "verified_pin": null
     },
@@ -21792,9 +21794,17 @@
       "verified_pin": null
     }
   },
-  "rh_rev": "bf55cd1e22d",
+  "rh_rev": "12980138836",
   "schema_version": 1,
   "session_log": [
+    {
+      "build_results": "165-file consumer cone + Main green (30,453 jobs, 2m22s); 1/1 #check signature byte-for-byte identical; 1/1 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
+      "date": "2026-12-08",
+      "gaps": "No new gaps (upstream sync still held at 434 commits for Daniel).",
+      "migrated": "Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean (Blueprint 6: 1 external surface decl [New.integral_quotMeasure_iwasawa], 0 internal delegated onto TauCeti.MeasureTheory.Group.OrbitCutoff.Iwasawa [MeasureTheory.exists_integral_cutoffMeasure_iwasawa] via New.identDistrib_cutoffMeasure_quotMeasure; 592->334 LOC, 258 net LOC retired; deleted 8 zero-caller internal helpers).",
+      "pin": "1fb0789b2d6f",
+      "rh_rev": "12980138836"
+    },
     {
       "build_results": "549-file consumer cone + Main green (30,439 jobs, 29m47s); 2/2 #check signatures byte-for-byte identical; 2/2 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS.",
       "date": "2026-12-08",
@@ -21960,10 +21970,10 @@
     "gaps_absent": 121,
     "gaps_substantive_mismatch": 2,
     "gaps_total": 123,
-    "loc_current": 483369,
-    "loc_retired": 6766,
-    "surface_migrated": 128,
-    "surface_percent": 2.8,
+    "loc_current": 483111,
+    "loc_retired": 7024,
+    "surface_migrated": 129,
+    "surface_percent": 2.82,
     "surface_total": 4576,
     "total_modules": 810,
     "total_pillars": 29
