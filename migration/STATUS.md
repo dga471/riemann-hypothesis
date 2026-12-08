@@ -1,9 +1,9 @@
 # GRH → TauCeti Migration Status
 
 - **Updated:** 2026-12-08
-- **Branch HEAD:** `2a0020cf32b` (`migration/tauceti`)
+- **Branch HEAD:** `5ad948ebcd1` (`migration/tauceti`)
 - **TauCeti pin:** `1fb0789b2d6f` (Mathlib `31ce06eaadf4`)
-- **Progress:** **2.71% of surface migrated (124 / 4576 surface declarations), cone green** (secondary: 6,662 lines retired; 810 modules / 483,473 LOC current)
+- **Progress:** **2.75% of surface migrated (126 / 4576 surface declarations), cone green** (secondary: 6,730 lines retired; 810 modules / 483,405 LOC current)
 - **Final assembly milestone (GRH theorem on TauCeti):** `pending` *(binary milestone, tracked separately)*
 - **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`; 476 per-declaration blocking rows)
 - **Pending upstream sync (Needs Daniel):** `migration/tauceti` is **403 commits behind `upstream/main`**; dry-run merge shows conflicts/touches in 3 already-migrated modules (`Lib/LocalGL/Iwahori/HeckeDegrees.lean` @ `fa851d6a479`, `New/Congruences/FirstOrder/OnePrime.lean` @ `2fcadc49db1`, `New/Reduction/OneSidedBound.lean` @ `367434e2a41`). Holding merge for Daniel per brief.
@@ -30,7 +30,7 @@
 | `Lib/Shimura` | `blocked` | 43 | 32,156 | 270 | 3/90 | 3.3% | 6 | AbelianSchemesWithThetaStructuresAndTheirCohomology |
 | `Lib/SiegelWeil` | `blocked` | 24 | 14,706 | 0 | 0/86 | 0.0% | 6 | SiegelWeilAndRallisFormulasOnUnitaryGroups |
 | `Lib/Speed` | `unmigrated` | 1 | 110 | 0 | 0/0 | — | 0 |  |
-| `Lib/Weil` | `blocked` | 58 | 34,604 | 335 | 55/583 | 9.4% | 7 | WeilRepresentationsOnBanachSpacesOfData |
+| `Lib/Weil` | `blocked` | 58 | 34,536 | 403 | 57/583 | 9.8% | 7 | WeilRepresentationsOnBanachSpacesOfData |
 | `New/Appendix` | `blocked` | 8 | 3,724 | 0 | 0/10 | 0.0% | 2 | PairsOfFramesAtOnePlace |
 | `New/Congruences` | `blocked` | 56 | 35,598 | 662 | 0/3 | 0.0% | 1 | CongruencesOfTwistedThetaLifts, SelmerBoundsForAnticyclotomicTwists |
 | `New/Derivatives` | `blocked` | 23 | 12,159 | 257 | 0/50 | 0.0% | 3 | DivisibilityOfThetaDerivatives |
@@ -229,6 +229,7 @@
 
 | Date | Pin | RH Rev | Migrated / Actions | Build Results | Gaps |
 |---|---|---|---|---|---|
+| 2026-12-08 | `1fb0789b2d6f` | `5ad948ebcd1` | Lib/Weil/Fock/Basic.lean (Blueprint 40: 2 external surface decls + 7 internal [differentiableAt_integral_smul_realHeisenbergOp, polyVector, polyVector_apply, hasDerivAt_realHeisenbergOp, polyVector_injective, piTensor, piTensor_polyVector, fockInner_piTensor, realWeil_piTensor] delegated onto TauCeti.Analysis.HeisenbergModel.Fock.{Differentiability, PolynomialVector, Tensor} via private fockEquiv and toTauCetiU bridges; 810→742 LOC, 68 net LOC retired; deleted 5 zero-caller helpers and dropped 6 unused private imports). | 261-file consumer cone + Main green (30,417 jobs, 12m25s); 13/13 #check signatures byte-for-byte identical; 13/13 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 403 commits for Daniel). |
 | 2026-12-08 | `1fb0789b2d6f` | `2a0020cf32b` | Lib/Weil/Fock/PolynomialVectors.lean (Blueprint 38: 2 external surface decls [fockInner_polyVector, denseRange_polyVector] + 5 internal [realWeil_vacVector_apply_zero, fockMatrixCoeff_raiseOp, fockMatrixCoeff_lowerOp, fockInner_X_mul, hasDerivAt_realWeil] delegated onto TauCeti.Analysis.HeisenbergModel.Fock.{Basic, Fischer, WeilDerivative} via private toTauCetiU and fockEquiv [LinearIsometryEquiv] bridges; 434→286 LOC, 148 net LOC retired; deleted all 13 private lemmas and dropped 7 unused imports). | 249-file consumer cone + Main green (30,415 jobs, 8m57s); 8/8 #check signatures byte-for-byte identical; 7/7 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 403 commits for Daniel). |
 | 2026-12-08 | `1fb0789b2d6f` | `e0a8abffedc` | Lib/DiscreteSeries/Haar/{GramPolar, TotalMass}.lean (Blueprint 23: 2 external surface decls [IsGramSection.lintegral_eq, isProbabilityMeasure_haarU], 0 internal delegated onto TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Gram.Polar and TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Haar.TotalMass via shared private coordinate-measure bridge [hermEquiv, skewEquiv, reindexU, lintegral_reindexU]; GramPolar 406→456 LOC, TotalMass 469→281 LOC, 138 net LOC retired; deleted 16 unused helpers). | 304-file consumer cone + Main green (30,401 jobs, 9m7s); 20/20 #check signatures byte-for-byte identical; 2/2 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 395 commits for Daniel). |
 | 2026-12-08 | `1fb0789b2d6f` | `27e663f40ce` | Lib/Shimura/ComplexTheta/DimensionFormula.lean (Blueprint 17: 3 external surface decls [finrank_thetaSpace_sq, finrank_sq_eq_relIndex, exists_nsmul_mem_of_mem_dualLattice] + 3 internal [finite_thetaSpace, thetaSpace_le_of_thetaShift_mem, schur_lemma] delegated onto TauCeti.Analysis.Complex.AppellHumbert.Frobenius via private equality/conjugation bridges on toAppellHumbertData; 789→519 LOC, 270 net LOC retired; deleted 15 unused pairing/Frobenius helpers). | 279-file consumer cone + Main green (30,349 jobs); 6/6 #check signatures byte-for-byte identical; 6/6 #print axioms clean ([propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (upstream sync still held at 382 commits for Daniel). |
