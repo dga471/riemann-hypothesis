@@ -1,11 +1,12 @@
 # GRH → TauCeti Migration Status
 
-- **Updated:** 2026-12-07
-- **Branch HEAD:** `01a5ccca05d` (`migration/tauceti`)
+- **Updated:** 2026-12-08
+- **Branch HEAD:** `816f1b62f07` (`migration/tauceti`)
 - **TauCeti pin:** `1fb0789b2d6f` (Mathlib `31ce06eaadf4`)
-- **Progress:** **0.68% of surface migrated (31 / 4576 surface declarations), cone green** (secondary: 5,106 lines retired; 810 modules / 485,029 LOC current)
+- **Progress:** **1.14% of surface migrated (52 / 4576 surface declarations), cone green** (secondary: 5,232 lines retired; 810 modules / 484,903 LOC current)
 - **Final assembly milestone (GRH theorem on TauCeti):** `pending` *(binary milestone, tracked separately)*
-- **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`)
+- **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`; 476 per-declaration blocking rows)
+- **Pending upstream sync (Needs Daniel):** `migration/tauceti` is **371 commits behind `upstream/main`**; dry-run merge shows conflicts/touches in 3 already-migrated modules (`Lib/LocalGL/Iwahori/HeckeDegrees.lean` @ `fa851d6a479`, `New/Congruences/FirstOrder/OnePrime.lean` @ `2fcadc49db1`, `New/Reduction/OneSidedBound.lean` @ `367434e2a41`). Holding merge for Daniel per brief.
 
 ## Per-Pillar Status
 
@@ -17,7 +18,7 @@
 | `Lib/CM` | `blocked` | 16 | 7,611 | 0 | 0/105 | 0.0% | 5 | ThetaFunctionsAndUnitsOfCMLattices |
 | `Lib/Cite` | `unmigrated` | 4 | 1,104 | 0 | 0/0 | — | 0 |  |
 | `Lib/ClassField` | `blocked` | 47 | 25,685 | 0 | 0/310 | 0.0% | 8 | IdelicReciprocityCountsAndCyclotomicClassGroups |
-| `Lib/Cohomology` | `blocked` | 29 | 21,789 | 0 | 0/233 | 0.0% | 6 | CohomologyOfFunctorsOnTestRings |
+| `Lib/Cohomology` | `blocked` | 29 | 21,663 | 126 | 21/233 | 9.0% | 6 | CohomologyOfFunctorsOnTestRings |
 | `Lib/Cyclotomic` | `blocked` | 5 | 3,891 | 0 | 0/4 | 0.0% | 3 | IdelicReciprocityCountsAndCyclotomicClassGroups |
 | `Lib/DiscreteSeries` | `blocked` | 40 | 26,970 | 0 | 0/266 | 0.0% | 7 | HolomorphicDiscreteSeriesOfUnitaryGroups |
 | `Lib/GLn` | `blocked` | 12 | 8,123 | 0 | 0/153 | 0.0% | 5 | IntegralRepresentationsOfGeneralLinearGroups |
@@ -169,13 +170,66 @@
 | 122 | 1 | 4 | `ABSENT` | `New/Spanning` | SecondMomentsOfPoincareSeries §5.4 | `New.Data.besselPoint / besselForm / poincare` | Existence of an archimedean point D.besselPoint and linear form D.besselForm for which the Bessel-period representation map D.poincareAt equals the Poincaré series of the Bessel function. |
 | 123 | 1 | 4 | `ABSENT` | `New/Spanning` | SecondMomentsOfPoincareSeries §5.7 | `New.Data.isSpread_goodPoincare` | Headline theorem of New/Spanning (58k LOC): translates D.goodPoincare s (s ∈ D.chosenGL) satisfy TauCeti.IsSpread D.goodPoincare (3 / 2 * (8 * D.b ^ 2)⁻¹) (requires SecondMomentsOfPoincareSeries + RemainingAndMainTermsOfSecondMoments). |
 
+## Top 50 Blocking Declarations (by Waiting Consumers)
+
+| # | Waiting | Class | Pillar | Declaration | File | Roadmap |
+|---:|---:|---|---|---|---|---|
+| 1 | 505 | `ABSENT` | `Lib/Adelic` | `New.G` | `src/Lib/Adelic/Unitary/Defs.lean:251` | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 3 (§§3.1–3.9) |
+| 2 | 293 | `ABSENT` | `Lib/Cohomology` | `New.Variety.H` | `src/Lib/Cohomology/Etale/Basic.lean:148` | CohomologyOfFunctorsOnTestRings Layers 1–3 |
+| 3 | 196 | `ABSENT` | `Lib/Adelic` | `New.Space` | `src/Lib/Adelic/Unitary/Defs.lean:519` | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 3 (§§3.1–3.9) |
+| 4 | 165 | `ABSENT` | `Lib/Shimura` | `pairing` | `src/Lib/Shimura/AbelianScheme/Basic.lean:227` | AbelianSchemesWithThetaStructuresAndTheirCohomology Layers 2.2–2.3, 4 |
+| 5 | 161 | `SUBSTANTIVE-MISMATCH` | `New/Reduction` | `New.Data` | `src/New/Reduction/Data/AdmissibleData.lean:92` | OneSidedPrimeSumBoundsAndAdmissibleData §3.2 |
+| 6 | 104 | `ABSENT` | `Lib/LocalGL` | `New.Lift` | `src/Lib/LocalGL/Shintani/CosetDescent.lean:118` | IntegralRepresentationsOfGeneralLinearGroups §§5.1(a), 5.2, 5.4 |
+| 7 | 89 | `ABSENT` | `Lib/Adelic` | `New.Space.Form` | `src/Lib/Adelic/AutomorphicForms/Basic.lean:246` | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 5 (§§5.1–5.4) |
+| 8 | 85 | `ABSENT` | `Lib/Adelic` | `New.Adeles.IdeleModulus` | `src/Lib/Adelic/Adeles/StrongApproximation.lean` | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 2 (§§2.1–2.4) |
+| 9 | 85 | `ABSENT` | `Lib/Adelic` | `New.exists_eq_Φ_of_forall_sum_re_rat` | `src/Lib/Adelic/Adeles/StrongApproximation.lean` | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 2 (§§2.1–2.4) |
+| 10 | 85 | `ABSENT` | `Lib/Adelic` | `New.ψf` | `src/Lib/Adelic/Adeles/StrongApproximation.lean` | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 2 (§§2.1–2.4) |
+| 11 | 85 | `ABSENT` | `Lib/Adelic` | `New.𝔸` | `src/Lib/Adelic/Adeles/StrongApproximation.lean` | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 2 (§§2.1–2.4) |
+| 12 | 80 | `ABSENT` | `Lib/Adelic` | `New.Witt.IwasawaDecomposition` | `src/Lib/Adelic/Landherr.lean` | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 3 (§§3.1–3.9) |
+| 13 | 78 | `ABSENT` | `Lib/PadicComparison` | `New.Variety.IsDerivedComplete.cohomology` | `src/Lib/PadicComparison/Completion.lean:166` | PadicComparisonForFunctorCohomology §3.2 |
+| 14 | 67 | `ABSENT` | `Lib/General` | `New.BlockEmbeddings` | `src/Lib/General/LinearAlgebra/PartnerAlgebra.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (LinearAlgebra) |
+| 15 | 67 | `ABSENT` | `Lib/General` | `New.HermitianMatrices` | `src/Lib/General/LinearAlgebra/PartnerAlgebra.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (LinearAlgebra) |
+| 16 | 67 | `ABSENT` | `Lib/General` | `New.MatricesNearIdentity` | `src/Lib/General/LinearAlgebra/PartnerAlgebra.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (LinearAlgebra) |
+| 17 | 67 | `ABSENT` | `Lib/General` | `New.MinorProducts` | `src/Lib/General/LinearAlgebra/PartnerAlgebra.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (LinearAlgebra) |
+| 18 | 67 | `ABSENT` | `Lib/General` | `New.TensorChains` | `src/Lib/General/LinearAlgebra/PartnerAlgebra.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (LinearAlgebra) |
+| 19 | 65 | `ABSENT` | `Lib/GaloisRep` | `New.Weight.baseChange` | `src/Lib/GaloisRep/BaseChange/TwistedTraceIdentity.lean:360` | GaloisRepresentationsOfUnitaryEigenforms Layer 5 |
+| 20 | 59 | `ABSENT` | `Lib/DiscreteSeries` | `New.LeGramFiber.insert` | `src/Lib/DiscreteSeries/Haar/GramFibre.lean:374` | HolomorphicDiscreteSeriesOfUnitaryGroups Layers 1 §1.6 & 3 (§§3.1–3.7) |
+| 21 | 58 | `ABSENT` | `Lib/CM` | `sections` | `src/Lib/CM/Sigma/Basic.lean:693` | ThetaFunctionsAndUnitsOfCMLattices §§1.3–1.6, 2.3 |
+| 22 | 54 | `ABSENT` | `Lib/ClassField` | `New.IsPlaceOver` | `src/Lib/ClassField/Places/GaloisDefs.lean:128` | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 1 (§§1.1–1.5) |
+| 23 | 53 | `ABSENT` | `Lib/ClassField` | `New.decompGroup` | `src/Lib/ClassField/Places/GaloisDefs.lean:90` | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 1 (§§1.1–1.5) |
+| 24 | 52 | `ABSENT` | `Lib/Weil` | `New.pairWeil` | `src/Lib/Weil/DualPair/Defs.lean:196` | WeilRepresentationsOnBanachSpacesOfData Layer 6 (§§6.1–6.15) |
+| 25 | 51 | `ABSENT` | `Lib/General` | `New.AdicCompletion` | `src/Lib/General/Algebra/AdicCompletion.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Algebra) |
+| 26 | 51 | `ABSENT` | `Lib/General` | `New.CohomologyBaseChange` | `src/Lib/General/Algebra/AdicCompletion.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Algebra) |
+| 27 | 51 | `ABSENT` | `Lib/General` | `New.LevelModulus` | `src/Lib/General/Algebra/AdicCompletion.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Algebra) |
+| 28 | 51 | `ABSENT` | `Lib/General` | `New.LongExactSequences` | `src/Lib/General/Algebra/AdicCompletion.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Algebra) |
+| 29 | 51 | `ABSENT` | `Lib/General` | `New.PerfectAlgebras` | `src/Lib/General/Algebra/AdicCompletion.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Algebra) |
+| 30 | 51 | `ABSENT` | `Lib/General` | `New.SeriesBounds` | `src/Lib/General/Algebra/AdicCompletion.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Algebra) |
+| 31 | 50 | `ABSENT` | `Lib/Cohomology` | `New.Variety.TestCohomology` | `src/Lib/Cohomology/Etale/Basic.lean` | CohomologyOfFunctorsOnTestRings Layers 1–3 |
+| 32 | 49 | `ABSENT` | `Lib/General` | `New.CMFields` | `src/Lib/General/NumberTheory/LatticeCovolumes.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (NumberTheory) |
+| 33 | 49 | `ABSENT` | `Lib/General` | `New.EmbeddingsAndDifferent` | `src/Lib/General/NumberTheory/LatticeCovolumes.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (NumberTheory) |
+| 34 | 49 | `ABSENT` | `Lib/General` | `New.FrobeniusOrbits` | `src/Lib/General/NumberTheory/LatticeCovolumes.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (NumberTheory) |
+| 35 | 49 | `ABSENT` | `Lib/General` | `New.ImaginaryQuadraticField` | `src/Lib/General/NumberTheory/LatticeCovolumes.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (NumberTheory) |
+| 36 | 47 | `ABSENT` | `Lib/ClassField` | `New.inertiaGroup` | `src/Lib/ClassField/Places/GaloisDefs.lean:270` | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 1 (§§1.1–1.5) |
+| 37 | 47 | `ABSENT` | `New/UpperBound` | `New.raises` | `src/New/UpperBound/Kernels/ThetaLiftGauge.lean:81` | ThetaLiftChainsAndTheSeesawIdentity Layer 1 |
+| 38 | 45 | `ABSENT` | `Lib/ClassField` | `New.IsFrob` | `src/Lib/ClassField/Places/GaloisDefs.lean:123` | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 1 (§§1.1–1.5) |
+| 39 | 45 | `ABSENT` | `New/Reduction` | `New.Data.Twist` | `src/New/Reduction/Data/LevelAndTwists.lean:296` | OneSidedPrimeSumBoundsAndAdmissibleData §3.4 |
+| 40 | 44 | `ABSENT` | `Lib/ClassField` | `New.U1Char.HasWeight` | `src/Lib/ClassField/HeckeCharacter/Basic.lean:150` | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 7 (§§7.1–7.6) |
+| 41 | 43 | `ABSENT` | `Lib/ClassField` | `New.CMSplittingCharacters` | `src/Lib/ClassField/HeckeCharacter/Basic.lean` | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 7 (§§7.1–7.6) |
+| 42 | 43 | `ABSENT` | `Lib/ClassField` | `New.WeilData.upsilonU1_hasWeight` | `src/Lib/ClassField/HeckeCharacter/Basic.lean` | IdelicReciprocityCountsAndCyclotomicClassGroups Layer 7 (§§7.1–7.6) |
+| 43 | 43 | `ABSENT` | `New/Reduction` | `New.Data.TameChar` | `src/New/Reduction/Data/LevelAndTwists.lean:275` | OneSidedPrimeSumBoundsAndAdmissibleData §3.4 |
+| 44 | 40 | `ABSENT` | `Lib/PadicHodge` | `New.Period.IsAdmissible` | `src/Lib/PadicHodge/Crystalline/Basic.lean:108` | CrystallineRepresentationsAndKisinModules Layer 3 |
+| 45 | 40 | `ABSENT` | `Lib/Shimura` | `New.Variety.Model` | `src/Lib/Shimura/HeckeTower/Model.lean:88` | AbelianSchemesWithThetaStructuresAndTheirCohomology Layer 8 |
+| 46 | 39 | `ABSENT` | `Lib/Weil` | `New.DualPair.Flip` | `src/Lib/Weil/DualPair/KernelDecay.lean` | WeilRepresentationsOnBanachSpacesOfData Layer 6 (§§6.1–6.15) |
+| 47 | 39 | `ABSENT` | `Lib/Weil` | `New.DualPair.GaloisLaw` | `src/Lib/Weil/DualPair/KernelDecay.lean` | WeilRepresentationsOnBanachSpacesOfData Layer 6 (§§6.1–6.15) |
+| 48 | 36 | `ABSENT` | `Lib/Adelic` | `New.SemilocalField` | `src/Lib/Adelic/Adeles/LocalFactors.lean:369` | AdelicUnitaryGroupsAndAlgebraicModularForms Layer 2 (§§2.1–2.4) |
+| 49 | 36 | `ABSENT` | `Lib/General` | `New.FourierTransforms` | `src/Lib/General/Analysis/PackingAndSobolev.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Analysis/Combinatorics/Topology) |
+| 50 | 36 | `ABSENT` | `Lib/General` | `New.MeanValueAndTaylor` | `src/Lib/General/Analysis/PackingAndSobolev.lean` | AuxiliaryAlgebraAndAnalysisForThetaLifts Utility layer (Analysis/Combinatorics/Topology) |
+
 ## Session Log
 
 | Date | Pin | RH Rev | Migrated / Actions | Build Results | Gaps |
 |---|---|---|---|---|---|
-| 2026-12-07 | `1fb0789b2d6f` | `01a5ccca05d` | New/UpperBound/Objects/InsertBlock.lean (3 main theorems delegated, 14 interface decls preserved, 11 internal helpers deleted; 343→294 LOC, 49 net LOC retired) onto TauCeti.RepresentationTheory.DiscreteSeries.CenterSystem. | 57-file consumer cone + Main green (30,317 jobs); 14/14 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (New/UpperBound still blocked on Layer 1–5 theta-lift chain/seesaw layers). |
-| 2026-12-07 | `1fb0789b2d6f` | `0b77cb8f3f0` | New/Derivatives/Divisibility/NullFrames.lean (exists_newDirection_dvd delegated, 4 interface decls preserved, 14 zero-caller decls deleted; 519→262 LOC, 257 net LOC retired) onto TauCeti.NumberTheory.ThetaLift.Direction.NormBudget. | 37-file consumer cone + Main green (30,315 jobs); 4/4 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (New/Derivatives still blocked on jetSeries / standardData / predictedDivisibility). |
-| 2026-12-07 | `1fb0789b2d6f` | `f5655b5f9e1` | Lib/LocalGL/Iwahori/HeckeDegrees.lean (§6.5(a): 2 external surface decls, heckeFun_iwahoriDoubleCoset_eq_iwahoriDegree_smul delegated, 4 private helpers deleted; 902→812 LOC, 90 net LOC retired) onto TauCeti.RepresentationTheory.Smooth.UOperator.Iwahori. | 26-file consumer cone + Main green (30,309 jobs); 2/2 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (Lib/LocalGL still blocked on §6.5(b)–(d) partialHecke / Satake formula). |
+| 2026-12-08 | `1fb0789b2d6f` | `816f1b62f07` | Lib/Cohomology/Hodge/CupProduct.lean (Blueprint 3: 21 external surface decls + 2 internal delegated onto TauCeti.objectwiseTensor / TotalExt / Ext.externalProduct / TotalExt.externalProduct / Functor.extComparison_externalProduct; 650→524 LOC, 126 net LOC retired). Recorded 371-commit upstream sync conflicts in already-migrated modules (HeckeDegrees, OnePrime, OneSidedBound) for Daniel. | 65-file consumer cone + Main green (30,327 jobs); 59/59 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps; added 476 per-declaration blocking_declarations from analysis/gaps.json (top 50 rendered below). |
 | 2026-12-07 | `1fb0789b2d6f` | `0e69f268582d` | New/UpperBound/ElementaryDivisors/TwistingData.lean (7 theorems delegated, 4 internal helpers deleted; 463→467 LOC, +4 net LOC due to a=a' defectWeight bridge) onto TauCeti.NumberTheory.ThetaLift.FrobeniusCycle.{Basic,Parahoric}. | 15-file consumer cone + Main green (30,309 jobs); 7/7 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (New/UpperBound still blocked on Layer 1–5 theta-lift chain/seesaw layers). |
 | 2026-12-07 | `1fb0789b2d6f` | `83a3d4935a7e` | Lib/Adelic/TraceFormula/FibreIntegral.lean (IsInvariantDistribution.eq_zero_of_isImage delegated, 18 internal lemmas deleted; 537→250 LOC, 287 net LOC retired) onto TauCeti.RepresentationTheory.Smooth.SliceDescent. | 18-file consumer cone + Main green (30,307 jobs); 19/19 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (Lib/Adelic still blocked on Layers 2–6 adelic/unitary/automorphic layers). |
 | 2026-12-07 | `1fb0789b2d6f` | `46f76797c45e` | New/Congruences/Selmer/OneSystem.lean (9 interface decls preserved, exists_sharp_polynomial delegated, 14 internal decls deleted; 476→282 LOC, 194 net LOC retired) onto TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Selmer.System. | 12-file consumer cone + Main green (30,295 jobs); 9/9 #check signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]). | No new gaps (New/Congruences still blocked on headline New.exists_isRegularFamily). |
