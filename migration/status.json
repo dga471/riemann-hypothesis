@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_at": "2026-12-08",
-  "rh_rev": "e0a8abffedc",
+  "rh_rev": "2a0020cf32b",
   "tauceti_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
   "mathlib_pin": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
   "final_assembly_milestone": {
@@ -12,11 +12,11 @@
   "summary": {
     "total_modules": 810,
     "total_pillars": 29,
-    "surface_migrated": 122,
+    "surface_migrated": 124,
     "surface_total": 4576,
-    "surface_percent": 2.67,
-    "loc_current": 483621,
-    "loc_retired": 6514,
+    "surface_percent": 2.71,
+    "loc_current": 483473,
+    "loc_retired": 6662,
     "gaps_total": 123,
     "gaps_substantive_mismatch": 2,
     "gaps_absent": 121
@@ -8847,10 +8847,10 @@
         "WeilRepresentationsOnBanachSpacesOfData"
       ],
       "module_count": 58,
-      "loc_current": 34752,
-      "loc_retired": 187,
+      "loc_current": 34604,
+      "loc_retired": 335,
       "surface_total": 583,
-      "surface_migrated": 53,
+      "surface_migrated": 55,
       "adapter": null,
       "gaps": [
         {
@@ -9444,18 +9444,20 @@
         {
           "module": "Lib.Weil.Fock.PolynomialVectors",
           "path": "src/Lib/Weil/Fock/PolynomialVectors.lean",
-          "loc": 434,
-          "status": "blocked",
+          "loc": 286,
+          "status": "migrated",
           "imports_rh": [
-            "Lib.DiscreteSeries.Theta.FockDualPair",
             "Lib.GLn.SchurModule.Basic",
-            "Lib.General.Analysis.HolomorphicIntegrals",
-            "Lib.General.LinearAlgebra.MatricesNearIdentity",
-            "Lib.Weil.Fock.Basic",
-            "Lib.Weil.Fock.WeightedNorms"
+            "Lib.Weil.Fock.Basic"
           ],
-          "imports_tauceti": [],
-          "direct_consumers": 2
+          "imports_tauceti": [
+            "TauCeti.Analysis.HeisenbergModel.Fock.Fischer",
+            "TauCeti.Analysis.HeisenbergModel.Fock.WeilDerivative"
+          ],
+          "direct_consumers": 2,
+          "verified_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
+          "loc_retired": 148,
+          "adapter": "src/Lib/Weil/Fock/PolynomialVectors.lean"
         },
         {
           "module": "Lib.Weil.Fock.WeightedNorms",
