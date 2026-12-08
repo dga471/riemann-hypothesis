@@ -7,6 +7,7 @@ public import Lib.DiscreteSeries.Bruhat.FloorGroups
 public import Lib.General.Measure.IdempotentKernel
 public import Lib.General.Measure.QuadricDisintegration
 import Lib.DiscreteSeries.Bruhat.FloorMeasures
+import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.BesselInclusion
 
 /-!
 # The real unitary group G₁, unipotent coordinates and Bessel functions
@@ -84,13 +85,76 @@ noncomputable def toBesselH (𝔰 : Shape) (N : A) : U (1 : Matrix 𝔰.κ 𝔰.
         splitGram, fromBlocks_multiply,
       fromBlocks_mul_fromRows, fromCols_mul_fromBlocks])
 
+/-! ### Private bridges to TauCeti's split unitary group and Bessel subgroups -/
+
+omit [StarRing A] in
+private lemma splitGram_eq (𝔰 : Shape) (N : A) :
+    (𝔰.middleGram N).splitGram = TauCeti.splitGram 𝔰.ϱ (TauCeti.middleGram N) := by
+  ext (a | (i | ⟨⟩) | a) (b | (j | ⟨⟩) | b) <;>
+    simp [Shape.Form.splitGram, Shape.middleGram]
+
+private lemma besselFrame_eq (𝔰 : Shape) :
+    𝔰.besselFrame = TauCeti.besselFrame := by
+  funext c
+  induction c using Fin.lastCases <;> simp [Shape.besselFrame]
+
+private lemma floorOf_eq_besselFloor (𝔰 : Shape) :
+    (floorOf : 𝔰.BesselIndex → ℕ) = TauCeti.besselFloor := by
+  funext i
+  rcases i with a | (k | ⟨⟩) | a
+  · simp [floorOf]
+  · simp [floorOf]
+  · exact TauCeti.besselFloor_z.symm
+  · simp [floorOf]
+
+private lemma level_eq_splitLevel (𝔰 : Shape) :
+    (BesselIndex.level : 𝔰.BesselIndex → ℕ) = TauCeti.splitLevel := by
+  funext i
+  rcases i with a | (k | ⟨⟩) | a <;> simp [BesselIndex.level]
+
+private def toTauCetiG (𝔰 : Shape) (N : A) :
+    (𝔰.middleGram N).G ≃* unitaryGroupOf (TauCeti.splitGram 𝔰.ϱ (TauCeti.middleGram (κ := 𝔰.κ) N)) :=
+  MulEquiv.subgroupCongr (by dsimp [Shape.Form.G, U]; rw [splitGram_eq])
+
+private def toUnitaryGroup (u : U (1 : Matrix 𝔰.κ 𝔰.κ A)) : unitaryGroup 𝔰.κ A :=
+  ⟨u.val.val, by
+    rw [mem_unitaryGroup_iff']
+    simpa [star_eq_conjTranspose] using mem_unitaryGroupOf_iff.1 u.property⟩
+
+private def ofUnitaryGroup (u : unitaryGroup 𝔰.κ A) : U (1 : Matrix 𝔰.κ 𝔰.κ A) :=
+  ⟨Unitary.toUnits u, by simp [mem_unitaryGroupOf_iff, ← mem_unitaryGroup_iff']⟩
+
+private lemma toTauCetiG_toBesselH (u : U (1 : Matrix 𝔰.κ 𝔰.κ A)) :
+    toTauCetiG 𝔰 N (toBesselH 𝔰 N u) = TauCeti.splitInclusion 𝔰.ϱ N (toUnitaryGroup u) := by
+  apply Subtype.ext
+  apply Units.ext
+  simp [toTauCetiG, toBesselH, toUnitaryGroup]
+
+private lemma mem_besselH_iff {A : Type} [CommRing A] [StarRing A] {N : A}
+    {g : (𝔰.middleGram N).G} :
+    g ∈ besselH ↔
+      toTauCetiG 𝔰 N g ∈ TauCeti.floorFixingSubgroup 𝔰.ϱ (TauCeti.middleGram N) (𝔰.ϱ + 1) := by
+  simp [mem_floorGroup, TauCeti.mem_floorFixingSubgroup, floorOf_eq_besselFloor, toTauCetiG]
+
+private lemma mem_besselU_iff_tauCeti {A : Type} [CommRing A] [StarRing A] {N : A}
+    {g : (𝔰.middleGram N).G} :
+    g ∈ (𝔰.middleGram N).besselU ↔
+      toTauCetiG 𝔰 N g ∈ TauCeti.besselU 𝔰.ϱ (TauCeti.middleGram N) := by
+  have hval : ((toTauCetiG 𝔰 N g : GL 𝔰.BesselIndex A) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) =
+      g.val.val := by simp [toTauCetiG]
+  simp only [mem_besselU, TauCeti.mem_besselU, blockUnitriangular_iff, level_eq_splitLevel, hval]
+  refine ⟨fun h ↦ ⟨fun i j hij ↦ by
+      simpa [Matrix.one_apply, show i ≠ j by rintro rfl; exact hij.ne rfl] using h i j hij.le,
+    fun i j hij ↦ h i j hij.ge⟩, fun h i j hij ↦ ?_⟩
+  rcases hij.lt_or_eq with hlt | heq
+  · rw [h.1 hlt, Matrix.one_apply_ne (by rintro rfl; exact hlt.ne rfl)]
+  · exact h.2 heq.symm
+
 @[simp]
-lemma toBesselH_mem (u : U (1 : Matrix 𝔰.κ 𝔰.κ A)) : toBesselH 𝔰 N u ∈ besselH := by
-  -- In the columns not indexed by κ the block matrix agrees with the identity.
-  refine mem_floorGroup.2 ?_
-  rintro i (b | (k | ⟨⟩) | b) h_floor
-  case inr.inl.inl => simp at h_floor
-  all_goals rcases i with a | (l | ⟨⟩) | a <;> simp [Matrix.one_apply]
+lemma toBesselH_mem (u : U (1 : Matrix 𝔰.κ 𝔰.κ A)) : toBesselH 𝔰 N u ∈ besselH :=
+  mem_besselH_iff.2 <| by
+    rw [toTauCetiG_toBesselH]
+    exact TauCeti.splitInclusion_mem_floorFixingSubgroup N (toUnitaryGroup u)
 
 /-- Let `(𝔰.middleGram N).G` be the unitary group of the form made of ϱ hyperbolic planes, the
 identity form on X₀ = A^κ and a line of norm −N. If N is a unit, every element of
@@ -98,24 +162,10 @@ H = `New.Shape.Form.besselH`, the fixer of the basis vectors outside X₀, is th
 `New.toBesselH` of a unitary κ × κ matrix by the identity. -/
 lemma exists_eq_toBesselH {h : (𝔰.middleGram N).G} (hh : h ∈ besselH) (hN : IsUnit N) :
     ∃ u : U (1 : Matrix 𝔰.κ 𝔰.κ A), h = toBesselH 𝔰 N u := by
-  -- `h` differs from the identity only in the columns `𝔰.indexX₀ a`, at the rows `𝔰.indexX₀ b` and
-  -- the row of the extra basis vector `z`. It preserves the form, so these columns are orthogonal
-  -- to `z` (of norm `-N`, a unit) and orthonormal.
-  let m : Matrix 𝔰.κ 𝔰.κ A := h.val.val.submatrix 𝔰.indexX₀ 𝔰.indexX₀
-  have h_form : h.val.valᴴ * (𝔰.middleGram N).splitGram * h.val.val =
-      (𝔰.middleGram N).splitGram := mem_unitaryGroupOf_iff.1 h.property
-  have h_row (a : 𝔰.κ) : h.val.val 𝔰.z (𝔰.indexX₀ a) = 0 := hN.mul_right_eq_zero.1 <| by
-    simpa [apply_eq_one_apply_of_mem_floorGroup hh, middleGram, splitGram, Matrix.mul_apply,
-      Matrix.one_apply]
-      using congr_fun₂ h_form 𝔰.z (𝔰.indexX₀ a)
-  have h_unitary : mᴴ * 1 * m = 1 := by
-    ext a b
-    simpa [m, apply_eq_one_apply_of_mem_floorGroup hh, h_row, middleGram, splitGram,
-      Matrix.mul_apply, Matrix.one_apply]
-      using congr_fun₂ h_form (𝔰.indexX₀ a) (𝔰.indexX₀ b)
-  use U.of (by simp) m h_unitary
-  refine Subtype.ext (Units.ext ?_)
-  simp [m, apply_eq_one_apply_of_mem_floorGroup hh, h_row, ← ext_iff, Matrix.one_apply]
+  obtain ⟨u, hu⟩ := (TauCeti.range_splitInclusion hN.isRegular.left).ge (mem_besselH_iff.1 hh)
+  refine ⟨ofUnitaryGroup u, (toTauCetiG 𝔰 N).injective ?_⟩
+  rw [toTauCetiG_toBesselH, ← hu]
+  rfl
 
 omit [StarRing A] in
 /-- The column of the split form at `z` is `-N` at `z`. -/
@@ -155,68 +205,6 @@ lemma exists_besselU_mul_toBesselH [TraceOne A] [hJ : IsHermitianUnit (𝔰.midd
   obtain ⟨g, rfl⟩ := exists_eq_toBesselH hh (isUnit_of_isUnit_splitGram_middleGram hJ.isUnit)
   exact ⟨u, hu, g, rfl⟩
 
-/-- Assume that A has a chosen element of trace one. Let `𝔰.middleGram N` be
-the diagonal matrix with entries 1 on κ and −N at the extra point, and assume its split form
-`(𝔰.middleGram N).splitGram` is hermitian and invertible; this split form is the Gram matrix of ϱ
-hyperbolic planes plus that middle block. For `a < ϱ` and a row `r` that vanishes at the columns
-`c ≤ a`, some `u` in the Bessel unipotent group `besselU` has `frameMatrix u` equal to the identity
-matrix plus `r` in row `a`; here `besselU` consists of the isometries of the split form that are
-block upper unitriangular for the Bessel levels, and `frameMatrix u` is the submatrix of `u` on the
-frame (e_0, …, e_{ϱ-1}, z). -/
-lemma exists_mem_besselU_frameMatrix_eq_one_add_row {A : Type} [CommRing A] [StarRing A]
-    [TraceOne A] {N : A} [hJ : IsHermitianUnit (𝔰.middleGram N).splitGram] (a : Fin 𝔰.ϱ)
-    (r : Fin (𝔰.ϱ + 1) → A) (hr_zero : ∀ c : Fin (𝔰.ϱ + 1), c ≤ a.castSucc → r c = 0) :
-    ∃ u ∈ (𝔰.middleGram N).besselU,
-      frameMatrix u = 1 + vecMulVec (Pi.single a.castSucc 1) r := by
-  have hN := isUnit_of_isUnit_splitGram_middleGram hJ.isUnit
-  -- The Heisenberg element of floor `a` with vector `v` acts on the frame `f` by `1` minus the row
-  -- `h(v, f_c)` in row `a`. Take `v` equal to `-r̄_c` at `e*_c` and to `r̄_ϱ / N̄` at `z`, since
-  -- `h(e*_c, e_c) = 1` and `h(z, z) = -N`.
-  let v : 𝔰.BesselIndex → A
-    | Sum.inr (Sum.inr c) => -star (r c.castSucc)
-    | Sum.inr (Sum.inl (Sum.inr _)) => star (r (Fin.last 𝔰.ϱ) * ↑hN.unit⁻¹)
-    | _ => 0
-  -- `v` vanishes on the floors at most `a`, so it is a vector of the floors at least `a + 1`.
-  have hv_floor (i : 𝔰.BesselIndex) (hi : ¬ (a : ℕ) + 1 ≤ floorOf i) : v i = 0 := by
-    rcases i with c | (k | ⟨⟩) | c <;> simp [floorOf, v] at hi ⊢
-    have hc : c ≤ a := Fin.le_def.2 (by omega)
-    simp [hr_zero _ (Fin.castSucc_le_castSucc_iff.2 hc)]
-  have h_incl : inclMatrix A (Subtype.val : {i : 𝔰.BesselIndex // (a : ℕ) + 1 ≤ floorOf i} →
-      𝔰.BesselIndex) *ᵥ (fun i ↦ v i.val) = v := by
-    grind [inclMatrix_val_mulVec]
-  have h_row (c : Fin (𝔰.ϱ + 1)) :
-      star v ⬝ᵥ (𝔰.middleGram N).splitGram *ᵥ Pi.single (𝔰.besselFrame c) 1 = -r c := by
-    induction c using Fin.lastCases with
-    | last => simp [besselFrame_top, splitGram_middleGram_col_z, v, mul_assoc]
-    | cast c => simp [besselFrame_castSucc, splitGram_col (Sum.inl c), v]
-  refine ⟨TraceOne.heisenbergElem a (fun i ↦ v i.val, 0),
-    unipotentBelow_le_besselU (heisenbergElem_mem_floorUnipotent a (fun i ↦ v i.val, 0)).2, ?_⟩
-  rw [frameMatrix_heisenbergElem, ← sub_neg_eq_add, ← vecMulVec_neg]
-  congr! with c
-  simpa [h_incl] using h_row c
-
-/-- The matrix `M` with its rows of index below `k` replaced by those of the identity matrix. -/
-private abbrev truncatedRows {A : Type} [CommRing A] {r : ℕ}
-    (M : Matrix (Fin (r + 1)) (Fin (r + 1)) A) (k : ℕ) :
-    Matrix (Fin (r + 1)) (Fin (r + 1)) A :=
-  of fun i c ↦ if k ≤ (i : ℕ) then M i c else (1 : Matrix _ _ A) i c
-
-/-- For an upper unitriangular matrix `M` of size `r + 1`, `truncatedRows M a` equals
-`truncatedRows M (a + 1)` multiplied on the right by the rank-one row update
-`1 + vecMulVec (Pi.single a.castSucc 1) (M a.castSucc - Pi.single a.castSucc 1)`. -/
-private lemma truncatedRows_eq_mul_one_add_row {A : Type} [CommRing A] {r : ℕ}
-    {M : Matrix (Fin (r + 1)) (Fin (r + 1)) A}
-    (hM_unitri : ∀ a b : Fin (r + 1), b ≤ a →
-      M a b = (1 : Matrix (Fin (r + 1)) (Fin (r + 1)) A) a b) (a : Fin r) :
-    truncatedRows M a = truncatedRows M (a + 1) *
-      (1 + vecMulVec (Pi.single a.castSucc 1) (M a.castSucc - Pi.single a.castSucc 1)) := by
-  have h_col : (truncatedRows M (a + 1)).col a.castSucc = Pi.single a.castSucc 1 := by
-    funext i
-    grind [col_apply, of_apply, Matrix.one_apply, Fin.le_def, Fin.val_castSucc]
-  rw [Matrix.mul_add, Matrix.mul_one, mul_vecMulVec, mulVec_single_one, h_col]
-  ext i c
-  grind [Matrix.add_apply, of_apply, vecMulVec_apply, Matrix.one_apply, Pi.sub_apply]
-
 /-- Let `A` be a commutative ring with involution and a chosen `τ` with `τ + τ̄ = 1`. Assume the
 form `(𝔰.middleGram N).splitGram` is hermitian and invertible. It consists of ϱ hyperbolic planes,
 the identity form on X₀ = A^κ and a line of norm −N. Then every upper unitriangular matrix `M` of
@@ -231,27 +219,17 @@ lemma exists_mem_besselU_frameMatrix_eq {A : Type} [CommRing A] [StarRing A] [Tr
     (hM_unitri : ∀ a b : Fin (𝔰.ϱ + 1), b ≤ a →
       M a b = (1 : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) A) a b) :
     ∃ u ∈ (𝔰.middleGram N).besselU, frameMatrix u = M := by
-  -- Going from `k + 1` down to `k` multiplies `truncatedRows M (k + 1)` on the right by a matrix
-  -- that differs from `1` in row `k` only.
-  have h_all (k : ℕ) (hk : k ≤ 𝔰.ϱ) :
-      ∃ u ∈ (𝔰.middleGram N).besselU, frameMatrix u = truncatedRows M k := by
-    induction hk using Nat.decreasingInduction with
-    | self =>
-      -- The last row of `M` is that of `1`, so `truncatedRows M ϱ = 1`.
-      have h_top : truncatedRows M 𝔰.ϱ = 1 := by
-        ext i c
-        grind [of_apply, Fin.le_def]
-      exact ⟨1, one_mem _, by
-        simp [h_top, frameMatrix, ← ext_iff, Matrix.one_apply, besselFrame_injective.eq_iff]⟩
-    | of_succ k hk ih =>
-      obtain ⟨u, hu, hu_frame⟩ := ih
-      let a : Fin 𝔰.ϱ := ⟨k, hk⟩
-      obtain ⟨x, hx, hx_frame⟩ := exists_mem_besselU_frameMatrix_eq_one_add_row (N := N) a
-        (M a.castSucc - Pi.single a.castSucc 1) fun c hc ↦ by
-          simp [hM_unitri _ c hc, Matrix.one_apply, Pi.single_apply, eq_comm]
-      exact ⟨u * x, mul_mem hu hx, by
-        rw [frameMatrix_mul hx, hu_frame, hx_frame, ← truncatedRows_eq_mul_one_add_row hM_unitri a]⟩
-  simpa [truncatedRows, ← Matrix.ext_iff] using h_all 0 (Nat.zero_le _)
+  have hNs : star N = N := neg_inj.mp <| by
+    simpa [Shape.Form.splitGram, Shape.middleGram] using
+      congr_fun₂ ‹IsHermitianUnit (𝔰.middleGram N).splitGram›.conjTranspose_eq 𝔰.z 𝔰.z
+  have hM : M.BlockUnitriangular id := blockUnitriangular_iff.2
+    ⟨fun i j hij ↦ by simpa [Matrix.one_apply, show i ≠ j from hij.ne'] using hM_unitri i j hij.le,
+     fun i j hij ↦ by simpa [hij] using hM_unitri i j hij.ge⟩
+  obtain ⟨u, hu, huf⟩ := TauCeti.exists_mem_besselU_submatrix_besselFrame_eq (κ := 𝔰.κ)
+    TraceOne.element_add_star
+    (isUnit_of_isUnit_splitGram_middleGram ‹IsHermitianUnit (𝔰.middleGram N).splitGram›.isUnit) hNs hM
+  refine ⟨(toTauCetiG 𝔰 N).symm u, mem_besselU_iff_tauCeti.2 (by simpa using hu), ?_⟩
+  simpa [frameMatrix, besselFrame_eq, toTauCetiG] using huf
 
 end New
 
@@ -494,9 +472,12 @@ lemma _root_.New.Shape.embedH_mem_besselS (h : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ
 and fixes the other basis vectors, preserves the L² operator norm. -/
 lemma norm_embedH_mul {u : 𝔰.G₁} (h : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) :
     ‖(embedH h * u).val.val‖ = ‖u.val.val‖ := by
-  refine norm_mem_unitary_mul (U := (embedH h).val.val) _ ?_
-  simp [unitary, star, ← U.inv_val_eq_conjTranspose, val_toBesselH_apply_coe,
-    fromBlocks_conjTranspose, fromBlocks_multiply]
+  have h_eq : (embedH h).val.val =
+      ((TauCeti.splitInclusion 𝔰.ϱ (1 : ℂ) (toUnitaryGroup h) : GL (TauCeti.BesselIndex 𝔰.ϱ 𝔰.κ) ℂ) :
+        Matrix (TauCeti.BesselIndex 𝔰.ϱ 𝔰.κ) (TauCeti.BesselIndex 𝔰.ϱ 𝔰.κ) ℂ) := by
+    rw [← toTauCetiG_toBesselH (N := (1 : ℂ)) h]
+    rfl
+  simpa [h_eq] using TauCeti.norm_splitInclusion_mul (1 : ℂ) (toUnitaryGroup h) u.val.val
 
 /-- The lift to G₁ of the upper unitriangular matrix `New.RealPlace.unitriangularMatrix` x of size
 ϱ+1: an explicit isometry acting by this matrix on the frame e_0, …, e_{ϱ-1}, z and fixing X₀. -/
@@ -727,12 +708,10 @@ theorem exists_embedH_eq_of_fix_frameCols {s : 𝔰.G₁}
 frame-fixing unipotent group 𝖴⁰ = `besselU0`, then it is trivial. -/
 lemma embedH_eq_one_of_mem_besselU0 {h : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)}
     (h_mem : embedH h ∈ besselU0) : embedH h = 1 := by
-  -- The levels of the `x_i` are equal, so the block of an element of `besselU` there is the
-  -- identity; this block of `embedH h` is h.
-  have h_block (a b : 𝔰.κ) : h.val.val a b = (1 : Matrix _ _ ℂ) a b := by
-    simpa [val_toBesselH_apply_coe, Matrix.one_apply] using
-      mem_besselU.1 (mem_besselU0_iff.1 h_mem).1 (𝔰.indexX₀ a) (𝔰.indexX₀ b) le_rfl
-  simp [embedH, show h = 1 from Subtype.ext (Units.ext (Matrix.ext h_block))]
+  have h1 : toUnitaryGroup h = 1 := TauCeti.splitInclusion_mem_besselU_iff.1 <| by
+    rw [← toTauCetiG_toBesselH]
+    exact mem_besselU_iff_tauCeti.1 (mem_besselU0_iff.1 h_mem).1
+  simp [embedH, show h = 1 from Subtype.ext (Units.ext (congrArg Subtype.val h1))]
 
 /-- An element of the frame-fixing unipotent group fixes the columns of the frame. -/
 theorem mul_frameCols_of_mem_besselU0 {u : 𝔰.G₁} (hu : u ∈ besselU0) :
