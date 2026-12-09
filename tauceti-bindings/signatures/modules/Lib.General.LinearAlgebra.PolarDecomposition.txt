@@ -91,3 +91,8 @@ New.finiteImage : {E I : Type} →
 New.isAccretive_blockDiagPart_inv_mul : ∀ {n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] {ε : n → Units.{0} ℤ} (g : ↥(New.USign.{0} ε)),
   Ne.{1} (Matrix.det.{0, 0} ((New.blockDiagPart ε) ↑↑g)) 0 ∧
     Matrix.IsAccretive.{0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} ((New.blockDiagPart ε) ↑↑g)) ↑↑g)
+New.signMatrix.congr_simp.{u_2} : ∀ {n : Type u_2} {inst : DecidableEq.{u_2 + 1} n} [inst_1 : DecidableEq.{u_2 + 1} n] (s s_1 : n → Units.{0} ℤ),
+  Eq.{u_2 + 1} s s_1 →
+    ∀ (a a_1 : n),
+      Eq.{u_2 + 1} a a_1 →
+        ∀ (a_2 a_3 : n), Eq.{u_2 + 1} a_2 a_3 → Eq.{1} (New.signMatrix.{u_2} s a a_2) (New.signMatrix.{u_2} s_1 a_1 a_3)

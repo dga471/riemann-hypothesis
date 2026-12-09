@@ -1,0 +1,295 @@
+New.Space.exists_isUnitary_formTranslation : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : Fintype.{0} n] [inst_2 : DecidableEq.{1} n] [inst_3 : New.CMType.{0} E]
+  (V : New.Space.{0, 0} E n 1) (κ : New.Weight E), ∃ B, New.IsUnitary.{0, 0} (V.formTranslation κ) B
+New.Space.finite_formTranslation_levelSpace : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : Fintype.{0} n] [inst_2 : DecidableEq.{1} n] [inst_3 : New.CMType.{0} E]
+  (V : New.Space.{0, 0} E n 1) (κ : New.Weight E) {K : Subgroup.{0} (New.Gf.{0, 0} E n)},
+  Subgroup.IsOpen.{0} K →
+    ∀ (χ : optParam.{1} (MonoidHom.{0, 0} ↥K ℂ) 1),
+      Module.Finite.{0, 0} ℂ ↥(New.levelSpace.{0, 0, 0} (V.formTranslation κ) K χ)
+New.card_transporter.{u_1, u_2} : ∀ {G : Type u_1} {Γ : Type u_2} [inst : Group.{u_1} G] [inst_1 : Group.{u_2} Γ] {K : Subgroup.{u_1} G}
+  (e : MonoidHom.{u_2, u_1} Γ G) [inst_2 : TopologicalSpace.{u_1} G]
+  [H : New.HasFiniteType.{u_1} (MonoidHom.range.{u_2, u_1} e) K] [i : Fact (Function.Injective.{u_2 + 1, u_1 + 1} ⇑e)]
+  (x y : G),
+  Eq.{1} (Finset.card.{u_2} (New.transporter.{u_1, u_2} K e x y))
+    (ite.{1}
+      (Eq.{u_1 + 1} (DoubleCoset.mk.{u_1} (MonoidHom.range.{u_2, u_1} e) K x)
+        (DoubleCoset.mk.{u_1} (MonoidHom.range.{u_2, u_1} e) K y))
+      (Nat.card.{u_1} ↥(New.classAut.{u_1} (MonoidHom.range.{u_2, u_1} e) K x)) 0)
+New.classSum_deltaForm.{u_1, u_2, u_3} : ∀ {G : Type u_1} {Γ : Type u_2} {W : Type u_3} [inst : Group.{u_1} G] [inst_1 : Group.{u_2} Γ] {K : Subgroup.{u_1} G}
+  [inst_2 : AddCommGroup.{u_3} W] [inst_3 : _root_.Module.{0, u_3} ℂ W] {e : MonoidHom.{u_2, u_1} Γ G}
+  {ρ : Representation.{0, u_2, u_3} ℂ Γ W} {χ : MonoidHom.{u_1, 0} ↥K ℂ} [inst_4 : TopologicalSpace.{u_1} G]
+  [o : Fact (Filter.EventuallyEq.{u_1, 0} (nhds.{u_1} 1) (⇑χ) 1)]
+  [H : New.HasFiniteType.{u_1} (MonoidHom.range.{u_2, u_1} e) K] [i : Fact (Function.Injective.{u_2 + 1, u_1 + 1} ⇑e)]
+  [inst_5 : IsTopologicalGroup.{u_1} G] (L : G → AddMonoidHom.{u_3, 0} W ℂ) {x : G} {v : W},
+  (∀ (γ : Γ) (k : ↥K),
+      Eq.{1}
+        ((L (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (e γ) x) ↑k))
+          (HSMul.hSMul.{0, u_3, u_3} (χ k) ((ρ γ) v)))
+        ((L x) v)) →
+    Eq.{1}
+      (New.classSum.{u_1, 0} (MonoidHom.range.{u_2, u_1} e) K fun g =>
+        (L g) (↑↑((New.deltaForm.{u_1, u_2, u_3} e ρ χ x) v) g))
+      ((L x) v)
+New.deltaForm.{u_1, u_2, u_3} : {G : Type u_1} →
+  {Γ : Type u_2} →
+    {W : Type u_3} →
+      [inst : Group.{u_1} G] →
+        [inst_1 : Group.{u_2} Γ] →
+          {K : Subgroup.{u_1} G} →
+            [inst_2 : AddCommGroup.{u_3} W] →
+              [inst_3 : _root_.Module.{0, u_3} ℂ W] →
+                (e : MonoidHom.{u_2, u_1} Γ G) →
+                  (ρ : Representation.{0, u_2, u_3} ℂ Γ W) →
+                    (χ : MonoidHom.{u_1, 0} ↥K ℂ) →
+                      [inst_4 : TopologicalSpace.{u_1} G] →
+                        [o : Fact (Filter.EventuallyEq.{u_1, 0} (nhds.{u_1} 1) (⇑χ) 1)] →
+                          [H : New.HasFiniteType.{u_1} (MonoidHom.range.{u_2, u_1} e) K] →
+                            [i : Fact (Function.Injective.{u_2 + 1, u_1 + 1} ⇑e)] →
+                              [inst_5 : IsTopologicalGroup.{u_1} G] →
+                                G →
+                                  LinearMap.{0, 0, u_3, max u_1 u_3} (RingHom.id.{0} ℂ) W
+                                    ↥(New.levelSpace.{0, u_1, max u_1 u_3} (New.smoothFormRep.{u_1, u_2, u_3} e ρ) K χ)
+New.deltaForm.congr_simp.{u_1, u_2, u_3} : ∀ {G : Type u_1} {Γ : Type u_2} {W : Type u_3} [inst : Group.{u_1} G] [inst_1 : Group.{u_2} Γ] {K : Subgroup.{u_1} G}
+  [inst_2 : AddCommGroup.{u_3} W] [inst_3 : _root_.Module.{0, u_3} ℂ W] (e : MonoidHom.{u_2, u_1} Γ G)
+  (ρ : Representation.{0, u_2, u_3} ℂ Γ W) (χ : MonoidHom.{u_1, 0} ↥K ℂ) [inst_4 : TopologicalSpace.{u_1} G]
+  [o : Fact (Filter.EventuallyEq.{u_1, 0} (nhds.{u_1} 1) (⇑χ) 1)]
+  [H : New.HasFiniteType.{u_1} (MonoidHom.range.{u_2, u_1} e) K] [i : Fact (Function.Injective.{u_2 + 1, u_1 + 1} ⇑e)]
+  [inst_5 : IsTopologicalGroup.{u_1} G] (x x_1 : G),
+  Eq.{u_1 + 1} x x_1 →
+    Eq.{max (u_3 + 1) ((max u_1 u_3) + 1)} (New.deltaForm.{u_1, u_2, u_3} e ρ χ x)
+      (New.deltaForm.{u_1, u_2, u_3} e ρ χ x_1)
+New.deltaForm_apply.{u_1, u_2, u_3} : ∀ {G : Type u_1} {Γ : Type u_2} {W : Type u_3} [inst : Group.{u_1} G] [inst_1 : Group.{u_2} Γ] {K : Subgroup.{u_1} G}
+  [inst_2 : AddCommGroup.{u_3} W] [inst_3 : _root_.Module.{0, u_3} ℂ W] (e : MonoidHom.{u_2, u_1} Γ G)
+  (ρ : Representation.{0, u_2, u_3} ℂ Γ W) (χ : MonoidHom.{u_1, 0} ↥K ℂ) [inst_4 : TopologicalSpace.{u_1} G]
+  [o : Fact (Filter.EventuallyEq.{u_1, 0} (nhds.{u_1} 1) (⇑χ) 1)]
+  [H : New.HasFiniteType.{u_1} (MonoidHom.range.{u_2, u_1} e) K] [i : Fact (Function.Injective.{u_2 + 1, u_1 + 1} ⇑e)]
+  [inst_5 : IsTopologicalGroup.{u_1} G] (x : G) (v : W) (y : G),
+  Eq.{u_3 + 1} (↑↑((New.deltaForm.{u_1, u_2, u_3} e ρ χ x) v) y)
+    (∑ γ ∈ New.transporter.{u_1, u_2} K e x y,
+      if h :
+          Membership.mem.{u_1, u_1} K
+            (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (Inv.inv.{u_1} x) (e γ)) y) then
+        HSMul.hSMul.{0, u_3, u_3}
+          (χ (Subtype.mk.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (Inv.inv.{u_1} x) (e γ)) y) h))
+          ((ρ (Inv.inv.{u_2} γ)) v)
+      else 0)
+New.deltaFun.{u_1, u_2, u_3} : {G : Type u_1} →
+  {Γ : Type u_2} →
+    {W : Type u_3} →
+      [inst : Group.{u_1} G] →
+        [inst_1 : Group.{u_2} Γ] →
+          {K : Subgroup.{u_1} G} →
+            [inst_2 : AddCommGroup.{u_3} W] →
+              [inst_3 : _root_.Module.{0, u_3} ℂ W] →
+                (e : MonoidHom.{u_2, u_1} Γ G) →
+                  Representation.{0, u_2, u_3} ℂ Γ W →
+                    MonoidHom.{u_1, 0} ↥K ℂ →
+                      [inst_4 : TopologicalSpace.{u_1} G] →
+                        [H : New.HasFiniteType.{u_1} (MonoidHom.range.{u_2, u_1} e) K] →
+                          [i : Fact (Function.Injective.{u_2 + 1, u_1 + 1} ⇑e)] →
+                            G → LinearMap.{0, 0, u_3, max u_1 u_3} (RingHom.id.{0} ℂ) W (G → W)
+New.deltaFun_apply.{u_1, u_2, u_3} : ∀ {G : Type u_1} {Γ : Type u_2} {W : Type u_3} [inst : Group.{u_1} G] [inst_1 : Group.{u_2} Γ] {K : Subgroup.{u_1} G}
+  [inst_2 : AddCommGroup.{u_3} W] [inst_3 : _root_.Module.{0, u_3} ℂ W] (e : MonoidHom.{u_2, u_1} Γ G)
+  (ρ : Representation.{0, u_2, u_3} ℂ Γ W) (χ : MonoidHom.{u_1, 0} ↥K ℂ) [inst_4 : TopologicalSpace.{u_1} G]
+  [H : New.HasFiniteType.{u_1} (MonoidHom.range.{u_2, u_1} e) K] [i : Fact (Function.Injective.{u_2 + 1, u_1 + 1} ⇑e)]
+  (x : G) (v : W) (y : G),
+  Eq.{u_3 + 1} ((New.deltaFun.{u_1, u_2, u_3} e ρ χ x) v y)
+    (∑ γ ∈ New.transporter.{u_1, u_2} K e x y,
+      if h :
+          Membership.mem.{u_1, u_1} K
+            (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (Inv.inv.{u_1} x) (e γ)) y) then
+        HSMul.hSMul.{0, u_3, u_3}
+          (χ (Subtype.mk.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (Inv.inv.{u_1} x) (e γ)) y) h))
+          ((ρ (Inv.inv.{u_2} γ)) v)
+      else 0)
+New.deltaFun_map_mul.{u_1, u_2, u_3} : ∀ {G : Type u_1} {Γ : Type u_2} {W : Type u_3} [inst : Group.{u_1} G] [inst_1 : Group.{u_2} Γ] {K : Subgroup.{u_1} G}
+  [inst_2 : AddCommGroup.{u_3} W] [inst_3 : _root_.Module.{0, u_3} ℂ W] (e : MonoidHom.{u_2, u_1} Γ G)
+  (ρ : Representation.{0, u_2, u_3} ℂ Γ W) (χ : MonoidHom.{u_1, 0} ↥K ℂ) [inst_4 : TopologicalSpace.{u_1} G]
+  [H : New.HasFiniteType.{u_1} (MonoidHom.range.{u_2, u_1} e) K] [i : Fact (Function.Injective.{u_2 + 1, u_1 + 1} ⇑e)]
+  (x : G) (v : W) (γ : Γ) (y : G),
+  Eq.{u_3 + 1} ((New.deltaFun.{u_1, u_2, u_3} e ρ χ x) v (HMul.hMul.{u_1, u_1, u_1} (e γ) y))
+    ((ρ γ) ((New.deltaFun.{u_1, u_2, u_3} e ρ χ x) v y))
+New.evalClassReps.{u_1, u_2, u_3} : {G : Type u_1} →
+  {Γ : Type u_2} →
+    {W : Type u_3} →
+      [inst : Group.{u_1} G] →
+        [inst_1 : Group.{u_2} Γ] →
+          {K : Subgroup.{u_1} G} →
+            [inst_2 : AddCommGroup.{u_3} W] →
+              [inst_3 : _root_.Module.{0, u_3} ℂ W] →
+                (e : MonoidHom.{u_2, u_1} Γ G) →
+                  (ρ : Representation.{0, u_2, u_3} ℂ Γ W) →
+                    (χ : MonoidHom.{u_1, 0} ↥K ℂ) →
+                      [inst_4 : TopologicalSpace.{u_1} G] →
+                        [inst_5 : IsTopologicalGroup.{u_1} G] →
+                          (New.DoubleCosets.{u_1} (MonoidHom.range.{u_2, u_1} e) K → G) →
+                            LinearMap.{0, 0, max u_1 u_3, max u_1 u_3} (RingHom.id.{0} ℂ)
+                              (↥(New.levelSpace.{0, u_1, max u_1 u_3} (New.smoothFormRep.{u_1, u_2, u_3} e ρ) K χ))
+                              (New.DoubleCosets.{u_1} (MonoidHom.range.{u_2, u_1} e) K → W)
+New.evalClassReps_injective.{u_1, u_2, u_3} : ∀ {G : Type u_1} {Γ : Type u_2} {W : Type u_3} [inst : Group.{u_1} G] [inst_1 : Group.{u_2} Γ] {K : Subgroup.{u_1} G}
+  [inst_2 : AddCommGroup.{u_3} W] [inst_3 : _root_.Module.{0, u_3} ℂ W] {e : MonoidHom.{u_2, u_1} Γ G}
+  {ρ : Representation.{0, u_2, u_3} ℂ Γ W} {χ : MonoidHom.{u_1, 0} ↥K ℂ} [inst_4 : TopologicalSpace.{u_1} G]
+  [inst_5 : IsTopologicalGroup.{u_1} G] {r : New.DoubleCosets.{u_1} (MonoidHom.range.{u_2, u_1} e) K → G},
+  (∀ (c : New.DoubleCosets.{u_1} (MonoidHom.range.{u_2, u_1} e) K),
+      Eq.{u_1 + 1} (DoubleCoset.mk.{u_1} (MonoidHom.range.{u_2, u_1} e) K (r c)) c) →
+    Function.Injective.{max (u_1 + 1) (u_3 + 1), max (u_1 + 1) (u_3 + 1)} ⇑(New.evalClassReps.{u_1, u_2, u_3} e ρ χ r)
+New.finite_levelSpace_smoothFormRep.{u_1, u_2, u_3} : ∀ {G : Type u_1} {Γ : Type u_2} {W : Type u_3} [inst : Group.{u_1} G] [inst_1 : Group.{u_2} Γ] {K : Subgroup.{u_1} G}
+  [inst_2 : AddCommGroup.{u_3} W] [inst_3 : _root_.Module.{0, u_3} ℂ W] {e : MonoidHom.{u_2, u_1} Γ G}
+  {ρ : Representation.{0, u_2, u_3} ℂ Γ W} {χ : MonoidHom.{u_1, 0} ↥K ℂ} [inst_4 : TopologicalSpace.{u_1} G]
+  [H : New.HasFiniteType.{u_1} (MonoidHom.range.{u_2, u_1} e) K] [inst_5 : IsTopologicalGroup.{u_1} G]
+  [Module.Finite.{0, u_3} ℂ W],
+  Module.Finite.{0, max u_1 u_3} ℂ ↥(New.levelSpace.{0, u_1, max u_1 u_3} (New.smoothFormRep.{u_1, u_2, u_3} e ρ) K χ)
+New.finrank_levelSpace_smoothFormRep.{u_1, u_2, u_3} : ∀ {G : Type u_1} {Γ : Type u_2} {W : Type u_3} [inst : Group.{u_1} G] [inst_1 : Group.{u_2} Γ] {K : Subgroup.{u_1} G}
+  [inst_2 : AddCommGroup.{u_3} W] [inst_3 : _root_.Module.{0, u_3} ℂ W] {e : MonoidHom.{u_2, u_1} Γ G}
+  {ρ : Representation.{0, u_2, u_3} ℂ Γ W} {χ : MonoidHom.{u_1, 0} ↥K ℂ} [inst_4 : TopologicalSpace.{u_1} G]
+  [o : Fact (Filter.EventuallyEq.{u_1, 0} (nhds.{u_1} 1) (⇑χ) 1)]
+  [H : New.HasFiniteType.{u_1} (MonoidHom.range.{u_2, u_1} e) K] [i : Fact (Function.Injective.{u_2 + 1, u_1 + 1} ⇑e)]
+  [inst_5 : IsTopologicalGroup.{u_1} G] [Module.Finite.{0, u_3} ℂ W],
+  (∀ (g : G), Eq.{u_1 + 1} (New.classAut.{u_1} (MonoidHom.range.{u_2, u_1} e) K g) Bot.bot.{u_1}) →
+    Eq.{1}
+      (Module.finrank.{0, max u_1 u_3} ℂ
+        ↥(New.levelSpace.{0, u_1, max u_1 u_3} (New.smoothFormRep.{u_1, u_2, u_3} e ρ) K χ))
+      (HMul.hMul.{0, 0, 0} (Nat.card.{u_1} (New.DoubleCosets.{u_1} (MonoidHom.range.{u_2, u_1} e) K))
+        (Module.finrank.{0, u_3} ℂ W))
+New.freeLevelEquiv.{u_1, u_2, u_3} : {G : Type u_1} →
+  {Γ : Type u_2} →
+    {W : Type u_3} →
+      [inst : Group.{u_1} G] →
+        [inst_1 : Group.{u_2} Γ] →
+          {K : Subgroup.{u_1} G} →
+            [inst_2 : AddCommGroup.{u_3} W] →
+              [inst_3 : _root_.Module.{0, u_3} ℂ W] →
+                (e : MonoidHom.{u_2, u_1} Γ G) →
+                  (ρ : Representation.{0, u_2, u_3} ℂ Γ W) →
+                    (χ : MonoidHom.{u_1, 0} ↥K ℂ) →
+                      [inst_4 : TopologicalSpace.{u_1} G] →
+                        [o : Fact (Filter.EventuallyEq.{u_1, 0} (nhds.{u_1} 1) (⇑χ) 1)] →
+                          [H : New.HasFiniteType.{u_1} (MonoidHom.range.{u_2, u_1} e) K] →
+                            [i : Fact (Function.Injective.{u_2 + 1, u_1 + 1} ⇑e)] →
+                              [inst_5 : IsTopologicalGroup.{u_1} G] →
+                                (∀ (g : G),
+                                    Eq.{u_1 + 1} (New.classAut.{u_1} (MonoidHom.range.{u_2, u_1} e) K g)
+                                      Bot.bot.{u_1}) →
+                                  {r : New.DoubleCosets.{u_1} (MonoidHom.range.{u_2, u_1} e) K → G} →
+                                    (∀ (c : New.DoubleCosets.{u_1} (MonoidHom.range.{u_2, u_1} e) K),
+                                        Eq.{u_1 + 1} (DoubleCoset.mk.{u_1} (MonoidHom.range.{u_2, u_1} e) K (r c)) c) →
+                                      LinearEquiv.{0, 0, max u_1 u_3, max u_1 u_3} (RingHom.id.{0} ℂ)
+                                        (↥(New.levelSpace.{0, u_1, max u_1 u_3} (New.smoothFormRep.{u_1, u_2, u_3} e ρ)
+                                            K χ))
+                                        (New.DoubleCosets.{u_1} (MonoidHom.range.{u_2, u_1} e) K → W)
+New.hasHeckePolyAt_iff : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] [inst_2 : Fintype.{0} n] [inst_3 : DecidableEq.{1} n]
+  {V : New.Space.{0, 0} E n 1} {κ : New.Weight E} {f : ↥(V.forms κ)} {w : New.FinPlace.{0} E}
+  (hw : Ne.{1} (star.{0} w) w) {P : Polynomial.{0} ℂ},
+  New.HasHeckePolyAt (↑f) w hw P ↔
+    Membership.mem.{0, 0} (New.sphericalAt.{0, 0, 0, 0} (V.formTranslation κ) w) f ∧
+      ∃ t,
+        Eq.{1} P (New.heckePoly.{0} (New.FinPlace.q.{0} w) (Fintype.card.{0} n) t) ∧
+          ∀ (j : ℕ), Eq.{1} ((New.heckeSplit.{0, 0, 0, 0} (V.formTranslation κ) hw j) f) (HSMul.hSMul.{0, 0, 0} (t j) f)
+New.instFactEventuallyEqSubtypeMemSubgroupComplexNhdsOfNatCoeMonoidHomForall_lib.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G] {K : Subgroup.{u_1} G} [inst_1 : TopologicalSpace.{u_1} G],
+  Fact (Filter.EventuallyEq.{u_1, 0} (nhds.{u_1} 1) (⇑1) 1)
+New.le_span_isSphericalOff : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] [inst_2 : Fintype.{0} n] [inst_3 : DecidableEq.{1} n]
+  {V : New.Space.{0, 0} E n 1} {κ : New.Weight E} {S : Finset.{0} (New.FinPlace.{0} E)}
+  (M : Submodule.{0, 0} ℂ ↥(V.forms κ)),
+  LE.le.{0} M
+      (New.levelSpace.{0, 0, 0} (V.formTranslation κ) (New.stdLevel.{0, 0} E n ⊓ New.Gf.trivialOn.{0, 0} n ↑S) 1) →
+    ∀ [Module.Finite.{0, 0} ℂ ↥M],
+      (∀ (w : New.FinPlace.{0} E) (hw : New.FinPlace.IsSplit.{0} w),
+          w ∉ S →
+            star.{0} w ∉ S →
+              ∀ (j : ℕ) (f : ↥(V.forms κ)),
+                Membership.mem.{0, 0} M f →
+                  Membership.mem.{0, 0} M ((New.heckeSplit.{0, 0, 0, 0} (V.formTranslation κ) hw j) f)) →
+        LE.le.{0} M
+          (Submodule.span.{0, 0} ℂ
+            (Set.ofPred.{0} fun f => Membership.mem.{0, 0} M f ∧ ∃ P, New.IsSphericalOff S (↑f) P))
+New.levelSpace_ext_doubleCosets.{u_1, u_2, u_3} : ∀ {G : Type u_1} {Γ : Type u_2} {W : Type u_3} [inst : Group.{u_1} G] [inst_1 : Group.{u_2} Γ] {K : Subgroup.{u_1} G}
+  [inst_2 : AddCommGroup.{u_3} W] [inst_3 : _root_.Module.{0, u_3} ℂ W] {e : MonoidHom.{u_2, u_1} Γ G}
+  {ρ : Representation.{0, u_2, u_3} ℂ Γ W} {χ : MonoidHom.{u_1, 0} ↥K ℂ} [inst_4 : TopologicalSpace.{u_1} G]
+  [inst_5 : IsTopologicalGroup.{u_1} G] {r : New.DoubleCosets.{u_1} (MonoidHom.range.{u_2, u_1} e) K → G},
+  (∀ (c : New.DoubleCosets.{u_1} (MonoidHom.range.{u_2, u_1} e) K),
+      Eq.{u_1 + 1} (DoubleCoset.mk.{u_1} (MonoidHom.range.{u_2, u_1} e) K (r c)) c) →
+    ∀ {φ ψ : ↥(New.levelSpace.{0, u_1, max u_1 u_3} (New.smoothFormRep.{u_1, u_2, u_3} e ρ) K χ)},
+      (∀ (c : New.DoubleCosets.{u_1} (MonoidHom.range.{u_2, u_1} e) K), Eq.{u_3 + 1} (↑↑φ (r c)) (↑↑ψ (r c))) →
+        Eq.{max (u_1 + 1) (u_3 + 1)} φ ψ
+New.levelSpace_smoothFormRep_apply.{u_1, u_2, u_3} : ∀ {G : Type u_1} {Γ : Type u_2} {W : Type u_3} [inst : Group.{u_1} G] [inst_1 : Group.{u_2} Γ] {K : Subgroup.{u_1} G}
+  [inst_2 : AddCommGroup.{u_3} W] [inst_3 : _root_.Module.{0, u_3} ℂ W] {e : MonoidHom.{u_2, u_1} Γ G}
+  {ρ : Representation.{0, u_2, u_3} ℂ Γ W} {χ : MonoidHom.{u_1, 0} ↥K ℂ} [inst_4 : TopologicalSpace.{u_1} G]
+  [inst_5 : IsTopologicalGroup.{u_1} G] {φ : ↥(New.SmoothForm.{u_1, u_2, u_3} e ρ)},
+  Membership.mem.{max u_1 u_3, max u_1 u_3}
+      (New.levelSpace.{0, u_1, max u_1 u_3} (New.smoothFormRep.{u_1, u_2, u_3} e ρ) K χ) φ →
+    ∀ (γ : Γ) (g : G) (k : ↥K),
+      Eq.{u_3 + 1} (↑φ (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (e γ) g) ↑k))
+        (HSMul.hSMul.{0, u_3, u_3} (χ k) ((ρ γ) (↑φ g)))
+New.mem_smoothFunctions_of_eigen.{u_1, u_3} : ∀ {G : Type u_1} {W : Type u_3} [inst : Group.{u_1} G] {K : Subgroup.{u_1} G} [inst_1 : AddCommGroup.{u_3} W]
+  [inst_2 : _root_.Module.{0, u_3} ℂ W] (χ : MonoidHom.{u_1, 0} ↥K ℂ) [inst_3 : TopologicalSpace.{u_1} G]
+  [o : Fact (Filter.EventuallyEq.{u_1, 0} (nhds.{u_1} 1) (⇑χ) 1)] [inst_4 : IsTopologicalGroup.{u_1} G],
+  IsOpen.{u_1} ↑K →
+    ∀ {f : G → W},
+      (∀ (k : ↥K),
+          Eq.{max (u_1 + 1) (u_3 + 1)} (((New.rightRegular.{0, u_1, u_3} ℂ G W) ↑k) f)
+            (HSMul.hSMul.{0, max u_1 u_3, max u_1 u_3} (χ k) f)) →
+        Membership.mem.{max u_1 u_3, max u_3 u_1}
+          (Subrepresentation.toSubmodule.{0, u_1, max u_3 u_1} (New.smoothFunctions.{u_1, u_3, 0} ℂ)) f
+New.mem_transporter.{u_1, u_2} : ∀ {G : Type u_1} {Γ : Type u_2} [inst : Group.{u_1} G] [inst_1 : Group.{u_2} Γ] {K : Subgroup.{u_1} G}
+  {e : MonoidHom.{u_2, u_1} Γ G} [inst_2 : TopologicalSpace.{u_1} G]
+  [H : New.HasFiniteType.{u_1} (MonoidHom.range.{u_2, u_1} e) K] [i : Fact (Function.Injective.{u_2 + 1, u_1 + 1} ⇑e)]
+  {x y : G} {γ : Γ},
+  Membership.mem.{u_2, u_2} (New.transporter.{u_1, u_2} K e x y) γ ↔
+    Membership.mem.{u_1, u_1} K (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (Inv.inv.{u_1} x) (e γ)) y)
+New.mem_transporter_iff_and_card.{u_1, u_2} : ∀ {G : Type u_1} {Γ : Type u_2} [inst : Group.{u_1} G] [inst_1 : Group.{u_2} Γ] {K : Subgroup.{u_1} G}
+  {e : MonoidHom.{u_2, u_1} Γ G} [inst_2 : TopologicalSpace.{u_1} G]
+  [H : New.HasFiniteType.{u_1} (MonoidHom.range.{u_2, u_1} e) K] [i : Fact (Function.Injective.{u_2 + 1, u_1 + 1} ⇑e)]
+  (x y : G),
+  (∀ (γ : Γ),
+      Membership.mem.{u_2, u_2} (New.transporter.{u_1, u_2} K e x y) γ ↔
+        Membership.mem.{u_1, u_1} (MonoidHom.range.{u_2, u_1} e) (e γ) ∧
+          Membership.mem.{u_1, u_1} K
+            (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (Inv.inv.{u_1} x) (e γ)) y)) ∧
+    Eq.{1} (Finset.card.{u_2} (New.transporter.{u_1, u_2} K e x y))
+      (ite.{1}
+        (Eq.{u_1 + 1} (DoubleCoset.mk.{u_1} (MonoidHom.range.{u_2, u_1} e) K x)
+          (DoubleCoset.mk.{u_1} (MonoidHom.range.{u_2, u_1} e) K y))
+        (Nat.card.{u_1} ↥(New.classAut.{u_1} (MonoidHom.range.{u_2, u_1} e) K x)) 0)
+New.offPartComap : {E n : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      [inst_2 : Fintype.{0} n] →
+        [inst_3 : DecidableEq.{1} n] →
+          {w : New.FinPlace.{0} E} →
+            Ne.{1} (star.{0} w) w → OpenSubgroup.{0} (New.Gf.{0, 0} E n) → OpenSubgroup.{0} (New.Gf.{0, 0} E n)
+New.rightRegular_deltaFun.{u_1, u_2, u_3} : ∀ {G : Type u_1} {Γ : Type u_2} {W : Type u_3} [inst : Group.{u_1} G] [inst_1 : Group.{u_2} Γ] {K : Subgroup.{u_1} G}
+  [inst_2 : AddCommGroup.{u_3} W] [inst_3 : _root_.Module.{0, u_3} ℂ W] (e : MonoidHom.{u_2, u_1} Γ G)
+  (ρ : Representation.{0, u_2, u_3} ℂ Γ W) (χ : MonoidHom.{u_1, 0} ↥K ℂ) [inst_4 : TopologicalSpace.{u_1} G]
+  [H : New.HasFiniteType.{u_1} (MonoidHom.range.{u_2, u_1} e) K] [i : Fact (Function.Injective.{u_2 + 1, u_1 + 1} ⇑e)]
+  (x : G) (v : W) (k : ↥K),
+  Eq.{max (u_1 + 1) (u_3 + 1)} (((New.rightRegular.{0, u_1, u_3} ℂ G W) ↑k) ((New.deltaFun.{u_1, u_2, u_3} e ρ χ x) v))
+    (HSMul.hSMul.{0, max u_1 u_3, max u_1 u_3} (χ k) ((New.deltaFun.{u_1, u_2, u_3} e ρ χ x) v))
+New.sum_deltaForm_apply_rep.{u_1, u_2, u_3} : ∀ {G : Type u_1} {Γ : Type u_2} {W : Type u_3} [inst : Group.{u_1} G] [inst_1 : Group.{u_2} Γ] {K : Subgroup.{u_1} G}
+  [inst_2 : AddCommGroup.{u_3} W] [inst_3 : _root_.Module.{0, u_3} ℂ W] (e : MonoidHom.{u_2, u_1} Γ G)
+  (ρ : Representation.{0, u_2, u_3} ℂ Γ W) (χ : MonoidHom.{u_1, 0} ↥K ℂ) [inst_4 : TopologicalSpace.{u_1} G]
+  [o : Fact (Filter.EventuallyEq.{u_1, 0} (nhds.{u_1} 1) (⇑χ) 1)]
+  [H : New.HasFiniteType.{u_1} (MonoidHom.range.{u_2, u_1} e) K] [i : Fact (Function.Injective.{u_2 + 1, u_1 + 1} ⇑e)]
+  [inst_5 : IsTopologicalGroup.{u_1} G],
+  (∀ (g : G), Eq.{u_1 + 1} (New.classAut.{u_1} (MonoidHom.range.{u_2, u_1} e) K g) Bot.bot.{u_1}) →
+    ∀ {r : New.DoubleCosets.{u_1} (MonoidHom.range.{u_2, u_1} e) K → G},
+      (∀ (c : New.DoubleCosets.{u_1} (MonoidHom.range.{u_2, u_1} e) K),
+          Eq.{u_1 + 1} (DoubleCoset.mk.{u_1} (MonoidHom.range.{u_2, u_1} e) K (r c)) c) →
+        ∀ (f : New.DoubleCosets.{u_1} (MonoidHom.range.{u_2, u_1} e) K → W)
+          (d : New.DoubleCosets.{u_1} (MonoidHom.range.{u_2, u_1} e) K),
+          Eq.{u_3 + 1} (↑↑(∑ c, (New.deltaForm.{u_1, u_2, u_3} e ρ χ (r c)) (f c)) (r d)) (f d)
+New.transporter.{u_1, u_2} : {G : Type u_1} →
+  {Γ : Type u_2} →
+    [inst : Group.{u_1} G] →
+      [inst_1 : Group.{u_2} Γ] →
+        (K : Subgroup.{u_1} G) →
+          (e : MonoidHom.{u_2, u_1} Γ G) →
+            [inst_2 : TopologicalSpace.{u_1} G] →
+              [H : New.HasFiniteType.{u_1} (MonoidHom.range.{u_2, u_1} e) K] →
+                [i : Fact (Function.Injective.{u_2 + 1, u_1 + 1} ⇑e)] → G → G → Finset.{u_2} Γ
+New.transporter.congr_simp.{u_1, u_2} : ∀ {G : Type u_1} {Γ : Type u_2} [inst : Group.{u_1} G] [inst_1 : Group.{u_2} Γ] (K K_1 : Subgroup.{u_1} G)
+  (e_K : Eq.{u_1 + 1} K K_1) (e e_1 : MonoidHom.{u_2, u_1} Γ G) (e_e : Eq.{max (u_2 + 1) (u_1 + 1)} e e_1)
+  [inst_2 : TopologicalSpace.{u_1} G] [H : New.HasFiniteType.{u_1} (MonoidHom.range.{u_2, u_1} e) K]
+  [i : Fact (Function.Injective.{u_2 + 1, u_1 + 1} ⇑e)] (x x_1 : G),
+  Eq.{u_1 + 1} x x_1 →
+    ∀ (y y_1 : G),
+      Eq.{u_1 + 1} y y_1 →
+        Eq.{u_2 + 1} (New.transporter.{u_1, u_2} K e x y) (New.transporter.{u_1, u_2} K_1 e_1 x_1 y_1)

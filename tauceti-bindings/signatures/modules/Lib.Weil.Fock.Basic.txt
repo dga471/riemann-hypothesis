@@ -331,6 +331,14 @@ New.Heisenberg.Rep.moveBy.congr_simp.{u_1, u_2, u_3} : ∀ {W : Type u_1} [inst 
           Eq.{u_3 + 1} g g_1 →
             Eq.{max (u_1 + 1) (u_2 + 1)} (New.Heisenberg.Rep.moveBy.{u_1, u_2, u_3} R A g)
               (New.Heisenberg.Rep.moveBy.{u_1, u_2, u_3} R_1 A_1 g_1)
+New.Heisenberg.mk.congr_simp.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] (β β_1 : W → W → ℂ)
+  (e_β : Eq.{u_1 + 1} β β_1)
+  (add_left : ∀ (x x' y : W), Eq.{1} (β (HAdd.hAdd.{u_1, u_1, u_1} x x') y) (HMul.hMul.{0, 0, 0} (β x y) (β x' y)))
+  (add_right : ∀ (x y y' : W), Eq.{1} (β x (HAdd.hAdd.{u_1, u_1, u_1} y y')) (HMul.hMul.{0, 0, 0} (β x y) (β x y')))
+  (self_eq_one : ∀ (x : W), Eq.{1} (β x x) 1) (norm_eq_one : ∀ (x y : W), Eq.{1} (norm.{0} (β x y)) 1)
+  (cont : Continuous.{u_1, 0} fun p => β p.1 p.2),
+  Eq.{u_1 + 1} (New.Heisenberg.mk.{u_1} β add_left add_right self_eq_one norm_eq_one cont)
+    (New.Heisenberg.mk.{u_1} β_1 ⋯ ⋯ ⋯ ⋯ ⋯)
 New.norm_realVac.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] (y : ι → ℂ),
   Eq.{1} (norm.{0} (New.Fock.realVac.{u_1} y))
     (Real.exp (HDiv.hDiv.{0, 0, 0} (Neg.neg.{0} (∑ i, HPow.hPow.{0, 0, 0} (norm.{0} (y i)) 2)) 2))

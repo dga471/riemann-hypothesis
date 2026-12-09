@@ -6,6 +6,7 @@ import Lib.Adelic.Reduction.DefiniteClassSums
 import Lib.Cohomology.Etale.Basic
 import Lib.GLn.SchurModule.SchurNorm
 import Lib.GLn.SchurModule.WeylKernel
+import TauCeti.GroupTheory.DoubleCoset.DeltaForm
 
 /-!
 # Algebraic modular forms: delta forms, unitary translation and spanning by Hecke eigenforms
@@ -178,31 +179,72 @@ lemma deltaFun_apply (x : G) (v : W) (y : G) :
       if h : x⁻¹ * e γ * y ∈ K then χ ⟨x⁻¹ * e γ * y, h⟩ • ρ γ⁻¹ v else 0 := by
   simp [deltaFun, DFunLike.dite_apply]
 
+private noncomputable def rangeEquiv : Γ ≃* e.range :=
+  MulEquiv.ofBijective e.rangeRestrict
+    ⟨fun _ _ h ↦ i.out (congrArg Subtype.val h), e.rangeRestrict_surjective⟩
+
+@[instance_reducible]
+private noncomputable def rangeDistribMulAction : DistribMulAction e.range W where
+  smul γ v := ρ ((rangeEquiv e).symm γ) v
+  one_smul v := by change ρ ((rangeEquiv e).symm 1) v = v; rw [map_one, map_one]; rfl
+  mul_smul γ₁ γ₂ v := by
+    change ρ ((rangeEquiv e).symm (γ₁ * γ₂)) v =
+      ρ ((rangeEquiv e).symm γ₁) (ρ ((rangeEquiv e).symm γ₂) v)
+    rw [map_mul, map_mul]; rfl
+  smul_zero γ := map_zero _
+  smul_add γ v w := map_add _ v w
+
+omit [TopologicalSpace G] in
+private lemma rangeSMul_eq (γ : Γ) (v : W) :
+    let := rangeDistribMulAction e ρ
+    (⟨e γ, ⟨γ, rfl⟩⟩ : e.range) • v = ρ γ v :=
+  congrArg (fun x ↦ ρ x v) ((rangeEquiv e).symm_apply_apply γ)
+
+omit [TopologicalSpace G] in
+private lemma rangeSMulCommClass :
+    let := rangeDistribMulAction e ρ
+    SMulCommClass ℂ e.range W :=
+  let := rangeDistribMulAction e ρ
+  ⟨fun c _ v ↦ (map_smul (ρ _) c v).symm⟩
+
+omit o in
+private lemma deltaFun_eq_tauCeti (x : G) (v : W) (y : G) :
+    let := rangeDistribMulAction e ρ
+    deltaFun e ρ χ x v y = TauCeti.deltaForm e.range χ x v y := by
+  intro
+  classical
+  let eIdx : {γ : Γ // γ ∈ transporter K e x y} ≃ {γ : e.range // x⁻¹ * γ * y ∈ K} :=
+    { toFun := fun ⟨γ, hγ⟩ ↦ ⟨⟨e γ, ⟨γ, rfl⟩⟩, mem_transporter.1 hγ⟩
+      invFun := fun ⟨⟨_, hγ⟩, hmem⟩ ↦ ⟨hγ.choose, mem_transporter.2 (by rwa [hγ.choose_spec])⟩
+      left_inv := fun ⟨γ, _⟩ ↦ Subtype.ext (i.out (Exists.choose_spec (p := fun δ ↦ e δ = e γ) ⟨γ, rfl⟩))
+      right_inv := fun ⟨⟨_, hγ⟩, _⟩ ↦ Subtype.ext (Subtype.ext hγ.choose_spec) }
+  rw [deltaFun_apply, TauCeti.deltaForm_def, ← finsum_comp_equiv eIdx,
+    finsum_eq_sum_of_fintype, ← Finset.sum_coe_sort (transporter K e x y)]
+  refine Finset.sum_congr rfl fun ⟨γ, hγ⟩ _ ↦ ?_
+  rw [dite_eq_left (mem_transporter.1 hγ)]
+  congr 1
+  change ρ γ⁻¹ v = (⟨e γ, ⟨γ, rfl⟩⟩ : e.range)⁻¹ • v
+  have hinv : (⟨e γ, ⟨γ, rfl⟩⟩ : e.range)⁻¹ = ⟨e γ⁻¹, ⟨γ⁻¹, rfl⟩⟩ :=
+    Subtype.ext (map_inv e γ).symm
+  rw [hinv, rangeSMul_eq]
+
 omit o in
 /-- Right translation by `k ∈ K` multiplies `deltaFun e ρ χ x v` by `χ k`. -/
 lemma rightRegular_deltaFun (x : G) (v : W) (k : K) :
     rightRegular ℂ G W k (deltaFun e ρ χ x v) = χ k • deltaFun e ρ χ x v := by
+  let := rangeDistribMulAction e ρ
   ext y
-  have h_mem (γ : Γ) : x⁻¹ * e γ * (y * k) ∈ K ↔ x⁻¹ * e γ * y ∈ K := by
-    rw [← mul_assoc, K.mul_mem_cancel_right k.property]
-  have h_set : transporter K e x (y * k) = transporter K e x y := by
-    simp [Finset.ext_iff, mem_transporter, h_mem]
-  rw [rightRegular_apply_apply, Pi.smul_apply, deltaFun_apply, deltaFun_apply, h_set, smul_sum]
-  refine sum_congr rfl fun γ hγ ↦ ?_
-  have h_char : χ ⟨x⁻¹ * e γ * (y * k), (h_mem γ).2 (mem_transporter.1 hγ)⟩ =
-      χ k * χ ⟨x⁻¹ * e γ * y, mem_transporter.1 hγ⟩ := by
-    rw [mul_comm, ← map_mul]
-    exact congrArg χ (Subtype.ext (mul_assoc _ y k.val).symm)
-  simp [mem_transporter.1 hγ, (h_mem γ).2 (mem_transporter.1 hγ), h_char, mul_smul]
+  rw [rightRegular_apply_apply, Pi.smul_apply, deltaFun_eq_tauCeti, deltaFun_eq_tauCeti]
+  exact TauCeti.deltaForm_mul_right χ x v y k fun _ ↦ mul_comm _ _
 
 omit o in
 /-- The function `deltaFun e ρ χ x v` is left equivariant under `Γ`. -/
 lemma deltaFun_map_mul (x : G) (v : W) (γ : Γ) (y : G) :
     deltaFun e ρ χ x v (e γ * y) = ρ γ (deltaFun e ρ χ x v y) := by
-  -- Right multiplication by `γ` matches the terms at `e γ * y` with those at `y`.
-  rw [deltaFun_apply, deltaFun_apply, _root_.map_sum]
-  refine sum_equiv (.mulRight γ) (fun δ ↦ by simp [mem_transporter, mul_assoc]) fun δ _ ↦ ?_
-  simp_all [mem_transporter, mul_assoc]
+  let := rangeDistribMulAction e ρ
+  have := rangeSMulCommClass e ρ
+  rw [deltaFun_eq_tauCeti, deltaFun_eq_tauCeti, ← rangeSMul_eq e ρ γ]
+  exact TauCeti.deltaForm_mul_left χ x v (⟨e γ, ⟨γ, rfl⟩⟩ : e.range) y
 
 variable [IsTopologicalGroup G]
 
@@ -234,15 +276,17 @@ lemma sum_deltaForm_apply_rep (h_free : ∀ g : G, classAut e.range K g = ⊥)
     (hr : ∀ c : DoubleCosets e.range K, DoubleCoset.mk e.range K (r c) = c)
     (f : DoubleCosets e.range K → W) (d : DoubleCosets e.range K) :
     (∑ c : DoubleCosets e.range K, deltaForm e ρ χ (r c) (f c)).val.val (r d) = f d := by
-  -- The value is a sum over the classes `c` and the `γ` with `(r c)⁻¹ * e γ * r d ∈ K`. Only the
-  -- term `c = d`, `γ = 1` is there.
-  have h_off (c : DoubleCosets e.range K) (hc : c ≠ d) : transporter K e (r c) (r d) = ∅ := by
-    rw [← card_eq_zero, card_transporter, ite_eq_right (by rwa [hr, hr])]
-  have h_diag : transporter K e (r d) (r d) = {1} := (eq_of_subset_of_card_le
-    (by simp [mem_transporter]) (by rw [card_transporter, ite_eq_left rfl]; simp [h_free])).symm
-  simp only [Submodule.coe_sum, Finset.sum_apply, deltaForm_apply]
-  rw [Fintype.sum_eq_single d fun c hc ↦ by rw [h_off c hc, sum_empty], h_diag]
-  simp [← K.one_def]
+  let := rangeDistribMulAction e ρ
+  have h_aut : TauCeti.mackeySubgroup (r d) K e.range = ⊥ := by
+    simpa [Subgroup.ext_iff, mem_classAut] using h_free (r d)
+  simp only [Submodule.coe_sum, Finset.sum_apply]
+  rw [Fintype.sum_eq_single d fun c hc ↦ by
+    change deltaFun e ρ χ (r c) (f c) (r d) = 0
+    rw [deltaFun_eq_tauCeti]
+    exact TauCeti.deltaForm_eq_zero_of_mk_ne χ _ (by rwa [hr, hr, ne_comm])]
+  change deltaFun e ρ χ (r d) (f d) (r d) = f d
+  rw [deltaFun_eq_tauCeti]
+  exact TauCeti.deltaForm_self_of_eq_bot χ _ h_aut
 
 /-- If every stabiliser `classAut e.range K g` is trivial, evaluation at representatives `r c` of
 the double cosets `c` in `e(Γ) \ G / K` is a linear isomorphism from the forms of level `(K, χ)` to
@@ -269,22 +313,20 @@ over `e(Γ) \ G / K`, weighted by the inverse orders of the stabilisers) of `g �
 lemma classSum_deltaForm (L : G → W →+ ℂ) {x : G} {v : W}
     (hL : ∀ (γ : Γ) (k : K), L (e γ * x * k) (χ k • ρ γ v) = L x v) :
     classSum e.range K (fun g : G ↦ L g ((deltaForm e ρ χ x v).val.val g)) = L x v := by
-  -- The value of the form at `y` is a sum over `transporter K e x y`, and `L y` sends each term
-  -- to `L x v`.
-  have h_term (y : G) (γ : Γ) (h : x⁻¹ * e γ * y ∈ K) :
-      L y (χ ⟨x⁻¹ * e γ * y, h⟩ • ρ γ⁻¹ v) = L x v := by
-    simpa [mul_assoc] using hL γ⁻¹ ⟨x⁻¹ * e γ * y, h⟩
-  have h_value (y : G) :
-      L y ((deltaForm e ρ χ x v).val.val y) = #(transporter K e x y) • L x v := by
-    rw [deltaForm_apply, map_sum]
-    exact sum_eq_card_nsmul fun γ hγ ↦ by rw [dite_eq_left (mem_transporter.1 hγ), h_term]
-  -- Only the class of `x` counts, and `classSum` divides by the order of its `classAut`.
-  have h_class (c : DoubleCosets e.range K) : mk e.range K c.out = c := DoubleCoset.out_eq' ..
-  rw [classSum, finsum_eq_single _ (mk e.range K x)]
-  · rw [h_value, card_transporter, ite_eq_left (h_class _).symm, ← card_classAut_out x,
-      ← Nat.cast_smul_eq_nsmul ℚ, inv_smul_smul₀ (Nat.cast_ne_zero.2 Nat.card_pos.ne')]
-  · exact fun c _ ↦ by
-      rw [h_value, card_transporter, ite_eq_right (by rwa [h_class, eq_comm]), zero_smul, smul_zero]
+  let := rangeDistribMulAction e ρ
+  have hAut (g : G) : classAut e.range K g = TauCeti.mackeySubgroup g K e.range := by
+    ext; simp [mem_classAut]
+  have : Finite (TauCeti.mackeySubgroup x K e.range) := hAut x ▸ H.finite_aut x
+  have h_eq : classSum e.range K (fun g ↦ L g ((deltaForm e ρ χ x v).val.val g)) =
+      TauCeti.doubleCosetClassSum e.range K (fun g ↦ L g (TauCeti.deltaForm e.range χ x v g)) := by
+    simp only [classSum, TauCeti.doubleCosetClassSum_def, hAut]
+    exact finsum_congr fun c ↦ by
+      congr 2
+      exact deltaFun_eq_tauCeti e ρ χ x v c.out
+  rw [h_eq]
+  refine TauCeti.doubleCosetClassSum_deltaForm x v L fun ⟨_, γ, rfl⟩ k ↦ ?_
+  rw [rangeSMul_eq]
+  exact hL γ k
 
 /-! ### Dimension -/
 

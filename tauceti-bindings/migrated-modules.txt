@@ -1,3 +1,4 @@
+Lib.Adelic.AutomorphicForms.HeckeEigenforms
 Lib.Adelic.QuotientMeasure.IwasawaUnfolding
 Lib.Adelic.TraceFormula.FibreIntegral
 Lib.Analytic.Adapter
