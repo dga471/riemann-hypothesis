@@ -4,6 +4,7 @@ import Mathlib.Algebra.AffineMonoid.UniqueSums
 public import Lib.General.LinearAlgebra.MatrixPolynomials
 public import Lib.GLn.SchurModule.SchurMatrix
 import Lib.General.LinearAlgebra.HermiteForm
+import TauCeti.LinearAlgebra.Matrix.MvPolynomial.StackedDet
 
 /-!
 # Products of determinants and first-column coordinates under substitution
@@ -98,32 +99,16 @@ def inFirstCols {A : Type} [CommRing A] {p : ℕ} :
   aeval (R := A) fun ((τ, a, b) : Φ × N × (Fin p ⊕ L)) ↦
     Sum.elim (fun i : Fin p ↦ X ⟨⟨τ, a⟩, i.val⟩) (fun l : L ↦ C (X (τ, a, l))) b
 
-omit [DecidableEq L] in
-/-- Under `twoSidedSubst c g`, the stacked matrix `(B * (g τ)ᵀ; x_τ)` (columns ordered by `e`)
-factors as `diag(1, c τ)ᵀ * A * ((g τ).submatrix e e)ᵀ`, where `A` is the stacked matrix `(B; x_τ)`
-with columns ordered by `e`. -/
-private lemma twoSidedSubst_stackedDet_eq_det_mul (e : a ⊕ N ≃ L) (c : Φ → Matrix N N ℂ)
-    (g : Φ → Matrix L L ℂ) (τ : Φ) (B : Matrix a L ℂ) :
-    let A : Matrix (a ⊕ N) (a ⊕ N) (MvPolynomial (Φ × N × L) ℂ) :=
-      ((B.map C).fromRows (of fun i j ↦ X (τ, i, j))).submatrix id e
-    twoSidedSubst c g (stackedDet τ (B * (g τ)ᵀ) e) =
-      (C.mapMatrix (fromBlocks 1 0 0 (c τ))ᵀ * (A * C.mapMatrix ((g τ).submatrix e e)ᵀ)).det := by
-  intro A
-  rw [stackedDet, AlgHom.map_det]
-  congr 1
-  ext (i | i) j : 2
-  · simp [A, Matrix.mul_apply, Matrix.one_apply, ← e.sum_comp]
-  · simp [A, Matrix.mul_apply, mul_sum, mul_add, mul_assoc, mul_comm (X _), ← e.sum_comp, ← C_mul']
-
-/-- Substituting `x_τ ↦ c_τᵀ x_τ g_τᵀ` in a single stacked determinant `det (B * g_τᵀ; x_τ)`
-multiplies `det (B; x_τ)` by `det c_τ * det g_τ`. -/
-private lemma twoSidedSubst_stackedDet (e : a ⊕ N ≃ L) (c : Φ → Matrix N N ℂ)
-    (g : Φ → Matrix L L ℂ) (τ : Φ) (B : Matrix a L ℂ) :
-    twoSidedSubst c g (stackedDet τ (B * (g τ)ᵀ) e) =
-      ((c τ).det * (g τ).det) • stackedDet τ B e := by
-  -- If `A` is the matrix on the right, the matrix on the left is `diag(1, c)ᵀ · A · gᵀ`.
-  simp only [twoSidedSubst_stackedDet_eq_det_mul, det_mul, ← RingHom.map_det]
-  simpa [stackedDet, ← C_mul', mul_assoc] using .inl (mul_comm _ _)
+omit [DecidableEq L] [DecidableEq N] in
+private lemma twoSidedSubst_eq_familyMvPolynomialSubst {A : Type*} [CommSemiring A]
+    (c : Φ → Matrix N N A) (g : Φ → Matrix L L A) :
+    twoSidedSubst c g = TauCeti.familyMvPolynomialSubst (fun τ ↦ (c τ)ᵀ) (fun τ ↦ (g τ)ᵀ) := by
+  refine algHom_ext fun ⟨τ, a, b⟩ ↦ ?_
+  rw [TauCeti.familyMvPolynomialSubst_X]
+  simp only [twoSidedSubst, aeval_X, Matrix.mul_apply, Matrix.map_apply, Matrix.transpose_apply,
+    mvPolynomialX_apply, rename_X, sum_mul, smul_eq_C_mul, map_mul]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦ by ring
 
 section StackedDetProd
 
@@ -135,6 +120,16 @@ variable (e : a ⊕ N ≃ L) [Fintype Φ] {ι : Φ → Type} [∀ τ : Φ, Finty
 def stackedDetProd : MvPolynomial (Φ × N × L) ℂ :=
   ∏ τ : Φ, ∏ k : ι τ, stackedDet τ (M τ k) e
 
+omit [Fintype L] [DecidableEq L] in
+private lemma stackedDetProd_eq :
+    stackedDetProd e M = TauCeti.stackedDetProd e M := by
+  rw [stackedDetProd, TauCeti.stackedDetProd_def]
+  refine Finset.prod_congr rfl fun τ _ ↦ Finset.prod_congr rfl fun k _ ↦ ?_
+  rw [TauCeti.stackedDetAt_eq_det, stackedDet]
+  congr 3
+  ext i j
+  simp [mvPolynomialX_apply]
+
 /-- Write `det (A; x_τ)` for the determinant of a constant matrix `A` stacked over the variable
 matrix `x_τ`; `stackedDetProd` is a product of these. Substituting `x_τ ↦ c_τᵀ x_τ g_τᵀ` in the
 product of the `det (M τ k * g_τᵀ; x_τ)` gives the product of the `det (M τ k; x_τ)`, each factor
@@ -142,7 +137,9 @@ at `τ` multiplied by `det c_τ * det g_τ`. -/
 lemma twoSidedSubst_stackedDetProd (c : Φ → Matrix N N ℂ) (g : Φ → Matrix L L ℂ) :
     twoSidedSubst c g (stackedDetProd e fun (τ : Φ) (k : ι τ) ↦ M τ k * (g τ)ᵀ) =
       (∏ τ : Φ, ((c τ).det * (g τ).det) ^ Fintype.card (ι τ)) • stackedDetProd e M := by
-  simp only [stackedDetProd, map_prod, twoSidedSubst_stackedDet, prod_smul, prod_const, card_univ]
+  rw [twoSidedSubst_eq_familyMvPolynomialSubst, stackedDetProd_eq, stackedDetProd_eq,
+    TauCeti.familyMvPolynomialSubst_stackedDetProd]
+  simp only [det_transpose]
 
 end StackedDetProd
 

@@ -1,0 +1,89 @@
+New.Rows.firstColsCoord : {Φ L N : Type} →
+  [inst : Fintype.{0} N] →
+    {p : ℕ} →
+      [Fintype.{0} Φ] →
+        (κ : Φ → ℕ → ℕ) →
+          MvPolynomial.{0, 0} (Prod.{0, 0} Φ (Prod.{0, 0} N (Sum.{0, 0} (Fin p) L))) ℂ →
+            New.WeylIndexFamily (fun x => N) κ → MvPolynomial.{0, 0} (Prod.{0, 0} Φ (Prod.{0, 0} N L)) ℂ
+New.Rows.inFirstCols : {Φ L N A : Type} →
+  [inst : CommRing.{0} A] →
+    {p : ℕ} →
+      AlgHom.{0, 0, 0} A (MvPolynomial.{0, 0} (Prod.{0, 0} Φ (Prod.{0, 0} N (Sum.{0, 0} (Fin p) L))) A)
+        (New.MatrixPoly ((_ : Φ) × N) (MvPolynomial.{0, 0} (Prod.{0, 0} Φ (Prod.{0, 0} N L)) A))
+New.Rows.inFirstCols.match_1.congr_eq_1.{u_1} : ∀ {Φ L N : Type} {p : ℕ} (motive : Prod.{0, 0} Φ (Prod.{0, 0} N (Sum.{0, 0} (Fin p) L)) → Sort u_1)
+  (x : Prod.{0, 0} Φ (Prod.{0, 0} N (Sum.{0, 0} (Fin p) L)))
+  (h_1 : (τ : Φ) → (a : N) → (b : Sum.{0, 0} (Fin p) L) → motive (Prod.mk.{0, 0} τ (Prod.mk.{0, 0} a b))) (τ : Φ)
+  (a : N) (b : Sum.{0, 0} (Fin p) L),
+  Eq.{1} x (Prod.mk.{0, 0} τ (Prod.mk.{0, 0} a b)) →
+    HEq.{u_1}
+      (match x with
+      | Prod.mk.{0, 0} τ (Prod.mk.{0, 0} a b) => h_1 τ a b)
+      (h_1 τ a b)
+New.Rows.stackedDetProd : {Φ a L N : Type} →
+  [Fintype.{0} a] →
+    [DecidableEq.{1} a] →
+      [Fintype.{0} N] →
+        [DecidableEq.{1} N] →
+          Equiv.{1, 1} (Sum.{0, 0} a N) L →
+            [Fintype.{0} Φ] →
+              {ι : Φ → Type} →
+                [(τ : Φ) → Fintype.{0} (ι τ)] →
+                  ((τ : Φ) → ι τ → Matrix.{0, 0, 0} a L ℂ) → MvPolynomial.{0, 0} (Prod.{0, 0} Φ (Prod.{0, 0} N L)) ℂ
+New.Rows.twoSidedSubst.{u_1} : {Φ L N : Type} →
+  [Fintype.{0} N] →
+    [Fintype.{0} L] →
+      {A : Type u_1} →
+        [inst : CommSemiring.{u_1} A] →
+          (Φ → Matrix.{0, 0, u_1} N N A) →
+            (Φ → Matrix.{0, 0, u_1} L L A) →
+              AlgHom.{u_1, u_1, u_1} A (MvPolynomial.{0, u_1} (Prod.{0, 0} Φ (Prod.{0, 0} N L)) A)
+                (MvPolynomial.{0, u_1} (Prod.{0, 0} Φ (Prod.{0, 0} N L)) A)
+New.Rows.twoSidedSubst_firstColsCoord : ∀ {Φ L N : Type} [inst : Fintype.{0} N] [inst_1 : Fintype.{0} L] {p : ℕ} [inst_2 : Fintype.{0} Φ]
+  (c : Φ → Matrix.{0, 0, 0} N N ℂ) (g : Φ → Matrix.{0, 0, 0} L L ℂ) [inst_3 : DecidableEq.{1} Φ]
+  {F F' : MvPolynomial.{0, 0} (Prod.{0, 0} Φ (Prod.{0, 0} N (Sum.{0, 0} (Fin p) L))) ℂ} {s : ℂ},
+  Eq.{1} ((New.Rows.twoSidedSubst.{0} c fun τ => Matrix.fromBlocks.{0, 0, 0, 0, 0} 1 0 0 (g τ)) F')
+      (HSMul.hSMul.{0, 0, 0} s F) →
+    ∀ (κ : Φ → ℕ → ℕ) (l : New.WeylIndexFamily (fun x => N) κ),
+      Eq.{1}
+        ((New.Rows.twoSidedSubst.{0} c g)
+          (∑ l', HSMul.hSMul.{0, 0, 0} (New.schur κ c l l') (New.Rows.firstColsCoord κ F' l')))
+        (HSMul.hSMul.{0, 0, 0} s (New.Rows.firstColsCoord κ F l))
+New.Rows.twoSidedSubst_stackedDetProd : ∀ {Φ a L N : Type} [inst : Fintype.{0} a] [inst_1 : DecidableEq.{1} a] [inst_2 : Fintype.{0} N]
+  [inst_3 : DecidableEq.{1} N] [inst_4 : Fintype.{0} L] [inst_5 : DecidableEq.{1} L]
+  (e : Equiv.{1, 1} (Sum.{0, 0} a N) L) [inst_6 : Fintype.{0} Φ] {ι : Φ → Type} [inst_7 : (τ : Φ) → Fintype.{0} (ι τ)]
+  (M : (τ : Φ) → ι τ → Matrix.{0, 0, 0} a L ℂ) (c : Φ → Matrix.{0, 0, 0} N N ℂ) (g : Φ → Matrix.{0, 0, 0} L L ℂ),
+  Eq.{1}
+    ((New.Rows.twoSidedSubst.{0} c g)
+      (New.Rows.stackedDetProd e fun τ k => HMul.hMul.{0, 0, 0} (M τ k) (Matrix.transpose.{0, 0, 0} (g τ))))
+    (HSMul.hSMul.{0, 0, 0}
+      (∏ τ,
+        HPow.hPow.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Matrix.det.{0, 0} (c τ)) (Matrix.det.{0, 0} (g τ)))
+          (Fintype.card.{0} (ι τ)))
+      (New.Rows.stackedDetProd e M))
+New.det_mul_det_fromCols.{u_1} : ∀ {a L N : Type} [inst : Fintype.{0} a] [inst_1 : DecidableEq.{1} a] [inst_2 : Fintype.{0} N]
+  [inst_3 : DecidableEq.{1} N] [inst_4 : Fintype.{0} L] [inst_5 : DecidableEq.{1} L] {R : Type u_1}
+  [inst_6 : CommRing.{u_1} R] (e : Equiv.{1, 1} L (Sum.{0, 0} a N)) (U : Matrix.{0, 0, u_1} L L R)
+  (X : Matrix.{0, 0, u_1} L a R) (Z : Matrix.{0, 0, u_1} L N R),
+  Eq.{u_1 + 1}
+      (HMul.hMul.{u_1, u_1, u_1}
+        (Matrix.toRows₁.{u_1, 0, 0, 0} (Matrix.submatrix.{u_1, 0, 0, 0, 0} U (⇑(Equiv.symm.{1, 1} e)) id.{1})) Z)
+      0 →
+    Eq.{u_1 + 1}
+      (HMul.hMul.{u_1, u_1, u_1} (Matrix.det.{u_1, 0} U)
+        (Matrix.det.{u_1, 0} (Matrix.submatrix.{u_1, 0, 0, 0, 0} (Matrix.fromCols.{u_1, 0, 0, 0} X Z) id.{1} ⇑e)))
+      (HMul.hMul.{u_1, u_1, u_1}
+        (Matrix.det.{u_1, 0}
+          (HMul.hMul.{u_1, u_1, u_1}
+            (Matrix.toRows₁.{u_1, 0, 0, 0} (Matrix.submatrix.{u_1, 0, 0, 0, 0} U (⇑(Equiv.symm.{1, 1} e)) id.{1})) X))
+        (Matrix.det.{u_1, 0}
+          (HMul.hMul.{u_1, u_1, u_1}
+            (Matrix.toRows₂.{u_1, 0, 0, 0} (Matrix.submatrix.{u_1, 0, 0, 0, 0} U (⇑(Equiv.symm.{1, 1} e)) id.{1})) Z)))
+New.exists_det_fromCols_eq_mul_det.{u_1} : ∀ {a L N : Type} [inst : Fintype.{0} a] [inst_1 : DecidableEq.{1} a] [Fintype.{0} N] [inst_3 : Fintype.{0} L]
+  [inst_4 : DecidableEq.{1} L] {K : Type u_1} [inst_5 : Field.{u_1} K] (e : Equiv.{1, 1} L (Sum.{0, 0} a N))
+  (Z : Matrix.{0, 0, u_1} L N K),
+  ∃ Y γ,
+    ∀ (X : Matrix.{0, 0, u_1} L a K),
+      Eq.{u_1 + 1}
+        (Matrix.det.{u_1, 0} (Matrix.submatrix.{u_1, 0, 0, 0, 0} (Matrix.fromCols.{u_1, 0, 0, 0} X Z) id.{1} ⇑e))
+        (HMul.hMul.{u_1, u_1, u_1} γ
+          (Matrix.det.{u_1, 0} (Matrix.transpose.{u_1, 0, 0} (HMul.hMul.{u_1, u_1, u_1} Y X))))

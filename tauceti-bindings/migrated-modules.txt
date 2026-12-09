@@ -42,6 +42,7 @@ New.Congruences.Selmer.OneSystem
 New.Derivatives.Divisibility.NullFrames
 New.Derivatives.FormalGroup.ThetaProducts
 New.Determinant.AuxiliaryForms.GridPaths
+New.OneLift.ComparisonOperator.DeterminantProducts
 New.Reduction.OneSidedBound
 New.Reduction.Zeros.Criterion
 New.Reduction.Zeros.PrimeNumberTheorem
