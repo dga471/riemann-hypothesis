@@ -1,0 +1,93 @@
+Matrix.IsAccretive.conjTranspose_mul_mul.{u_1} : ∀ {n : Type u_1} [inst : Fintype.{u_1} n] [inst_1 : DecidableEq.{u_1 + 1} n] {z k : Matrix.{u_1, u_1, 0} n n ℂ},
+  Matrix.IsAccretive.{u_1} z →
+    Ne.{1} (Matrix.det.{0, u_1} k) 0 →
+      Matrix.IsAccretive.{u_1}
+        (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (Matrix.conjTranspose.{0, u_1, u_1} k) z) k)
+Matrix.IsAccretive.det_ne_zero_and_inv_mul.{u_1} : ∀ {n : Type u_1} [inst : Fintype.{u_1} n] [inst_1 : DecidableEq.{u_1 + 1} n] {z k : Matrix.{u_1, u_1, 0} n n ℂ},
+  Matrix.IsAccretive.{u_1} (HMul.hMul.{u_1, u_1, u_1} (Inv.inv.{u_1} k) z) →
+    Ne.{1} (Matrix.det.{0, u_1} z) 0 ∧ Matrix.IsAccretive.{u_1} (HMul.hMul.{u_1, u_1, u_1} (Inv.inv.{u_1} z) k)
+Matrix.IsAccretive.setOf_mem_nhds.{u_1} : ∀ {n : Type u_1} [Finite.{u_1 + 1} n] {z : Matrix.{u_1, u_1, 0} n n ℂ},
+  Matrix.IsAccretive.{u_1} z →
+    Membership.mem.{u_1, u_1} (nhds.{u_1} z) (Set.ofPred.{u_1} fun y => Matrix.IsAccretive.{u_1} y)
+Matrix.IsAccretive.weightMinors_ne_zero : ∀ {n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] {z : Matrix.{0, 0, 0} n n ℂ},
+  Matrix.IsAccretive.{0} z → ∀ (w : n → ℤ), Ne.{1} (New.weightMinors w z) 0
+New.IsTightFrame : {E I : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] → [New.WeilData.{0} E] → (I → E) → [Fintype.{0} I] → (I → ℕ) → ℕ → Prop
+New.IsTightFrame.finiteImage_mem : ∀ {E I : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] [inst_2 : New.WeilData.{0} E] {w : I → E}
+  [inst_3 : Fintype.{0} I] {m : I → ℕ} {M : ℕ},
+  New.IsTightFrame w m M → ∀ (i : I), Membership.mem.{0, 0} (New.Ô.{0} E) (New.finiteImage w i)
+New.IsTightFrame.mk : ∀ {E I : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] [inst_2 : New.WeilData.{0} E] {w : I → E}
+  [inst_3 : Fintype.{0} I] {m : I → ℕ} {M : ℕ},
+  (∀ (i : I), Membership.mem.{0, 0} (New.Ô.{0} E) (New.finiteImage w i)) →
+    (∀ (σ τ : NumberField.InfinitePlace.{0} E),
+        Eq.{1}
+          (∑ i,
+            HMul.hMul.{0, 0, 0} (↑(m i))
+              (HMul.hMul.{0, 0, 0} ((New.Φ.{0} σ) (w i)) ((starRingEnd.{0} ℂ) ((New.Φ.{0} τ) (w i)))))
+          (ite.{1} (Eq.{1} σ τ) (↑M) 0)) →
+      New.IsTightFrame w m M
+New.IsTightFrame.rec.{u} : {E I : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      [inst_2 : New.WeilData.{0} E] →
+        {w : I → E} →
+          [inst_3 : Fintype.{0} I] →
+            {m : I → ℕ} →
+              {M : ℕ} →
+                {motive : New.IsTightFrame w m M → Sort u} →
+                  ((finiteImage_mem : ∀ (i : I), Membership.mem.{0, 0} (New.Ô.{0} E) (New.finiteImage w i)) →
+                      (sum_mul_conj :
+                          ∀ (σ τ : NumberField.InfinitePlace.{0} E),
+                            Eq.{1}
+                              (∑ i,
+                                HMul.hMul.{0, 0, 0} (↑(m i))
+                                  (HMul.hMul.{0, 0, 0} ((New.Φ.{0} σ) (w i))
+                                    ((starRingEnd.{0} ℂ) ((New.Φ.{0} τ) (w i)))))
+                              (ite.{1} (Eq.{1} σ τ) (↑M) 0)) →
+                        motive ⋯) →
+                    (t : New.IsTightFrame w m M) → motive t
+New.IsTightFrame.repeat_vectors : ∀ {E I : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] [inst_2 : New.WeilData.{0} E] (w : I → E)
+  [inst_3 : Fintype.{0} I] {m : I → ℕ} {M : ℕ},
+  New.IsTightFrame w m M → New.IsTightFrame (fun x => w (Sigma.fst.{0, 0} x)) 1 M
+New.IsTightFrame.sum_mul_conj : ∀ {E I : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] [inst_2 : New.WeilData.{0} E] {w : I → E}
+  [inst_3 : Fintype.{0} I] {m : I → ℕ} {M : ℕ},
+  New.IsTightFrame w m M →
+    ∀ (σ τ : NumberField.InfinitePlace.{0} E),
+      Eq.{1}
+        (∑ i,
+          HMul.hMul.{0, 0, 0} (↑(m i))
+            (HMul.hMul.{0, 0, 0} ((New.Φ.{0} σ) (w i)) ((starRingEnd.{0} ℂ) ((New.Φ.{0} τ) (w i)))))
+        (ite.{1} (Eq.{1} σ τ) (↑M) 0)
+New.exists_mem_dotProduct_mulVec_eq_one.{u_1} : ∀ {m : Type u_1} [inst : Fintype.{u_1} m] {β : Matrix.{u_1, u_1, 0} m m ℂ},
+  Matrix.IsHermitian.{0, u_1} β →
+    ∀ (S : Submodule.{0, u_1} ℂ (m → ℂ)),
+      (¬∀ (v : m → ℂ),
+            Membership.mem.{u_1, u_1} S v →
+              LE.le.{0} (dotProduct.{0, u_1} (star.{u_1} v) (Matrix.mulVec.{0, u_1, u_1} β v)) 0) →
+        ∃ v,
+          Membership.mem.{u_1, u_1} S v ∧
+            Eq.{1} (dotProduct.{0, u_1} (star.{u_1} v) (Matrix.mulVec.{0, u_1, u_1} β v)) 1
+New.exists_orthonormal_mul.{u_1, u_2, u_3, u_4} : ∀ {n : Type u_1} {k : Type u_2} {α : Type u_3} {𝕜 : Type u_4} [inst : RCLike.{u_4} 𝕜] [inst_1 : Fintype.{u_1} n]
+  [inst_2 : Fintype.{u_2} k] [inst_3 : DecidableEq.{u_2 + 1} k] [inst_4 : Preorder.{u_3} α] (wt : k → α)
+  {X : Matrix.{u_1, u_2, u_4} n k 𝕜},
+  New.HasLeftInv.{u_4, u_1, u_2} X →
+    ∃ b,
+      Matrix.BlockTriangular.{u_4, u_3, u_2} (↑b) wt ∧
+        Eq.{max (u_2 + 1) (u_4 + 1)}
+          (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_4, max u_2 u_4}
+            (Matrix.conjTranspose.{u_4, u_1, u_2}
+              (HMul.hMul.{max (max u_1 u_2) u_4, max u_2 u_4, max (max u_1 u_2) u_4} X ↑b))
+            (HMul.hMul.{max (max u_1 u_2) u_4, max u_2 u_4, max (max u_1 u_2) u_4} X ↑b))
+          1
+New.exists_polar : ∀ {n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] {ε : n → Units.{0} ℤ} (g : ↥(New.USign.{0} ε)),
+  ∃ k z,
+    Matrix.PosDef.{0, 0} ↑↑z ∧
+      Eq.{1} g (HMul.hMul.{0, 0, 0} (↑k) z) ∧ Membership.mem.{0, 0} (Set.range.{0, 1} New.expU) z
+New.finiteImage : {E I : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      [New.WeilData.{0} E] → LinearMap.{0, 0, 0, 0} (RingHom.id.{0} E) (I → E) (I → New.𝔸f.{0} E)
+New.isAccretive_blockDiagPart_inv_mul : ∀ {n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] {ε : n → Units.{0} ℤ} (g : ↥(New.USign.{0} ε)),
+  Ne.{1} (Matrix.det.{0, 0} ((New.blockDiagPart ε) ↑↑g)) 0 ∧
+    Matrix.IsAccretive.{0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} ((New.blockDiagPart ε) ↑↑g)) ↑↑g)

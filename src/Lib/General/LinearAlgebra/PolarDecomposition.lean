@@ -1,6 +1,8 @@
 module
 
 import TauCeti.Analysis.InnerProductSpace.GramSchmidt.BlockTriangular
+import TauCeti.Analysis.Matrix.Accretive
+import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Polar
 import TauCeti.Analysis.Matrix.PosDef
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic
@@ -108,50 +110,27 @@ variable {n : Type _} [Fintype n] [DecidableEq n]
 definite and in the range of `expU`, the exponential map on the Lie algebra of the group. -/
 theorem New.exists_polar {ε : n → ℤˣ} (g : USign ε) :
     ∃ (k : maxCompactU ε) (z : USign ε), z.val.val.PosDef ∧ g = k * z ∧ z ∈ Set.range expU := by
-  -- Put `P = gᴴ g`, `L = log P`, `J = signMatrix ε`. The map `X ↦ -J⁻¹ Xᴴ J` fixes `L`, as
-  -- `x ↦ (J⁻¹ xᴴ J)⁻¹` fixes `P`; so `L` is in the Lie algebra. Take `z = exp (L / 2)` and
-  -- `k = g z⁻¹`.
-  let P : Matrix n n ℂ := g.val.valᴴ * g.val.val
-  let L : Matrix n n ℂ := log P
-  have exp_L : NormedSpace.exp L = P := exp_log P ⟨star_mul_self_nonneg _, by simp [P]⟩
-  have L_herm : Lᴴ = L := IsSelfAdjoint.log
-  have J_inv : (signMatrix ε)⁻¹ = signMatrix ε := inv_eq_left_inv IsHermitianInvolution.mul_self
-  -- `g⁻¹ = J gᴴ J` and `J² = 1` give `(J⁻¹ P J)⁻¹ = P`.
-  have P_fixed : ((signMatrix ε)⁻¹ * Pᴴ * signMatrix ε)⁻¹ = P := by
-    simp [P, J_inv, ← conjTranspose_nonsing_inv, isHermitian.eq, Matrix.mul_inv_rev,
-      inv_coe_eq_mul_conjTranspose_mul,
-      ← mul_assoc (signMatrix ε) (signMatrix ε), IsHermitianInvolution.mul_self, mul_assoc]
-  have L_fixed : -((signMatrix ε)⁻¹ * Lᴴ * signMatrix ε) = L := by
-    -- The left side is hermitian, hence the logarithm of its exponential.
-    have h_selfAdjoint : IsSelfAdjoint (-((signMatrix ε)⁻¹ * Lᴴ * signMatrix ε)) := by
-      simp [J_inv, star, IsSelfAdjoint, isHermitian.eq, L_herm, mul_assoc]
-    rw [← log_exp _ h_selfAdjoint, exp_neg, exp_conj' _ _ isUnit, exp_conjTranspose, exp_L, P_fixed]
-  have L_mem : Lᴴ * signMatrix ε + signMatrix ε * L = 0 := by
-    nth_rw 2 [← L_fixed]
-    simp [IsHermitianInvolution.det_ne_zero, mul_assoc]
-  let z : USign ε := expU ((⅟2 : ℝ) • (⟨L, L_mem⟩ : unitaryLie (signMatrix ε)))
+  obtain ⟨⟨⟨u, hu⟩, ⟨X, hX⟩⟩, hgx, _⟩ :=
+    Matrix.unitaryGroupOf.existsUnique_unitary_mul_exp IsHermitianInvolution.mul_self g
+  have hX_mem : X.1ᴴ * signMatrix ε + signMatrix ε * X.1 = 0 := by
+    rw [isHermitian_iff_isSelfAdjoint.2 X.2, add_comm]
+    exact hX
+  let z : USign ε := expU ⟨X.1, hX_mem⟩
   have z_pos : z.val.val.PosDef :=
-    (z.val.isStrictlyPositive_of_le (show 0 ≤ z.val.val by cfc_tac)).posDef
-  -- `invOf_eq_inv` is excluded so that `⅟2 • L + ⅟2 • L` simplifies to `L`.
-  have z_sq : z.val.val * z.val.val = P := by
-    simp [z, ← exp_add_of_commute, -invOf_eq_inv, exp_L]
-  -- `z² = gᴴ g` and `z` is hermitian, so `g z⁻¹` is unitary.
-  have g_adj : g.val.valᴴ = z * z * g⁻¹ := by simp [z_sq, P]
-  have k_mem : g * z⁻¹ ∈ maxCompactU ε :=
-    mem_unitaryGroupOf_iff.2 (by simp [star_eq_conjTranspose, z_pos.inv.isHermitian.eq, g_adj,
-        mul_assoc])
-  exact ⟨⟨g * z⁻¹, k_mem⟩, z, z_pos, by simp, Set.mem_range_self _⟩
+    (z.val.isStrictlyPositive_of_le (show 0 ≤ z.val.val by
+      have : IsSelfAdjoint X.1 := X.2
+      cfc_tac)).posDef
+  exact ⟨⟨⟨Unitary.toUnits u, hu⟩, mem_unitaryGroupOf_iff.2 (by
+    simpa [star_eq_conjTranspose] using Unitary.coe_star_mul_self u)⟩,
+    z, z_pos, Subtype.ext (Units.ext hgx), Set.mem_range_self _⟩
 
 /-- The accretive matrices, those with `z + zᴴ` positive definite, form a neighbourhood of each
 accretive matrix `z`. -/
 theorem Matrix.IsAccretive.setOf_mem_nhds {n : Type*} [Finite n]
     {z : Matrix n n ℂ} (hz : z.IsAccretive) :
     {y : Matrix n n ℂ | y.IsAccretive} ∈ nhds z := by
-  let hermitianSum (y : Matrix n n ℂ) : selfAdjoint (Matrix n n ℂ) :=
-    ⟨y + star y, IsSelfAdjoint.add_star_self y⟩
-  have hcont : Continuous hermitianSum :=
-    (continuous_id.add continuous_star).subtype_mk _
-  exact (Matrix.isOpen_setOfPred_posDef_selfAdjoint.preimage hcont).mem_nhds hz
+  simpa only [IsAccretive, ← isStrictlyAccretive_iff_posDef] using
+    TauCeti.isOpen_setOfPred_isStrictlyAccretive.mem_nhds (isStrictlyAccretive_iff_posDef.mpr hz)
 
 /-- If `z` is accretive (`z + zᴴ` positive definite) and `w` assigns integer weights to the indices,
 then `weightMinors w z` is non-zero. Here `weightMinors w z` is the product over `t : ℤ` of the
@@ -168,21 +147,20 @@ theorem Matrix.IsAccretive.weightMinors_ne_zero {z : Matrix n n ℂ} (hz : z.IsA
 `kᴴ * z * k` is accretive. -/
 @[simp]
 lemma Matrix.IsAccretive.conjTranspose_mul_mul {z k : Matrix n n ℂ} (hz : z.IsAccretive)
-    (hk : k.det ≠ 0) : (kᴴ * z * k).IsAccretive := by
-  simpa [IsAccretive, mul_assoc, mul_add, add_mul] using
-    PosDef.conjTranspose_mul_mul_same hz (mulVec_injective_of_det_ne_zero hk)
+    (hk : k.det ≠ 0) : (kᴴ * z * k).IsAccretive :=
+  isStrictlyAccretive_iff_posDef.mp <|
+    (isStrictlyAccretive_iff_posDef.mpr hz).conjTranspose_mul_mul_same
+      (mulVec_injective_of_det_ne_zero hk)
 
 /-- If `k⁻¹ * z` is accretive (its sum with its conjugate transpose is positive definite), then `z`
 has non-zero determinant and `z⁻¹ * k` is accretive. -/
 theorem Matrix.IsAccretive.det_ne_zero_and_inv_mul {z k : Matrix n n ℂ}
     (h_accr : (k⁻¹ * z).IsAccretive) : z.det ≠ 0 ∧ (z⁻¹ * k).IsAccretive := by
-  obtain ⟨hk_det, hz_det⟩ : k.det ≠ 0 ∧ z.det ≠ 0 := by simpa using h_accr.det_ne_zero
-  -- With `y = z⁻¹ * k` the inverse of `k⁻¹ * z`, the accretive `yᴴ * (k⁻¹ * z) * y` equals `yᴴ`,
-  -- and `yᴴ` has the same hermitian part as `y`.
-  have h_adj : (z⁻¹ * k)ᴴ.IsAccretive := by
-    simpa [hk_det, hz_det, mul_assoc] using
-      h_accr.conjTranspose_mul_mul (k := z⁻¹ * k) (by simp [hk_det, hz_det])
-  exact ⟨hz_det, by simpa [IsAccretive, add_comm] using h_adj⟩
+  have h_sa : (k⁻¹ * z).IsStrictlyAccretive := isStrictlyAccretive_iff_posDef.mpr h_accr
+  obtain ⟨hk_det, hz_det⟩ : k.det ≠ 0 ∧ z.det ≠ 0 := by simpa using h_sa.det_ne_zero
+  refine ⟨hz_det, isStrictlyAccretive_iff_posDef.mp ?_⟩
+  simpa [Matrix.mul_inv_rev, Matrix.nonsing_inv_nonsing_inv _ (isUnit_iff_ne_zero.mpr hk_det)]
+    using h_sa.inv
 
 /-- For g in `USign ε`, the unitary group of the diagonal form with signs ε, the block diagonal
 part B of g (the entries g_ij with ε_i = ε_j) is invertible and B⁻¹ g is accretive: the sum of

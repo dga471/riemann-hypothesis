@@ -26,6 +26,7 @@ Lib.General.Algebra.AdicCompletion
 Lib.General.Algebra.CartanMap
 Lib.General.Groups.ProfiniteCharacters
 Lib.General.LinearAlgebra.IntegralLattices
+Lib.General.LinearAlgebra.PolarDecomposition
 Lib.General.NumberTheory.GaussValuation
 Lib.LocalGL.Iwahori.HeckeDegrees
 Lib.PadicComparison.HodgeTate.ExtCocycles
