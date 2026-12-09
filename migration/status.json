@@ -11345,8 +11345,8 @@
           "what_is_missing": "Hermitian quadric disintegration existence & uniqueness (QuadricDisintegration), pushforward Haar modulus of GL_n & generalized index (HaarModulus), and cocompact-subgroup / layer-cake / L^2 integral operator norm bounds (IntegralOperators); FibreMeasure, Group, HaarNormalisation, and IdempotentKernel are already adapted."
         }
       ],
-      "loc_current": 26818,
-      "loc_retired": 330,
+      "loc_current": 26796,
+      "loc_retired": 352,
       "module_count": 70,
       "modules": [
         {
@@ -12113,6 +12113,10 @@
         },
         {
           "direct_consumers": 14,
+          "imports": [
+            "TauCeti.Analysis.Matrix.Accretive",
+            "TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Polar"
+          ],
           "imports_rh": [
             "Lib.DiscreteSeries.FlenstedJensen.Defs",
             "Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors",
@@ -12123,10 +12127,10 @@
             "TauCeti.Analysis.InnerProductSpace.GramSchmidt.BlockTriangular",
             "TauCeti.Analysis.Matrix.PosDef"
           ],
-          "loc": 224,
+          "loc": 202,
           "module": "Lib.General.LinearAlgebra.PolarDecomposition",
           "path": "src/Lib/General/LinearAlgebra/PolarDecomposition.lean",
-          "status": "blocked"
+          "status": "migrated"
         },
         {
           "direct_consumers": 7,
@@ -12452,7 +12456,7 @@
         "HolomorphicDiscreteSeriesOfUnitaryGroups"
       ],
       "status": "blocked",
-      "surface_migrated": 19,
+      "surface_migrated": 23,
       "surface_total": 970,
       "verified_pin": null
     },
@@ -21842,9 +21846,17 @@
       "verified_pin": null
     }
   },
-  "rh_rev": "9f6b8458b5b",
+  "rh_rev": "cf26cb481af",
   "schema_version": 1,
   "session_log": [
+    {
+      "actions": "Lib/General/LinearAlgebra/PolarDecomposition.lean (Blueprint 56: 4 external surface decls [New.exists_polar, Matrix.IsAccretive.{setOf_mem_nhds, conjTranspose_mul_mul, det_ne_zero_and_inv_mul}] delegated onto TauCeti.Analysis.Matrix.{IndefiniteUnitaryGroup.Polar, Accretive} via private imports; 0 @[expose] def changes; 224->202 LOC, 22 net LOC retired). Skipped BP 55 BesselGroups.lean and BP 46 Charts.lean per upstream pre-flight (touched by upstream commits 0bf0e0c297d and c7a7a383bdd).",
+      "build_results": "310-file consumer cone + Main green (30,815 jobs, 11m23s, 0 new warnings); 15/15 public signatures byte-for-byte identical; 4/4 #print axioms clean ([propext, Classical.choice, Quot.sound]); PrintAxioms PASS; 52-module bindings & signature regression PASS (1,590 declarations).",
+      "date": "2026-12-09",
+      "gaps": "No new gaps (Blueprint 56 landed; next untouched READY blueprint is BP 50 DeterminantProducts.lean).",
+      "rh_rev": "cf26cb481af",
+      "tauceti_pin": "177c994bb76a"
+    },
     {
       "actions": "Lib/General/Groups/ProfiniteCharacters.lean (Blueprint 45: 5 external surface decls [New.QZChar.{exists_apply_ne_zero_of_notMem_ker, mem_of_forall_abelianLift, abelianization_ext, exists_hom_abelianLift_eq, continuous_iff_forall_isOpen_ker_comp}] + 1 internal [New.QZChar.exists_eval_eq] delegated onto TauCeti.Topology.Algebra.Group.{OpenKerHom.Character, TopologicalAbelianization.Dual} via private qzCharEquiv and abelianLift_eq_openKerHom_lift bridges; deleted 2 zero-caller public helpers [isOfFinAddOrder_of_compactSpace, exists_eval_eq_on_finset] + 1 private helper [eq_top_of_separates_hom_QZ]; dropped 2 unused Mathlib imports; 397->349 LOC, 48 net LOC retired).",
       "build_results": "553-file consumer cone + Main green (30,793 jobs, 12m59s, 0 new warnings); 29/29 retained public signatures byte-for-byte identical; 6/6 #print axioms clean ([propext, Classical.choice, Quot.sound]); PrintAxioms PASS; 51-module bindings & signature regression PASS (1,575 declarations).",
@@ -22138,15 +22150,16 @@
     "gaps_absent": 121,
     "gaps_substantive_mismatch": 2,
     "gaps_total": 123,
-    "loc_current": 481666,
-    "loc_retired": 8469,
-    "surface_migrated": 181,
-    "surface_percent": 3.96,
+    "loc_current": 481644,
+    "loc_retired": 8491,
+    "surface_migrated": 185,
+    "surface_percent": 4.04,
     "surface_total": 4576,
     "surface_upstream_adapted": 203,
     "total_modules": 810,
     "total_pillars": 29
   },
   "tauceti_pin": "177c994bb76a9acb0ab6690b6ff2fda8dae911bf",
+  "updated": "2026-12-09",
   "updated_at": "2026-12-09"
 }
