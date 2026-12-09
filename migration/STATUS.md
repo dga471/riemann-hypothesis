@@ -1,9 +1,9 @@
 # GRH → TauCeti Migration Status
 
 - **Updated:** 2026-12-09
-- **Last migration commit:** `0953dea57d9` (`migration/tauceti`)
+- **Last migration commit:** `a3b3e12c014` (`migration/tauceti`)
 - **TauCeti pin:** `177c994bb76a` (Mathlib `31ce06eaadf4`)
-- **Progress:** **3.67% of surface migrated (168 / 4576 surface declarations), cone green** (secondary: 8,316 lines retired; 810 modules / 481,819 LOC current)
+- **Progress:** **3.85% of surface migrated (176 / 4576 surface declarations), cone green** (secondary: 8,421 lines retired; 810 modules / 481,714 LOC current)
 - **Final assembly milestone (GRH theorem on TauCeti):** `pending` *(binary milestone, tracked separately)*
 - **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`; 476 per-declaration blocking rows, 22 closed in TauCeti post-pin)
 
@@ -22,7 +22,7 @@
 | `Lib/DiscreteSeries` | `blocked` | 40 | 26,535 | 435 | 32/266 | 12.0% | 7 | HolomorphicDiscreteSeriesOfUnitaryGroups |
 | `Lib/GLn` | `blocked` | 12 | 8,123 | 0 | 0/153 | 0.0% | 5 | IntegralRepresentationsOfGeneralLinearGroups |
 | `Lib/GaloisRep` | `blocked` | 31 | 19,779 | 402 | 9/135 | 6.7% | 6 | GaloisRepresentationsOfUnitaryEigenforms |
-| `Lib/General` | `blocked` | 70 | 26,971 | 177 | 6/970 | 0.6% | 7 | AuxiliaryAlgebraAndAnalysisForThetaLifts, CohomologyOfFunctorsOnTestRings, HolomorphicDiscreteSeriesOfUnitaryGroups |
+| `Lib/General` | `blocked` | 70 | 26,866 | 282 | 14/970 | 1.4% | 7 | AuxiliaryAlgebraAndAnalysisForThetaLifts, CohomologyOfFunctorsOnTestRings, HolomorphicDiscreteSeriesOfUnitaryGroups |
 | `Lib/LocalGL` | `blocked` | 14 | 9,285 | 90 | 2/97 | 2.1% | 5 | IntegralRepresentationsOfGeneralLinearGroups |
 | `Lib/PadicComparison` | `blocked` | 19 | 13,089 | 11 | 0/87 | 0.0% | 7 | PadicComparisonForFunctorCohomology |
 | `Lib/PadicHodge` | `blocked` | 24 | 17,351 | 0 | 0/196 | 0.0% | 6 | CrystallineRepresentationsAndKisinModules |
@@ -230,6 +230,7 @@
 
 | Date | Pin | RH Rev | Migrated / Actions | Build Results | Gaps |
 |---|---|---|---|---|---|
+| 2026-12-09 | `177c994bb76a` | `a3b3e12c014` | Lib/General/Algebra/AdicCompletion.lean (Blueprint 44: 8 external surface decls + 0 internal [New.exists_adic_extension, New.Lift.AdicBasis, New.Lift.exists_adicBasis, New.free_finite_of_rank_le, New.Lift.AdicBasis.{coord_sub_mem_pow, eventually_sub_sum_mem, mem_of_coord, eq_zero_of_coord}] delegated onto TauCeti.RingTheory.AdicCompletion.{Map, TopologicalBasis} via private toTauCeti bridge and regularity helpers; deleted 4 zero-caller helpers; 790→685 LOC, 105 net LOC retired). | 423-file consumer cone + Main green (30,805 jobs, 23m26s, 0 new warnings); 8/8 #check signatures byte-for-byte identical; 7/7 #print axioms clean ([propext, Classical.choice, Quot.sound]); PrintAxioms PASS; bindings regression PASS. | No new gaps (Blueprint 44 landed with 8 external surface decls incl. New.exists_adic_extension; next P4 Blueprint 45 ProfiniteCharacters.lean). |
 | 2026-12-09 | `177c994bb76a` | `0953dea57d9` | Lib/ClassField/Places/ProfiniteGalois.lean (Blueprint 43: 11 external surface decls + 5 internal delegated onto TauCeti.FieldTheory.Galois.IsProfiniteGaloisGroup and TauCeti.Topology.Algebra.GroupAction.Discrete via private local IsProfiniteGaloisGroup instance; all 20 public signatures preserved; 301→244 LOC, 57 net LOC retired). | 371-file consumer cone + Main green (30,779 jobs, 19m41s, 0 new warnings); 20/20 #check signatures byte-for-byte identical; 18/18 #print axioms clean ([propext, Classical.choice, Quot.sound]); PrintAxioms PASS; bindings regression PASS. | No new gaps (Blueprint 43 landed; next P3 Blueprint 44 AdicCompletion.lean). |
 | 2026-12-09 | `177c994bb76a` | `a12e7d84f9c` | Lib/DiscreteSeries/Bruhat/FloorGroups.lean (Blueprint 42: 25 external surface decls + 1 internal delegated onto TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Floor via private MulEquiv toTauCetiG + membership/Weyl/frameMinor/simpleRootSum/unitaryLevel bridges; all 96 public signatures preserved; deleted private row_eq_one_of_inv_col and exists_besselFrame_of_floor_and_level; 1,224→1,182 LOC, 42 net LOC retired). | 120-file consumer cone + Main green (30,777 jobs, 7m28s, 0 new warnings); 96/96 #check signatures byte-for-byte identical; PrintAxioms PASS (all 5 main theorems strictly [propext, Classical.choice, Quot.sound]); bindings regression PASS. | No new gaps (first 177c994-unlocked blueprint landed; next P2 Blueprint 43 ProfiniteGalois.lean). |
 | 2026-12-09 | `177c994bb76a` | `f8a77e947d9` | TauCeti pin bump `1fb0789b2d6f` → `177c994bb76a` (Daniel-approved; same Mathlib `31ce06eaadf4`, Lean `v4.37.0-rc1`). Applied the 6 mechanical fixes from `analysis/TRIAL-177c994.md` (0 statement changes): 3 moved imports (`MvPolynomial.Homogeneous` → `.Basic` in `NoetherNormalization`, `SerreTheorem`, `RiemannRelation`), `FieldsAndPlaces.lean` (`1680 ∣ 18480` + `eleven_le_of_legendreSym_ne_one`), `Ainf.lean` (`WittVector.prime_p_iff_isDomain.mpr inferInstance`), `Bessel/Basic.lean` (`(TauCeti.besselFloor_z ()).symm`). | Full `Main` green (30,769 jobs, 29m02s, 0 Mathlib/TauCeti source compiles, 0 new warnings); bindings regression PASS (`tauceti-bindings/Analytic.lean`); `PrintAxioms` PASS (all 5 main theorems strictly `[propext, Classical.choice, Quot.sound]`). | Pin bump unlocks 13 pre-staged `177c994` blueprints (BPs 42–54, +58 external surface) and 22 previously post-pin closed blocking declarations; `QUEUE-EMPTY` cleared. |
