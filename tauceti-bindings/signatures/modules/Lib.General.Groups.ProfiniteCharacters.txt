@@ -1,0 +1,86 @@
+New.QZ.bijective_ofZMod_comp.{u_2} : ∀ {n : ℕ} {A : Type u_2} [inst : AddCommGroup.{u_2} A] [NeZero.{0} n],
+  (∀ (a : A), Eq.{u_2 + 1} (HSMul.hSMul.{0, u_2, u_2} n a) 0) →
+    Function.Bijective.{u_2 + 1, u_2 + 1} (AddMonoidHom.comp.{u_2, 0, 0} (New.QZ.ofZMod n))
+New.QZ.eq_zero_of_forall_hom_eq_zero.{u_2} : ∀ {A : Type u_2} [inst : AddCommGroup.{u_2} A] {a : A},
+  (∀ (u : AddMonoidHom.{u_2, 0} A New.QZ), Eq.{1} (u a) 0) → Eq.{u_2 + 1} a 0
+New.QZ.exists_extend.{u_2, u_3, u_4} : ∀ {A : Type u_2} {B : Type u_3} {W : Type u_4} [inst : AddCommGroup.{u_2} A] [inst_1 : AddCommGroup.{u_3} B]
+  [inst_2 : AddCommGroup.{u_4} W] [DivisibleBy.{u_4, 0} W ℤ] (f : AddMonoidHom.{u_2, u_3} A B)
+  (u : AddMonoidHom.{u_2, u_4} A W),
+  LE.le.{u_2} (AddMonoidHom.ker.{u_2, u_3} f) (AddMonoidHom.ker.{u_2, u_4} u) →
+    ∃ v, ∀ (a : A), Eq.{u_4 + 1} (v (f a)) (u a)
+New.QZ.exists_ofZMod : ∀ {n : ℕ} [NeZero.{0} n] {a : New.QZ}, Eq.{1} (HSMul.hSMul.{0, 0, 0} n a) 0 → ∃ b, Eq.{1} ((New.QZ.ofZMod n) b) a
+New.QZ.expUnit : MonoidHom.{0, 0} (Multiplicative.{0} New.QZ) (Units.{0} ℂ)
+New.QZ.expUnit_eq_one_iff : ∀ {a : Multiplicative.{0} New.QZ}, Eq.{1} (New.QZ.expUnit a) 1 ↔ Eq.{1} a 1
+New.QZ.isAddTorsion : IsAddTorsion.{0} New.QZ
+New.QZ.mk_surjective : Function.Surjective.{1, 1} ⇑New.QZ.mk
+New.QZ.ofZMod : (n : ℕ) → AddMonoidHom.{0, 0} (ZMod n) New.QZ
+New.QZ.ofZMod_apply : ∀ {n : ℕ} (b : ZMod n), Eq.{1} ((New.QZ.ofZMod n) b) (New.QZ.mk (HDiv.hDiv.{0, 0, 0} ↑b.val ↑n))
+New.QZ.ofZMod_injective : ∀ {n : ℕ} [NeZero.{0} n], Function.Injective.{1, 1} ⇑(New.QZ.ofZMod n)
+New.QZChar.abelianLift_mk.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : TopologicalSpace.{u_1} G] [inst_2 : IsTopologicalGroup.{u_1} G]
+  (χ : ↥(New.QZChar.{u_1} G)) (g : G), Eq.{1} ((New.QZChar.abelianLift.{u_1} χ) ↑g) (Multiplicative.ofAdd.{0} (↑χ g))
+New.QZChar.abelianization_ext.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : TopologicalSpace.{u_1} G] [inst_2 : IsTopologicalGroup.{u_1} G]
+  [CompactSpace.{u_1} G] [TotallyDisconnectedSpace.{u_1} G] {g g' : TopologicalAbelianization.{u_1} G},
+  (∀ (χ : ↥(New.QZChar.{u_1} G)), Eq.{1} ((New.QZChar.abelianLift.{u_1} χ) g) ((New.QZChar.abelianLift.{u_1} χ) g')) →
+    Eq.{u_1 + 1} g g'
+New.QZChar.abelianization_ext_iff.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : TopologicalSpace.{u_1} G] [inst_2 : IsTopologicalGroup.{u_1} G]
+  [CompactSpace.{u_1} G] [TotallyDisconnectedSpace.{u_1} G] {g g' : TopologicalAbelianization.{u_1} G},
+  Eq.{u_1 + 1} g g' ↔
+    ∀ (χ : ↥(New.QZChar.{u_1} G)), Eq.{1} ((New.QZChar.abelianLift.{u_1} χ) g) ((New.QZChar.abelianLift.{u_1} χ) g')
+New.QZChar.continuous_abelianLift.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : TopologicalSpace.{u_1} G] [inst_2 : IsTopologicalGroup.{u_1} G]
+  (χ : ↥(New.QZChar.{u_1} G)), Continuous.{u_1, 0} ⇑(New.QZChar.abelianLift.{u_1} χ)
+New.QZChar.continuous_iff_forall_isOpen_ker_comp.{u_1, u_2} : ∀ {G : Type u_1} {C : Type u_2} [inst : Group.{u_1} G] [inst_1 : CommGroup.{u_2} C] [inst_2 : TopologicalSpace.{u_1} G]
+  [inst_3 : IsTopologicalGroup.{u_1} G] [CompactSpace.{u_1} G] [TotallyDisconnectedSpace.{u_1} G]
+  [inst_6 : TopologicalSpace.{u_2} C] [ContinuousMul.{u_2} C]
+  {f : MonoidHom.{u_2, u_1} C (TopologicalAbelianization.{u_1} G)},
+  Continuous.{u_2, u_1} ⇑f ↔
+    ∀ (χ : ↥(New.QZChar.{u_1} G)),
+      Subgroup.IsOpen.{u_2} (MonoidHom.ker.{u_2, 0} (MonoidHom.comp.{u_2, u_1, 0} (New.QZChar.abelianLift.{u_1} χ) f))
+New.QZChar.continuous_val.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : TopologicalSpace.{u_1} G] (χ : ↥(New.QZChar.{u_1} G)),
+  Continuous.{u_1, 0} ↑χ
+New.QZChar.exists_apply_ne_zero_of_notMem_ker.{u_1, u_2} : ∀ {G : Type u_1} {C : Type u_2} [inst : Group.{u_1} G] [inst_1 : CommGroup.{u_2} C] [inst_2 : TopologicalSpace.{u_1} G]
+  [NonarchimedeanGroup.{u_1} G] (f : MonoidHom.{u_1, u_2} G C) (σ : G),
+  IsClosed.{u_1} ↑(MonoidHom.ker.{u_1, u_2} f) →
+    σ ∉ MonoidHom.ker.{u_1, u_2} f →
+      ∃ χ, (∀ (g : G), Membership.mem.{u_1, u_1} (MonoidHom.ker.{u_1, u_2} f) g → Eq.{1} (↑χ g) 0) ∧ Ne.{1} (↑χ σ) 0
+New.QZChar.exists_eval_eq.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : TopologicalSpace.{u_1} G] [IsTopologicalGroup.{u_1} G]
+  [CompactSpace.{u_1} G] (t : AddMonoidHom.{u_1, 0} (↥(New.QZChar.{u_1} G)) New.QZ),
+  ∃ g, ∀ (χ : ↥(New.QZChar.{u_1} G)), Eq.{1} (↑χ g) (t χ)
+New.QZChar.exists_hom_abelianLift_eq.{u_1, u_3} : ∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : TopologicalSpace.{u_1} G] [inst_2 : IsTopologicalGroup.{u_1} G]
+  [CompactSpace.{u_1} G] [TotallyDisconnectedSpace.{u_1} G] {X : Type u_3} [inst_5 : Group.{u_3} X]
+  (s : AddMonoidHom.{u_3, u_1} (Additive.{u_3} X) (AddMonoidHom.{u_1, 0} (↥(New.QZChar.{u_1} G)) New.QZ)),
+  ∃ f,
+    ∀ (χ : ↥(New.QZChar.{u_1} G)) (x : X),
+      Eq.{1} ((New.QZChar.abelianLift.{u_1} χ) (f x)) (Multiplicative.ofAdd.{0} ((s (Additive.ofMul.{u_3} x)) χ))
+New.QZChar.instFactIsOpenKerMultiplicativeQZToHom.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : TopologicalSpace.{u_1} G] (χ : ↥(New.QZChar.{u_1} G)),
+  Fact (Subgroup.IsOpen.{u_1} (MonoidHom.ker.{u_1, 0} (New.QZChar.toHom.{u_1} χ)))
+New.QZChar.instNonarchimedeanGroup.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : TopologicalSpace.{u_1} G] [IsTopologicalGroup.{u_1} G]
+  [CompactSpace.{u_1} G] [TotallyDisconnectedSpace.{u_1} G], NonarchimedeanGroup.{u_1} G
+New.QZChar.isOpen_ker.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : TopologicalSpace.{u_1} G] (χ : ↥(New.QZChar.{u_1} G)),
+  Subgroup.IsOpen.{u_1} (New.QZChar.ker.{u_1} χ)
+New.QZChar.mem_of_forall_abelianLift.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : TopologicalSpace.{u_1} G] [inst_2 : IsTopologicalGroup.{u_1} G]
+  [CompactSpace.{u_1} G] [TotallyDisconnectedSpace.{u_1} G] {H : Subgroup.{u_1} (TopologicalAbelianization.{u_1} G)},
+  IsClosed.{u_1} (Subsemigroup.carrier.{u_1} (Submonoid.toSubsemigroup.{u_1} (Subgroup.toSubmonoid.{u_1} H))) →
+    ∀ (σ : TopologicalAbelianization.{u_1} G),
+      (∀ (χ : ↥(New.QZChar.{u_1} G)),
+          (∀ (g : TopologicalAbelianization.{u_1} G),
+              Membership.mem.{u_1, u_1} H g → Eq.{1} ((New.QZChar.abelianLift.{u_1} χ) g) 1) →
+            Eq.{1} ((New.QZChar.abelianLift.{u_1} χ) σ) 1) →
+        Membership.mem.{u_1, u_1} H σ
+New.QZChar.ofZModCocycle.{u_1} : {G : Type u_1} →
+  [inst : Group.{u_1} G] →
+    [inst_1 : TopologicalSpace.{u_1} G] →
+      (n : ℕ) →
+        AddMonoidHom.{u_1, u_1} ↥(New.Z1.{0, u_1, 0} (Representation.trivial.{0, u_1, 0} ℤ G (ZMod n)))
+          ↥(New.QZChar.{u_1} G)
+New.card_hom_QZ.{u_2} : ∀ (A : Type u_2) [inst : AddCommGroup.{u_2} A],
+  Eq.{1} (Nat.card.{u_2} (AddMonoidHom.{u_2, 0} A New.QZ)) (Nat.card.{u_2} A)
+New.exists_monoidHom_extend.{u_1, u_2, u_3} : ∀ {A : Type u_1} {G : Type u_2} {C : Type u_3} [inst : CommGroup.{u_1} A] [inst_1 : CommGroup.{u_2} G]
+  [inst_2 : CommGroup.{u_3} C] [d : DivisibleBy.{u_3, 0} (Additive.{u_3} C) ℤ] (f : MonoidHom.{u_1, u_2} A G)
+  (θ : MonoidHom.{u_1, u_3} A C) (H : Subgroup.{u_2} G),
+  (∀ (a : A), Membership.mem.{u_2, u_2} H (f a) → Eq.{u_3 + 1} (θ a) 1) →
+    ∃ χ, LE.le.{u_2} H (MonoidHom.ker.{u_2, u_3} χ) ∧ ∀ (a : A), Eq.{u_3 + 1} (χ (f a)) (θ a)
+New.exists_zmod_log_of_dvd_orderOf.{u_5} : ∀ {G : Type u_5} [inst : Group.{u_5} G] {m : ℕ} {g : G},
+  (∀ (x : G), Membership.mem.{u_5, u_5} (Subgroup.zpowers.{u_5} g) x) →
+    Dvd.dvd.{0} m (orderOf.{u_5} g) → ∃ log, Eq.{1} (log g) (Multiplicative.ofAdd.{0} 1)
+New.instFiniteAddMonoidHomQZ.{u_2} : ∀ (A : Type u_2) [inst : AddCommGroup.{u_2} A] [Finite.{u_2 + 1} A],
+  Finite.{max 1 (u_2 + 1)} (AddMonoidHom.{u_2, 0} A New.QZ)
