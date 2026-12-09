@@ -11,7 +11,7 @@
       "section_waiting_consumers_direct": 50,
       "section_waiting_consumers_transitive": 399,
       "statement": "abbrev TestCohomology.map : (n : ℕ) → H (freeAb.obj (testIncl ⋙ Y)) (locConstCoeff Λ) n →+ H (freeAb.obj (testIncl ⋙ X)) (locConstCoeff Λ) n",
-      "waiting_consumers": 371
+      "waiting_consumers": 370
     },
     {
       "classification": "ABSENT",
@@ -24,7 +24,7 @@
       "section_waiting_consumers_direct": 80,
       "section_waiting_consumers_transitive": 470,
       "statement": "abbrev G : Type _",
-      "waiting_consumers": 329
+      "waiting_consumers": 339
     },
     {
       "classification": "ABSENT",
@@ -37,7 +37,7 @@
       "section_waiting_consumers_direct": 80,
       "section_waiting_consumers_transitive": 470,
       "statement": "structure Space (n : Type*) [Fintype n] [DecidableEq n] (s : n → ℤˣ)",
-      "waiting_consumers": 192
+      "waiting_consumers": 191
     },
     {
       "classification": "ABSENT",
@@ -50,7 +50,7 @@
       "section_waiting_consumers_direct": 50,
       "section_waiting_consumers_transitive": 399,
       "statement": "abbrev H : Type 2",
-      "waiting_consumers": 157
+      "waiting_consumers": 164
     },
     {
       "classification": "ABSENT",
@@ -185,7 +185,7 @@
     {
       "classification": "ABSENT",
       "declaration": "New.pairWeil",
-      "file": "src/Lib/Weil/DualPair/Defs.lean:196",
+      "file": "src/Lib/Weil/DualPair/Defs.lean:198",
       "gap_id": "lib-weil-dualpair-layer6",
       "pillar": "Lib/Weil",
       "roadmap": "WeilRepresentationsOnBanachSpacesOfData",
@@ -580,19 +580,6 @@
     },
     {
       "classification": "ABSENT",
-      "declaration": "New.Lift",
-      "file": "src/Lib/LocalGL/Shintani/CosetDescent.lean:118",
-      "gap_id": "lib-localgl-shintani-lifting",
-      "pillar": "Lib/LocalGL",
-      "roadmap": "IntegralRepresentationsOfGeneralLinearGroups",
-      "roadmap_section": "§§5.1(a), 5.2, 5.4",
-      "section_waiting_consumers_direct": 5,
-      "section_waiting_consumers_transitive": 102,
-      "statement": "def Lift : Prop",
-      "waiting_consumers": 19
-    },
-    {
-      "classification": "ABSENT",
       "declaration": "New.Variety.LineBundle",
       "file": "src/Lib/General/Geometry/LineBundles.lean:119",
       "gap_id": "lib-general-geometry-utilities",
@@ -658,6 +645,19 @@
       "section_waiting_consumers_direct": 34,
       "section_waiting_consumers_transitive": 563,
       "statement": "class IsProGalois [TopologicalSpace Γ] extends IsGaloisGroup Γ K Ω, IsGalois K Ω, IsTopologicalGroup Γ, CompactSpace Γ, TotallyDisconnectedSpace Γ",
+      "waiting_consumers": 18
+    },
+    {
+      "classification": "ABSENT",
+      "declaration": "New.Lift",
+      "file": "src/Lib/LocalGL/Shintani/CosetDescent.lean:118",
+      "gap_id": "lib-localgl-shintani-lifting",
+      "pillar": "Lib/LocalGL",
+      "roadmap": "IntegralRepresentationsOfGeneralLinearGroups",
+      "roadmap_section": "§§5.1(a), 5.2, 5.4",
+      "section_waiting_consumers_direct": 5,
+      "section_waiting_consumers_transitive": 102,
+      "statement": "def Lift : Prop",
       "waiting_consumers": 18
     },
     {
@@ -1234,7 +1234,7 @@
     {
       "classification": "ABSENT",
       "declaration": "New.IsBesselFunction",
-      "file": "src/Lib/DiscreteSeries/Bessel/Basic.lean:784",
+      "file": "src/Lib/DiscreteSeries/Bessel/Basic.lean:786",
       "gap_id": "lib-discreteseries-bessel-measures-schur",
       "pillar": "Lib/DiscreteSeries",
       "roadmap": "HolomorphicDiscreteSeriesOfUnitaryGroups",
@@ -1322,6 +1322,19 @@
       "section_waiting_consumers_direct": 3,
       "section_waiting_consumers_transitive": 48,
       "statement": "class IsAbelianScheme extends AddObj A, Smooth A.hom, IsProper A.hom",
+      "waiting_consumers": 11
+    },
+    {
+      "classification": "ABSENT",
+      "declaration": "New.besselHaar",
+      "file": "src/Lib/DiscreteSeries/Bessel/Basic.lean:748",
+      "gap_id": "lib-discreteseries-bessel-measures-schur",
+      "pillar": "Lib/DiscreteSeries",
+      "roadmap": "HolomorphicDiscreteSeriesOfUnitaryGroups",
+      "roadmap_section": "Layer 2 (§§2.5–2.8)",
+      "section_waiting_consumers_direct": 17,
+      "section_waiting_consumers_transitive": 99,
+      "statement": "def _root_.New.Shape.besselHaar₀ : Measure (besselU0 (T",
       "waiting_consumers": 11
     },
     {
@@ -1861,19 +1874,6 @@
     },
     {
       "classification": "ABSENT",
-      "declaration": "New.besselHaar",
-      "file": "src/Lib/DiscreteSeries/Bessel/Basic.lean:746",
-      "gap_id": "lib-discreteseries-bessel-measures-schur",
-      "pillar": "Lib/DiscreteSeries",
-      "roadmap": "HolomorphicDiscreteSeriesOfUnitaryGroups",
-      "roadmap_section": "Layer 2 (§§2.5–2.8)",
-      "section_waiting_consumers_direct": 17,
-      "section_waiting_consumers_transitive": 99,
-      "statement": "def _root_.New.Shape.besselHaar₀ : Measure (besselU0 (T",
-      "waiting_consumers": 7
-    },
-    {
-      "classification": "ABSENT",
       "declaration": "New.entireTheta",
       "file": "src/Lib/Weil/MixedModel/RealTheta.lean:135",
       "gap_id": "lib-weil-theta-fourier-layer4",
@@ -2104,19 +2104,6 @@
       "section_waiting_consumers_direct": 10,
       "section_waiting_consumers_transitive": 213,
       "statement": "def adaptedFrame (h : ReadsAt S π) (A : W'.Splitting W p) [k : IsBaseAdapted A] : IntegralFrame F n' n p",
-      "waiting_consumers": 6
-    },
-    {
-      "classification": "ABSENT",
-      "declaration": "New.deltaForm",
-      "file": "src/Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean:213",
-      "gap_id": "lib-adelic-algebraic-forms-layer6",
-      "pillar": "Lib/Adelic",
-      "roadmap": "AdelicUnitaryGroupsAndAlgebraicModularForms",
-      "roadmap_section": "Layer 6 (§§6.1–6.6)",
-      "section_waiting_consumers_direct": 35,
-      "section_waiting_consumers_transitive": 192,
-      "statement": "noncomputable def deltaForm (x : G) : W →ₗ[ℂ] levelSpace (smoothFormRep e ρ) K χ",
       "waiting_consumers": 6
     },
     {
@@ -2407,19 +2394,6 @@
       "section_waiting_consumers_direct": 67,
       "section_waiting_consumers_transitive": 512,
       "statement": "lemma conj_weightMinors : conj (weightMinors w x) = weightMinors w xᴴ",
-      "waiting_consumers": 5
-    },
-    {
-      "classification": "ABSENT",
-      "declaration": "New.gramForm_conjWeylRep",
-      "file": "src/Lib/GLn/SchurModule/SchurNorm.lean:420",
-      "gap_id": "lib-gln-schur-norm-bound",
-      "pillar": "Lib/GLn",
-      "roadmap": "IntegralRepresentationsOfGeneralLinearGroups",
-      "roadmap_section": "§2.3",
-      "section_waiting_consumers_direct": 22,
-      "section_waiting_consumers_transitive": 138,
-      "statement": "lemma gramForm_conjWeylRep {κ : T → ℕ → ℕ} {e : T → ℤ} (x : T → USign 1) (ξ η : WeylIndex n κ → ℂ) : gramForm (n",
       "waiting_consumers": 5
     },
     {
@@ -2721,6 +2695,19 @@
       "section_waiting_consumers_direct": 27,
       "section_waiting_consumers_transitive": 100,
       "statement": "lemma New.Variety.isProperOver_pointsToBase [IsProper s] : IsProperOver (pointsToBase s)",
+      "waiting_consumers": 4
+    },
+    {
+      "classification": "ABSENT",
+      "declaration": "New.gramForm_conjWeylRep",
+      "file": "src/Lib/GLn/SchurModule/SchurNorm.lean:420",
+      "gap_id": "lib-gln-schur-norm-bound",
+      "pillar": "Lib/GLn",
+      "roadmap": "IntegralRepresentationsOfGeneralLinearGroups",
+      "roadmap_section": "§2.3",
+      "section_waiting_consumers_direct": 22,
+      "section_waiting_consumers_transitive": 138,
+      "statement": "lemma gramForm_conjWeylRep {κ : T → ℕ → ℕ} {e : T → ℤ} (x : T → USign 1) (ξ η : WeylIndex n κ → ℂ) : gramForm (n",
       "waiting_consumers": 4
     },
     {
@@ -5050,7 +5037,7 @@
     {
       "classification": "ABSENT",
       "declaration": "New.Rows.IsPeak.le_firstMinimum",
-      "file": "src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean:479",
+      "file": "src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean:482",
       "gap_id": "lib-discreteseries-rigidity-holchamber-peaks",
       "pillar": "Lib/DiscreteSeries",
       "roadmap": "HolomorphicDiscreteSeriesOfUnitaryGroups",
@@ -6205,7 +6192,7 @@
       "waiting_consumers": 0
     }
   ],
-  "blocking_declarations_count": 474,
+  "blocking_declarations_count": 473,
   "closed_blocking_declarations_count": 21,
   "final_assembly_milestone": {
     "name": "GRH theorem resting on TauCeti",
@@ -11319,8 +11306,8 @@
           "what_is_missing": "Hermitian quadric disintegration existence & uniqueness (QuadricDisintegration), pushforward Haar modulus of GL_n & generalized index (HaarModulus), and cocompact-subgroup / layer-cake / L^2 integral operator norm bounds (IntegralOperators); FibreMeasure, Group, HaarNormalisation, and IdempotentKernel are already adapted."
         }
       ],
-      "loc_current": 26643,
-      "loc_retired": 505,
+      "loc_current": 26648,
+      "loc_retired": 500,
       "module_count": 70,
       "modules": [
         {
@@ -11834,10 +11821,10 @@
             "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Triangular",
             "TauCeti.LinearAlgebra.Matrix.Kronecker.Pi"
           ],
-          "loc": 418,
+          "loc": 423,
           "module": "Lib.General.Groups.BesselGroups",
           "path": "src/Lib/General/Groups/BesselGroups.lean",
-          "status": "blocked"
+          "status": "migrated"
         },
         {
           "direct_consumers": 3,
@@ -12432,7 +12419,7 @@
         "HolomorphicDiscreteSeriesOfUnitaryGroups"
       ],
       "status": "blocked",
-      "surface_migrated": 25,
+      "surface_migrated": 29,
       "surface_total": 970,
       "verified_pin": null
     },
@@ -21825,9 +21812,25 @@
       "verified_pin": null
     }
   },
-  "rh_rev": "d30aa53051e",
+  "rh_rev": "95bb5c90dea",
   "schema_version": 1,
   "session_log": [
+    {
+      "actions": "Lib/General/Groups/BesselGroups.lean (Blueprint 55: 4 external surface decls [New.parabolic, New.agreeWithOneOn, New.conj_mem_unitriangular, New.levi] + 0 internal delegated onto TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Triangular; New.parahoric retained via (parabolic ...).comap because TauCeti.blockTriangularGroup is non-@[expose] and downstream ParahoricStructure/CosetDescent/TwistingData unfold it; 419->423 LOC, +4 net LOC, moves +4 external surface per Reflection #1/#7).",
+      "build_results": "562-file consumer cone + Main green (30,841 jobs, 26m16s, 0 new warnings); 64/64 public signatures byte-for-byte identical (-1 auto-generated agreeWithOneOn.congr_simp); 5/5 #print axioms clean ([propext, Classical.choice, Quot.sound]); PrintAxioms PASS; 57-module tauceti-bindings regression PASS (1,739 decls).",
+      "date": "2026-12-09",
+      "gaps": "No new gaps (Blueprint 55 landed; handing off C:/rh/riemann-hypothesis to C1 via STOP-N1 for Daniel-approved option (d) TauCeti main + Mathlib bump).",
+      "rh_rev": "95bb5c90dea",
+      "tauceti_pin": "177c994bb76a"
+    },
+    {
+      "actions": "Upstream sync: merged upstream/main @ 142190d427c (41 commits, 15 src/ files, 0 new TauCeti imports). Single conflict in src/Lib/DiscreteSeries/Bessel/Basic.lean (upstream 7058c26a5cc only added docstrings; kept our TauCeti bridges + preserved upstream docstring under standing conflict rule).",
+      "build_results": "Full Main green (30,841 jobs, 117s, 0 Mathlib/TauCeti rebuilds, 0 new warnings); 56-module tauceti-bindings regression PASS (1,675 declarations byte-for-byte identical); PrintAxioms PASS (all 5 main theorems strictly [propext, Classical.choice, Quot.sound]).",
+      "date": "2026-12-09",
+      "gaps": "No new gaps; un-paused upstream-touched READY blueprints (BP 55 BesselGroups, BP 46 Charts, BP 58 HeckeGL, BP 24 CayleyChart, BP 10 Eigenvalues, BP 59 Grading).",
+      "rh_rev": "6ac9d26021d",
+      "tauceti_pin": "177c994bb76a"
+    },
     {
       "actions": "Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean (Blueprint 57: 2 external surface decls [New.deltaForm, New.classSum_deltaForm] + 5 internal [deltaFun, deltaForm_apply, rightRegular_deltaFun, deltaFun_map_mul, sum_deltaForm_apply_rep] delegated onto TauCeti.GroupTheory.DoubleCoset.DeltaForm via private rangeDistribMulAction + deltaFun_eq_tauCeti bridge; 446->488 LOC, +42 net LOC, moves +2 external surface per Reflection #1/#7). Skipped BPs 55/46/58/24/10/59 per upstream pre-flight (touched by upstream PR #17256 acad4f204fd).",
       "build_results": "126-file consumer cone + Main green (30,841 jobs, 14m22s, 0 new warnings); 28/28 public signatures byte-for-byte identical; 5/5 #print axioms clean ([propext, Classical.choice, Quot.sound]); PrintAxioms PASS; 56-module tauceti-bindings regression PASS (1,675 decls; +2 auto-generated .congr_simp lemmas in PolarDecomposition/Fock.Basic).",
@@ -22169,10 +22172,10 @@
     "gaps_absent": 121,
     "gaps_substantive_mismatch": 2,
     "gaps_total": 123,
-    "loc_current": 481530,
-    "loc_retired": 8605,
-    "surface_migrated": 192,
-    "surface_percent": 4.2,
+    "loc_current": 481535,
+    "loc_retired": 8600,
+    "surface_migrated": 196,
+    "surface_percent": 4.28,
     "surface_total": 4576,
     "surface_upstream_adapted": 203,
     "total_modules": 810,
