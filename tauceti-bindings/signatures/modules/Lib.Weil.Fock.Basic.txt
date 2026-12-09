@@ -1,0 +1,337 @@
+ContinuousAddEquiv.mk.congr_simp.{u, v} : ∀ {G : Type u} [inst : TopologicalSpace.{u} G] {H : Type v} [inst_1 : TopologicalSpace.{v} H] [inst_2 : Add.{u} G]
+  [inst_3 : Add.{v} H] (toAddEquiv toAddEquiv_1 : AddEquiv.{u, v} G H)
+  (e_toAddEquiv : Eq.{max (v + 1) (u + 1)} toAddEquiv toAddEquiv_1)
+  (continuous_toFun : Continuous.{u, v} (Equiv.toFun.{u + 1, v + 1} (AddEquiv.toEquiv.{u, v} toAddEquiv)))
+  (continuous_invFun : Continuous.{v, u} (Equiv.invFun.{u + 1, v + 1} (AddEquiv.toEquiv.{u, v} toAddEquiv))),
+  Eq.{max (u + 1) (v + 1)} (ContinuousAddEquiv.mk.{u, v} toAddEquiv continuous_toFun continuous_invFun)
+    (ContinuousAddEquiv.mk.{u, v} toAddEquiv_1 ⋯ ⋯)
+New.Fock.beta_mul_realVac.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] {ε : ι → Units.{0} ℤ} (x y : ι → ℂ),
+  Eq.{1}
+    (HMul.hMul.{0, 0, 0} (New.Heisenberg.β.{u_1} (New.Fock.realHeisenberg.{u_1} ε) y x)
+      (New.Fock.realVac.{u_1} (HSub.hSub.{u_1, u_1, u_1} x y)))
+    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (New.Fock.realVac.{u_1} x) (New.Fock.realVac.{u_1} y))
+      (Complex.exp
+        (dotProduct.{0, u_1} (star.{u_1} ((New.Fock.holomorphicCoord.{u_1} ε) y))
+          ((New.Fock.holomorphicCoord.{u_1} ε) x))))
+New.Fock.blockMatrix.{u_3, u_4} : {ι : Type u_4} →
+  [inst : Fintype.{u_4} ι] →
+    [inst_1 : DecidableEq.{u_4 + 1} ι] →
+      {T : Type u_3} →
+        [inst_2 : Fintype.{u_3} T] →
+          [inst_3 : DecidableEq.{u_3 + 1} T] →
+            RingHom.{max u_3 u_4, max u_4 u_3} (T → Matrix.{u_4, u_4, 0} ι ι ℂ)
+              (Matrix.{max u_4 u_3, max u_4 u_3, 0} (Prod.{u_3, u_4} T ι) (Prod.{u_3, u_4} T ι) ℂ)
+New.Fock.blockMatrix_preserves_signMatrix.{u_3, u_4} : ∀ {ι : Type u_4} [inst : Fintype.{u_4} ι] [inst_1 : DecidableEq.{u_4 + 1} ι] {ε : ι → Units.{0} ℤ} {T : Type u_3}
+  [inst_2 : Fintype.{u_3} T] [inst_3 : DecidableEq.{u_3 + 1} T] (u : T → ↥(New.USign.{u_4} ε)),
+  Eq.{max (u_3 + 1) (u_4 + 1)}
+    (HMul.hMul.{max u_3 u_4, max u_3 u_4, max u_3 u_4}
+      (HMul.hMul.{max u_3 u_4, max u_3 u_4, max u_3 u_4}
+        (Matrix.conjTranspose.{0, max u_4 u_3, max u_4 u_3} (New.Fock.blockMatrix.{u_3, u_4} fun τ => ↑↑(u τ)))
+        (New.signMatrix.{max u_3 u_4} fun p => ε p.2))
+      (New.Fock.blockMatrix.{u_3, u_4} fun τ => ↑↑(u τ)))
+    (New.signMatrix.{max u_3 u_4} fun p => ε p.2)
+New.Fock.blockU.{u_3, u_4} : {ι : Type u_4} →
+  [inst : Fintype.{u_4} ι] →
+    [inst_1 : DecidableEq.{u_4 + 1} ι] →
+      {ε : ι → Units.{0} ℤ} →
+        {T : Type u_3} →
+          [inst_2 : Fintype.{u_3} T] →
+            [inst_3 : DecidableEq.{u_3 + 1} T] →
+              MonoidHom.{max u_3 u_4, max u_3 u_4} (T → ↥(New.USign.{u_4} ε)) ↥(New.USign.{max u_3 u_4} fun p => ε p.2)
+New.Fock.differentiableAt_integral_smul_realHeisenbergOp.{u_1, u_2} : ∀ {ι : Type u_2} [inst : Fintype.{u_2} ι] [inst_1 : DecidableEq.{u_2 + 1} ι] (ε : ι → Units.{0} ℤ) {E : Type u_1}
+  [inst_2 : NormedAddCommGroup.{u_1} E] [inst_3 : NormedSpace.{0, u_1} ℂ E] [FiniteDimensional.{0, u_1} ℂ E]
+  (P : MvPolynomial.{u_2, 0} ι ℂ) (f : E → Prod.{0, u_2} ℂ (ι → ℂ) → Prod.{u_2, 0} (ι → ℂ) ℂ) {a : E},
+  (∀ (y : Prod.{0, u_2} ℂ (ι → ℂ)), Differentiable.{0, u_1, u_2} ℂ fun z => f z y) →
+    Continuous.{max u_1 u_2, u_2} (Function.uncurry.{u_1, u_2, u_2 + 1} f) →
+      (∀ (y : Prod.{0, u_2} ℂ (ι → ℂ)),
+          Eq.{u_2 + 1} (f a y)
+            (Prod.mk.{u_2, 0} ((New.Fock.holomorphicCoord.{u_2} ε) y.2)
+              (HDiv.hDiv.{0, 0, 0} (Neg.neg.{0} (dotProduct.{0, u_2} (star.{u_2} y.2) y.2)) 2))) →
+        (∀ (z : E) (r : ℝ) (y : Prod.{0, u_2} ℂ (ι → ℂ)),
+            Eq.{u_2 + 1} (f z (HSMul.hSMul.{0, u_2, u_2} r y))
+              (Prod.mk.{u_2, 0} (HSMul.hSMul.{0, u_2, u_2} r (f z y).1)
+                (HSMul.hSMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} r 2) (f z y).2))) →
+          DifferentiableAt.{0, u_1, u_2} ℂ
+            (fun z =>
+              ∫ (x : ι → ℂ),
+                HSMul.hSMul.{0, u_2, u_2}
+                  (HMul.hMul.{0, 0, 0} ((MvPolynomial.eval.{0, u_2} (f z (Prod.mk.{0, u_2} 1 x)).1) P)
+                    (Complex.exp (f z (Prod.mk.{0, u_2} 1 x)).2))
+                  ((New.Fock.realHeisenbergOp.{u_2} x) New.Fock.vacVector.{u_2}) ∂New.Fock.normalizedVolume.{u_2} ι)
+            a
+New.Fock.fockInner.{u_1} : {ι : Type u_1} →
+  [inst : Fintype.{u_1} ι] →
+    [inst_1 : DecidableEq.{u_1 + 1} ι] →
+      {ε : ι → Units.{0} ℤ} →
+        ContinuousLinearMap.{0, 0, u_1, u_1} (starRingEnd.{0} ℂ) (New.Fock.fockSpace.{u_1} ε)
+          (ContinuousLinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℂ) (New.Fock.fockSpace.{u_1} ε) ℂ)
+New.Fock.fockInner_piTensor.{u_3, u_4} : ∀ {ι : Type u_4} [inst : Fintype.{u_4} ι] [inst_1 : DecidableEq.{u_4 + 1} ι] {ε : ι → Units.{0} ℤ} {T : Type u_3}
+  [inst_2 : Fintype.{u_3} T] [inst_3 : DecidableEq.{u_3 + 1} T] (v w : T → New.Fock.fockSpace.{u_4} ε),
+  Eq.{1} ((New.Fock.fockInner.{max u_4 u_3} (New.Fock.piTensor.{u_3, u_4} v)) (New.Fock.piTensor.{u_3, u_4} w))
+    (∏ τ, (New.Fock.fockInner.{u_4} (v τ)) (w τ))
+New.Fock.fockSpace.{u_1} : {ι : Type u_1} → [Fintype.{u_1} ι] → [DecidableEq.{u_1 + 1} ι] → (ι → Units.{0} ℤ) → Type u_1
+New.Fock.glOp.{u_1} : {ι : Type u_1} →
+  (ι → Units.{0} ℤ) →
+    ι → ι → LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ) (MvPolynomial.{u_1, 0} ι ℂ) (MvPolynomial.{u_1, 0} ι ℂ)
+New.Fock.hasDerivAt_realHeisenbergOp.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] {ε : ι → Units.{0} ℤ} (v : ι → ℂ)
+  (P : MvPolynomial.{u_1, 0} ι ℂ),
+  HasDerivAt.{0, u_1}
+    (fun t => (New.Fock.realHeisenbergOp.{u_1} (HSMul.hSMul.{0, u_1, u_1} t v)) ((New.Fock.polyVector.{u_1} ε) P))
+    ((New.Fock.polyVector.{u_1} ε) ((New.Fock.heisenbergDeriv.{u_1} ε v) P)) 0
+New.Fock.heisenbergDeriv.{u_1} : {ι : Type u_1} →
+  [Fintype.{u_1} ι] →
+    (ι → Units.{0} ℤ) →
+      (ι → ℂ) → LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ) (MvPolynomial.{u_1, 0} ι ℂ) (MvPolynomial.{u_1, 0} ι ℂ)
+New.Fock.holomorphicCoord.{u_1} : {ι : Type u_1} →
+  [Fintype.{u_1} ι] →
+    [DecidableEq.{u_1 + 1} ι] →
+      (ι → Units.{0} ℤ) → ContinuousLinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) (ι → ℂ) (ι → ℂ)
+New.Fock.holomorphicCoord_eq.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] (ε : ι → Units.{0} ℤ) (x : ι → ℂ),
+  Eq.{u_1 + 1} ((New.Fock.holomorphicCoord.{u_1} ε) x) fun i => ite.{1} (Eq.{1} (ε i) 1) (star.{u_1} x i) (x i)
+New.Fock.instCoeMvPolynomialComplexFockSpace.{u_1} : {ι : Type u_1} →
+  [inst : Fintype.{u_1} ι] →
+    [inst_1 : DecidableEq.{u_1 + 1} ι] →
+      {ε : ι → Units.{0} ℤ} → Coe.{u_1 + 1, u_1 + 1} (MvPolynomial.{u_1, 0} ι ℂ) (New.Fock.fockSpace.{u_1} ε)
+New.Fock.integrable_exp_mul_realVac.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] (C : ℝ),
+  MeasureTheory.Integrable.{0, u_1}
+    (fun u =>
+      HMul.hMul.{0, 0, 0} (Real.exp (HMul.hMul.{0, 0, 0} C (norm.{u_1} u))) (norm.{0} (New.Fock.realVac.{u_1} u)))
+    (New.Fock.normalizedVolume.{u_1} ι)
+New.Fock.isVacuum_realVac.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] {ε : ι → Units.{0} ℤ},
+  New.Heisenberg.IsVacuum.{u_1} (New.Fock.realHeisenberg.{u_1} ε) (New.Fock.normalizedVolume.{u_1} ι)
+    New.Fock.realVac.{u_1}
+New.Fock.lowerOp.{u_1} : {ι : Type u_1} →
+  (ι → Units.{0} ℤ) →
+    ι → LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ) (MvPolynomial.{u_1, 0} ι ℂ) (MvPolynomial.{u_1, 0} ι ℂ)
+New.Fock.norm_holomorphicCoord.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] {ε : ι → Units.{0} ℤ} (y : ι → ℂ),
+  Eq.{1} (norm.{u_1} ((New.Fock.holomorphicCoord.{u_1} ε) y)) (norm.{u_1} y) ∧
+    ∀ (i : ι), Eq.{1} (norm.{0} ((New.Fock.holomorphicCoord.{u_1} ε) y i)) (norm.{0} (y i))
+New.Fock.norm_realMultiplier_le.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] {ε : ι → Units.{0} ℤ}
+  (u : ↥(New.USign.{u_1} ε)),
+  LE.le.{0} (norm.{0} (New.Fock.realMultiplier.{u_1} u)) (HPow.hPow.{0, 0, 0} (norm.{u_1} ↑↑u) (Fintype.card.{u_1} ι))
+New.Fock.piTensor.{u_3, u_4} : {ι : Type u_4} →
+  [inst : Fintype.{u_4} ι] →
+    [inst_1 : DecidableEq.{u_4 + 1} ι] →
+      {ε : ι → Units.{0} ℤ} →
+        {T : Type u_3} →
+          [inst_2 : Fintype.{u_3} T] →
+            [inst_3 : DecidableEq.{u_3 + 1} T] →
+              ContinuousMultilinearMap.{0, u_3, u_4, max u_3 u_4} ℂ (fun x => New.Fock.fockSpace.{u_4} ε)
+                (New.Fock.fockSpace.{max u_3 u_4} fun p => ε p.2)
+New.Fock.piTensor_apply.{u_3, u_4} : ∀ {ι : Type u_4} [inst : Fintype.{u_4} ι] [inst_1 : DecidableEq.{u_4 + 1} ι] {ε : ι → Units.{0} ℤ} {T : Type u_3}
+  [inst_2 : Fintype.{u_3} T] [inst_3 : DecidableEq.{u_3 + 1} T] (v : T → New.Fock.fockSpace.{u_4} ε)
+  (x : Prod.{u_3, u_4} T ι → ℂ),
+  Eq.{1} (↑(New.Fock.piTensor.{u_3, u_4} v) x) (∏ τ, ↑(v τ) fun x_1 => x (Prod.mk.{u_3, u_4} τ x_1))
+New.Fock.piTensor_polyVector.{u_3, u_4} : ∀ {ι : Type u_4} [inst : Fintype.{u_4} ι] [inst_1 : DecidableEq.{u_4 + 1} ι] {ε : ι → Units.{0} ℤ} {T : Type u_3}
+  [inst_2 : Fintype.{u_3} T] [inst_3 : DecidableEq.{u_3 + 1} T] (P : T → MvPolynomial.{u_4, 0} ι ℂ),
+  Eq.{max (u_3 + 1) (u_4 + 1)} (New.Fock.piTensor.{u_3, u_4} fun τ => (New.Fock.polyVector.{u_4} ε) (P τ))
+    ((New.Fock.polyVector.{max u_3 u_4} fun p => ε p.2)
+      (∏ τ, (MvPolynomial.rename.{u_4, max u_4 u_3, 0} fun x => Prod.mk.{u_3, u_4} τ x) (P τ)))
+New.Fock.polyVector.{u_1} : {ι : Type u_1} →
+  [inst : Fintype.{u_1} ι] →
+    [inst_1 : DecidableEq.{u_1 + 1} ι] →
+      (ε : ι → Units.{0} ℤ) →
+        LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ) (MvPolynomial.{u_1, 0} ι ℂ) (New.Fock.fockSpace.{u_1} ε)
+New.Fock.polyVector_apply.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] {ε : ι → Units.{0} ℤ}
+  (P : MvPolynomial.{u_1, 0} ι ℂ) (x : ι → ℂ),
+  Eq.{1} (↑((New.Fock.polyVector.{u_1} ε) P) x)
+    (HMul.hMul.{0, 0, 0} ((MvPolynomial.eval.{0, u_1} ((New.Fock.holomorphicCoord.{u_1} ε) x)) P)
+      (New.Fock.realVac.{u_1} x))
+New.Fock.polyVector_injective.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] {ε : ι → Units.{0} ℤ},
+  Function.Injective.{u_1 + 1, u_1 + 1} ⇑(New.Fock.polyVector.{u_1} ε)
+New.Fock.polyVector_one.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] {ε : ι → Units.{0} ℤ},
+  Eq.{u_1 + 1} ((New.Fock.polyVector.{u_1} ε) 1) New.Fock.vacVector.{u_1}
+New.Fock.posProj.{u_1} : {ι : Type u_1} → [DecidableEq.{u_1 + 1} ι] → (ι → Units.{0} ℤ) → Matrix.{u_1, u_1, 0} ι ι ℂ
+New.Fock.posProj.congr_simp.{u_1} : ∀ {ι : Type u_1} {inst : DecidableEq.{u_1 + 1} ι} [inst_1 : DecidableEq.{u_1 + 1} ι] (ε ε_1 : ι → Units.{0} ℤ),
+  Eq.{u_1 + 1} ε ε_1 →
+    ∀ (a a_1 : ι),
+      Eq.{u_1 + 1} a a_1 →
+        ∀ (a_2 a_3 : ι),
+          Eq.{u_1 + 1} a_2 a_3 → Eq.{1} (New.Fock.posProj.{u_1} ε a a_2) (New.Fock.posProj.{u_1} ε_1 a_1 a_3)
+New.Fock.principalMinor_sign_eq_det.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] {ε : ι → Units.{0} ℤ}
+  (u : Matrix.{u_1, u_1, 0} ι ι ℂ),
+  Eq.{1} (New.principalMinor.{u_1} u fun x => Eq.{1} (ε x) (-1))
+    (Matrix.det.{0, u_1}
+      (HAdd.hAdd.{u_1, u_1, u_1} (New.Fock.posProj.{u_1} ε)
+        (HMul.hMul.{u_1, u_1, u_1} (HSub.hSub.{u_1, u_1, u_1} 1 (New.Fock.posProj.{u_1} ε)) u)))
+New.Fock.raiseOp.{u_1} : {ι : Type u_1} →
+  (ι → Units.{0} ℤ) →
+    ι → LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ) (MvPolynomial.{u_1, 0} ι ℂ) (MvPolynomial.{u_1, 0} ι ℂ)
+New.Fock.realAction.{u_1} : {ι : Type u_1} →
+  [inst : Fintype.{u_1} ι] →
+    [inst_1 : DecidableEq.{u_1 + 1} ι] →
+      (ε : ι → Units.{0} ℤ) →
+        New.Heisenberg.MultiplierAction.{u_1, u_1} (New.Fock.realHeisenberg.{u_1} ε) (New.Fock.normalizedVolume.{u_1} ι)
+          New.Fock.realVac.{u_1} ↥(New.USign.{u_1} ε)
+New.Fock.realBoxProd.{u_1, u_2, u_4} : {ι : Type u_4} →
+  [inst : Fintype.{u_4} ι] →
+    [inst_1 : DecidableEq.{u_4 + 1} ι] →
+      {ε : ι → Units.{0} ℤ} →
+        {ι₁ : Type u_1} →
+          {ι₂ : Type u_2} →
+            [inst_2 : Fintype.{u_1} ι₁] →
+              [inst_3 : DecidableEq.{u_1 + 1} ι₁] →
+                [inst_4 : Fintype.{u_2} ι₂] →
+                  [inst_5 : DecidableEq.{u_2 + 1} ι₂] →
+                    {ε₁ : ι₁ → Units.{0} ℤ} →
+                      {ε₂ : ι₂ → Units.{0} ℤ} →
+                        {e : Equiv.{max (u_2 + 1) (u_1 + 1), u_4 + 1} (Sum.{u_1, u_2} ι₁ ι₂) ι} →
+                          Eq.{max (max (u_1 + 1) (u_2 + 1)) 1}
+                              (Function.comp.{max (u_1 + 1) (u_2 + 1), u_4 + 1, 1} ε ⇑e)
+                              (Sum.elim.{u_1, u_2, 1} ε₁ ε₂) →
+                            ContinuousLinearMap.{0, 0, u_1, max u_4 u_2} (RingHom.id.{0} ℂ)
+                              (New.Fock.fockSpace.{u_1} ε₁)
+                              (ContinuousLinearMap.{0, 0, u_2, u_4} (RingHom.id.{0} ℂ) (New.Fock.fockSpace.{u_2} ε₂)
+                                (New.Fock.fockSpace.{u_4} ε))
+New.Fock.realBoxProd_polyVector.{u_1, u_2, u_4} : ∀ {ι : Type u_4} [inst : Fintype.{u_4} ι] [inst_1 : DecidableEq.{u_4 + 1} ι] {ε : ι → Units.{0} ℤ} {ι₁ : Type u_1}
+  {ι₂ : Type u_2} [inst_2 : Fintype.{u_1} ι₁] [inst_3 : DecidableEq.{u_1 + 1} ι₁] [inst_4 : Fintype.{u_2} ι₂]
+  [inst_5 : DecidableEq.{u_2 + 1} ι₂] {ε₁ : ι₁ → Units.{0} ℤ} {ε₂ : ι₂ → Units.{0} ℤ}
+  {e : Equiv.{max (u_2 + 1) (u_1 + 1), u_4 + 1} (Sum.{u_1, u_2} ι₁ ι₂) ι}
+  (he :
+    Eq.{max (max (u_1 + 1) (u_2 + 1)) 1} (Function.comp.{max (u_1 + 1) (u_2 + 1), u_4 + 1, 1} ε ⇑e)
+      (Sum.elim.{u_1, u_2, 1} ε₁ ε₂))
+  (P : MvPolynomial.{u_1, 0} ι₁ ℂ) (Q : MvPolynomial.{u_2, 0} ι₂ ℂ),
+  Eq.{u_4 + 1}
+    (((New.Fock.realBoxProd.{u_1, u_2, u_4} he) ((New.Fock.polyVector.{u_1} ε₁) P)) ((New.Fock.polyVector.{u_2} ε₂) Q))
+    ((New.Fock.polyVector.{u_4} ε)
+      (HMul.hMul.{u_4, u_4, u_4}
+        ((MvPolynomial.rename.{u_1, u_4, 0}
+            (Function.comp.{u_1 + 1, max (u_1 + 1) (u_2 + 1), u_4 + 1} (⇑e) Sum.inl.{u_1, u_2}))
+          P)
+        ((MvPolynomial.rename.{u_2, u_4, 0}
+            (Function.comp.{u_2 + 1, max (u_1 + 1) (u_2 + 1), u_4 + 1} (⇑e) Sum.inr.{u_1, u_2}))
+          Q)))
+New.Fock.realCoordSum.{u_1, u_2, u_3} : {ι : Type u_1} →
+  [inst : Fintype.{u_1} ι] →
+    [inst_1 : DecidableEq.{u_1 + 1} ι] →
+      {ι₁ : Type u_2} →
+        {ι₂ : Type u_3} →
+          [inst_2 : Fintype.{u_2} ι₁] →
+            [inst_3 : DecidableEq.{u_2 + 1} ι₁] →
+              [inst_4 : Fintype.{u_3} ι₂] →
+                [inst_5 : DecidableEq.{u_3 + 1} ι₂] →
+                  {ε : ι → Units.{0} ℤ} →
+                    {ε₁ : ι₁ → Units.{0} ℤ} →
+                      {ε₂ : ι₂ → Units.{0} ℤ} →
+                        {e : Equiv.{max (u_3 + 1) (u_2 + 1), u_1 + 1} (Sum.{u_2, u_3} ι₁ ι₂) ι} →
+                          Eq.{max (u_2 + 1) (u_3 + 1)} (Function.comp.{max (u_2 + 1) (u_3 + 1), u_1 + 1, 1} ε ⇑e)
+                              (Sum.elim.{u_2, u_3, 1} ε₁ ε₂) →
+                            New.Heisenberg.OrthogonalSum.{u_1, u_2, u_3} (New.Fock.realHeisenberg.{u_1} ε)
+                              (New.Fock.realHeisenberg.{u_2} ε₁) (New.Fock.realHeisenberg.{u_3} ε₂)
+                              New.Fock.realVac.{u_1}
+New.Fock.realCoordSum.congr_simp.{u_1, u_2, u_3} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] {ι₁ : Type u_2} {ι₂ : Type u_3}
+  [inst_2 : Fintype.{u_2} ι₁] [inst_3 : DecidableEq.{u_2 + 1} ι₁] [inst_4 : Fintype.{u_3} ι₂]
+  [inst_5 : DecidableEq.{u_3 + 1} ι₂] {ε : ι → Units.{0} ℤ} {ε₁ : ι₁ → Units.{0} ℤ} {ε₂ : ι₂ → Units.{0} ℤ}
+  {e e_1 : Equiv.{max (u_3 + 1) (u_2 + 1), u_1 + 1} (Sum.{u_2, u_3} ι₁ ι₂) ι}
+  (e_e : Eq.{max (max 1 (u_3 + 1) (u_2 + 1)) (u_1 + 1)} e e_1)
+  (he :
+    Eq.{max (u_2 + 1) (u_3 + 1)} (Function.comp.{max (u_2 + 1) (u_3 + 1), u_1 + 1, 1} ε ⇑e)
+      (Sum.elim.{u_2, u_3, 1} ε₁ ε₂)),
+  Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)} (New.Fock.realCoordSum.{u_1, u_2, u_3} he)
+    (New.Fock.realCoordSum.{u_1, u_2, u_3} ⋯)
+New.Fock.realHeisenberg.{u_1} : {ι : Type u_1} → [Fintype.{u_1} ι] → [DecidableEq.{u_1 + 1} ι] → (ι → Units.{0} ℤ) → New.Heisenberg.{u_1} (ι → ℂ)
+New.Fock.realHeisenbergOp.{u_1} : {ι : Type u_1} →
+  [inst : Fintype.{u_1} ι] →
+    [inst_1 : DecidableEq.{u_1 + 1} ι] →
+      {ε : ι → Units.{0} ℤ} →
+        (ι → ℂ) →
+          ContinuousLinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ) (New.Fock.fockSpace.{u_1} ε)
+            (New.Fock.fockSpace.{u_1} ε)
+New.Fock.realMultiplier.{u_1} : {ι : Type u_1} →
+  [inst : Fintype.{u_1} ι] → [inst_1 : DecidableEq.{u_1 + 1} ι] → {ε : ι → Units.{0} ℤ} → ↥(New.USign.{u_1} ε) → ℂ
+New.Fock.realMultiplier_blockU.{u_3, u_4} : ∀ {ι : Type u_4} [inst : Fintype.{u_4} ι] [inst_1 : DecidableEq.{u_4 + 1} ι] {ε : ι → Units.{0} ℤ} {T : Type u_3}
+  [inst_2 : Fintype.{u_3} T] [inst_3 : DecidableEq.{u_3 + 1} T] (u : T → ↥(New.USign.{u_4} ε)),
+  Eq.{1} (New.Fock.realMultiplier.{max u_4 u_3} (New.Fock.blockU.{u_3, u_4} u))
+    (∏ τ, New.Fock.realMultiplier.{u_4} (u τ))
+New.Fock.realMultiplier_mul_integral_eq_one.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] {ε : ι → Units.{0} ℤ}
+  (g h : ↥(New.USign.{u_1} ε)),
+  Eq.{1}
+    (HMul.hMul.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (New.Fock.realMultiplier.{u_1} g) (New.Fock.realMultiplier.{u_1} h))
+        (New.Fock.realMultiplier.{u_1} (Inv.inv.{u_1} (HMul.hMul.{u_1, u_1, u_1} g h))))
+      (∫ (x : ι → ℂ),
+        ∫ (y : ι → ℂ),
+          HMul.hMul.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (New.Fock.realVac.{u_1} (HSMul.hSMul.{u_1, u_1, u_1} h x))
+                (New.Fock.realVac.{u_1} (HSMul.hSMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} g h) y)))
+              (New.Heisenberg.β.{u_1} (New.Fock.realHeisenberg.{u_1} ε) x y))
+            (New.Fock.realVac.{u_1}
+              (HAdd.hAdd.{u_1, u_1, u_1} x y)) ∂New.Fock.normalizedVolume.{u_1} ι ∂New.Fock.normalizedVolume.{u_1} ι))
+    1
+New.Fock.realVac.{u_1} : {ι : Type u_1} → [Fintype.{u_1} ι] → (ι → ℂ) → ℂ
+New.Fock.realWeil.{u_1} : {ι : Type u_1} →
+  [inst : Fintype.{u_1} ι] →
+    [inst_1 : DecidableEq.{u_1 + 1} ι] →
+      {ε : ι → Units.{0} ℤ} →
+        MonoidHom.{u_1, u_1} (↥(New.USign.{u_1} ε))
+          (ContinuousLinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ) (New.Fock.fockSpace.{u_1} ε)
+            (New.Fock.fockSpace.{u_1} ε))
+New.Fock.realWeil_piTensor.{u_3, u_4} : ∀ {ι : Type u_4} [inst : Fintype.{u_4} ι] [inst_1 : DecidableEq.{u_4 + 1} ι] {ε : ι → Units.{0} ℤ} {T : Type u_3}
+  [inst_2 : Fintype.{u_3} T] [inst_3 : DecidableEq.{u_3 + 1} T] (u : T → ↥(New.USign.{u_4} ε))
+  (v : T → New.Fock.fockSpace.{u_4} ε),
+  Eq.{max (u_3 + 1) (u_4 + 1)}
+    ((New.Fock.realWeil.{max u_4 u_3} (New.Fock.blockU.{u_3, u_4} u)) (New.Fock.piTensor.{u_3, u_4} v))
+    (New.Fock.piTensor.{u_3, u_4} fun τ => (New.Fock.realWeil.{u_4} (u τ)) (v τ))
+New.Fock.signMatrix_eq_posProj_sub.{u_1} : ∀ {ι : Type u_1} [inst : DecidableEq.{u_1 + 1} ι] {ε : ι → Units.{0} ℤ},
+  Eq.{u_1 + 1} (New.signMatrix.{u_1} ε)
+    (HSub.hSub.{u_1, u_1, u_1} (New.Fock.posProj.{u_1} ε) (HSub.hSub.{u_1, u_1, u_1} 1 (New.Fock.posProj.{u_1} ε)))
+New.Fock.unitary_smul_eq_mulVec.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] {ε : ι → Units.{0} ℤ}
+  (g : ↥(New.USign.{u_1} ε)) (x : ι → ℂ),
+  Eq.{u_1 + 1} (HSMul.hSMul.{u_1, u_1, u_1} g x) (Matrix.mulVec.{0, u_1, u_1} (↑↑g) x)
+New.Fock.vacVector.{u_1} : {ι : Type u_1} →
+  [inst : Fintype.{u_1} ι] → [inst_1 : DecidableEq.{u_1 + 1} ι] → {ε : ι → Units.{0} ℤ} → New.Fock.fockSpace.{u_1} ε
+New.Fock.val_blockU_apply_coe.{u_3, u_4} : ∀ {ι : Type u_4} [inst : Fintype.{u_4} ι] [inst_1 : DecidableEq.{u_4 + 1} ι] {ε : ι → Units.{0} ℤ} {T : Type u_3}
+  [inst_2 : Fintype.{u_3} T] [inst_3 : DecidableEq.{u_3 + 1} T] (u : T → ↥(New.USign.{u_4} ε)),
+  Eq.{(max u_4 u_3) + 1} (↑↑(New.Fock.blockU.{u_3, u_4} u))
+    (Matrix.submatrix.{0, max u_3 u_4, max u_3 u_4, max u_3 u_4, max u_3 u_4}
+      (Matrix.blockDiagonal.{u_4, u_4, u_3, 0} fun τ => ↑↑(u τ)) Prod.swap.{u_3, u_4} Prod.swap.{u_3, u_4})
+New.Fock.weilDeriv.{u_1} : {ι : Type u_1} →
+  [Fintype.{u_1} ι] →
+    (ι → Units.{0} ℤ) →
+      LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ) (Matrix.{u_1, u_1, 0} ι ι ℂ)
+        (LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ) (MvPolynomial.{u_1, 0} ι ℂ) (MvPolynomial.{u_1, 0} ι ℂ))
+New.Heisenberg.MultiplierAction.mk.congr_simp.{u_1, u_2} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] [inst_2 : MeasurableSpace.{u_1} W]
+  {H : New.Heisenberg.{u_1} W} {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ} {G : Type u_2} [inst_3 : Group.{u_2} G]
+  [inst_4 : TopologicalSpace.{u_2} G] [inst_5 : DistribMulAction.{u_2, u_1} G W] {c : G → G → ℂ}
+  (beta_smul :
+    ∀ (g : G) (x y : W),
+      Eq.{1} (New.Heisenberg.β.{u_1} H (HSMul.hSMul.{u_2, u_1, u_1} g x) (HSMul.hSMul.{u_2, u_1, u_1} g y))
+        (New.Heisenberg.β.{u_1} H x y))
+  (measurePreserving :
+    ∀ (g : G), MeasureTheory.MeasurePreserving.{u_1, u_1} (fun x => HSMul.hSMul.{u_2, u_1, u_1} g x) μ μ)
+  (Δ Δ_1 : G → ℂ) (e_Δ : Eq.{u_2 + 1} Δ Δ_1) (continuous_delta : Continuous.{u_2, 0} Δ) (Δ_one : Eq.{1} (Δ 1) 1)
+  (Δ_inv : ∀ (g : G), Eq.{1} (Δ (Inv.inv.{u_2} g)) ((starRingEnd.{0} ℂ) (Δ g)))
+  (cocycle :
+    ∀ (g h : G),
+      Eq.{1}
+        (HMul.hMul.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Δ g) (Δ h)) (Δ (Inv.inv.{u_2} (HMul.hMul.{u_2, u_2, u_2} g h))))
+          (∫ (x : W),
+            ∫ (y : W),
+              HMul.hMul.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} (e (HSMul.hSMul.{u_2, u_1, u_1} h x))
+                    (e (HSMul.hSMul.{u_2, u_1, u_1} (HMul.hMul.{u_2, u_2, u_2} g h) y)))
+                  (New.Heisenberg.β.{u_1} H x y))
+                (e (HAdd.hAdd.{u_1, u_1, u_1} x y)) ∂μ ∂μ))
+        (c g h)),
+  Eq.{u_2 + 1}
+    (New.Heisenberg.MultiplierAction.mk.{u_1, u_2} beta_smul measurePreserving Δ continuous_delta Δ_one Δ_inv cocycle)
+    (New.Heisenberg.MultiplierAction.mk.{u_1, u_2} beta_smul measurePreserving Δ_1 ⋯ ⋯ ⋯ ⋯)
+New.Heisenberg.Rep.moveBy.congr_simp.{u_1, u_2, u_3} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ} {X : Type u_2}
+  [inst_3 : NormedAddCommGroup.{u_2} X] [inst_4 : NormedSpace.{0, u_2} ℂ X] (R R_1 : New.Heisenberg.Rep.{u_1, u_2} H X),
+  Eq.{max (u_1 + 1) (u_2 + 1)} R R_1 →
+    ∀ {G : Type u_3} [inst_5 : Group.{u_3} G] [inst_6 : TopologicalSpace.{u_3} G]
+      [inst_7 : DistribMulAction.{u_3, u_1} G W] [inst_8 : ContinuousSMul.{u_3, u_1} G W] {c : G → G → ℂ}
+      (A A_1 : New.Heisenberg.MultiplierAction.{u_1, u_3} H μ e G c),
+      Eq.{u_3 + 1} A A_1 →
+        ∀ (g g_1 : G),
+          Eq.{u_3 + 1} g g_1 →
+            Eq.{max (u_1 + 1) (u_2 + 1)} (New.Heisenberg.Rep.moveBy.{u_1, u_2, u_3} R A g)
+              (New.Heisenberg.Rep.moveBy.{u_1, u_2, u_3} R_1 A_1 g_1)
+New.norm_realVac.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] (y : ι → ℂ),
+  Eq.{1} (norm.{0} (New.Fock.realVac.{u_1} y))
+    (Real.exp (HDiv.hDiv.{0, 0, 0} (Neg.neg.{0} (∑ i, HPow.hPow.{0, 0, 0} (norm.{0} (y i)) 2)) 2))
+New.pairSign : {R C : Type} → Units.{0} ℤ → (R → Units.{0} ℤ) → (C → Units.{0} ℤ) → Prod.{0, 0} R C → Units.{0} ℤ

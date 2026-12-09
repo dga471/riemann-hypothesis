@@ -1,0 +1,36 @@
+New.DiscreteSeries.exists_conj_mem_dilationGroup : ∀ {n m : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] {J : Matrix.{0, 0, 0} n n ℂ}
+  {A : Matrix.{0, 0, 0} n m ℂ} [hJ : New.IsHermitianInvolution.{0} J],
+  Eq.{1} (HMul.hMul.{0, 0, 0} (Matrix.conjTranspose.{0, 0, 0} A) (HMul.hMul.{0, 0, 0} J A)) 0 →
+    ∀ (x : ↥(New.U.{0, 0} J)) {c : ℝ} (hc : LT.lt.{0} 0 c),
+      ∃ y,
+        LE.le.{0} (dist.{0} (↑↑y) 1) c ∧
+          Membership.mem.{0, 0} (New.dilationGroup.{0, 0, 0} A)
+            (Prod.mk.{0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} x y) (Inv.inv.{0} x))
+              (Units.mk0.{0} (HAdd.hAdd.{0, 0, 0} 1 ↑c) ⋯))
+New.DiscreteSeries.integral_idempotentKernel_mul_eq_zero.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : TopologicalSpace.{u_1} G] [IsTopologicalGroup.{u_1} G]
+  [SecondCountableTopology.{u_1} G] [LocallyCompactSpace.{u_1} G] [inst_5 : MeasureTheory.MeasureSpace.{u_1} G]
+  [BorelSpace.{u_1} G] [MeasureTheory.Measure.IsHaarMeasure.{u_1} MeasureTheory.volume.{u_1}] {e : G → ℂ} (H ℓ : G → ℝ)
+  (D : Subgroup.{u_1} (Prod.{u_1, 0} G (Units.{0} ℂ))),
+  New.IsIdempotentKernel.{u_1} e →
+    Continuous.{u_1, 0} H →
+      (∀ (x g : G), LE.le.{0} (abs.{0} (HSub.hSub.{0, 0, 0} (H (HMul.hMul.{u_1, u_1, u_1} x g)) (H x))) (ℓ g)) →
+        (∀ (z : Prod.{u_1, 0} G (Units.{0} ℂ)),
+            Membership.mem.{u_1, u_1} D z →
+              ∀ (g : G),
+                Eq.{1} (H (HMul.hMul.{u_1, u_1, u_1} z.1 g))
+                  (HAdd.hAdd.{0, 0, 0} (Neg.neg.{0} (Real.log (norm.{0} ↑z.2))) (H g))) →
+          (∀ (W : Set.{u_1} G),
+              Membership.mem.{u_1, u_1} (nhds.{u_1} 1) W →
+                ∃ c,
+                  Ne.{1} (Real.log (norm.{0} ↑c)) 0 ∧
+                    ∀ (x : G),
+                      ∃ b,
+                        Membership.mem.{u_1, u_1} W b ∧
+                          Membership.mem.{u_1, u_1} D
+                            (Prod.mk.{u_1, 0}
+                              (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} x b) (Inv.inv.{u_1} x)) c)) →
+            ∀ (f : BoundedContinuousFunction.{u_1, 0} G ℂ),
+              (∀ (r : G),
+                  Membership.mem.{u_1, u_1} D (Prod.mk.{u_1, 0} r 1) →
+                    ∀ (g : G), Eq.{1} (f (HMul.hMul.{u_1, u_1, u_1} r g)) (f g)) →
+                ∀ (x : G), Eq.{1} (∫ (g : G), HMul.hMul.{0, 0, 0} (e g) (f (HMul.hMul.{u_1, u_1, u_1} x g))) 0

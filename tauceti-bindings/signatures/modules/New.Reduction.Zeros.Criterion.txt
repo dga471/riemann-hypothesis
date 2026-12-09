@@ -1,0 +1,15 @@
+New.LFunction_ne_zero_of_primeRemainder_le : ∀ {q₀ : ℕ} [inst : NeZero.{0} q₀],
+  Dvd.dvd.{0} 8 q₀ →
+    ∀ {d₀ : ℕ},
+      Eq.{1} (HMod.hMod.{0, 0, 0} d₀ 8) 7 →
+        d₀.Coprime q₀ →
+          ∀ {β : ℝ},
+            LT.lt.{0} (1 / 2) β →
+              (∀ (d : Nat.Primes),
+                  ↑d ≡ d₀ [MOD q₀] →
+                    ∃ A,
+                      ∀ᶠ (x : ℝ) in Filter.atTop.{0},
+                        LE.le.{0} (New.primeRemainder (↑d) q₀ x)
+                          (HMul.hMul.{0, 0, 0} A (HPow.hPow.{0, 0, 0} x (HSub.hSub.{0, 0, 0} β 1)))) →
+                ∀ (ψ : DirichletCharacter.{0} ℂ q₀) {ρ : ℂ},
+                  Ne.{1} ρ 1 → LT.lt.{0} β ρ.re → Ne.{1} (DirichletCharacter.LFunction ψ ρ) 0

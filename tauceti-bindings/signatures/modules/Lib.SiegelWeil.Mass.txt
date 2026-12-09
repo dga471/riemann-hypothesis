@@ -1,0 +1,68 @@
+New.classSum_card_norm_one_eq_mass.{u_1} : ∀ (E : Type u_1) [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] [HasEnoughRootsOfUnity.{u_1} E 5040] (j : ℕ),
+  Eq.{1}
+    (New.classSum.{u_1, 0} New.stdRatPoints.{u_1, 0} (New.stdLevel.{u_1, 0} E (Sum.{0, 0} (Fin j) Unit)) fun g =>
+      ↑(Set.ncard.{u_1} (New.normOneLatticeVectors.{u_1, 0} g)))
+    (New.mass.{u_1} E j)
+New.classSum_stdRatPoints_eq_mass.{u_1, u_2} : ∀ (E : Type u_1) [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] (κ : Type u_2) [inst_2 : Fintype.{u_2} κ]
+  [inst_3 : DecidableEq.{u_2 + 1} κ],
+  Eq.{1} (New.classSum.{max u_2 u_1, 0} New.stdRatPoints.{u_1, u_2} (New.stdLevel.{u_1, u_2} E κ) 1)
+    (New.mass.{u_1} E (Fintype.card.{u_2} κ))
+New.coe_stdLattice.{u_1} : ∀ {n : Type} {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E],
+  Eq.{u_1 + 1} (↑(New.stdLattice.{u_1, 0} E n)) (Set.pi.{0, u_1} Set.univ.{0} fun x => ↑(New.Ô.{u_1} E))
+New.idealZeta_intAdeles_pow_le : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : NumberField.{0} E] (u : ℕ) {v n : ℕ},
+  LE.le.{0} (HMul.hMul.{0, 0, 0} n (Module.finrank.{0, 0} ℚ E)) (HPow.hPow.{0, 0, 0} 2 v) →
+    LE.le.{0} (HPow.hPow.{0, 0, 0} (New.idealZeta (New.Ô.{0} E) (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} u v) 4)) n)
+      (ENNReal.ofReal (HAdd.hAdd.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} (Inv.inv.{0} 2) u)))
+New.image_normOneLatticeVectors_eq_orbit_inter.{u_1} : ∀ (E : Type u_1) [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] [HasEnoughRootsOfUnity.{u_1} E 5040] {j : ℕ}
+  (g : New.Gf.{u_1, 0} E (Sum.{0, 0} (Fin j) Unit)),
+  Eq.{u_1 + 1}
+    (Set.image.{u_1, u_1} (fun y => Function.comp.{1, u_1 + 1, u_1 + 1} (⇑(algebraMap.{u_1, u_1} E (New.𝔸f.{u_1} E))) y)
+      (New.normOneLatticeVectors.{u_1, 0} g))
+    (MulAction.orbit.{u_1, u_1} (↥New.stdRatPoints.{u_1, 0}) (Pi.single.{0, u_1} (Sum.inr.{0, 0} ()) 1) ∩
+      HSMul.hSMul.{u_1, u_1, u_1} g
+        (MulAction.orbit.{u_1, u_1} (↥(New.stdLevel.{u_1, 0} E (Sum.{0, 0} (Fin j) Unit)))
+          (Pi.single.{0, u_1} (Sum.inr.{0, 0} ()) 1)))
+New.le_two_of_pow_le_ofReal : ∀ {μ e : ℕ} {x : ENNReal},
+  LE.le.{0} (HPow.hPow.{0, 0, 0} x (HAdd.hAdd.{0, 0, 0} μ 1))
+      (ENNReal.ofReal (HAdd.hAdd.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} (Inv.inv.{0} 2) e))) →
+    LE.le.{0} x 2
+New.lintegral_gauss_sum_le_idealZeta : ∀ {n : Type} {μ : ℕ} {E : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E],
+  LE.le.{0} (New.idealZeta (New.Ô.{0} E) μ) 2 →
+    ∀ [inst_2 : Fintype.{0} n],
+      LE.le.{0} (HMul.hMul.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} μ 1)) (Fintype.card.{0} n) →
+        ∀ (Γ : New.𝔸f.{0} E),
+          LE.le.{0}
+            (∫⁻ (b : ↥(selfAdjoint.{0} (New.𝔸f.{0} E))),
+              eNorm.{0}
+                (∫ (w : n → New.𝔸f.{0} E) in ↑(New.stdLattice.{0, 0} E n),
+                  ↑((New.ψf.{0} E)
+                      (HMul.hMul.{0, 0, 0} ((algebraMap.{0, 0} E (New.𝔸f.{0} E)) (Inv.inv.{0} 2))
+                        (HMul.hMul.{0, 0, 0} (↑b) (HSub.hSub.{0, 0, 0} (dotProduct.{0, 0} (star.{0} w) w) Γ))))))
+            (HMul.hMul.{0, 0, 0} (New.idealZeta (New.Ô.{0} E) μ)
+              (HPow.hPow.{0, 0, 0} (↑(New.volÔ.{0} E)) (Fintype.card.{0} n)))
+New.lintegral_le_idealZeta_mul.{u_1} : ∀ {A : Type} [inst : CommRing.{0} A] {R : Subring.{0} A} {μ : ℕ},
+  LE.le.{0} (New.idealZeta R μ) 2 →
+    ∀ {α : Type u_1} [inst_1 : MeasurableSpace.{u_1} α] {ρ : MeasureTheory.Measure.{u_1} α} {f : α → ENNReal}
+      {V : ENNReal} {s : Set.{u_1} α} (S : Ideal.{0} ↥R → Set.{u_1} α),
+      (∀ᵐ (x : α) ∂ρ,
+          Membership.mem.{u_1, u_1} s x →
+            ∃ I,
+              Ne.{1} (Submodule.cardQuot.{0, 0} I) 0 ∧
+                Membership.mem.{u_1, u_1} (S I) x ∧
+                  LE.le.{0}
+                    (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (↑(Submodule.cardQuot.{0, 0} I)) μ)
+                      (HMul.hMul.{0, 0, 0} (f x) (ρ (S I))))
+                    V) →
+        LE.le.{0} (∫⁻ (x : α) in s, f x ∂ρ) (HMul.hMul.{0, 0, 0} (New.idealZeta R μ) V)
+New.mass_pos.{u_1} : ∀ (E : Type u_1) [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] (l : ℕ), LT.lt.{0} 0 (New.mass.{u_1} E l)
+New.mem_stdRatPoints_iff.{u_1, u_2} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {κ : Type u_2} [inst_2 : Fintype.{u_2} κ]
+  [inst_3 : DecidableEq.{u_2 + 1} κ] {g : New.Gf.{u_1, u_2} E κ},
+  Membership.mem.{max u_1 u_2, max u_1 u_2} New.stdRatPoints.{u_1, u_2} g ↔
+    ∀ (i j : κ),
+      Membership.mem.{u_1, u_1} (RingHom.range.{u_1, u_1} (algebraMap.{u_1, u_1} E (New.𝔸f.{u_1} E))) (↑↑g i j)
+New.normOneLatticeVectors.{u_1, u_2} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {κ : Type u_2} →
+        [inst_2 : Fintype.{u_2} κ] →
+          [inst_3 : DecidableEq.{u_2 + 1} κ] → New.Gf.{u_1, u_2} E κ → Set.{max u_1 u_2} (κ → E)

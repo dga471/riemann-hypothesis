@@ -1,0 +1,147 @@
+New.IsAppellHumbert.exists_mem_thetaSpace_ne_zero : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {L : Submodule.{0, 0} ℤ V} [New.IsFullRankLattice.{0} L]
+  {B : New.ThetaTori.LatticeForm.{0} L} {χ : V → ℂ} [hB : New.IsAppellHumbert.{0} B χ] [hp : New.IsPosRiemann.{0} B],
+  ∃ f, Membership.mem.{0, 0} (New.thetaSpace.{0} χ B) f ∧ Ne.{1} f 0
+New.IsAppellHumbert.exists_mem_thetaSpace_nsmul_apply_ne_zero : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {L : Submodule.{0, 0} ℤ V} [New.IsFullRankLattice.{0} L]
+  {B : New.ThetaTori.LatticeForm.{0} L} {χ : V → ℂ},
+  New.IsAppellHumbert.{0} B χ →
+    ∀ [New.IsPosRiemann.{0} B] (z : V) (n : ℕ),
+      GT.gt.{0} n 1 →
+        ∃ f,
+          Membership.mem.{0, 0} (New.thetaSpace.{0} (HPow.hPow.{0, 0, 0} χ n) (HSMul.hSMul.{0, 0, 0} n B)) f ∧
+            Ne.{1} (f z) 0
+New.IsAppellHumbert.exists_mem_thetaSpace_nsmul_apply_ne_zero_of_ne_zero : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {L : Submodule.{0, 0} ℤ V} {B : New.ThetaTori.LatticeForm.{0} L}
+  {χ : V → ℂ},
+  New.IsAppellHumbert.{0} B χ →
+    ∀ {f : V → ℂ},
+      Membership.mem.{0, 0} (New.thetaSpace.{0} χ B) f →
+        Ne.{1} f 0 →
+          ∀ (z : V) (n : ℕ),
+            GT.gt.{0} n 1 →
+              ∃ g,
+                Membership.mem.{0, 0} (New.thetaSpace.{0} (HPow.hPow.{0, 0, 0} χ n) (HSMul.hSMul.{0, 0, 0} n B)) g ∧
+                  Ne.{1} (g z) 0
+New.IsAppellHumbert.exists_nsmul_mem_of_mem_dualLattice : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {L : Submodule.{0, 0} ℤ V} [New.IsFullRankLattice.{0} L]
+  {B : New.ThetaTori.LatticeForm.{0} L} {χ : V → ℂ} [hB : New.IsAppellHumbert.{0} B χ] [hp : New.IsPosRiemann.{0} B],
+  ∃ N,
+    Ne.{1} N 0 ∧
+      ∀ (a : V),
+        Membership.mem.{0, 0} (New.RealComplexForm.dualLattice.{0} B) a →
+          Membership.mem.{0, 0} L (HSMul.hSMul.{0, 0, 0} N a)
+New.IsAppellHumbert.finite_dualLattice_quotient : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {L : Submodule.{0, 0} ℤ V} [New.IsFullRankLattice.{0} L]
+  {B : New.ThetaTori.LatticeForm.{0} L} {χ : V → ℂ} [hB : New.IsAppellHumbert.{0} B χ] [hp : New.IsPosRiemann.{0} B],
+  Finite.{1}
+    (HasQuotient.Quotient.{0, 0} (↥(New.RealComplexForm.dualLattice.{0} B)) (New.RealComplexForm.latticeInDual.{0} B))
+New.IsAppellHumbert.finite_thetaSpace : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {L : Submodule.{0, 0} ℤ V} [New.IsFullRankLattice.{0} L]
+  {B : New.ThetaTori.LatticeForm.{0} L} {χ : V → ℂ} [hB : New.IsAppellHumbert.{0} B χ] [hp : New.IsPosRiemann.{0} B],
+  Module.Finite.{0, 0} ℂ ↥(New.thetaSpace.{0} χ B)
+New.IsAppellHumbert.finrank_sq_eq_relIndex : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {L : Submodule.{0, 0} ℤ V} [New.IsFullRankLattice.{0} L]
+  {B : New.ThetaTori.LatticeForm.{0} L} {χ : V → ℂ} [hB : New.IsAppellHumbert.{0} B χ] [hp : New.IsPosRiemann.{0} B],
+  Eq.{1} (Submodule.span.{0, 0} ℂ (Set.range.{0, 1} New.IsAppellHumbert.thetaShiftEnd.{0})) Top.top.{0} ∧
+    Eq.{1} (HPow.hPow.{0, 0, 0} (Module.finrank.{0, 0} ℂ ↥(New.thetaSpace.{0} χ B)) 2)
+        (AddSubgroup.relIndex.{0} (Submodule.toAddSubgroup.{0, 0} L)
+          (Submodule.toAddSubgroup.{0, 0} (New.RealComplexForm.dualLattice.{0} B))) ∧
+      LT.lt.{0} 0 (Module.finrank.{0, 0} ℂ ↥(New.thetaSpace.{0} χ B))
+New.IsAppellHumbert.finrank_thetaSpace_pos : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {L : Submodule.{0, 0} ℤ V} [New.IsFullRankLattice.{0} L]
+  {B : New.ThetaTori.LatticeForm.{0} L} {χ : V → ℂ} [hB : New.IsAppellHumbert.{0} B χ] [hp : New.IsPosRiemann.{0} B],
+  LT.lt.{0} 0 (Module.finrank.{0, 0} ℂ ↥(New.thetaSpace.{0} χ B))
+New.IsAppellHumbert.finrank_thetaSpace_sq : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {L : Submodule.{0, 0} ℤ V} [New.IsFullRankLattice.{0} L]
+  {B : New.ThetaTori.LatticeForm.{0} L} {χ : V → ℂ} [hB : New.IsAppellHumbert.{0} B χ] [hp : New.IsPosRiemann.{0} B],
+  Eq.{1} (HPow.hPow.{0, 0, 0} (Module.finrank.{0, 0} ℂ ↥(New.thetaSpace.{0} χ B)) 2)
+    (AddSubgroup.relIndex.{0} (Submodule.toAddSubgroup.{0, 0} L)
+      (Submodule.toAddSubgroup.{0, 0} (New.RealComplexForm.dualLattice.{0} B)))
+New.IsAppellHumbert.isPositive_toAppellHumbertData : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {L : Submodule.{0, 0} ℤ V} {B : New.ThetaTori.LatticeForm.{0} L}
+  {χ : V → ℂ} (h : New.IsAppellHumbert.{0} B χ),
+  New.IsPosRiemann.{0} B → TauCeti.AppellHumbertData.IsPositive.{0} (New.IsAppellHumbert.toAppellHumbertData.{0} h)
+New.IsAppellHumbert.linearIndependent_thetaShiftEnd_out : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {L : Submodule.{0, 0} ℤ V} [New.IsFullRankLattice.{0} L]
+  {B : New.ThetaTori.LatticeForm.{0} L} {χ : V → ℂ} [hB : New.IsAppellHumbert.{0} B χ] [hp : New.IsPosRiemann.{0} B],
+  LinearIndependent.{0, 0, 0} ℂ fun q => New.IsAppellHumbert.thetaShiftEnd.{0} (Quotient.out.{1} q)
+New.IsAppellHumbert.normalizedShift_normalizedShift : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {b : ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) V V}
+  {L : Submodule.{0, 0} ℤ V} {B : New.ThetaTori.LatticeForm.{0} L} {x y : V} {f : V → ℂ},
+  (∀ (u w : V),
+      Eq.{1} (((New.riemannForm.{0} B) (b u)) w)
+        (HSub.hSub.{0, 0, 0} (((New.riemannForm.{0} B) u) w) (((New.riemannForm.{0} B) u) (b w)))) →
+    ∀ {χ : V → ℂ},
+      New.IsAppellHumbert.{0} B χ →
+        Eq.{1} ((New.ThetaTori.normalizedShift B b x) ((New.ThetaTori.normalizedShift B b y) f))
+          (HSMul.hSMul.{0, 0, 0} (New.RealComplexForm.riemannPhase.{0} B (b x) y)
+            ((New.ThetaTori.normalizedShift B b (HAdd.hAdd.{0, 0, 0} x y)) f))
+New.IsAppellHumbert.poincareSeries_mem_thetaSpace_and_quotMean : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {L : Submodule.{0, 0} ℤ V} [inst_1 : New.IsFullRankLattice.{0} L]
+  {B : New.ThetaTori.LatticeForm.{0} L} {χ : V → ℂ} [hB : New.IsAppellHumbert.{0} B χ],
+  (∀ (x : V), Ne.{1} x 0 → LT.lt.{0} 0 ((B x) x).re) →
+    (∀ (x y : V), Summable.{0, 0} (New.ThetaTori.LatticeForm.poincareTerm.{0} χ B x y)) ∧
+      Continuous.{0, 0} (Function.HasUncurry.uncurry.{0, 0, 0} (New.ThetaTori.LatticeForm.poincareSeries.{0} χ B)) ∧
+        (∀ (x : V),
+            Membership.mem.{0, 0} (New.thetaSpace.{0} χ B) (New.ThetaTori.LatticeForm.poincareSeries.{0} χ B x)) ∧
+          Eq.{1}
+              (New.quotMean.{0} (Submodule.toAddSubgroup.{0, 0} L) fun x =>
+                New.ThetaTori.LatticeForm.poincareSeries.{0} χ B x x)
+              (Inv.inv.{0} (χ 0)) ∧
+            ∃ w, Ne.{1} (New.ThetaTori.LatticeForm.poincareSeries.{0} χ B w w) 0
+New.IsAppellHumbert.relIndex_dualLattice_eq_finrank_end : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {L : Submodule.{0, 0} ℤ V} [New.IsFullRankLattice.{0} L]
+  {B : New.ThetaTori.LatticeForm.{0} L} {χ : V → ℂ} [hB : New.IsAppellHumbert.{0} B χ] [hp : New.IsPosRiemann.{0} B],
+  Eq.{1}
+    (AddSubgroup.relIndex.{0} (Submodule.toAddSubgroup.{0, 0} L)
+      (Submodule.toAddSubgroup.{0, 0} (New.RealComplexForm.dualLattice.{0} B)))
+    (Module.finrank.{0, 0} ℂ (Module.End.{0, 0} ℂ ↥(New.thetaSpace.{0} χ B)))
+New.IsAppellHumbert.schur_lemma : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {L : Submodule.{0, 0} ℤ V} [New.IsFullRankLattice.{0} L]
+  {B : New.ThetaTori.LatticeForm.{0} L} {χ : V → ℂ} [hB : New.IsAppellHumbert.{0} B χ] [hp : New.IsPosRiemann.{0} B]
+  {Q : Module.End.{0, 0} ℂ ↥(New.thetaSpace.{0} χ B)},
+  (∀ (a : ↥(New.RealComplexForm.dualLattice.{0} B)), Commute.{0} (New.IsAppellHumbert.thetaShiftEnd.{0} a) Q) →
+    ∃ c, Eq.{1} Q (HSMul.hSMul.{0, 0, 0} c 1)
+New.IsAppellHumbert.span_range_thetaShiftEnd_eq_top : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {L : Submodule.{0, 0} ℤ V} [New.IsFullRankLattice.{0} L]
+  {B : New.ThetaTori.LatticeForm.{0} L} {χ : V → ℂ} [hB : New.IsAppellHumbert.{0} B χ] [hp : New.IsPosRiemann.{0} B],
+  Eq.{1} (Submodule.span.{0, 0} ℂ (Set.range.{0, 1} New.IsAppellHumbert.thetaShiftEnd.{0})) Top.top.{0}
+New.IsAppellHumbert.summable_and_analyticAt_tsum.{u_1} : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {L : Submodule.{0, 0} ℤ V} [New.IsFullRankLattice.{0} L]
+  {B : New.ThetaTori.LatticeForm.{0} L} {χ : V → ℂ} [hB : New.IsAppellHumbert.{0} B χ] {P : Type u_1} {b : P}
+  [inst_2 : New.FinComplexSpace.{u_1} P] {T : P → ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℝ) V V},
+  (∀ᶠ (c : P) in nhds.{u_1} b, ∀ (x : V), AnalyticAt.{0, u_1, 0} ℂ (fun c' => (T c') x) c) →
+    (∀ (x : V), Ne.{1} x 0 → LT.lt.{0} 0 ((B x) ((T b) x)).re) →
+      ∀ (p : Prod.{0, 0} (StrongDual.{0, 0} ℂ V) (Prod.{0, 0} V V)),
+        have exponent := fun x l =>
+          match x with
+          | Prod.mk.{u_1, 0} c (Prod.mk.{0, 0} ξ (Prod.mk.{0, 0} u z)) =>
+            HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} (ξ (HAdd.hAdd.{0, 0, 0} u ((T c) l))) ((B l) z))
+              (HDiv.hDiv.{0, 0, 0} ((B l) ((T c) l)) 2);
+        have term := fun q l => HDiv.hDiv.{0, 0, 0} (Complex.exp (exponent q ↑l)) (χ ↑l);
+        Summable.{0, 0} (term (Prod.mk.{u_1, 0} b p)) ∧
+          AnalyticAt.{0, u_1, 0} ℂ (fun q => tsum.{0, 0} (term q)) (Prod.mk.{u_1, 0} b p)
+New.IsAppellHumbert.thetaSpace_le_of_thetaShift_mem : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {L : Submodule.{0, 0} ℤ V} [New.IsFullRankLattice.{0} L]
+  {B : New.ThetaTori.LatticeForm.{0} L} {χ f : V → ℂ} [hB : New.IsAppellHumbert.{0} B χ] [hp : New.IsPosRiemann.{0} B],
+  Membership.mem.{0, 0} (New.thetaSpace.{0} χ B) f →
+    Ne.{1} f 0 →
+      ∀ (S : Submodule.{0, 0} ℂ (V → ℂ)),
+        (∀ (a : V),
+            Membership.mem.{0, 0} (New.RealComplexForm.dualLattice.{0} B) a →
+              Membership.mem.{0, 0} S ((New.thetaShift.{0} B a) f)) →
+          LE.le.{0} (New.thetaSpace.{0} χ B) S
+New.ThetaTori.canonicalMultiplier : {V : Type} →
+  [inst : New.FinComplexSpace.{0} V] →
+    New.RealComplexForm.{0} V → ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) V V → V → ℂ
+New.ThetaTori.eq_zero_of_differentiable_of_mul_eq_zero : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {f g : V → ℂ},
+  Differentiable.{0, 0, 0} ℂ f →
+    Differentiable.{0, 0, 0} ℂ g → Eq.{1} (HMul.hMul.{0, 0, 0} f g) 0 → Ne.{1} f 0 → Eq.{1} g 0
+New.ThetaTori.isAppellHumbert_canonicalMultiplier : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {b : ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) V V}
+  {L : Submodule.{0, 0} ℤ V} {B : New.ThetaTori.LatticeForm.{0} L},
+  (∀ (u w : V),
+      Eq.{1} (((New.riemannForm.{0} B) (b u)) w)
+        (HSub.hSub.{0, 0, 0} (((New.riemannForm.{0} B) u) w) (((New.riemannForm.{0} B) u) (b w)))) →
+    (∀ (u w : V), Eq.{1} ((B u) w).re ((B w) u).re) →
+      (∀ (l : V),
+          Membership.mem.{0, 0} L l →
+            ∀ (m : V), Membership.mem.{0, 0} L m → ∃ n, Eq.{1} (((New.riemannForm.{0} B) (b l)) m) ↑n) →
+        New.IsAppellHumbert.{0} B (New.ThetaTori.canonicalMultiplier B b)
+New.ThetaTori.mem_thetaSpace_iff_normalizedShift : ∀ {V : Type} [inst : New.FinComplexSpace.{0} V] {b : ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) V V}
+  {L : Submodule.{0, 0} ℤ V} {B : New.ThetaTori.LatticeForm.{0} L} {f : V → ℂ},
+  Membership.mem.{0, 0} (New.thetaSpace.{0} (New.ThetaTori.canonicalMultiplier B b) B) f ↔
+    Differentiable.{0, 0, 0} ℂ f ∧
+      ∀ (l : V), Membership.mem.{0, 0} L l → Eq.{1} ((New.ThetaTori.normalizedShift B b l) f) f
+New.ThetaTori.normalizedShift : {V : Type} →
+  [inst : New.FinComplexSpace.{0} V] →
+    New.RealComplexForm.{0} V →
+      ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) V V →
+        V → LinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) (V → ℂ) (V → ℂ)
+New.thetaShift_prod : ∀ {V V' ι : Type} [inst : New.FinComplexSpace.{0} V] [inst_1 : New.FinComplexSpace.{0} V'] [inst_2 : Fintype.{0} ι]
+  {B : ι → New.RealComplexForm.{0} V} {A : ι → ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) V' V} {f : ι → V → ℂ}
+  (u : V'),
+  Eq.{1} ((New.thetaShift.{0} (∑ i, New.pullForm.{0, 0} (A i) (B i)) u) (∏ i, Function.comp.{1, 1, 1} (f i) ⇑(A i)))
+    (∏ i, Function.comp.{1, 1, 1} ((New.thetaShift.{0} (B i) ((A i) u)) (f i)) ⇑(A i))

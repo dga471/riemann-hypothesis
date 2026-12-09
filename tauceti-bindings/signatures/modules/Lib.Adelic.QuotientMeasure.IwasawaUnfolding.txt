@@ -1,0 +1,163 @@
+MonoidHom.ofInjective.congr_simp.{u_1, u_4} : ∀ {G : Type u_1} [inst : Group.{u_1} G] {N : Type u_4} [inst_1 : Group.{u_4} N] {f : MonoidHom.{u_1, u_4} G N}
+  (hf : Function.Injective.{u_1 + 1, u_4 + 1} ⇑f),
+  Eq.{max (u_4 + 1) (u_1 + 1)} (MonoidHom.ofInjective.{u_1, u_4} hf) (MonoidHom.ofInjective.{u_1, u_4} hf)
+New.fixesLeft_map_stabilizer.{u_1, u_2, u_3} : ∀ {Λ : Type u_1} {G : Type u_2} {Y : Type u_3} [inst : Group.{u_1} Λ] [inst_1 : Group.{u_2} G]
+  [inst_2 : MulAction.{u_1, u_3} Λ Y] {i : MonoidHom.{u_1, u_2} Λ G} {S : Subgroup.{u_2} G} {k : Y → G → ℂ},
+  (∀ (γ : Λ) (y : Y) (x : G),
+      Eq.{1} (k (HSMul.hSMul.{u_1, u_3, u_3} γ y) (HMul.hMul.{u_2, u_2, u_2} (i γ) x)) (k y x)) →
+    ∀ {y : Y},
+      Eq.{u_2 + 1} (Subgroup.map.{u_1, u_2} i (MulAction.stabilizer.{u_1, u_3} Λ y)) S →
+        Subgroup.FixesLeft.{u_2, 1} S (k y)
+New.hasSum_integral_of_lintegral_tsum_lt_top.{u_2, u_3} : ∀ {G : Type u_2} {Y : Type u_3} [inst : MeasurableSpace.{u_2} G] [Countable.{u_3 + 1} Y] {k : Y → G → ℂ}
+  {ν : MeasureTheory.Measure.{u_2} G},
+  LT.lt.{0} (∫⁻ (x : G), ∑' (y : Y), eNorm.{0} (k y x) ∂ν) Top.top.{0} →
+    autoParam.{0} (∀ (y : Y), MeasureTheory.AEStronglyMeasurable.{u_2, 0} (k y) ν)
+        New.hasSum_integral_of_lintegral_tsum_lt_top._auto_1 →
+      HasSum.{0, u_3} (fun y => ∫ (x : G), k y x ∂ν) (∫ (x : G), ∑' (y : Y), k y x ∂ν)
+New.integral_quotMeasure_iwasawa.{u_1, u_2, u_3} : ∀ {G : Type u_1} {M : Type u_2} [inst : Group.{u_1} G] [inst_1 : Group.{u_2} M] [inst_2 : TopologicalSpace.{u_1} G]
+  [IsTopologicalGroup.{u_1} G] [PolishSpace.{u_1} G] (w : M → ℝ) [inst_5 : MeasurableSpace.{u_1} G] [BorelSpace.{u_1} G]
+  [inst_7 : TopologicalSpace.{u_2} M] [IsTopologicalGroup.{u_2} M] [inst_9 : MeasurableSpace.{u_2} M]
+  [BorelSpace.{u_2} M] (μ : MeasureTheory.Measure.{u_1} G) [MeasureTheory.Measure.IsHaarMeasure.{u_1} μ]
+  [MeasureTheory.Measure.IsMulRightInvariant.{u_1} μ] (ν : MeasureTheory.Measure.{u_2} M)
+  [MeasureTheory.Measure.IsHaarMeasure.{u_2} ν] {N K Γ : Subgroup.{u_1} G}
+  [MeasureTheory.Measure.IsMulRightInvariant.{u_2} ν] [CompactSpace.{u_1} ↥K] (κ : MeasureTheory.Measure.{u_1} ↥K)
+  [MeasureTheory.Measure.IsHaarMeasure.{u_1} κ] {lam : MeasureTheory.Measure.{u_1} ↥N}
+  [MeasureTheory.Measure.IsHaarMeasure.{u_1} lam] (i : MonoidHom.{u_2, u_1} M G) [LocallyCompactSpace.{u_1} G]
+  [PolishSpace.{u_2} M] [LocallyCompactSpace.{u_2} M],
+  IsClosed.{u_1} ↑N →
+    Continuous.{u_2, 0} w →
+      (∀ (m : M), LT.lt.{0} 0 (w m)) →
+        Continuous.{u_2, u_1} ⇑i →
+          (∀ (g : G), ∃ n m k, Eq.{u_1 + 1} g (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (↑n) (i m)) ↑k)) →
+            (∀ (m : M) (f : G → ENNReal),
+                Measurable.{u_1, 0} f →
+                  Eq.{1}
+                    (∫⁻ (n : ↥N),
+                      f (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (i m) ↑n) (Inv.inv.{u_1} (i m))) ∂lam)
+                    (HMul.hMul.{0, 0, 0} (ENNReal.ofReal (w m)) (∫⁻ (n : ↥N), f ↑n ∂lam))) →
+              (∀ (a : M), Membership.mem.{u_1, u_1} N (i a) → Eq.{u_2 + 1} a 1) →
+                ∀ {D : Type u_3} [Countable.{u_3 + 1} D] {δ : D → M},
+                  Function.Injective.{u_3 + 1, u_2 + 1} δ →
+                    ∀ (α : MeasureTheory.Measure.{u_2} M) [MeasureTheory.SFinite.{u_2} α],
+                      (∀ (f : M → ENNReal),
+                          Measurable.{u_2, 0} f →
+                            Eq.{1} (∫⁻ (m : M), f m ∂ν)
+                              (∫⁻ (m : M), ∑' (d : D), f (HMul.hMul.{u_2, u_2, u_2} (δ d) m) ∂α)) →
+                        (∀ (d : D), Membership.mem.{u_1, u_1} Γ (i (δ d))) →
+                          (∀ (g : G),
+                              Membership.mem.{u_1, u_1} Γ g →
+                                ∃ d, Membership.mem.{u_1, u_1} N (HMul.hMul.{u_1, u_1, u_1} g ⋯)) →
+                            ∀ [DiscreteTopology.{u_1} ↥Γ],
+                              Subgroup.IsCocompact.{u_1} (Subgroup.subgroupOf.{u_1} Γ N) →
+                                ∃ c, Ne.{1} c 0 ∧ ∀ (F : G → ℂ), ⋯
+New.integral_tsum_block.{u_1, u_2, u_3} : ∀ {Λ : Type u_1} {G : Type u_2} {Y : Type u_3} [inst : Group.{u_1} Λ] [inst_1 : Group.{u_2} G]
+  [inst_2 : TopologicalSpace.{u_2} G] [inst_3 : MeasurableSpace.{u_2} G] [inst_4 : MulAction.{u_1, u_3} Λ Y]
+  [Countable.{u_3 + 1} Y] {i : MonoidHom.{u_1, u_2} Λ G} [IsTopologicalGroup.{u_2} G] [LocallyCompactSpace.{u_2} G]
+  [SecondCountableTopology.{u_2} G] [T2Space.{u_2} G] [BorelSpace.{u_2} G],
+  Function.Injective.{u_1 + 1, u_2 + 1} ⇑i →
+    ∀ {Γ S : Subgroup.{u_2} G} [DiscreteTopology.{u_2} ↥Γ],
+      Eq.{u_2 + 1} (MonoidHom.range.{u_1, u_2} i) Γ →
+        ∀ {μ : MeasureTheory.Measure.{u_2} G} [MeasureTheory.Measure.IsHaarMeasure.{u_2} μ] {C D : Set.{u_3} Y},
+          LE.le.{u_2} S Γ →
+            (∀ (γ : Λ) (y : Y),
+                Membership.mem.{u_3, u_3} C y →
+                  (Membership.mem.{u_3, u_3} C (HSMul.hSMul.{u_1, u_3, u_3} γ y) ↔ Membership.mem.{u_2, u_2} S (i γ))) →
+              (∀ (y : Y),
+                  Membership.mem.{u_3, u_3} D y ↔ ∃ γ, Membership.mem.{u_3, u_3} C (HSMul.hSMul.{u_1, u_3, u_3} γ y)) →
+                ∀ {k : Y → G → ℂ},
+                  (∀ (y : Y), Measurable.{u_2, 0} (k y)) →
+                    (∀ (γ : Λ) (y : Y) (x : G),
+                        Eq.{1} (k (HSMul.hSMul.{u_1, u_3, u_3} γ y) (HMul.hMul.{u_2, u_2, u_2} (i γ) x)) (k y x)) →
+                      LT.lt.{0} (∫⁻ (x : G), ∑' (y : ↑D), eNorm.{0} (k (↑y) x) ∂Subgroup.quotMeasure.{u_2} Γ μ)
+                            Top.top.{0} ∨
+                          LT.lt.{0} (∫⁻ (x : G), ∑' (y : ↑C), eNorm.{0} (k (↑y) x) ∂Subgroup.quotMeasure.{u_2} S μ)
+                            Top.top.{0} →
+                        MeasureTheory.Integrable.{0, u_2} (fun x => ∑' (y : ↑C), k (↑y) x)
+                            (Subgroup.quotMeasure.{u_2} S μ) ∧
+                          Eq.{1} (∫ (x : G), ∑' (y : ↑D), k (↑y) x ∂Subgroup.quotMeasure.{u_2} Γ μ)
+                              (∫ (x : G), ∑' (y : ↑C), k (↑y) x ∂Subgroup.quotMeasure.{u_2} S μ) ∧
+                            Eq.{1} (∑' (y : ↑D), ∫ (x : G), k (↑y) x ∂Subgroup.quotMeasure.{u_2} Γ μ)
+                              (∫ (x : G), ∑' (y : ↑C), k (↑y) x ∂Subgroup.quotMeasure.{u_2} S μ)
+New.integral_tsum_orbit.{u_1, u_2, u_3} : ∀ {Λ : Type u_1} {G : Type u_2} {Y : Type u_3} [inst : Group.{u_1} Λ] [inst_1 : Group.{u_2} G]
+  [inst_2 : TopologicalSpace.{u_2} G] [inst_3 : MeasurableSpace.{u_2} G] [inst_4 : MulAction.{u_1, u_3} Λ Y]
+  [Countable.{u_3 + 1} Y] {i : MonoidHom.{u_1, u_2} Λ G} [IsTopologicalGroup.{u_2} G] [LocallyCompactSpace.{u_2} G]
+  [SecondCountableTopology.{u_2} G] [T2Space.{u_2} G] [BorelSpace.{u_2} G],
+  Function.Injective.{u_1 + 1, u_2 + 1} ⇑i →
+    ∀ {Γ S : Subgroup.{u_2} G} [DiscreteTopology.{u_2} ↥Γ],
+      Eq.{u_2 + 1} (MonoidHom.range.{u_1, u_2} i) Γ →
+        ∀ {μ : MeasureTheory.Measure.{u_2} G} [MeasureTheory.Measure.IsHaarMeasure.{u_2} μ] {D : Set.{u_3} Y}
+          {k : Y → G → ℂ},
+          (∀ (y : Y), Measurable.{u_2, 0} (k y)) →
+            (∀ (γ : Λ) (y : Y) (x : G),
+                Eq.{1} (k (HSMul.hSMul.{u_1, u_3, u_3} γ y) (HMul.hMul.{u_2, u_2, u_2} (i γ) x)) (k y x)) →
+              ∀ {y : Y},
+                Eq.{u_2 + 1} (Subgroup.map.{u_1, u_2} i (MulAction.stabilizer.{u_1, u_3} Λ y)) S →
+                  (∀ (z : Y),
+                      Membership.mem.{u_3, u_3} D z ↔ Membership.mem.{u_3, u_3} (MulAction.orbit.{u_1, u_3} Λ z) y) →
+                    Subgroup.FixesLeft.{u_2, 1} S (k y) ∧
+                      (LT.lt.{0} (∫⁻ (x : G), ∑' (z : Y), eNorm.{0} (k z x) ∂Subgroup.quotMeasure.{u_2} Γ μ)
+                            Top.top.{0} ∨
+                          MeasureTheory.Integrable.{0, u_2} (k y) (Subgroup.quotMeasure.{u_2} S μ) →
+                        MeasureTheory.Integrable.{0, u_2} (k y) (Subgroup.quotMeasure.{u_2} S μ) ∧
+                          Eq.{1} (∫ (x : G), ∑' (z : ↑D), k (↑z) x ∂Subgroup.quotMeasure.{u_2} Γ μ)
+                              (∫ (x : G), k y x ∂Subgroup.quotMeasure.{u_2} S μ) ∧
+                            Eq.{1} (∑' (z : ↑D), ∫ (x : G), k (↑z) x ∂Subgroup.quotMeasure.{u_2} Γ μ)
+                              (∫ (x : G), k y x ∂Subgroup.quotMeasure.{u_2} S μ))
+New.integral_tsum_orbit_eq_integral_stabilizer.{u_1, u_2, u_3} : ∀ {Λ : Type u_1} {G : Type u_2} {Y : Type u_3} [inst : Group.{u_1} Λ] [inst_1 : Group.{u_2} G]
+  [inst_2 : TopologicalSpace.{u_2} G] [inst_3 : MeasurableSpace.{u_2} G] [inst_4 : MulAction.{u_1, u_3} Λ Y]
+  [Countable.{u_3 + 1} Y] {i : MonoidHom.{u_1, u_2} Λ G} [IsTopologicalGroup.{u_2} G] [LocallyCompactSpace.{u_2} G]
+  [SecondCountableTopology.{u_2} G] [T2Space.{u_2} G] [BorelSpace.{u_2} G],
+  Function.Injective.{u_1 + 1, u_2 + 1} ⇑i →
+    ∀ [DiscreteTopology.{u_2} ↥(MonoidHom.range.{u_1, u_2} i)] {μ : MeasureTheory.Measure.{u_2} G}
+      [MeasureTheory.Measure.IsHaarMeasure.{u_2} μ] {k : Y → G → ℂ},
+      (∀ (y : Y), Measurable.{u_2, 0} (k y)) →
+        (∀ (γ : Λ) (y : Y) (x : G),
+            Eq.{1} (k (HSMul.hSMul.{u_1, u_3, u_3} γ y) (HMul.hMul.{u_2, u_2, u_2} (i γ) x)) (k y x)) →
+          ∀ {y : Y},
+            LT.lt.{0}
+                  (∫⁻ (x : G),
+                    ∑' (z : ↑(MulAction.orbit.{u_1, u_3} Λ y)),
+                      eNorm.{0} (k (↑z) x) ∂Subgroup.quotMeasure.{u_2} (MonoidHom.range.{u_1, u_2} i) μ)
+                  Top.top.{0} ∨
+                MeasureTheory.Integrable.{0, u_2} (k y)
+                  (Subgroup.quotMeasure.{u_2} (Subgroup.map.{u_1, u_2} i (MulAction.stabilizer.{u_1, u_3} Λ y)) μ) →
+              MeasureTheory.Integrable.{0, u_2} (k y)
+                  (Subgroup.quotMeasure.{u_2} (Subgroup.map.{u_1, u_2} i (MulAction.stabilizer.{u_1, u_3} Λ y)) μ) ∧
+                Eq.{1}
+                    (∫ (x : G),
+                      ∑' (z : ↑(MulAction.orbit.{u_1, u_3} Λ y)),
+                        k (↑z) x ∂Subgroup.quotMeasure.{u_2} (MonoidHom.range.{u_1, u_2} i) μ)
+                    (∫ (x : G),
+                      k y
+                        x ∂Subgroup.quotMeasure.{u_2} (Subgroup.map.{u_1, u_2} i (MulAction.stabilizer.{u_1, u_3} Λ y))
+                        μ) ∧
+                  Eq.{1}
+                    (∑' (z : ↑(MulAction.orbit.{u_1, u_3} Λ y)),
+                      ∫ (x : G), k (↑z) x ∂Subgroup.quotMeasure.{u_2} (MonoidHom.range.{u_1, u_2} i) μ)
+                    (∫ (x : G),
+                      k y
+                        x ∂Subgroup.quotMeasure.{u_2} (Subgroup.map.{u_1, u_2} i (MulAction.stabilizer.{u_1, u_3} Λ y))
+                        μ)
+New.integral_tsum_orbit_of_lt_top_or_integrable.{u_1, u_2, u_3} : ∀ {Λ : Type u_1} {G : Type u_2} {Y : Type u_3} [inst : Group.{u_1} Λ] [inst_1 : Group.{u_2} G]
+  [inst_2 : TopologicalSpace.{u_2} G] [inst_3 : MeasurableSpace.{u_2} G] [inst_4 : MulAction.{u_1, u_3} Λ Y]
+  [Countable.{u_3 + 1} Y] {i : MonoidHom.{u_1, u_2} Λ G} [IsTopologicalGroup.{u_2} G] [LocallyCompactSpace.{u_2} G]
+  [SecondCountableTopology.{u_2} G] [T2Space.{u_2} G] [BorelSpace.{u_2} G],
+  Function.Injective.{u_1 + 1, u_2 + 1} ⇑i →
+    ∀ {Γ S : Subgroup.{u_2} G} [DiscreteTopology.{u_2} ↥Γ],
+      Eq.{u_2 + 1} (MonoidHom.range.{u_1, u_2} i) Γ →
+        ∀ {μ : MeasureTheory.Measure.{u_2} G} [MeasureTheory.Measure.IsHaarMeasure.{u_2} μ] {D : Set.{u_3} Y}
+          {k : Y → G → ℂ},
+          (∀ (y : Y), Measurable.{u_2, 0} (k y)) →
+            (∀ (γ : Λ) (y : Y) (x : G),
+                Eq.{1} (k (HSMul.hSMul.{u_1, u_3, u_3} γ y) (HMul.hMul.{u_2, u_2, u_2} (i γ) x)) (k y x)) →
+              ∀ {y : Y},
+                Eq.{u_2 + 1} (Subgroup.map.{u_1, u_2} i (MulAction.stabilizer.{u_1, u_3} Λ y)) S →
+                  (∀ (z : Y),
+                      Membership.mem.{u_3, u_3} D z ↔ Membership.mem.{u_3, u_3} (MulAction.orbit.{u_1, u_3} Λ z) y) →
+                    LT.lt.{0} (∫⁻ (x : G), ∑' (z : Y), eNorm.{0} (k z x) ∂Subgroup.quotMeasure.{u_2} Γ μ) Top.top.{0} ∨
+                        MeasureTheory.Integrable.{0, u_2} (k y) (Subgroup.quotMeasure.{u_2} S μ) →
+                      MeasureTheory.Integrable.{0, u_2} (k y) (Subgroup.quotMeasure.{u_2} S μ) ∧
+                        Eq.{1} (∫ (x : G), ∑' (z : ↑D), k (↑z) x ∂Subgroup.quotMeasure.{u_2} Γ μ)
+                            (∫ (x : G), k y x ∂Subgroup.quotMeasure.{u_2} S μ) ∧
+                          Eq.{1} (∑' (z : ↑D), ∫ (x : G), k (↑z) x ∂Subgroup.quotMeasure.{u_2} Γ μ)
+                            (∫ (x : G), k y x ∂Subgroup.quotMeasure.{u_2} S μ)

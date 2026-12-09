@@ -1,0 +1,222 @@
+New.CentreSystem : Type → Type
+New.CentreSystem.CountsFor : {ι : Type} → New.CentreSystem ι → ι → ℤ → Prop
+New.CentreSystem.IsParam : {ι : Type} →
+  [DecidableEq.{1} ι] →
+    New.CentreSystem ι →
+      Finset.{0} ι → Units.{0} ℤ → {n : Type} → [Fintype.{0} n] → {s : n → Units.{0} ℤ} → New.HCParam.{0} s → Prop
+New.CentreSystem.IsParam.card_eq : ∀ {ι : Type} [inst : DecidableEq.{1} ι] {X : New.CentreSystem ι} {B : Finset.{0} ι} {σ : Units.{0} ℤ} {n : Type}
+  [inst_1 : Fintype.{0} n] {s : n → Units.{0} ℤ} {l : New.HCParam.{0} s},
+  X.IsParam B σ l → Eq.{1} (Fintype.card.{0} n) (X.rank B)
+New.CentreSystem.IsParam.hasGap : ∀ {ι : Type} [inst : DecidableEq.{1} ι] {X : New.CentreSystem ι} {h : ℕ} {B : Finset.{0} ι} {n : Type}
+  [inst_1 : Fintype.{0} n] {s : n → Units.{0} ℤ} {l : New.HCParam.{0} s} {σ : Units.{0} ℤ},
+  X.IsParam B σ l → X.IsSeparated h → B ⊆ X.centres → l.HasGap h
+New.CentreSystem.IsParam.image_eq : ∀ {ι : Type} [inst : DecidableEq.{1} ι] {X : New.CentreSystem ι} {B : Finset.{0} ι} {σ : Units.{0} ℤ} {n : Type}
+  [inst_1 : Fintype.{0} n] {s : n → Units.{0} ℤ} {l : New.HCParam.{0} s},
+  X.IsParam B σ l →
+    Eq.{1} (Finset.image.{0, 0} (fun x => HAdd.hAdd.{0, 0, 0} (l x) (X.lowering B)) Finset.univ.{0}) (X.entries B)
+New.CentreSystem.IsParam.isBlockRule_insert_of_down : ∀ {ι : Type} [inst : DecidableEq.{1} ι] {X : New.CentreSystem ι} {h : ℕ} {B : Finset.{0} ι} {c : ι} {n n' : Type}
+  [inst_1 : Fintype.{0} n] [inst_2 : Fintype.{0} n'] {s : n → Units.{0} ℤ} {t : n' → Units.{0} ℤ}
+  {l : New.HCParam.{0} s} {l' : New.HCParam.{0} t} {σ : Units.{0} ℤ} {B' : Finset.{0} ι},
+  X.IsParam B σ l →
+    X.IsParam B' σ l' →
+      Eq.{1} B' (insert.{0, 0} c B) →
+        X.IsSeparated h →
+          B ⊆ X.centres →
+            Membership.mem.{0, 0} X.centres c →
+              c ∉ B →
+                LE.le.{0}
+                    (HMul.hMul.{0, 0, 0} 500
+                      (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (Fintype.card.{0} n) (Fintype.card.{0} n')) 3))
+                    h →
+                  Eq.{1} (X.isUp c) false →
+                    New.IsBlockRule (HAdd.hAdd.{0, 0, 0} (X.center c) (HDiv.hDiv.{0, 0, 0} (↑(Fintype.card.{0} n)) 2))
+                      (HAdd.hAdd.{0, 0, 0} (X.center c) (HDiv.hDiv.{0, 0, 0} (↑(Fintype.card.{0} n')) 2)) l l'
+New.CentreSystem.IsParam.isBlockRule_neg_insert_of_up : ∀ {ι : Type} [inst : DecidableEq.{1} ι] {X : New.CentreSystem ι} {h : ℕ} {B : Finset.{0} ι} {c : ι} {n n' : Type}
+  [inst_1 : Fintype.{0} n] [inst_2 : Fintype.{0} n'] {s : n → Units.{0} ℤ} {t : n' → Units.{0} ℤ}
+  {l : New.HCParam.{0} s} {l' : New.HCParam.{0} t} {σ : Units.{0} ℤ} {B' : Finset.{0} ι},
+  X.IsParam B σ l →
+    X.IsParam B' σ l' →
+      Eq.{1} B' (insert.{0, 0} c B) →
+        X.IsSeparated h →
+          B ⊆ X.centres →
+            Membership.mem.{0, 0} X.centres c →
+              c ∉ B →
+                LE.le.{0}
+                    (HMul.hMul.{0, 0, 0} 500
+                      (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (Fintype.card.{0} n) (Fintype.card.{0} n')) 3))
+                    h →
+                  Eq.{1} (X.isUp c) true →
+                    New.IsBlockRule
+                      (HAdd.hAdd.{0, 0, 0} (Neg.neg.{0} (X.center c))
+                        (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (↑(Fintype.card.{0} n)) 1) 2))
+                      (HAdd.hAdd.{0, 0, 0} (Neg.neg.{0} (X.center c))
+                        (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (↑(Fintype.card.{0} n')) 1) 2))
+                      (Neg.neg.{0} l) (Neg.neg.{0} l')
+New.CentreSystem.IsParam.mk : ∀ {ι : Type} [inst : DecidableEq.{1} ι] {X : New.CentreSystem ι} {B : Finset.{0} ι} {σ : Units.{0} ℤ} {n : Type}
+  [inst_1 : Fintype.{0} n] {s : n → Units.{0} ℤ} {l : New.HCParam.{0} s},
+  Eq.{1} (Fintype.card.{0} n) (X.rank B) →
+    Eq.{1} (Finset.image.{0, 0} (fun x => HAdd.hAdd.{0, 0, 0} (l x) (X.lowering B)) Finset.univ.{0}) (X.entries B) →
+      (∀ (x : n), Eq.{1} (s x) (HMul.hMul.{0, 0, 0} σ (X.sign B (HAdd.hAdd.{0, 0, 0} (l x) (X.lowering B))))) →
+        X.IsParam B σ l
+New.CentreSystem.IsParam.neg_signs : ∀ {ι : Type} [inst : DecidableEq.{1} ι] {X : New.CentreSystem ι} {B : Finset.{0} ι} {n : Type} [inst_1 : Fintype.{0} n]
+  {s : n → Units.{0} ℤ} {l : New.HCParam.{0} s} {σ : Units.{0} ℤ},
+  X.IsParam B σ l → X.IsParam B (Neg.neg.{0} σ) (New.toHCParam (Neg.neg.{0} s) l)
+New.CentreSystem.IsParam.rec.{u} : {ι : Type} →
+  [inst : DecidableEq.{1} ι] →
+    {X : New.CentreSystem ι} →
+      {B : Finset.{0} ι} →
+        {σ : Units.{0} ℤ} →
+          {n : Type} →
+            [inst_1 : Fintype.{0} n] →
+              {s : n → Units.{0} ℤ} →
+                {l : New.HCParam.{0} s} →
+                  {motive : X.IsParam B σ l → Sort u} →
+                    ((card_eq : Eq.{1} (Fintype.card.{0} n) (X.rank B)) →
+                        (image_eq :
+                            Eq.{1}
+                              (Finset.image.{0, 0} (fun x => HAdd.hAdd.{0, 0, 0} (l x) (X.lowering B)) Finset.univ.{0})
+                              (X.entries B)) →
+                          (sign_eq :
+                              ∀ (x : n),
+                                Eq.{1} (s x)
+                                  (HMul.hMul.{0, 0, 0} σ (X.sign B (HAdd.hAdd.{0, 0, 0} (l x) (X.lowering B))))) →
+                            motive ⋯) →
+                      (t : X.IsParam B σ l) → motive t
+New.CentreSystem.IsParam.sign_eq : ∀ {ι : Type} [inst : DecidableEq.{1} ι] {X : New.CentreSystem ι} {B : Finset.{0} ι} {σ : Units.{0} ℤ} {n : Type}
+  [inst_1 : Fintype.{0} n] {s : n → Units.{0} ℤ} {l : New.HCParam.{0} s},
+  X.IsParam B σ l →
+    ∀ (x : n), Eq.{1} (s x) (HMul.hMul.{0, 0, 0} σ (X.sign B (HAdd.hAdd.{0, 0, 0} (l x) (X.lowering B))))
+New.CentreSystem.IsSeparated : {ι : Type} → New.CentreSystem ι → ℕ → Prop
+New.CentreSystem.IsSeparated.block_far : ∀ {ι : Type} {X : New.CentreSystem ι} {h : ℕ},
+  X.IsSeparated h →
+    ∀ (c : ι),
+      Membership.mem.{0, 0} X.centres c →
+        ∀ (c' : ι),
+          Membership.mem.{0, 0} X.centres c' →
+            Ne.{1} c' c →
+              ∀ (y : ℤ),
+                Membership.mem.{0, 0} (X.block c') y →
+                  LE.le.{0} (HAdd.hAdd.{0, 0, 0} ↑h ↑(X.length c))
+                    (abs.{0} (HSub.hSub.{0, 0, 0} y (HMul.hMul.{0, 0, 0} 2 (X.center c))))
+New.CentreSystem.IsSeparated.length_mod_two : ∀ {ι : Type} {X : New.CentreSystem ι} {h : ℕ},
+  X.IsSeparated h →
+    ∀ (c : ι),
+      Membership.mem.{0, 0} X.centres c →
+        Eq.{1} (HMod.hMod.{0, 0, 0} (X.length c) 2) (HMod.hMod.{0, 0, 0} (Finset.card.{0} X.stem) 2)
+New.CentreSystem.IsSeparated.mk : ∀ {ι : Type} {X : New.CentreSystem ι} {h : ℕ},
+  (∀ (c : ι),
+      Membership.mem.{0, 0} X.centres c →
+        Eq.{1} (HMod.hMod.{0, 0, 0} (X.length c) 2) (HMod.hMod.{0, 0, 0} (Finset.card.{0} X.stem) 2)) →
+    (∀ (y : ℤ), Membership.mem.{0, 0} X.stem y → Odd.{0} (HAdd.hAdd.{0, 0, 0} y ↑(Finset.card.{0} X.stem))) →
+      (∀ (c : ι),
+          Membership.mem.{0, 0} X.centres c →
+            ∀ (y : ℤ),
+              Membership.mem.{0, 0} X.stem y →
+                LE.le.{0} (HAdd.hAdd.{0, 0, 0} ↑h ↑(X.length c))
+                  (abs.{0} (HSub.hSub.{0, 0, 0} y (HMul.hMul.{0, 0, 0} 2 (X.center c))))) →
+        (∀ (c : ι),
+            Membership.mem.{0, 0} X.centres c →
+              ∀ (c' : ι),
+                Membership.mem.{0, 0} X.centres c' →
+                  Ne.{1} c' c →
+                    ∀ (y : ℤ),
+                      Membership.mem.{0, 0} (X.block c') y →
+                        LE.le.{0} (HAdd.hAdd.{0, 0, 0} ↑h ↑(X.length c))
+                          (abs.{0} (HSub.hSub.{0, 0, 0} y (HMul.hMul.{0, 0, 0} 2 (X.center c))))) →
+          X.IsSeparated h
+New.CentreSystem.IsSeparated.odd_add_card : ∀ {ι : Type} {X : New.CentreSystem ι} {h : ℕ},
+  X.IsSeparated h →
+    ∀ (y : ℤ), Membership.mem.{0, 0} X.stem y → Odd.{0} (HAdd.hAdd.{0, 0, 0} y ↑(Finset.card.{0} X.stem))
+New.CentreSystem.IsSeparated.rec.{u} : {ι : Type} →
+  {X : New.CentreSystem ι} →
+    {h : ℕ} →
+      {motive : X.IsSeparated h → Sort u} →
+        ((length_mod_two :
+              ∀ (c : ι),
+                Membership.mem.{0, 0} X.centres c →
+                  Eq.{1} (HMod.hMod.{0, 0, 0} (X.length c) 2) (HMod.hMod.{0, 0, 0} (Finset.card.{0} X.stem) 2)) →
+            (odd_add_card :
+                ∀ (y : ℤ), Membership.mem.{0, 0} X.stem y → Odd.{0} (HAdd.hAdd.{0, 0, 0} y ↑(Finset.card.{0} X.stem))) →
+              (stem_far :
+                  ∀ (c : ι),
+                    Membership.mem.{0, 0} X.centres c →
+                      ∀ (y : ℤ),
+                        Membership.mem.{0, 0} X.stem y →
+                          LE.le.{0} (HAdd.hAdd.{0, 0, 0} ↑h ↑(X.length c))
+                            (abs.{0} (HSub.hSub.{0, 0, 0} y (HMul.hMul.{0, 0, 0} 2 (X.center c))))) →
+                (block_far :
+                    ∀ (c : ι),
+                      Membership.mem.{0, 0} X.centres c →
+                        ∀ (c' : ι),
+                          Membership.mem.{0, 0} X.centres c' →
+                            Ne.{1} c' c →
+                              ∀ (y : ℤ),
+                                Membership.mem.{0, 0} (X.block c') y →
+                                  LE.le.{0} (HAdd.hAdd.{0, 0, 0} ↑h ↑(X.length c))
+                                    (abs.{0} (HSub.hSub.{0, 0, 0} y (HMul.hMul.{0, 0, 0} 2 (X.center c))))) →
+                  motive ⋯) →
+          (t : X.IsSeparated h) → motive t
+New.CentreSystem.IsSeparated.stem_far : ∀ {ι : Type} {X : New.CentreSystem ι} {h : ℕ},
+  X.IsSeparated h →
+    ∀ (c : ι),
+      Membership.mem.{0, 0} X.centres c →
+        ∀ (y : ℤ),
+          Membership.mem.{0, 0} X.stem y →
+            LE.le.{0} (HAdd.hAdd.{0, 0, 0} ↑h ↑(X.length c))
+              (abs.{0} (HSub.hSub.{0, 0, 0} y (HMul.hMul.{0, 0, 0} 2 (X.center c))))
+New.CentreSystem.IsSeparated.subset : ∀ {ι : Type} {X : New.CentreSystem ι} {h : ℕ},
+  X.IsSeparated h →
+    ∀ {C : Finset.{0} ι},
+      C ⊆ X.centres →
+        { centres := C, center := X.center, length := X.length, isUp := X.isUp, stem := X.stem }.IsSeparated h
+New.CentreSystem.block : {ι : Type} → New.CentreSystem ι → ι → Finset.{0} ℤ
+New.CentreSystem.center : {ι : Type} → New.CentreSystem ι → ι → ℤ
+New.CentreSystem.centres : {ι : Type} → New.CentreSystem ι → Finset.{0} ι
+New.CentreSystem.ctorIdx : {ι : Type} → New.CentreSystem ι → ℕ
+New.CentreSystem.entries : {ι : Type} → New.CentreSystem ι → Finset.{0} ι → Finset.{0} ℤ
+New.CentreSystem.entries_insert : ∀ {ι : Type} [inst : DecidableEq.{1} ι] {X : New.CentreSystem ι} {B : Finset.{0} ι} {c : ι},
+  Eq.{1} (X.entries (insert.{0, 0} c B)) (X.entries B ∪ X.block c)
+New.CentreSystem.instDecidableCountsFor : {ι : Type} → (X : New.CentreSystem ι) → (c : ι) → (y : ℤ) → Decidable (X.CountsFor c y)
+New.CentreSystem.isUp : {ι : Type} → New.CentreSystem ι → ι → Bool
+New.CentreSystem.length : {ι : Type} → New.CentreSystem ι → ι → ℕ
+New.CentreSystem.lowering : {ι : Type} → New.CentreSystem ι → Finset.{0} ι → ℤ
+New.CentreSystem.mk : {ι : Type} → Finset.{0} ι → (ι → ℤ) → (ι → ℕ) → (ι → Bool) → Finset.{0} ℤ → New.CentreSystem ι
+New.CentreSystem.mk.inj : ∀ {ι : Type} {centres : Finset.{0} ι} {center : ι → ℤ} {length : ι → ℕ} {isUp : ι → Bool} {stem : Finset.{0} ℤ}
+  {centres_1 : Finset.{0} ι} {center_1 : ι → ℤ} {length_1 : ι → ℕ} {isUp_1 : ι → Bool} {stem_1 : Finset.{0} ℤ},
+  Eq.{1} { centres := centres, center := center, length := length, isUp := isUp, stem := stem }
+      { centres := centres_1, center := center_1, length := length_1, isUp := isUp_1, stem := stem_1 } →
+    Eq.{1} centres centres_1 ∧ Eq.{1} center center_1 ∧ Eq.{1} length length_1 ∧ Eq.{1} isUp isUp_1 ∧ Eq.{1} stem stem_1
+New.CentreSystem.mk.injEq : ∀ {ι : Type} (centres : Finset.{0} ι) (center : ι → ℤ) (length : ι → ℕ) (isUp : ι → Bool) (stem : Finset.{0} ℤ)
+  (centres_1 : Finset.{0} ι) (center_1 : ι → ℤ) (length_1 : ι → ℕ) (isUp_1 : ι → Bool) (stem_1 : Finset.{0} ℤ),
+  Eq.{1}
+    (Eq.{1} { centres := centres, center := center, length := length, isUp := isUp, stem := stem }
+      { centres := centres_1, center := center_1, length := length_1, isUp := isUp_1, stem := stem_1 })
+    (Eq.{1} centres centres_1 ∧
+      Eq.{1} center center_1 ∧ Eq.{1} length length_1 ∧ Eq.{1} isUp isUp_1 ∧ Eq.{1} stem stem_1)
+New.CentreSystem.mk.sizeOf_spec : ∀ {ι : Type} [inst : SizeOf.{1} ι] (centres : Finset.{0} ι) (center : ι → ℤ) (length : ι → ℕ) (isUp : ι → Bool)
+  (stem : Finset.{0} ℤ),
+  Eq.{1} (sizeOf.{1} { centres := centres, center := center, length := length, isUp := isUp, stem := stem })
+    (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (sizeOf.{1} centres)) (sizeOf.{1} stem))
+New.CentreSystem.noConfusionType.{u} : Sort u → {ι : Type} → New.CentreSystem ι → {ι' : Type} → New.CentreSystem ι' → Sort u
+New.CentreSystem.rank : {ι : Type} → New.CentreSystem ι → Finset.{0} ι → ℕ
+New.CentreSystem.rank_insert : ∀ {ι : Type} [inst : DecidableEq.{1} ι] {X : New.CentreSystem ι} {B : Finset.{0} ι} {c : ι},
+  c ∉ B → Eq.{1} (X.rank (insert.{0, 0} c B)) (HAdd.hAdd.{0, 0, 0} (X.rank B) (X.length c))
+New.CentreSystem.rec.{u} : {ι : Type} →
+  {motive : New.CentreSystem ι → Sort u} →
+    ((centres : Finset.{0} ι) →
+        (center : ι → ℤ) →
+          (length : ι → ℕ) →
+            (isUp : ι → Bool) →
+              (stem : Finset.{0} ℤ) →
+                motive { centres := centres, center := center, length := length, isUp := isUp, stem := stem }) →
+      (t : New.CentreSystem ι) → motive t
+New.CentreSystem.sign : {ι : Type} → [DecidableEq.{1} ι] → New.CentreSystem ι → Finset.{0} ι → ℤ → Units.{0} ℤ
+New.CentreSystem.sign.congr_simp : ∀ {ι : Type} {inst : DecidableEq.{1} ι} [inst_1 : DecidableEq.{1} ι] (X X_1 : New.CentreSystem ι),
+  Eq.{1} X X_1 →
+    ∀ (B B_1 : Finset.{0} ι), Eq.{1} B B_1 → ∀ (y y_1 : ℤ), Eq.{1} y y_1 → Eq.{1} (X.sign B y) (X_1.sign B_1 y_1)
+New.CentreSystem.sign_eq_ite_sign_insert : ∀ {ι : Type} [inst : DecidableEq.{1} ι] {X : New.CentreSystem ι} {B : Finset.{0} ι} {c : ι} {y : ℤ},
+  Membership.mem.{0, 0} X.centres c →
+    c ∉ B →
+      Eq.{1} (X.sign B y)
+        (ite.{1} (X.CountsFor c y) (Neg.neg.{0} (X.sign (insert.{0, 0} c B) y)) (X.sign (insert.{0, 0} c B) y))
+New.CentreSystem.stem : {ι : Type} → New.CentreSystem ι → Finset.{0} ℤ

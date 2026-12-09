@@ -1,0 +1,50 @@
+New.Data.primeRemainder_le : ∀ {P : New.Parameters} (D : New.Data P),
+  LE.le.{0} (New.primeRemainder P.d P.q₀ D.x)
+    (HAdd.hAdd.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0}
+        (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑P.q₀.totient) (HPow.hPow.{0, 0, 0} D.logB 6)) ↑D.m)
+        (abs.{0} (New.primeRemainder P.d P.q₀ D.x₁)))
+      (HMul.hMul.{0, 0, 0} D.logB (abs.{0} (New.primeRemainder P.d 1 D.x₁))))
+New.dvd_two_mul_succ_and_not_dvd_succ : ∀ {q₀ d : ℕ},
+  LT.lt.{0} 0 q₀ →
+    Dvd.dvd.{0} 2 q₀ →
+      d ≡ HSub.hSub.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} q₀ 2) 1 [MOD q₀] →
+        Dvd.dvd.{0} q₀ (HMul.hMul.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} d 1)) ∧ ¬Dvd.dvd.{0} q₀ (HAdd.hAdd.{0, 0, 0} d 1)
+New.eventually_abs_primeRemainder_exp_le : ∀ (P : New.Parameters) {ε : ℝ},
+  LT.lt.{0} 0 ε →
+    ∀ᶠ (x : ℕ) in Filter.atTop.{0},
+      ∀ (l : ℝ),
+        LE.le.{0} (HPow.hPow.{0, 0, 0} (↑x) (HDiv.hDiv.{0, 0, 0} ε 12)) l →
+          LE.le.{0} (abs.{0} (New.primeRemainder P.d P.q₀ (Real.exp l))) (HPow.hPow.{0, 0, 0} (↑x) (-2)) ∧
+            LE.le.{0} (abs.{0} (New.primeRemainder P.d 1 (Real.exp l))) (HPow.hPow.{0, 0, 0} (↑x) (-2))
+New.eventually_exists_data_scales : ∀ (P : New.Parameters) {ε : ℝ},
+  LT.lt.{0} 0 ε →
+    LT.lt.{0} ε (1 / 100) →
+      ∀ᶠ (x : ℕ) in Filter.atTop.{0},
+        ∃ D,
+          Eq.{1} D.x ↑x ∧
+            LE.le.{0} D.logB (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} (↑x) ε)) ∧
+              LE.le.{0} (HPow.hPow.{0, 0, 0} (↑x) (1 / 2)) ↑D.m ∧
+                LE.le.{0} (HPow.hPow.{0, 0, 0} (↑x) (HDiv.hDiv.{0, 0, 0} ε 12)) D.logX₁
+New.eventually_primeRemainder_le_mul_rpow : ∀ {q₀ : ℕ} [inst : NeZero.{0} q₀],
+  Dvd.dvd.{0} 18480 q₀ →
+    ∀ {d : ℕ} [hd_prime : Fact (Nat.Prime d)],
+      d ≡ HSub.hSub.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} q₀ 2) 1 [MOD q₀] →
+        ∀ {ε : ℝ},
+          LT.lt.{0} 0 ε →
+            ∀ᶠ (y : ℝ) in Filter.atTop.{0},
+              LE.le.{0} (New.primeRemainder d q₀ y)
+                (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 128 ↑q₀.totient) 32)
+                  (HPow.hPow.{0, 0, 0} y (HAdd.hAdd.{0, 0, 0} (-1 / 2) ε)))
+New.eventually_primeRemainder_natCast_le : ∀ (P : New.Parameters) {ε : ℝ},
+  LT.lt.{0} 0 ε →
+    LT.lt.{0} ε (1 / 100) →
+      ∀ᶠ (x : ℕ) in Filter.atTop.{0},
+        LE.le.{0} (New.primeRemainder P.d P.q₀ ↑x)
+          (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 64 ↑P.q₀.totient) 3)
+            (HPow.hPow.{0, 0, 0} (↑x) (HAdd.hAdd.{0, 0, 0} (-1 / 2) (HMul.hMul.{0, 0, 0} 6 ε))))
+New.grh : DirichletLNonvanishingRightOfHalf
+New.primeRemainder_sub_primeRemainder_floor_le : ∀ {d : ℕ} [inst : Fact (Nat.Prime d)] {q : ℕ} [inst_1 : NeZero.{0} q] {y : ℝ},
+  LE.le.{0} 2 y →
+    LE.le.{0} (HSub.hSub.{0, 0, 0} (New.primeRemainder d q y) (New.primeRemainder d q ↑(Nat.floor.{0} y)))
+      (HDiv.hDiv.{0, 0, 0} 26 y)

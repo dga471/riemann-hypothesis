@@ -1,0 +1,477 @@
+CategoryTheory.Abelian.Ext.toTotalH : {C : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] →
+    {N F : New.Variety.AbFunctor.{0, 1} C} → {n : ℕ} → New.Variety.H N F n → New.Variety.TotalH N F
+New.Variety.Comparison.pull_comp_restrictAlong : ∀ {C C' : Type 1} [inst : CategoryTheory.Category.{0, 1} C] [inst_1 : CategoryTheory.Category.{0, 1} C']
+  {F : New.Variety.AbFunctor.{0, 1} C} {a b n : ℕ} {A : Type 1} [inst_2 : CategoryTheory.Category.{0, 1} A]
+  {F' : New.Variety.AbFunctor.{0, 1} C'} {c : New.Variety.Comparison F F'} {N N' : New.Variety.AbFunctor.{0, 1} A}
+  {Θ : CategoryTheory.Functor.{0, 0, 1, 1} C A} {Θ' : CategoryTheory.Functor.{0, 0, 1, 1} C' A}
+  {η : Quiver.Hom.{1, 1} Θ' (CategoryTheory.Functor.comp.{0, 0, 0, 1, 1, 1} c.functor Θ)} (ξ : New.Variety.H N' N a)
+  (x : New.Variety.H (CategoryTheory.Functor.obj.{1, 1, 2, 2} (New.Variety.restrictAlong.{1, 2} Θ) N) F b)
+  (h : Eq.{1} (HAdd.hAdd.{0, 0, 0} a b) n),
+  Eq.{3}
+    ((New.Variety.TotalH.comp
+        (CategoryTheory.Abelian.Ext.mapExactFunctor.{2, 2, 1, 2, 1, 2} (New.Variety.restrictAlong.{1, 2} Θ')
+            ξ).toTotalH)
+      (CategoryTheory.Abelian.Ext.toTotalH ((c.pull (CategoryTheory.Functor.whiskerRight.{1, 0, 1, 0, 2, 1} η N) b) x)))
+    (CategoryTheory.Abelian.Ext.toTotalH
+      ((c.pull (CategoryTheory.Functor.whiskerRight.{1, 0, 1, 0, 2, 1} η N') n)
+        (CategoryTheory.Abelian.Ext.comp.{2, 1, 2}
+          (CategoryTheory.Abelian.Ext.mapExactFunctor.{2, 2, 1, 2, 1, 2} (New.Variety.restrictAlong.{1, 2} Θ) ξ) x h)))
+New.Variety.Comparison.pull_cup : ∀ {C C' : Type 1} [inst : CategoryTheory.Category.{0, 1} C] [inst_1 : CategoryTheory.Category.{0, 1} C']
+  {F : New.Variety.AbFunctor.{0, 1} C} {a b n : ℕ} {A : Type 1} [inst_2 : CategoryTheory.Category.{0, 1} A]
+  {F' : New.Variety.AbFunctor.{0, 1} C'} {c : New.Variety.Comparison F F'} {N N' : New.Variety.AbFunctor.{0, 1} A}
+  {Θ : CategoryTheory.Functor.{0, 0, 1, 1} C A} {Θ' : CategoryTheory.Functor.{0, 0, 1, 1} C' A}
+  {η : Quiver.Hom.{1, 1} Θ' (CategoryTheory.Functor.comp.{0, 0, 0, 1, 1, 1} c.functor Θ)}
+  [inst_3 : New.Variety.HasFlatValues F] [inst_4 : New.Variety.HasFlatValues F'] [inst_5 : New.Variety.HasFlatValues N]
+  {μ :
+    Quiver.Hom.{1, 2}
+      (CategoryTheory.Functor.obj.{1, 1, 2, 2} (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor F) F) F}
+  {μ' :
+    Quiver.Hom.{1, 2}
+      (CategoryTheory.Functor.obj.{1, 1, 2, 2} (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor F') F')
+      F'},
+  Eq.{2}
+      (CategoryTheory.CategoryStruct.comp.{1, 2}
+        (CategoryTheory.NatTrans.app.{1, 1, 2, 2}
+          (CategoryTheory.Functor.map.{1, 2, 2, 2} New.Variety.abTensor c.coeffHom)
+          (CategoryTheory.Functor.comp.{0, 0, 1, 1, 1, 2} c.functor F))
+        (CategoryTheory.CategoryStruct.comp.{1, 2}
+          (CategoryTheory.Functor.map.{1, 1, 2, 2} (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor F')
+            c.coeffHom)
+          μ'))
+      (CategoryTheory.CategoryStruct.comp.{1, 2} (CategoryTheory.Functor.whiskerLeft.{1, 0, 1, 0, 2, 1} c.functor μ)
+        c.coeffHom) →
+    ∀ (x : New.Variety.H (CategoryTheory.Functor.comp.{0, 0, 1, 1, 1, 2} Θ N) F a)
+      (y : New.Variety.H (CategoryTheory.Functor.comp.{0, 0, 1, 1, 1, 2} Θ N') F b)
+      (h : Eq.{1} (HAdd.hAdd.{0, 0, 0} b a) n),
+      Eq.{3}
+        ((c.pull
+            (CategoryTheory.Functor.whiskerRight.{1, 0, 1, 0, 2, 1} η
+              (CategoryTheory.Functor.obj.{1, 1, 2, 2} (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor N)
+                N'))
+            n)
+          (New.Variety.cup μ x y h))
+        (New.Variety.cup μ' ((c.pull (CategoryTheory.Functor.whiskerRight.{1, 0, 1, 0, 2, 1} η N) a) x)
+          ((c.pull (CategoryTheory.Functor.whiskerRight.{1, 0, 1, 0, 2, 1} η N') b) y) h)
+New.Variety.H.add : {C : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] →
+    {N F : New.Variety.AbFunctor.{0, 1} C} → {a : ℕ} → New.Variety.H N F a → New.Variety.H N F a → New.Variety.H N F a
+New.Variety.H.neg : {C : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] →
+    {N F : New.Variety.AbFunctor.{0, 1} C} → {a : ℕ} → New.Variety.H N F a → New.Variety.H N F a
+New.Variety.H.nsmul : {C : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] →
+    {N F : New.Variety.AbFunctor.{0, 1} C} → {a : ℕ} → ℕ → New.Variety.H N F a → New.Variety.H N F a
+New.Variety.H.sub : {C : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] →
+    {N F : New.Variety.AbFunctor.{0, 1} C} → {a : ℕ} → New.Variety.H N F a → New.Variety.H N F a → New.Variety.H N F a
+New.Variety.H.zero : {C : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] → {N F : New.Variety.AbFunctor.{0, 1} C} → {a : ℕ} → New.Variety.H N F a
+New.Variety.H.zsmul : {C : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] →
+    {N F : New.Variety.AbFunctor.{0, 1} C} → {a : ℕ} → ℤ → New.Variety.H N F a → New.Variety.H N F a
+New.Variety.HasFlatValues : {C : Type 1} → [inst : CategoryTheory.Category.{0, 1} C] → New.Variety.AbFunctor.{0, 1} C → Prop
+New.Variety.HasFlatValues.flat : ∀ {C : Type 1} {inst : CategoryTheory.Category.{0, 1} C} {F : New.Variety.AbFunctor.{0, 1} C}
+  [self : New.Variety.HasFlatValues F] (c : C), Module.Flat.{0, 1} ℤ ↑(CategoryTheory.Functor.obj.{0, 1, 1, 2} F c)
+New.Variety.HasFlatValues.mk : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {F : New.Variety.AbFunctor.{0, 1} C},
+  (∀ (c : C), Module.Flat.{0, 1} ℤ ↑(CategoryTheory.Functor.obj.{0, 1, 1, 2} F c)) → New.Variety.HasFlatValues F
+New.Variety.HasFlatValues.rec.{u} : {C : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] →
+    {F : New.Variety.AbFunctor.{0, 1} C} →
+      {motive : New.Variety.HasFlatValues F → Sort u} →
+        ((flat : ∀ (c : C), Module.Flat.{0, 1} ℤ ↑(CategoryTheory.Functor.obj.{0, 1, 1, 2} F c)) → motive ⋯) →
+          (t : New.Variety.HasFlatValues F) → motive t
+New.Variety.IsCohomEquiv.bijective_pullbackAlong : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {N F G : New.Variety.AbFunctor.{0, 1} C}
+  {f : Quiver.Hom.{1, 2} N F},
+  New.Variety.IsCohomEquiv G f → Function.Bijective.{3, 3} ⇑(New.Variety.TotalH.pullbackAlong f)
+New.Variety.TotalH : {C : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] → New.Variety.AbFunctor.{0, 1} C → New.Variety.AbFunctor.{0, 1} C → Type 2
+New.Variety.TotalH.bijective_directSum_of_zero_reprBy : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] (G : New.Variety.AbFunctor.{0, 1} C) (c : C),
+  Function.Bijective.{3, 3}
+    ⇑(DirectSum.of.{0, 2}
+        (New.Variety.H (CategoryTheory.Functor.obj.{1, 1, 2, 2} New.Variety.freeAb.{0, 1} (New.Variety.reprBy c)) G) 0)
+New.Variety.TotalH.comp : {C : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] →
+    {M N F : New.Variety.AbFunctor.{0, 1} C} →
+      AddMonoidHom.{2, 2} (New.Variety.TotalH M N)
+        (AddMonoidHom.{2, 2} (New.Variety.TotalH N F) (New.Variety.TotalH M F))
+New.Variety.TotalH.comp_assoc : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {M N F G : New.Variety.AbFunctor.{0, 1} C}
+  {x : New.Variety.TotalH M N} (y : New.Variety.TotalH N F) (z : New.Variety.TotalH F G),
+  Eq.{3} ((New.Variety.TotalH.comp ((New.Variety.TotalH.comp x) y)) z)
+    ((New.Variety.TotalH.comp x) ((New.Variety.TotalH.comp y) z))
+New.Variety.TotalH.comp_assoc_of_eq : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {M N F G : New.Variety.AbFunctor.{0, 1} C}
+  {x : New.Variety.TotalH M N} {y : New.Variety.TotalH N F} {z : New.Variety.TotalH M F},
+  Eq.{3} ((New.Variety.TotalH.comp x) y) z →
+    ∀ (u : New.Variety.TotalH F G),
+      Eq.{3} ((New.Variety.TotalH.comp x) ((New.Variety.TotalH.comp y) u)) ((New.Variety.TotalH.comp z) u)
+New.Variety.TotalH.comp_assoc_of_sq : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {M N N' F G : New.Variety.AbFunctor.{0, 1} C}
+  {x : New.Variety.TotalH M N} {y : New.Variety.TotalH N F} {z : New.Variety.TotalH M N'} {w : New.Variety.TotalH N' F},
+  Eq.{3} ((New.Variety.TotalH.comp x) y) ((New.Variety.TotalH.comp z) w) →
+    ∀ (u : New.Variety.TotalH F G),
+      Eq.{3} ((New.Variety.TotalH.comp x) ((New.Variety.TotalH.comp y) u))
+        ((New.Variety.TotalH.comp z) ((New.Variety.TotalH.comp w) u))
+New.Variety.TotalH.comp_def : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {M N F : New.Variety.AbFunctor.{0, 1} C},
+  Eq.{3} New.Variety.TotalH.comp
+    (DirectSum.toAddMonoid.{0, 2, 2} fun a =>
+      AddMonoidHom.flip.{2, 2, 2}
+        (DirectSum.toAddMonoid.{0, 2, 2} fun b =>
+          AddMonoidHom.flip.{2, 2, 2}
+            (AddMonoidHom.compr₂.{2, 2, 2, 2}
+              (CategoryTheory.Abelian.Ext.bilinearComp.{2, 1, 2} M N F a b (HAdd.hAdd.{0, 0, 0} a b) ⋯)
+              (DirectSum.of.{0, 2} (New.Variety.H M F) (HAdd.hAdd.{0, 0, 0} a b)))))
+New.Variety.TotalH.comp_id : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {M N : New.Variety.AbFunctor.{0, 1} C}
+  {x : New.Variety.TotalH M N},
+  Eq.{3} ((New.Variety.TotalH.comp x) (New.Variety.TotalH.homClass (CategoryTheory.CategoryStruct.id.{1, 2} N))) x
+New.Variety.TotalH.comp_of : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {M N F : New.Variety.AbFunctor.{0, 1} C} {a b n : ℕ}
+  (x : New.Variety.H M N a) (y : New.Variety.H N F b) (h : Eq.{1} (HAdd.hAdd.{0, 0, 0} a b) n),
+  Eq.{3}
+    ((New.Variety.TotalH.comp ((DirectSum.of.{0, 2} (New.Variety.H M N) a) x))
+      ((DirectSum.of.{0, 2} (New.Variety.H N F) b) y))
+    ((DirectSum.of.{0, 2} (New.Variety.H M F) n) (CategoryTheory.Abelian.Ext.comp.{2, 1, 2} x y h))
+New.Variety.TotalH.comp_smul.{u_1} : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {M N F : New.Variety.AbFunctor.{0, 1} C} {R : Type u_1}
+  [inst_1 : Ring.{u_1} R] [inst_2 : New.Variety.CoeffAction.{u_1} R F] {x : New.Variety.TotalH M N} (r : R)
+  (y : New.Variety.TotalH N F),
+  Eq.{3} ((New.Variety.TotalH.comp x) (HSMul.hSMul.{u_1, 2, 2} r y))
+    (HSMul.hSMul.{u_1, 2, 2} r ((New.Variety.TotalH.comp x) y))
+New.Variety.TotalH.cup : {C : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] →
+    {M N F G : New.Variety.AbFunctor.{0, 1} C} →
+      [New.Variety.HasFlatValues M] →
+        [New.Variety.HasFlatValues G] →
+          New.Variety.TotalH M F →
+            New.Variety.TotalH N G →
+              New.Variety.TotalH
+                (CategoryTheory.Functor.obj.{1, 1, 2, 2}
+                  (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor M) N)
+                (CategoryTheory.Functor.obj.{1, 1, 2, 2}
+                  (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor F) G)
+New.Variety.TotalH.cup.congr_simp : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {M N F G : New.Variety.AbFunctor.{0, 1} C}
+  [inst_1 : New.Variety.HasFlatValues M] [inst_2 : New.Variety.HasFlatValues G] (x x_1 : New.Variety.TotalH M F),
+  Eq.{3} x x_1 → ∀ (y y_1 : New.Variety.TotalH N G), Eq.{3} y y_1 → Eq.{3} (x.cup y) (x_1.cup y_1)
+New.Variety.TotalH.cup_comp_homClass_left : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {M N F F' G : New.Variety.AbFunctor.{0, 1} C}
+  [inst_1 : New.Variety.HasFlatValues M] [inst_2 : New.Variety.HasFlatValues G] (x : New.Variety.TotalH M F)
+  (y : New.Variety.TotalH N G) (β : Quiver.Hom.{1, 2} F F'),
+  Eq.{3} (((New.Variety.TotalH.comp x) (New.Variety.TotalH.homClass β)).cup y)
+    ((New.Variety.TotalH.comp (x.cup y))
+      (New.Variety.TotalH.homClass
+        (CategoryTheory.NatTrans.app.{1, 1, 2, 2} (CategoryTheory.Functor.map.{1, 2, 2, 2} New.Variety.abTensor β) G)))
+New.Variety.TotalH.cup_comp_homClass_right : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {M N F G G' : New.Variety.AbFunctor.{0, 1} C}
+  [inst_1 : New.Variety.HasFlatValues M] [inst_2 : New.Variety.HasFlatValues G] (x : New.Variety.TotalH M F)
+  (y : New.Variety.TotalH N G) [inst_3 : New.Variety.HasFlatValues G'] (γ : Quiver.Hom.{1, 2} G G'),
+  Eq.{3} (x.cup ((New.Variety.TotalH.comp y) (New.Variety.TotalH.homClass γ)))
+    ((New.Variety.TotalH.comp (x.cup y))
+      (New.Variety.TotalH.homClass
+        (CategoryTheory.Functor.map.{1, 1, 2, 2} (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor F) γ)))
+New.Variety.TotalH.cup_of : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {M N F G : New.Variety.AbFunctor.{0, 1} C} {a b n : ℕ}
+  [inst_1 : New.Variety.HasFlatValues M] [inst_2 : New.Variety.HasFlatValues G] {K : New.Variety.AbFunctor.{0, 1} C}
+  (μ :
+    Quiver.Hom.{1, 2}
+      (CategoryTheory.Functor.obj.{1, 1, 2, 2} (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor F) G) K)
+  (x : New.Variety.H M F a) (y : New.Variety.H N G b) (h : Eq.{1} (HAdd.hAdd.{0, 0, 0} b a) n),
+  Eq.{3}
+    ((New.Variety.TotalH.comp
+        (New.Variety.TotalH.cup ((DirectSum.of.{0, 2} (New.Variety.H M F) a) x)
+          ((DirectSum.of.{0, 2} (New.Variety.H N G) b) y)))
+      (New.Variety.TotalH.homClass μ))
+    ((DirectSum.of.{0, 2}
+        (New.Variety.H
+          (CategoryTheory.Functor.obj.{1, 1, 2, 2} (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor M) N)
+          K)
+        n)
+      (New.Variety.cup μ x y h))
+New.Variety.TotalH.exact_precomp : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {M N F G : New.Variety.AbFunctor.{0, 1} C} {b e : ℕ}
+  {ξ : New.Variety.H M N e} {ζ : New.Variety.H G M b},
+  (∀ {n : ℕ} {y : New.Variety.H M F n},
+      (∀ (m : ℕ) (hm : Eq.{1} (HAdd.hAdd.{0, 0, 0} b n) m),
+          Eq.{3} (CategoryTheory.Abelian.Ext.comp.{2, 1, 2} ζ y hm) 0) →
+        Eq.{3} y 0 ∨
+          ∃ a,
+            ∃ (ha : Eq.{1} (HAdd.hAdd.{0, 0, 0} e a) n),
+              ∃ x, Eq.{3} (CategoryTheory.Abelian.Ext.comp.{2, 1, 2} ξ x ha) y) →
+    Eq.{3} (CategoryTheory.Abelian.Ext.comp.{2, 1, 2} ζ ξ ⋯) 0 →
+      Function.Exact.{2, 2, 2} ⇑(New.Variety.TotalH.comp (CategoryTheory.Abelian.Ext.toTotalH ξ))
+        ⇑(New.Variety.TotalH.comp (CategoryTheory.Abelian.Ext.toTotalH ζ))
+New.Variety.TotalH.exact_triangle : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C]
+  {S : CategoryTheory.ShortComplex.{1, 2} (New.Variety.AbFunctor.{0, 1} C)}
+  (h : CategoryTheory.ShortComplex.ShortExact.{1, 2} S) (F : New.Variety.AbFunctor.{0, 1} C),
+  Function.Exact.{2, 2, 2} ⇑(New.Variety.TotalH.pullbackAlong (CategoryTheory.ShortComplex.g.{1, 2} S))
+      ⇑(New.Variety.TotalH.pullbackAlong (CategoryTheory.ShortComplex.f.{1, 2} S)) ∧
+    Function.Exact.{2, 2, 2} ⇑(New.Variety.TotalH.pullbackAlong (CategoryTheory.ShortComplex.f.{1, 2} S))
+        ⇑(New.Variety.TotalH.comp (CategoryTheory.ShortComplex.ShortExact.extClass.{2, 1, 2} h).toTotalH) ∧
+      Function.Exact.{2, 2, 2}
+        ⇑(New.Variety.TotalH.comp (CategoryTheory.ShortComplex.ShortExact.extClass.{2, 1, 2} h).toTotalH)
+        ⇑(New.Variety.TotalH.pullbackAlong (CategoryTheory.ShortComplex.g.{1, 2} S))
+New.Variety.TotalH.homClass : {C : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] →
+    {N F : New.Variety.AbFunctor.{0, 1} C} → Quiver.Hom.{1, 2} N F → New.Variety.TotalH N F
+New.Variety.TotalH.homClass_comp : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {N F G : New.Variety.AbFunctor.{0, 1} C}
+  {f : Quiver.Hom.{1, 2} N F} (g : Quiver.Hom.{1, 2} F G),
+  Eq.{3} (New.Variety.TotalH.homClass (CategoryTheory.CategoryStruct.comp.{1, 2} f g))
+    ((New.Variety.TotalH.comp (New.Variety.TotalH.homClass f)) (New.Variety.TotalH.homClass g))
+New.Variety.TotalH.map : {C C' : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] →
+    [inst_1 : CategoryTheory.Category.{0, 1} C'] →
+      {N F : New.Variety.AbFunctor.{0, 1} C} →
+        (Φ : CategoryTheory.Functor.{1, 1, 2, 2} (New.Variety.AbFunctor.{0, 1} C) (New.Variety.AbFunctor.{0, 1} C')) →
+          [New.Variety.IsExactFunctor.{1, 0, 1} Φ] →
+            AddMonoidHom.{2, 2} (New.Variety.TotalH N F)
+              (New.Variety.TotalH (CategoryTheory.Functor.obj.{1, 1, 2, 2} Φ N)
+                (CategoryTheory.Functor.obj.{1, 1, 2, 2} Φ F))
+New.Variety.TotalH.map.congr_simp : ∀ {C C' : Type 1} [inst : CategoryTheory.Category.{0, 1} C] [inst_1 : CategoryTheory.Category.{0, 1} C']
+  {N F : New.Variety.AbFunctor.{0, 1} C}
+  (Φ : CategoryTheory.Functor.{1, 1, 2, 2} (New.Variety.AbFunctor.{0, 1} C) (New.Variety.AbFunctor.{0, 1} C'))
+  [inst_2 : New.Variety.IsExactFunctor.{1, 0, 1} Φ], Eq.{3} (New.Variety.TotalH.map Φ) (New.Variety.TotalH.map Φ)
+New.Variety.TotalH.mapThenComp : {C C' : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] →
+    [inst_1 : CategoryTheory.Category.{0, 1} C'] →
+      {N F : New.Variety.AbFunctor.{0, 1} C} →
+        (Φ : CategoryTheory.Functor.{1, 1, 2, 2} (New.Variety.AbFunctor.{0, 1} C) (New.Variety.AbFunctor.{0, 1} C')) →
+          [New.Variety.IsExactFunctor.{1, 0, 1} Φ] →
+            {K : New.Variety.AbFunctor.{0, 1} C'} →
+              New.Variety.TotalH (CategoryTheory.Functor.obj.{1, 1, 2, 2} Φ F) K →
+                AddMonoidHom.{2, 2} (New.Variety.TotalH N F)
+                  (New.Variety.TotalH (CategoryTheory.Functor.obj.{1, 1, 2, 2} Φ N) K)
+New.Variety.TotalH.mapThenComp_comp : ∀ {C C' : Type 1} [inst : CategoryTheory.Category.{0, 1} C] [inst_1 : CategoryTheory.Category.{0, 1} C']
+  {M N F : New.Variety.AbFunctor.{0, 1} C}
+  {Φ : CategoryTheory.Functor.{1, 1, 2, 2} (New.Variety.AbFunctor.{0, 1} C) (New.Variety.AbFunctor.{0, 1} C')}
+  [inst_2 : New.Variety.IsExactFunctor.{1, 0, 1} Φ] {x : New.Variety.TotalH M N} {y : New.Variety.TotalH N F}
+  {K : New.Variety.AbFunctor.{0, 1} C'}
+  {z : New.Variety.TotalH (CategoryTheory.Functor.obj.{1, 1, 2, 2} Φ M) (CategoryTheory.Functor.obj.{1, 1, 2, 2} Φ N)}
+  {u : New.Variety.TotalH (CategoryTheory.Functor.obj.{1, 1, 2, 2} Φ F) K},
+  Eq.{3} ((New.Variety.TotalH.map Φ) x) z →
+    Eq.{3} ((New.Variety.TotalH.mapThenComp Φ u) ((New.Variety.TotalH.comp x) y))
+      ((New.Variety.TotalH.comp z) ((New.Variety.TotalH.mapThenComp Φ u) y))
+New.Variety.TotalH.map_comp : ∀ {C C' : Type 1} [inst : CategoryTheory.Category.{0, 1} C] [inst_1 : CategoryTheory.Category.{0, 1} C']
+  {M N F : New.Variety.AbFunctor.{0, 1} C}
+  {Φ : CategoryTheory.Functor.{1, 1, 2, 2} (New.Variety.AbFunctor.{0, 1} C) (New.Variety.AbFunctor.{0, 1} C')}
+  [inst_2 : New.Variety.IsExactFunctor.{1, 0, 1} Φ] {x : New.Variety.TotalH M N} (y : New.Variety.TotalH N F),
+  Eq.{3} ((New.Variety.TotalH.map Φ) ((New.Variety.TotalH.comp x) y))
+    ((New.Variety.TotalH.comp ((New.Variety.TotalH.map Φ) x)) ((New.Variety.TotalH.map Φ) y))
+New.Variety.TotalH.map_comp_assoc : ∀ {C C' : Type 1} [inst : CategoryTheory.Category.{0, 1} C] [inst_1 : CategoryTheory.Category.{0, 1} C']
+  {M N F : New.Variety.AbFunctor.{0, 1} C}
+  (Φ : CategoryTheory.Functor.{1, 1, 2, 2} (New.Variety.AbFunctor.{0, 1} C) (New.Variety.AbFunctor.{0, 1} C'))
+  [inst_2 : New.Variety.IsExactFunctor.{1, 0, 1} Φ] {x : New.Variety.TotalH M N} {y : New.Variety.TotalH N F}
+  {K : New.Variety.AbFunctor.{0, 1} C'} (u : New.Variety.TotalH (CategoryTheory.Functor.obj.{1, 1, 2, 2} Φ F) K),
+  Eq.{3} ((New.Variety.TotalH.comp ((New.Variety.TotalH.map Φ) ((New.Variety.TotalH.comp x) y))) u)
+    ((New.Variety.TotalH.comp ((New.Variety.TotalH.map Φ) x))
+      ((New.Variety.TotalH.comp ((New.Variety.TotalH.map Φ) y)) u))
+New.Variety.TotalH.map_def : ∀ {C C' : Type 1} [inst : CategoryTheory.Category.{0, 1} C] [inst_1 : CategoryTheory.Category.{0, 1} C']
+  {N F : New.Variety.AbFunctor.{0, 1} C}
+  (Φ : CategoryTheory.Functor.{1, 1, 2, 2} (New.Variety.AbFunctor.{0, 1} C) (New.Variety.AbFunctor.{0, 1} C'))
+  [inst_2 : New.Variety.IsExactFunctor.{1, 0, 1} Φ],
+  Eq.{3} (New.Variety.TotalH.map Φ)
+    (DirectSum.map.{0, 2, 2} (CategoryTheory.Functor.mapExtAddHom.{2, 2, 1, 2, 1, 2} Φ N F))
+New.Variety.TotalH.map_extClass : ∀ {C C' : Type 1} [inst : CategoryTheory.Category.{0, 1} C] [inst_1 : CategoryTheory.Category.{0, 1} C']
+  {Φ : CategoryTheory.Functor.{1, 1, 2, 2} (New.Variety.AbFunctor.{0, 1} C) (New.Variety.AbFunctor.{0, 1} C')}
+  [inst_2 : New.Variety.IsExactFunctor.{1, 0, 1} Φ]
+  {S : CategoryTheory.ShortComplex.{1, 2} (New.Variety.AbFunctor.{0, 1} C)}
+  (h : CategoryTheory.ShortComplex.ShortExact.{1, 2} S),
+  Eq.{3} ((New.Variety.TotalH.map Φ) (CategoryTheory.ShortComplex.ShortExact.extClass.{2, 1, 2} h).toTotalH)
+    (CategoryTheory.ShortComplex.ShortExact.extClass.{2, 1, 2} ⋯).toTotalH
+New.Variety.TotalH.map_homClass : ∀ {C C' : Type 1} [inst : CategoryTheory.Category.{0, 1} C] [inst_1 : CategoryTheory.Category.{0, 1} C']
+  {N F : New.Variety.AbFunctor.{0, 1} C}
+  {Φ : CategoryTheory.Functor.{1, 1, 2, 2} (New.Variety.AbFunctor.{0, 1} C) (New.Variety.AbFunctor.{0, 1} C')}
+  [inst_2 : New.Variety.IsExactFunctor.{1, 0, 1} Φ] {f : Quiver.Hom.{1, 2} N F},
+  Eq.{3} ((New.Variety.TotalH.map Φ) (New.Variety.TotalH.homClass f))
+    (New.Variety.TotalH.homClass (CategoryTheory.Functor.map.{1, 1, 2, 2} Φ f))
+New.Variety.TotalH.map_id : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {M N : New.Variety.AbFunctor.{0, 1} C}
+  {x : New.Variety.TotalH M N},
+  Eq.{3} ((New.Variety.TotalH.map (CategoryTheory.Functor.id.{1, 2} (New.Variety.AbFunctor.{0, 1} C))) x) x
+New.Variety.TotalH.map_map : ∀ {C C' : Type 1} [inst : CategoryTheory.Category.{0, 1} C] [inst_1 : CategoryTheory.Category.{0, 1} C']
+  {N F : New.Variety.AbFunctor.{0, 1} C} {A : Type 1} [inst_2 : CategoryTheory.Category.{0, 1} A]
+  (Φ : CategoryTheory.Functor.{1, 1, 2, 2} (New.Variety.AbFunctor.{0, 1} C) (New.Variety.AbFunctor.{0, 1} C'))
+  [inst_3 : New.Variety.IsExactFunctor.{1, 0, 1} Φ]
+  (Θ :
+    CategoryTheory.Functor.{1, 1, 2, 2} (CategoryTheory.Functor.{0, 1, 1, 2} C' Ab.{1})
+      (New.Variety.AbFunctor.{0, 1} A))
+  [inst_4 : New.Variety.IsExactFunctor.{1, 0, 1} Θ] (x : New.Variety.TotalH N F),
+  Eq.{3} ((New.Variety.TotalH.map Θ) ((New.Variety.TotalH.map Φ) x))
+    ((New.Variety.TotalH.map (CategoryTheory.Functor.comp.{1, 1, 1, 2, 2, 2} Φ Θ)) x)
+New.Variety.TotalH.map_of : ∀ {C C' : Type 1} [inst : CategoryTheory.Category.{0, 1} C] [inst_1 : CategoryTheory.Category.{0, 1} C']
+  {N F : New.Variety.AbFunctor.{0, 1} C} {a : ℕ}
+  {Φ : CategoryTheory.Functor.{1, 1, 2, 2} (New.Variety.AbFunctor.{0, 1} C) (New.Variety.AbFunctor.{0, 1} C')}
+  [inst_2 : New.Variety.IsExactFunctor.{1, 0, 1} Φ] (x : New.Variety.H N F a),
+  Eq.{3} ((New.Variety.TotalH.map Φ) ((DirectSum.of.{0, 2} (New.Variety.H N F) a) x))
+    ((DirectSum.of.{0, 2}
+        (New.Variety.H (CategoryTheory.Functor.obj.{1, 1, 2, 2} Φ N) (CategoryTheory.Functor.obj.{1, 1, 2, 2} Φ F)) a)
+      (CategoryTheory.Abelian.Ext.mapExactFunctor.{2, 2, 1, 2, 1, 2} Φ x))
+New.Variety.TotalH.map_pullbackAlong : ∀ {C C' : Type 1} [inst : CategoryTheory.Category.{0, 1} C] [inst_1 : CategoryTheory.Category.{0, 1} C']
+  {M N G : New.Variety.AbFunctor.{0, 1} C}
+  {Φ : CategoryTheory.Functor.{1, 1, 2, 2} (New.Variety.AbFunctor.{0, 1} C) (New.Variety.AbFunctor.{0, 1} C')}
+  [inst_2 : New.Variety.IsExactFunctor.{1, 0, 1} Φ] {x : New.Variety.TotalH M N} {f : Quiver.Hom.{1, 2} G M},
+  Eq.{3} ((New.Variety.TotalH.map Φ) ((New.Variety.TotalH.pullbackAlong f) x))
+    ((New.Variety.TotalH.pullbackAlong (CategoryTheory.Functor.map.{1, 1, 2, 2} Φ f)) ((New.Variety.TotalH.map Φ) x))
+New.Variety.TotalH.naturality : ∀ {C C' : Type 1} [inst : CategoryTheory.Category.{0, 1} C] [inst_1 : CategoryTheory.Category.{0, 1} C']
+  {N F : New.Variety.AbFunctor.{0, 1} C}
+  {Φ Ψ : CategoryTheory.Functor.{1, 1, 2, 2} (New.Variety.AbFunctor.{0, 1} C) (New.Variety.AbFunctor.{0, 1} C')}
+  [inst_2 : New.Variety.IsExactFunctor.{1, 0, 1} Φ] [inst_3 : New.Variety.IsExactFunctor.{1, 0, 1} Ψ]
+  (η : Quiver.Hom.{2, 2} Φ Ψ) (x : New.Variety.TotalH N F),
+  Eq.{3}
+    ((New.Variety.TotalH.comp ((New.Variety.TotalH.map Φ) x))
+      (New.Variety.TotalH.homClass (CategoryTheory.NatTrans.app.{1, 1, 2, 2} η F)))
+    ((New.Variety.TotalH.pullbackAlong (CategoryTheory.NatTrans.app.{1, 1, 2, 2} η N)) ((New.Variety.TotalH.map Ψ) x))
+New.Variety.TotalH.of_comp_homClass : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {M N F : New.Variety.AbFunctor.{0, 1} C} {n : ℕ}
+  {f : Quiver.Hom.{1, 2} N F} (x : New.Variety.H M N n),
+  Eq.{3} ((New.Variety.TotalH.comp ((DirectSum.of.{0, 2} (New.Variety.H M N) n) x)) (New.Variety.TotalH.homClass f))
+    ((DirectSum.of.{0, 2} (New.Variety.H M F) n) ((New.Variety.H.push M f n) x))
+New.Variety.TotalH.pull_twist : ∀ {C C' : Type 1} [inst : CategoryTheory.Category.{0, 1} C] [inst_1 : CategoryTheory.Category.{0, 1} C']
+  {F : New.Variety.AbFunctor.{0, 1} C} {n : ℕ} {F' : New.Variety.AbFunctor.{0, 1} C'} {c : New.Variety.Comparison F F'}
+  {N : CategoryTheory.Functor.{0, 1, 1, 2} C AddCommGrpCat.{1}} {N' : New.Variety.AbFunctor.{0, 1} C'}
+  {φ : CategoryTheory.Functor.{0, 0, 1, 1} C' C'} {x : New.Variety.H N F n} {y : New.Variety.H N' F' n}
+  {A : Quiver.Hom.{1, 2} N' (CategoryTheory.Functor.comp.{0, 0, 1, 1, 1, 2} c.functor N)}
+  {s : Quiver.Hom.{1, 2} F' (CategoryTheory.Functor.comp.{0, 0, 1, 1, 1, 2} φ F')},
+  Eq.{3} y ((c.pull A n) x) →
+    ∀ (σ : Quiver.Hom.{1, 1} c.functor (CategoryTheory.Functor.comp.{0, 0, 0, 1, 1, 1} φ c.functor))
+      (α : Quiver.Hom.{1, 2} N' (CategoryTheory.Functor.comp.{0, 0, 1, 1, 1, 2} φ N')),
+      Eq.{2}
+          (CategoryTheory.CategoryStruct.comp.{1, 2} (CategoryTheory.Functor.whiskerRight.{1, 0, 1, 0, 2, 1} σ F)
+            (CategoryTheory.Functor.whiskerLeft.{1, 0, 1, 0, 2, 1} φ c.coeffHom))
+          (CategoryTheory.CategoryStruct.comp.{1, 2} c.coeffHom s) →
+        Eq.{2} (CategoryTheory.CategoryStruct.comp.{1, 2} α (CategoryTheory.Functor.whiskerLeft.{1, 0, 1, 0, 2, 1} φ A))
+            (CategoryTheory.CategoryStruct.comp.{1, 2} A (CategoryTheory.Functor.whiskerRight.{1, 0, 1, 0, 2, 1} σ N)) →
+          Eq.{3}
+            ((New.Variety.TotalH.pullbackAlong α)
+              ((New.Variety.TotalH.map (New.Variety.restrictAlong.{1, 2} φ)) (CategoryTheory.Abelian.Ext.toTotalH y)))
+            ((New.Variety.TotalH.comp (CategoryTheory.Abelian.Ext.toTotalH y)) (New.Variety.TotalH.homClass s))
+New.Variety.TotalH.pullbackAlong : {C : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] →
+    {N F G : New.Variety.AbFunctor.{0, 1} C} →
+      Quiver.Hom.{1, 2} N F → AddMonoidHom.{2, 2} (New.Variety.TotalH F G) (New.Variety.TotalH N G)
+New.Variety.TotalH.pullbackAlong_eq_map : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {N F G : New.Variety.AbFunctor.{0, 1} C}
+  {f : Quiver.Hom.{1, 2} N F},
+  Eq.{3} (New.Variety.TotalH.pullbackAlong f) (DirectSum.map.{0, 2, 2} (New.Variety.H.map G f))
+New.Variety.TotalH.pullbackAlong_id : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {M N : New.Variety.AbFunctor.{0, 1} C}
+  {x : New.Variety.TotalH M N},
+  Eq.{3} ((New.Variety.TotalH.pullbackAlong (CategoryTheory.CategoryStruct.id.{1, 2} M)) x) x
+New.Variety.TotalH.pullbackAlong_of : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {N F G : New.Variety.AbFunctor.{0, 1} C} {n : ℕ}
+  {f : Quiver.Hom.{1, 2} N F} (x : New.Variety.H F G n),
+  Eq.{3} ((New.Variety.TotalH.pullbackAlong f) ((DirectSum.of.{0, 2} (New.Variety.H F G) n) x))
+    ((DirectSum.of.{0, 2} (New.Variety.H N G) n) ((New.Variety.H.map G f n) x))
+New.Variety.TotalH.pullbackAlong_pullbackAlong : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {N F G G' : New.Variety.AbFunctor.{0, 1} C}
+  {f : Quiver.Hom.{1, 2} N F} (g : Quiver.Hom.{1, 2} F G) (u : New.Variety.TotalH G G'),
+  Eq.{3} ((New.Variety.TotalH.pullbackAlong f) ((New.Variety.TotalH.pullbackAlong g) u))
+    ((New.Variety.TotalH.pullbackAlong (CategoryTheory.CategoryStruct.comp.{1, 2} f g)) u)
+New.Variety.TotalH.sectionEquiv : {C : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] →
+    (G : New.Variety.AbFunctor.{0, 1} C) →
+      (c : C) →
+        AddEquiv.{1, 2} (↑(CategoryTheory.Functor.obj.{0, 1, 1, 2} G c))
+          (New.Variety.TotalH (CategoryTheory.Functor.obj.{1, 1, 2, 2} New.Variety.freeAb.{0, 1} (New.Variety.reprBy c))
+            G)
+New.Variety.TotalH.smul_eq_comp.{u_1} : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {N F : New.Variety.AbFunctor.{0, 1} C} {R : Type u_1}
+  [inst_1 : Ring.{u_1} R] [inst_2 : New.Variety.CoeffAction.{u_1} R F] (r : R) (y : New.Variety.TotalH N F),
+  Eq.{3} (HSMul.hSMul.{u_1, 2, 2} r y)
+    ((New.Variety.TotalH.comp y)
+      (New.Variety.TotalH.homClass (CategoryTheory.End.asHom.{1, 2} (New.Variety.CoeffAction.act.{u_1} r))))
+New.Variety.abTensor : {C : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] →
+    CategoryTheory.Functor.{1, 2, 2, 2} (New.Variety.AbFunctor.{0, 1} C)
+      (CategoryTheory.Functor.{1, 1, 2, 2} (New.Variety.AbFunctor.{0, 1} C) (New.Variety.AbFunctor.{0, 1} C))
+New.Variety.abTensorMap.{u_2, u_3} : {A : Ab.{u_2}} →
+  {B : Ab.{u_3}} →
+    {A' : Ab.{u_2}} →
+      {B' : Ab.{u_3}} →
+        Quiver.Hom.{u_2, u_2 + 1} A A' →
+          Quiver.Hom.{u_3, u_3 + 1} B B' →
+            Quiver.Hom.{max u_2 u_3, (max u_3 u_2) + 1} ↧(TensorProduct.{0, u_2, u_3} ℤ ↑A ↑B)
+              ↧(TensorProduct.{0, u_2, u_3} ℤ ↑A' ↑B')
+New.Variety.abTensor_hom_ext : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {F G G' : New.Variety.AbFunctor.{0, 1} C}
+  {f g :
+    Quiver.Hom.{1, 2}
+      (CategoryTheory.Functor.obj.{1, 1, 2, 2} (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor F) G) G'},
+  (∀ (c : C) (a : ↑(CategoryTheory.Functor.obj.{0, 1, 1, 2} F c)) (b : ↑(CategoryTheory.Functor.obj.{0, 1, 1, 2} G c)),
+      Eq.{2}
+        ((CategoryTheory.ConcreteCategory.hom.{1, 1, 2, 1} (CategoryTheory.NatTrans.app.{0, 1, 1, 2} f c))
+          (TensorProduct.tmul.{0, 1, 1} ℤ a b))
+        ((CategoryTheory.ConcreteCategory.hom.{1, 1, 2, 1} (CategoryTheory.NatTrans.app.{0, 1, 1, 2} g c))
+          (TensorProduct.tmul.{0, 1, 1} ℤ a b))) →
+    Eq.{2} f g
+New.Variety.addCommGroupH : {C : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] →
+    {N F : New.Variety.AbFunctor.{0, 1} C} → {a : ℕ} → AddCommGroup.{2} (New.Variety.H N F a)
+New.Variety.addCommGrp_tensor_hom_ext.{u_2, u_3} : ∀ {A : Ab.{u_2}} {B : Ab.{u_3}} {X : Ab.{max u_3 u_2}}
+  {f : Quiver.Hom.{max u_3 u_2, (max u_3 u_2) + 1} (↧(TensorProduct.{0, u_2, u_3} ℤ ↑A ↑B)) X}
+  {g : Quiver.Hom.{max u_3 u_2, (max u_3 u_2) + 1} (↧(TensorProduct.{0, u_2, u_3} ℤ ↑A ↑B)) X},
+  (∀ (a : ↑A) (b : ↑B),
+      Eq.{(max u_3 u_2) + 1}
+        ((CategoryTheory.ConcreteCategory.hom.{max u_3 u_2, max u_3 u_2, (max u_3 u_2) + 1, max u_3 u_2} f)
+          (TensorProduct.tmul.{0, u_2, u_3} ℤ a b))
+        ((CategoryTheory.ConcreteCategory.hom.{max u_3 u_2, max u_3 u_2, (max u_3 u_2) + 1, max u_3 u_2} g)
+          (TensorProduct.tmul.{0, u_2, u_3} ℤ a b))) →
+    Eq.{(max u_3 u_2) + 1} f g
+New.Variety.addCommGrp_tensor_hom_ext_iff.{u_2, u_3} : ∀ {A : Ab.{u_2}} {B : Ab.{u_3}} {X : Ab.{max u_3 u_2}}
+  {f : Quiver.Hom.{max u_3 u_2, (max u_3 u_2) + 1} (↧(TensorProduct.{0, u_2, u_3} ℤ ↑A ↑B)) X}
+  {g : Quiver.Hom.{max u_3 u_2, (max u_3 u_2) + 1} (↧(TensorProduct.{0, u_2, u_3} ℤ ↑A ↑B)) X},
+  Eq.{(max u_3 u_2) + 1} f g ↔
+    ∀ (a : ↑A) (b : ↑B),
+      Eq.{(max u_3 u_2) + 1}
+        ((CategoryTheory.ConcreteCategory.hom.{max u_3 u_2, max u_3 u_2, (max u_3 u_2) + 1, max u_3 u_2} f)
+          (TensorProduct.tmul.{0, u_2, u_3} ℤ a b))
+        ((CategoryTheory.ConcreteCategory.hom.{max u_3 u_2, max u_3 u_2, (max u_3 u_2) + 1, max u_3 u_2} g)
+          (TensorProduct.tmul.{0, u_2, u_3} ℤ a b))
+New.Variety.cup : {C : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] →
+    {M N F G : New.Variety.AbFunctor.{0, 1} C} →
+      {a b n : ℕ} →
+        [New.Variety.HasFlatValues M] →
+          [New.Variety.HasFlatValues G] →
+            {K : New.Variety.AbFunctor.{0, 1} C} →
+              Quiver.Hom.{1, 2}
+                  (CategoryTheory.Functor.obj.{1, 1, 2, 2}
+                    (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor F) G)
+                  K →
+                New.Variety.H M F a →
+                  New.Variety.H N G b →
+                    Eq.{1} (HAdd.hAdd.{0, 0, 0} b a) n →
+                      New.Variety.H
+                        (CategoryTheory.Functor.obj.{1, 1, 2, 2}
+                          (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor M) N)
+                        K n
+New.Variety.cup.congr_simp : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {M N F G : New.Variety.AbFunctor.{0, 1} C} {a b n : ℕ}
+  [inst_1 : New.Variety.HasFlatValues M] [inst_2 : New.Variety.HasFlatValues G] {K : New.Variety.AbFunctor.{0, 1} C}
+  (μ μ_1 :
+    Quiver.Hom.{1, 2}
+      (CategoryTheory.Functor.obj.{1, 1, 2, 2} (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor F) G) K),
+  Eq.{2} μ μ_1 →
+    ∀ (x x_1 : New.Variety.H M F a),
+      Eq.{3} x x_1 →
+        ∀ (y y_1 : New.Variety.H N G b),
+          Eq.{3} y y_1 →
+            ∀ (h : Eq.{1} (HAdd.hAdd.{0, 0, 0} b a) n), Eq.{3} (New.Variety.cup μ x y h) (New.Variety.cup μ_1 x_1 y_1 h)
+New.Variety.cup_map : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {M N N' F G : New.Variety.AbFunctor.{0, 1} C} {a b n : ℕ}
+  [inst_1 : New.Variety.HasFlatValues M] [inst_2 : New.Variety.HasFlatValues G] {K : New.Variety.AbFunctor.{0, 1} C}
+  (μ :
+    Quiver.Hom.{1, 2}
+      (CategoryTheory.Functor.obj.{1, 1, 2, 2} (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor F) G) K)
+  (x : New.Variety.H M F a) (y : New.Variety.H N G b) {M' : New.Variety.AbFunctor.{0, 1} C}
+  [inst_3 : New.Variety.HasFlatValues M'] (hn : Eq.{1} (HAdd.hAdd.{0, 0, 0} b a) n) (α : Quiver.Hom.{1, 2} M' M)
+  (β : Quiver.Hom.{1, 2} N' N) {L : New.Variety.AbFunctor.{0, 1} C}
+  {γ :
+    Quiver.Hom.{1, 2} L
+      (CategoryTheory.Functor.obj.{1, 1, 2, 2} (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor M) N)}
+  {γ' :
+    Quiver.Hom.{1, 2} L
+      (CategoryTheory.Functor.obj.{1, 1, 2, 2} (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor M') N')},
+  Eq.{2}
+      (CategoryTheory.CategoryStruct.comp.{1, 2} γ'
+        (CategoryTheory.CategoryStruct.comp.{1, 2}
+          (CategoryTheory.NatTrans.app.{1, 1, 2, 2} (CategoryTheory.Functor.map.{1, 2, 2, 2} New.Variety.abTensor α) N')
+          (CategoryTheory.Functor.map.{1, 1, 2, 2} (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor M) β)))
+      γ →
+    Eq.{3} ((New.Variety.H.map K γ n) (New.Variety.cup μ x y hn))
+      ((New.Variety.H.map K γ' n) (New.Variety.cup μ ((New.Variety.H.map F α a) x) ((New.Variety.H.map G β b) y) hn))
+New.Variety.instAdditiveAbFunctorObjFunctorAbTensor : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {F : New.Variety.AbFunctor.{0, 1} C},
+  CategoryTheory.Functor.Additive.{1, 2, 1, 2} (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor F)
+New.Variety.instAdditiveAbFunctorObjFunctorFlipAbTensor : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {F : New.Variety.AbFunctor.{0, 1} C},
+  CategoryTheory.Functor.Additive.{1, 2, 1, 2}
+    (CategoryTheory.Functor.obj.{1, 2, 2, 2} (CategoryTheory.Functor.flip.{1, 1, 1, 2, 2, 2} New.Variety.abTensor) F)
+New.Variety.instHasFlatValuesCompAddCommGrpCat : ∀ {C C' : Type 1} [inst : CategoryTheory.Category.{0, 1} C] [inst_1 : CategoryTheory.Category.{0, 1} C']
+  {F : New.Variety.AbFunctor.{0, 1} C} (φ : CategoryTheory.Functor.{0, 0, 1, 1} C' C) [New.Variety.HasFlatValues F],
+  New.Variety.HasFlatValues (CategoryTheory.Functor.comp.{0, 0, 1, 1, 1, 2} φ F)
+New.Variety.instIsExactFunctorObjAbFunctorFunctorAbTensorOfHasFlatValues : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {F : New.Variety.AbFunctor.{0, 1} C}
+  [New.Variety.HasFlatValues F],
+  New.Variety.IsExactFunctor.{1, 0, 1} (CategoryTheory.Functor.obj.{1, 2, 2, 2} New.Variety.abTensor F)
+New.Variety.instIsExactFunctorObjAbFunctorFunctorFlipAbTensorOfHasFlatValues : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {F : New.Variety.AbFunctor.{0, 1} C}
+  [New.Variety.HasFlatValues F],
+  New.Variety.IsExactFunctor.{1, 0, 1}
+    (CategoryTheory.Functor.obj.{1, 2, 2, 2} (CategoryTheory.Functor.flip.{1, 1, 1, 2, 2, 2} New.Variety.abTensor) F)

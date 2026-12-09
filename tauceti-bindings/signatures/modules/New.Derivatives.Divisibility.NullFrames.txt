@@ -1,0 +1,36 @@
+New.IsExemptPair.{u_1} : {Φ : Type u_1} → Finset.{u_1} Φ → Φ → Φ → ℕ → ℕ → Prop
+New.deductionTerm.{u_1} : {Φ : Type u_1} → [DecidableEq.{u_1 + 1} Φ] → ℕ → (Φ → ℕ → ℕ) → ℕ → Finset.{u_1} Φ → Φ → Φ → ℕ → ℝ
+New.deductionTerm.congr_simp.{u_1} : ∀ {Φ : Type u_1} {inst : DecidableEq.{u_1 + 1} Φ} [inst_1 : DecidableEq.{u_1 + 1} Φ] (p p_1 : ℕ),
+  Eq.{1} p p_1 →
+    ∀ (κ κ_1 : Φ → ℕ → ℕ),
+      Eq.{u_1 + 1} κ κ_1 →
+        ∀ (n' n'_1 : ℕ),
+          Eq.{1} n' n'_1 →
+            ∀ (ev ev_1 : Finset.{u_1} Φ),
+              Eq.{u_1 + 1} ev ev_1 →
+                ∀ (σ σ_1 : Φ),
+                  Eq.{u_1 + 1} σ σ_1 →
+                    ∀ (σ' σ'_1 : Φ),
+                      Eq.{u_1 + 1} σ' σ'_1 →
+                        ∀ (e e_1 : ℕ),
+                          Eq.{1} e e_1 →
+                            Eq.{1} (New.deductionTerm.{u_1} p κ n' ev σ σ' e)
+                              (New.deductionTerm.{u_1} p_1 κ_1 n'_1 ev_1 σ_1 σ'_1 e_1)
+New.exists_newDirection_dvd : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {Φ n : Type} [inst_1 : Fintype.{0} Φ] [inst_2 : DecidableEq.{1} Φ]
+  [inst_3 : Fintype.{0} n] {π : ↥(New.valRingCp p)},
+  Dvd.dvd.{0} π ↑p →
+    ∀ (pr : ℕ → Φ → Φ) (S : Finset.{0} ℕ) (N : ℕ) (κ : Φ → ℕ → ℕ) (marked : Finset.{0} Φ)
+      (y : Φ → n → ℕ → ↥(New.valRingCp p)),
+      ∃ g,
+        (∀ (e : ℕ),
+            Membership.mem.{0, 0} S e →
+              ∀ (τ : Φ) (h : ℕ) (k : Fin h) (h' : ℕ) (k' : Fin h'),
+                ¬New.IsExemptPair.{0} marked τ (pr e τ) h h' →
+                  Dvd.dvd.{0} π
+                    (∑ a,
+                      HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (New.newDirection g y τ h k a) (HPow.hPow.{0, 0, 0} p e))
+                        (New.newDirection g y (pr e τ) h' k' a))) ∧
+          LE.le.{0} (HPow.hPow.{0, 0, 0} (norm.{0} ↑π) (∑ e ∈ S, ∑ τ, New.deductionTerm.{0} p κ N marked τ (pr e τ) e))
+            (∏ τ, ∏ h, HPow.hPow.{0, 0, 0} (norm.{0} ↑(Matrix.det.{0, 0} (g τ ↑h))) (κ τ ↑h))
+New.newDirection : {Φ n R : Type} →
+  [Semiring.{0} R] → (Φ → (h : ℕ) → Matrix.{0, 0, 0} (Fin h) (Fin h) R) → (Φ → n → ℕ → R) → Φ → (h : ℕ) → Fin h → n → R

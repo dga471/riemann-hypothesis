@@ -1,0 +1,175 @@
+New.GridPath : ℕ → ℕ → ℕ → ℕ → Type
+New.GridPath.append : {a₀ b₀ a b : ℕ} → New.GridPath a₀ b₀ a b → {a' b' : ℕ} → New.GridPath a b a' b' → New.GridPath a₀ b₀ a' b'
+New.GridPath.append.eq_def : ∀ {a₀ b₀ a b : ℕ} (p : New.GridPath a₀ b₀ a b) (x x_1 : ℕ) (x_2 : New.GridPath a b x x_1),
+  Eq.{1} (p.append x_2)
+    (match x, x_1, x_2 with
+    | .(a), .(b), New.GridPath.nil => p
+    | x, x_3, q.down => (p.append q).down
+    | .(HAdd.hAdd.{0, 0, 0} a_1 1), x, q.right => (p.append q).right)
+New.GridPath.append.match_1.congr_eq_1.{u_1} : ∀ {a b : ℕ} (motive : (x x_1 : ℕ) → New.GridPath a b x x_1 → Sort u_1) (x x_1 : ℕ) (x_2 : New.GridPath a b x x_1)
+  (h_1 : Unit → motive a b New.GridPath.nil)
+  (h_2 : (x x_3 : ℕ) → (q : New.GridPath a b x (HAdd.hAdd.{0, 0, 0} x_3 1)) → motive x x_3 q.down)
+  (h_3 : (x a_1 : ℕ) → (q : New.GridPath a b a_1 x) → motive (HAdd.hAdd.{0, 0, 0} a_1 1) x q.right),
+  Eq.{1} x a →
+    Eq.{1} x_1 b →
+      HEq.{1} x_2 New.GridPath.nil →
+        HEq.{u_1}
+          (match x, x_1, x_2 with
+          | .(a), .(b), New.GridPath.nil => h_1 ()
+          | x, x_3, q.down => h_2 x x_3 q
+          | .(HAdd.hAdd.{0, 0, 0} a_1 1), x, q.right => h_3 x a_1 q)
+          (h_1 ())
+New.GridPath.append.match_1.congr_eq_2.{u_1} : ∀ {a b : ℕ} (motive : (x x_1 : ℕ) → New.GridPath a b x x_1 → Sort u_1) (x x_1 : ℕ) (x_2 : New.GridPath a b x x_1)
+  (h_1 : Unit → motive a b New.GridPath.nil)
+  (h_2 : (x x_3 : ℕ) → (q : New.GridPath a b x (HAdd.hAdd.{0, 0, 0} x_3 1)) → motive x x_3 q.down)
+  (h_3 : (x a_1 : ℕ) → (q : New.GridPath a b a_1 x) → motive (HAdd.hAdd.{0, 0, 0} a_1 1) x q.right) (x_3 x_4 : ℕ)
+  (q : New.GridPath a b x_3 (HAdd.hAdd.{0, 0, 0} x_4 1)),
+  Eq.{1} x x_3 →
+    Eq.{1} x_1 x_4 →
+      HEq.{1} x_2 q.down →
+        HEq.{u_1}
+          (match x, x_1, x_2 with
+          | .(a), .(b), New.GridPath.nil => h_1 ()
+          | x, x_5, q.down => h_2 x x_5 q
+          | .(HAdd.hAdd.{0, 0, 0} a_1 1), x, q.right => h_3 x a_1 q)
+          (h_2 x_3 x_4 q)
+New.GridPath.append.match_1.congr_eq_3.{u_1} : ∀ {a b : ℕ} (motive : (x x_1 : ℕ) → New.GridPath a b x x_1 → Sort u_1) (x x_1 : ℕ) (x_2 : New.GridPath a b x x_1)
+  (h_1 : Unit → motive a b New.GridPath.nil)
+  (h_2 : (x x_3 : ℕ) → (q : New.GridPath a b x (HAdd.hAdd.{0, 0, 0} x_3 1)) → motive x x_3 q.down)
+  (h_3 : (x a_1 : ℕ) → (q : New.GridPath a b a_1 x) → motive (HAdd.hAdd.{0, 0, 0} a_1 1) x q.right) (x_3 a_1 : ℕ)
+  (q : New.GridPath a b a_1 x_3),
+  Eq.{1} x (HAdd.hAdd.{0, 0, 0} a_1 1) →
+    Eq.{1} x_1 x_3 →
+      HEq.{1} x_2 q.right →
+        HEq.{u_1}
+          (match x, x_1, x_2 with
+          | .(a), .(b), New.GridPath.nil => h_1 ()
+          | x, x_4, q.down => h_2 x x_4 q
+          | .(HAdd.hAdd.{0, 0, 0} a_2 1), x, q.right => h_3 x a_2 q)
+          (h_3 x_3 a_1 q)
+New.GridPath.brecOn.eq.{u} : ∀ {a₀ b₀ : ℕ} {motive : (a a_1 : ℕ) → New.GridPath a₀ b₀ a a_1 → Sort u} {a a_1 : ℕ} (t : New.GridPath a₀ b₀ a a_1)
+  (F_1 : (a a_2 : ℕ) → (t : New.GridPath a₀ b₀ a a_2) → New.GridPath.below.{u} t → motive a a_2 t),
+  Eq.{u} (New.GridPath.brecOn.{u} t F_1) (F_1 a a_1 t (New.GridPath.brecOn.go.{u} t F_1).2)
+New.GridPath.brecOn.go.{u} : {a₀ b₀ : ℕ} →
+  {motive : (a a_1 : ℕ) → New.GridPath a₀ b₀ a a_1 → Sort u} →
+    {a a_1 : ℕ} →
+      (t : New.GridPath a₀ b₀ a a_1) →
+        ((a a_2 : ℕ) → (t : New.GridPath a₀ b₀ a a_2) → New.GridPath.below.{u} t → motive a a_2 t) →
+          PProd.{u, max 1 u} (motive a a_1 t) (New.GridPath.below.{u} t)
+New.GridPath.column : {b m : ℕ} → LE.le.{0} b m → New.GridPath 0 m 0 b
+New.GridPath.column.congr_simp : ∀ {b m : ℕ} (hb : LE.le.{0} b m), Eq.{1} (New.GridPath.column hb) (New.GridPath.column hb)
+New.GridPath.column_of_lt : ∀ {b m : ℕ} (hb : LT.lt.{0} b m), Eq.{1} (New.GridPath.column ⋯) (New.GridPath.column hb).down
+New.GridPath.column_self : ∀ {m : ℕ}, Eq.{1} (New.GridPath.column ⋯) New.GridPath.nil
+New.GridPath.ctorElimType.{u} : {a₀ b₀ : ℕ} → {motive : (a a_1 : ℕ) → New.GridPath a₀ b₀ a a_1 → Sort u} → ℕ → Sort (max 1 u)
+New.GridPath.ctorIdx : {a₀ b₀ a a_1 : ℕ} → New.GridPath a₀ b₀ a a_1 → ℕ
+New.GridPath.down : {a₀ b₀ a b : ℕ} → New.GridPath a₀ b₀ a (HAdd.hAdd.{0, 0, 0} b 1) → New.GridPath a₀ b₀ a b
+New.GridPath.down.inj : ∀ {a₀ b₀ a b : ℕ} {p p_1 : New.GridPath a₀ b₀ a (HAdd.hAdd.{0, 0, 0} b 1)}, Eq.{1} p.down p_1.down → Eq.{1} p p_1
+New.GridPath.down.injEq : ∀ {a₀ b₀ a b : ℕ} (p p_1 : New.GridPath a₀ b₀ a (HAdd.hAdd.{0, 0, 0} b 1)),
+  Eq.{1} (Eq.{1} p.down p_1.down) (Eq.{1} p p_1)
+New.GridPath.down.sizeOf_spec : ∀ {a₀ b₀ a b : ℕ} (p : New.GridPath a₀ b₀ a (HAdd.hAdd.{0, 0, 0} b 1)),
+  Eq.{1} (sizeOf.{1} p.down)
+    (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (sizeOf.{1} a)) (sizeOf.{1} b)) (sizeOf.{1} p))
+New.GridPath.le_and_le : ∀ {a₀ b₀ a b : ℕ} (p : New.GridPath a₀ b₀ a b), LE.le.{0} a₀ a ∧ LE.le.{0} b b₀
+New.GridPath.nil : {a₀ b₀ : ℕ} → New.GridPath a₀ b₀ a₀ b₀
+New.GridPath.nil.sizeOf_spec : ∀ {a₀ b₀ : ℕ}, Eq.{1} (sizeOf.{1} New.GridPath.nil) 1
+New.GridPath.noConfusionType.{u} : Sort u → {a₀ b₀ a a_1 : ℕ} → New.GridPath a₀ b₀ a a_1 → {a₀' b₀' a' a'_1 : ℕ} → New.GridPath a₀' b₀' a' a'_1 → Sort u
+New.GridPath.rec.{u} : {a₀ b₀ : ℕ} →
+  {motive : (a a_1 : ℕ) → New.GridPath a₀ b₀ a a_1 → Sort u} →
+    motive a₀ b₀ New.GridPath.nil →
+      ({a b : ℕ} →
+          (p : New.GridPath a₀ b₀ a (HAdd.hAdd.{0, 0, 0} b 1)) →
+            motive a (HAdd.hAdd.{0, 0, 0} b 1) p → motive a b p.down) →
+        ({a b : ℕ} → (p : New.GridPath a₀ b₀ a b) → motive a b p → motive (HAdd.hAdd.{0, 0, 0} a 1) b p.right) →
+          {a a_1 : ℕ} → (t : New.GridPath a₀ b₀ a a_1) → motive a a_1 t
+New.GridPath.right : {a₀ b₀ a b : ℕ} → New.GridPath a₀ b₀ a b → New.GridPath a₀ b₀ (HAdd.hAdd.{0, 0, 0} a 1) b
+New.GridPath.right.inj : ∀ {a₀ b₀ a b : ℕ} {p p_1 : New.GridPath a₀ b₀ a b}, Eq.{1} p.right p_1.right → Eq.{1} p p_1
+New.GridPath.right.injEq : ∀ {a₀ b₀ a b : ℕ} (p p_1 : New.GridPath a₀ b₀ a b), Eq.{1} (Eq.{1} p.right p_1.right) (Eq.{1} p p_1)
+New.GridPath.right.sizeOf_spec : ∀ {a₀ b₀ a b : ℕ} (p : New.GridPath a₀ b₀ a b),
+  Eq.{1} (sizeOf.{1} p.right)
+    (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (sizeOf.{1} a)) (sizeOf.{1} b)) (sizeOf.{1} p))
+New.GridPath.row : (m a : ℕ) → New.GridPath 0 m a m
+New.GridPath.row.eq_def : ∀ (m x : ℕ),
+  Eq.{1} (New.GridPath.row m x)
+    (match x with
+    | 0 => New.GridPath.nil
+    | a.succ => (New.GridPath.row m a).right)
+New.GridPath.row.match_1.congr_eq_1.{u_1} : ∀ (motive : ℕ → Sort u_1) (x : ℕ) (h_1 : Unit → motive 0) (h_2 : (a : ℕ) → motive a.succ),
+  Eq.{1} x 0 →
+    HEq.{u_1}
+      (match x with
+      | 0 => h_1 ()
+      | a.succ => h_2 a)
+      (h_1 ())
+New.GridPath.row.match_1.congr_eq_2.{u_1} : ∀ (motive : ℕ → Sort u_1) (x : ℕ) (h_1 : Unit → motive 0) (h_2 : (a : ℕ) → motive a.succ) (a : ℕ),
+  Eq.{1} x a.succ →
+    HEq.{u_1}
+      (match x with
+      | 0 => h_1 ()
+      | a.succ => h_2 a)
+      (h_2 a)
+New.TwoGridPath : ℕ → Type
+New.TwoGridPath.Turn : {m : ℕ} → New.TwoGridPath m → Prod.{0, 0} ℕ ℕ → New.TwoGridPath m → Prop
+New.TwoGridPath.Turn.diagonal : ∀ {m j : ℕ} (q : Bool → New.GridPath 0 m j (HAdd.hAdd.{0, 0, 0} j 1)),
+  { diagonalIndex := j, half := fun z => (q z).down }.Turn (Prod.mk.{0, 0} j j)
+    { diagonalIndex := HAdd.hAdd.{0, 0, 0} j 1, half := fun z => (q z).right }
+New.TwoGridPath.Turn.exists_corner : ∀ {m : ℕ} {Γ Γ' : New.TwoGridPath m} {i j : ℕ} {z : Bool},
+  Γ.Turn (bif z then Prod.mk.{0, 0} j i else Prod.mk.{0, 0} i j) Γ' →
+    LT.lt.{0} i j →
+      ∃ q r,
+        Eq.{1} (Γ.half z) (q.down.right.append r) ∧
+          Eq.{1} Γ'
+            { diagonalIndex := Γ.diagonalIndex, half := Function.update.{1, 1} Γ.half z (q.right.down.append r) }
+New.TwoGridPath.Turn.exists_eq_down_and_eq_right : ∀ {m : ℕ} {Γ Γ' : New.TwoGridPath m} {j : ℕ},
+  Γ.Turn (Prod.mk.{0, 0} j j) Γ' →
+    ∃ q,
+      Eq.{1} Γ { diagonalIndex := j, half := fun z => (q z).down } ∧
+        Eq.{1} Γ' { diagonalIndex := HAdd.hAdd.{0, 0, 0} j 1, half := fun z => (q z).right }
+New.TwoGridPath.Turn.inner : ∀ {m : ℕ} (Γ : New.TwoGridPath m) (z : Bool) {a b : ℕ} (q : New.GridPath 0 m a (HAdd.hAdd.{0, 0, 0} b 1))
+  (r : New.GridPath (HAdd.hAdd.{0, 0, 0} a 1) b Γ.diagonalIndex Γ.diagonalIndex),
+  Eq.{1} (Γ.half z) (q.down.right.append r) →
+    Γ.Turn (bif z then Prod.mk.{0, 0} b a else Prod.mk.{0, 0} a b)
+      { diagonalIndex := Γ.diagonalIndex, half := Function.update.{1, 1} Γ.half z (q.right.down.append r) }
+New.TwoGridPath.Turn.mem_product : ∀ {m : ℕ} {Γ Γ' : New.TwoGridPath m} {s : Prod.{0, 0} ℕ ℕ},
+  Γ.Turn s Γ' → Membership.mem.{0, 0} (SProd.sprod.{0, 0, 0} (Finset.range m) (Finset.range m)) s
+New.TwoGridPath.Turn.rec : ∀ {m : ℕ}
+  {motive : (a : New.TwoGridPath m) → (a_1 : Prod.{0, 0} ℕ ℕ) → (a_2 : New.TwoGridPath m) → a.Turn a_1 a_2 → Prop},
+  (∀ (Γ : New.TwoGridPath m) (z : Bool) {a b : ℕ} (q : New.GridPath 0 m a (HAdd.hAdd.{0, 0, 0} b 1))
+      (r : New.GridPath (HAdd.hAdd.{0, 0, 0} a 1) b Γ.diagonalIndex Γ.diagonalIndex)
+      (hΓ : Eq.{1} (Γ.half z) (q.down.right.append r)),
+      motive Γ (bif z then Prod.mk.{0, 0} b a else Prod.mk.{0, 0} a b)
+        { diagonalIndex := Γ.diagonalIndex, half := Function.update.{1, 1} Γ.half z (q.right.down.append r) } ⋯) →
+    (∀ {j : ℕ} (q : Bool → New.GridPath 0 m j (HAdd.hAdd.{0, 0, 0} j 1)),
+        motive { diagonalIndex := j, half := fun z => (q z).down } (Prod.mk.{0, 0} j j)
+          { diagonalIndex := HAdd.hAdd.{0, 0, 0} j 1, half := fun z => (q z).right } ⋯) →
+      ∀ {a : New.TwoGridPath m} {a_1 : Prod.{0, 0} ℕ ℕ} {a_2 : New.TwoGridPath m} (t : a.Turn a_1 a_2),
+        motive a a_1 a_2 t
+New.TwoGridPath.ctorIdx : {m : ℕ} → New.TwoGridPath m → ℕ
+New.TwoGridPath.diagonalIndex : {m : ℕ} → New.TwoGridPath m → ℕ
+New.TwoGridPath.diagonalIndex_le : ∀ {m : ℕ} (Γ : New.TwoGridPath m), LE.le.{0} Γ.diagonalIndex m
+New.TwoGridPath.first : (m : ℕ) → New.TwoGridPath m
+New.TwoGridPath.half : {m : ℕ} → (self : New.TwoGridPath m) → Bool → New.GridPath 0 m self.diagonalIndex self.diagonalIndex
+New.TwoGridPath.last : (m : ℕ) → New.TwoGridPath m
+New.TwoGridPath.mk : {m : ℕ} → (diagonalIndex : ℕ) → (Bool → New.GridPath 0 m diagonalIndex diagonalIndex) → New.TwoGridPath m
+New.TwoGridPath.mk.inj : ∀ {m diagonalIndex : ℕ} {half : Bool → New.GridPath 0 m diagonalIndex diagonalIndex} {diagonalIndex_1 : ℕ}
+  {half_1 : Bool → New.GridPath 0 m diagonalIndex_1 diagonalIndex_1},
+  Eq.{1} { diagonalIndex := diagonalIndex, half := half } { diagonalIndex := diagonalIndex_1, half := half_1 } →
+    Eq.{1} diagonalIndex diagonalIndex_1 ∧ HEq.{1} half half_1
+New.TwoGridPath.mk.injEq : ∀ {m : ℕ} (diagonalIndex : ℕ) (half : Bool → New.GridPath 0 m diagonalIndex diagonalIndex) (diagonalIndex_1 : ℕ)
+  (half_1 : Bool → New.GridPath 0 m diagonalIndex_1 diagonalIndex_1),
+  Eq.{1} (Eq.{1} { diagonalIndex := diagonalIndex, half := half } { diagonalIndex := diagonalIndex_1, half := half_1 })
+    (Eq.{1} diagonalIndex diagonalIndex_1 ∧ HEq.{1} half half_1)
+New.TwoGridPath.mk.sizeOf_spec : ∀ {m : ℕ} (diagonalIndex : ℕ) (half : Bool → New.GridPath 0 m diagonalIndex diagonalIndex),
+  Eq.{1} (sizeOf.{1} { diagonalIndex := diagonalIndex, half := half })
+    (HAdd.hAdd.{0, 0, 0} 1 (sizeOf.{1} diagonalIndex))
+New.TwoGridPath.noConfusionType.{u} : Sort u → {m : ℕ} → New.TwoGridPath m → {m' : ℕ} → New.TwoGridPath m' → Sort u
+New.TwoGridPath.rec.{u} : {m : ℕ} →
+  {motive : New.TwoGridPath m → Sort u} →
+    ((diagonalIndex : ℕ) →
+        (half : Bool → New.GridPath 0 m diagonalIndex diagonalIndex) →
+          motive { diagonalIndex := diagonalIndex, half := half }) →
+      (t : New.TwoGridPath m) → motive t
+New.TwoGridPath.turn_induction : ∀ {m : ℕ} {motive : New.TwoGridPath m → Finset.{0} (Prod.{0, 0} ℕ ℕ) → Prop},
+  motive (New.TwoGridPath.last m) EmptyCollection.emptyCollection.{0} →
+    (∀ (Γ : New.TwoGridPath m) (s : Prod.{0, 0} ℕ ℕ) (Γ' : New.TwoGridPath m) (T : Finset.{0} (Prod.{0, 0} ℕ ℕ)),
+        Γ.Turn s Γ' → s ∉ T → motive Γ' T → motive Γ (insert.{0, 0} s T)) →
+      motive (New.TwoGridPath.first m) (SProd.sprod.{0, 0, 0} (Finset.range m) (Finset.range m))

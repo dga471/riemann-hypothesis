@@ -1,0 +1,205 @@
+New.IsExponent.apply_partialHecke.{u_1, u_2} : ∀ {E : Type u_1} {V : Type u_2} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E}
+  [inst_2 : AddCommGroup.{u_2} V] [inst_3 : _root_.Module.{0, u_2} ℂ V] {N : ℕ}
+  {ρ : Representation.{0, u_1, u_2} ℂ (Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w)) V}
+  {ϖ : Units.{u_1} (New.LocField.{u_1} w)} {x : V},
+  Eq.{1} (Valued.v.{0, u_1} ↑ϖ) (WithZero.exp.{0} (-1)) →
+    Membership.mem.{u_2, u_2} (New.levelSpace.{0, u_1, u_2} ρ (New.localIntGL.{u_1, 0} (Fin N) w)) x →
+      ∀ [inst_4 : New.IsSmoothRep.{u_1, u_2} ρ]
+        {θ : Fin N → MonoidHom.{u_1, 0} (Units.{u_1} (New.LocField.{u_1} w)) (Units.{0} ℂ)}
+        {l : LinearMap.{0, 0, u_2, 0} (RingHom.id.{0} ℂ) ↑(Rep.of.{u_2, 0, u_1} ρ) ℂ},
+        New.IsExponent.{0, u_1, u_2} (Rep.of.{u_2, 0, u_1} ρ) (New.torusChar.{u_1} θ) l →
+          ∀ {r : ℕ},
+            LE.le.{0} r N →
+              ∀ (j : ℕ),
+                Eq.{1} (l ((New.partialHecke.{u_1, u_2} ρ r j) x))
+                  (HMul.hMul.{0, 0, 0}
+                    (HDiv.hDiv.{0, 0, 0} (Multiset.esymm.{0} (↑(List.drop.{0} r (List.ofFn.{0} fun i => ↑((θ i) ϖ)))) j)
+                      (HPow.hPow.{0, 0, 0} (↑(New.FinPlace.q.{u_1} w)) (j.choose 2)))
+                    (l x))
+New.card_echelonRows.{u_1} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E} {N : ℕ} (r : Fin N),
+  Eq.{1} (Finset.card.{u_1} (New.echelonRows.{u_1} r)) (HPow.hPow.{0, 0, 0} (New.FinPlace.q.{u_1} w) ↑r.rev)
+New.card_echelonRows_mem_residueKer.{u_1} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E} {N j : ℕ}
+  {g : Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w)} (r : Fin N),
+  Membership.mem.{u_1, u_1} (New.partialCosets.{u_1} (↑r) (HAdd.hAdd.{0, 0, 0} j 1)) g →
+    Eq.{1}
+      (Finset.card.{u_1}
+        ({u ∈ New.echelonRows.{u_1} r |
+          Membership.mem.{u_1, u_1} (New.residueKer.{0, u_1, 0} ↑(New.transposeGL.{0, u_1} g)) u}))
+      (ite.{1}
+        (Membership.mem.{u_1, u_1} (New.partialCosets.{u_1} (HAdd.hAdd.{0, 0, 0} (↑r) 1) (HAdd.hAdd.{0, 0, 0} j 1)) g) 0
+        (HPow.hPow.{0, 0, 0} (New.FinPlace.q.{u_1} w) j))
+New.coe_normAbsChar_locField.{u_1} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E}
+  (x : Units.{u_1} (New.LocField.{u_1} w)), Eq.{1} ↑(New.normAbsChar.{u_1} x) ↑(norm.{u_1} ↑x)
+New.echelonRows.{u_1} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : NumberField.{u_1} E] →
+      {w : New.FinPlace.{u_1} E} → {N : ℕ} → Fin N → Finset.{u_1} (Fin N → New.ResField.{u_1} w)
+New.hasFiniteCosets_partialCosets.{u_1} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E} {N j m : ℕ},
+  New.HasFiniteCosets.{0, u_1} (New.localIntGL.{u_1, 0} (Fin N) w)
+    (Set.indicator.{u_1, 0} (New.partialCosets.{u_1} m j) 1)
+New.heckeCoset_mulSingle_zero_eq.{u_1, u_2} : ∀ {E : Type u_1} {V : Type u_2} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E}
+  [inst_2 : AddCommGroup.{u_2} V] [inst_3 : _root_.Module.{0, u_2} ℂ V] {N : ℕ}
+  {ρ : Representation.{0, u_1, u_2} ℂ (Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w)) V}
+  {ϖ : Units.{u_1} (New.LocField.{u_1} w)} {x : V},
+  Eq.{1} (Valued.v.{0, u_1} ↑ϖ) (WithZero.exp.{0} (-1)) →
+    ∀ [inst_4 : New.IsSmoothRep.{u_1, u_2} ρ] [inst_5 : NeZero.{0} N],
+      Membership.mem.{u_2, u_2} (New.levelSpace.{0, u_1, u_2} ρ New.proIwahori.{0, u_1}) x →
+        have t := Pi.mulSingle.{0, u_1} 0 ϖ;
+        Membership.mem.{u_1, u_1} New.dominantTorus.{0, u_1} t ∧
+          Eq.{u_2 + 1} ((New.heckeCoset.{0, u_1, u_2} ρ New.proIwahori.{0, u_1} (New.diagGL.{0, u_1} t)) x)
+            (HSMul.hSMul.{0, u_2, u_2} (HPow.hPow.{0, 0, 0} (↑(New.FinPlace.q.{u_1} w)) (HSub.hSub.{0, 0, 0} N 1))
+              ((New.compactMean.{u_1, u_2} ρ New.proIwahori.{0, u_1}) ((ρ (New.diagGL.{0, u_1} t)) x)))
+New.heckeFun_iwahoriDoubleCoset_eq_iwahoriDegree_smul.{u_1, u_2} : ∀ {E : Type u_1} {V : Type u_2} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E}
+  [inst_2 : AddCommGroup.{u_2} V] [inst_3 : _root_.Module.{0, u_2} ℂ V] {N : ℕ}
+  {ρ : Representation.{0, u_1, u_2} ℂ (Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w)) V} {x : V}
+  [inst_4 : New.IsSmoothRep.{u_1, u_2} ρ] {t : Fin N → Units.{u_1} (New.LocField.{u_1} w)},
+  Membership.mem.{u_1, u_1} New.dominantTorus.{0, u_1} t →
+    Membership.mem.{u_2, u_2} (New.levelSpace.{0, u_1, u_2} ρ New.proIwahori.{0, u_1}) x →
+      Eq.{u_2 + 1}
+        ((New.heckeFun.{0, u_1, u_2} ρ New.proIwahori.{0, u_1}
+            (Set.indicator.{u_1, 0} (New.iwahoriDoubleCoset.{u_1} t) 1))
+          x)
+        (HSMul.hSMul.{0, u_2, u_2} (New.iwahoriDegree.{u_1} t)
+          ((New.compactMean.{u_1, u_2} ρ New.proIwahori.{0, u_1}) ((ρ (New.diagGL.{0, u_1} t)) x)))
+New.inv_mul_mem_partialCosets_iff.{u_1} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E} {N j : ℕ}
+  {ϖ : Units.{u_1} (New.LocField.{u_1} w)},
+  Eq.{1} (Valued.v.{0, u_1} ↑ϖ) (WithZero.exp.{0} (-1)) →
+    ∀ (r : Fin N) (g : Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w)),
+      Membership.mem.{u_1, u_1} (New.partialCosets.{u_1} (HAdd.hAdd.{0, 0, 0} (↑r) 1) j)
+          (HMul.hMul.{u_1, u_1, u_1} (Inv.inv.{u_1} (New.diagGL.{0, u_1} (Pi.mulSingle.{0, u_1} r ϖ))) g) ↔
+        Membership.mem.{u_1, u_1} (New.partialCosets.{u_1} (↑r) (HAdd.hAdd.{0, 0, 0} j 1)) g ∧
+          Eq.{u_1 + 1} (Matrix.map.{u_1, u_1, 0, 0} (↑g) New.residueOrZero.{u_1} r) 0
+New.iwahoriDegree.{u_1} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : NumberField.{u_1} E] →
+      {w : New.FinPlace.{u_1} E} → {N : ℕ} → (Fin N → Units.{u_1} (New.LocField.{u_1} w)) → ℂ
+New.mem_echelonRows.{u_1} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E} {N : ℕ} (r : Fin N)
+  {u : Fin N → New.ResField.{u_1} w},
+  Membership.mem.{u_1, u_1} (New.echelonRows.{u_1} r) u ↔
+    Eq.{u_1 + 1} (u r) 1 ∧ ∀ (i : Fin N), LT.lt.{0} i r → Eq.{u_1 + 1} (u i) 0
+New.mem_partialCosets_iff_residueKer.{u_1} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E} {N j : ℕ}
+  {g : Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w)} {m : ℕ},
+  Membership.mem.{u_1, u_1} (New.basicDoubleCoset.{u_1, 0} (Fin N) w j) g →
+    (Membership.mem.{u_1, u_1} (New.partialCosets.{u_1} m j) g ↔
+      ∀ (u : Fin N → New.ResField.{u_1} w),
+        Membership.mem.{u_1, u_1} (New.residueKer.{0, u_1, 0} ↑(New.transposeGL.{0, u_1} g)) u →
+          ∀ (i : Fin N), LT.lt.{0} (↑i) m → Eq.{u_1 + 1} (u i) 0)
+New.mem_partialCosets_invTransposeGL_iff.{u_1} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E} {N j : ℕ}
+  {ϖ : Units.{u_1} (New.LocField.{u_1} w)} {g : Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w)}
+  {m : ℕ},
+  Eq.{1} (Valued.v.{0, u_1} ↑ϖ) (WithZero.exp.{0} (-1)) →
+    ∀ {i : ℕ},
+      Eq.{1} (HAdd.hAdd.{0, 0, 0} m (HAdd.hAdd.{0, 0, 0} i j)) N →
+        (Membership.mem.{u_1, u_1} (New.partialCosets.{u_1} m j) g ↔
+          Membership.mem.{u_1, u_1} (New.partialCosets.{u_1} m i)
+            (HMul.hMul.{u_1, u_1, u_1}
+              (Inv.inv.{u_1} (New.diagGL.{0, u_1} fun a => ite.{u_1 + 1} (LT.lt.{0} (↑a) m) 1 (Inv.inv.{u_1} ϖ)))
+              (New.invTransposeGL.{0, u_1} g)))
+New.mul_mem_partialCosets_iff.{u_1} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E} {N j : ℕ}
+  {g k : Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w)} {m : ℕ},
+  (Membership.mem.{u_1, u_1} (New.blockParahoric.{u_1} fun i => HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} i 1) m) k →
+      (Membership.mem.{u_1, u_1} (New.partialCosets.{u_1} m j) (HMul.hMul.{u_1, u_1, u_1} k g) ↔
+        Membership.mem.{u_1, u_1} (New.partialCosets.{u_1} m j) g)) ∧
+    (Membership.mem.{u_1, u_1} (New.localIntGL.{u_1, 0} (Fin N) w) k →
+      (Membership.mem.{u_1, u_1} (New.partialCosets.{u_1} m j) (HMul.hMul.{u_1, u_1, u_1} g k) ↔
+        Membership.mem.{u_1, u_1} (New.partialCosets.{u_1} m j) g))
+New.partialCosets.{u_1} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : NumberField.{u_1} E] →
+      {w : New.FinPlace.{u_1} E} →
+        {N : ℕ} → ℕ → ℕ → Set.{u_1} (Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w))
+New.partialHecke.{u_1, u_2} : {E : Type u_1} →
+  {V : Type u_2} →
+    [inst : Field.{u_1} E] →
+      [inst_1 : NumberField.{u_1} E] →
+        {w : New.FinPlace.{u_1} E} →
+          [inst_2 : AddCommGroup.{u_2} V] →
+            [inst_3 : _root_.Module.{0, u_2} ℂ V] →
+              {N : ℕ} →
+                Representation.{0, u_1, u_2} ℂ (Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w)) V →
+                  ℕ → ℕ → Module.End.{0, u_2} ℂ V
+New.partialHecke_dual.{u_1, u_2} : ∀ {E : Type u_1} {V : Type u_2} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E}
+  [inst_2 : AddCommGroup.{u_2} V] [inst_3 : _root_.Module.{0, u_2} ℂ V] {N j : ℕ}
+  {ρ : Representation.{0, u_1, u_2} ℂ (Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w)) V}
+  {ϖ : Units.{u_1} (New.LocField.{u_1} w)},
+  Eq.{1} (Valued.v.{0, u_1} ↑ϖ) (WithZero.exp.{0} (-1)) →
+    ∀ {m : ℕ} {x : V},
+      Membership.mem.{u_2, u_2} (New.levelSpace.{0, u_1, u_2} ρ (New.localIntGL.{u_1, 0} (Fin N) w)) x →
+        ∀ (i : ℕ),
+          Eq.{1} (HAdd.hAdd.{0, 0, 0} m (HAdd.hAdd.{0, 0, 0} i j)) N →
+            Eq.{u_2 + 1}
+              ((New.partialHecke.{u_1, u_2}
+                  (MonoidHom.comp.{u_1, u_1, u_2} ρ (MulEquiv.toMonoidHom.{u_1, u_1} New.invTransposeGL.{0, u_1})) m j)
+                x)
+              ((ρ (New.diagGL.{0, u_1} fun a => ite.{u_1 + 1} (LT.lt.{0} (↑a) m) 1 (Inv.inv.{u_1} ϖ)))
+                ((New.partialHecke.{u_1, u_2} ρ m i) x))
+New.partialHecke_hyperplane_count.{u_1, u_2, u_3} : ∀ {E : Type u_1} {V : Type u_2} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E}
+  [inst_2 : AddCommGroup.{u_2} V] [inst_3 : _root_.Module.{0, u_2} ℂ V] {N : ℕ}
+  {ρ : Representation.{0, u_1, u_2} ℂ (Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w)) V}
+  {ϖ : Units.{u_1} (New.LocField.{u_1} w)} {x : V},
+  Eq.{1} (Valued.v.{0, u_1} ↑ϖ) (WithZero.exp.{0} (-1)) →
+    Membership.mem.{u_2, u_2} (New.levelSpace.{0, u_1, u_2} ρ (New.localIntGL.{u_1, 0} (Fin N) w)) x →
+      ∀ (r : Fin N) {W : Type u_3} [inst_4 : AddCommGroup.{u_3} W] [inst_5 : _root_.Module.{0, u_3} ℂ W]
+        {ψ : LinearMap.{0, 0, u_2, u_3} (RingHom.id.{0} ℂ) V W},
+        (∀ (k : Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w)),
+            (∀ (i : Fin N), Ne.{1} i r → ∀ (l : Fin N), Ne.{1} l i → Eq.{u_1 + 1} (↑k i l) 0) →
+              Membership.mem.{u_1, u_1} New.proIwahori.{0, u_1} (Inv.inv.{u_1} k) →
+                ∀ (z : V), Eq.{u_3 + 1} (ψ ((ρ (Inv.inv.{u_1} k)) z)) (ψ z)) →
+          ∀ (j : ℕ),
+            Eq.{u_3 + 1}
+              (HSMul.hSMul.{0, u_3, u_3} (HPow.hPow.{0, 0, 0} ↑(New.FinPlace.q.{u_1} w) ↑r.rev)
+                (ψ
+                  ((ρ (New.diagGL.{0, u_1} (Pi.mulSingle.{0, u_1} r ϖ)))
+                    ((New.partialHecke.{u_1, u_2} ρ (HAdd.hAdd.{0, 0, 0} (↑r) 1) j) x))))
+              (ψ
+                (HSMul.hSMul.{0, u_2, u_2} (HPow.hPow.{0, 0, 0} (↑(New.FinPlace.q.{u_1} w)) j)
+                  (HSub.hSub.{u_2, u_2, u_2} ((New.partialHecke.{u_1, u_2} ρ (↑r) (HAdd.hAdd.{0, 0, 0} j 1)) x)
+                    ((New.partialHecke.{u_1, u_2} ρ (HAdd.hAdd.{0, 0, 0} (↑r) 1) (HAdd.hAdd.{0, 0, 0} j 1)) x))))
+New.partialHecke_hyperplane_count_of_invariant.{u_1, u_2, u_3} : ∀ {E : Type u_1} {V : Type u_2} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E}
+  [inst_2 : AddCommGroup.{u_2} V] [inst_3 : _root_.Module.{0, u_2} ℂ V] {N : ℕ}
+  {ρ : Representation.{0, u_1, u_2} ℂ (Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w)) V}
+  {ϖ : Units.{u_1} (New.LocField.{u_1} w)} {x : V},
+  Eq.{1} (Valued.v.{0, u_1} ↑ϖ) (WithZero.exp.{0} (-1)) →
+    Membership.mem.{u_2, u_2} (New.levelSpace.{0, u_1, u_2} ρ (New.localIntGL.{u_1, 0} (Fin N) w)) x →
+      ∀ (r : Fin N) {W : Type u_3} [inst_4 : AddCommGroup.{u_3} W] [inst_5 : _root_.Module.{0, u_3} ℂ W]
+        {ψ : LinearMap.{0, 0, u_2, u_3} (RingHom.id.{0} ℂ) V W},
+        (∀ (k : Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w)),
+            Membership.mem.{u_1, u_1} New.proIwahori.{0, u_1} k →
+              (∀ (i : Fin N), Ne.{1} i r → ∀ (l : Fin N), Ne.{1} l i → Eq.{u_1 + 1} (↑k i l) 0) →
+                ∀ (z : V), Eq.{u_3 + 1} (ψ ((ρ k) z)) (ψ z)) →
+          ∀ (j : ℕ),
+            Eq.{u_3 + 1}
+              (HSMul.hSMul.{0, u_3, u_3} (HPow.hPow.{0, 0, 0} ↑(New.FinPlace.q.{u_1} w) ↑r.rev)
+                (ψ
+                  ((ρ (New.diagGL.{0, u_1} (Pi.mulSingle.{0, u_1} r ϖ)))
+                    ((New.partialHecke.{u_1, u_2} ρ (HAdd.hAdd.{0, 0, 0} (↑r) 1) j) x))))
+              (ψ
+                (HSMul.hSMul.{0, u_2, u_2} (HPow.hPow.{0, 0, 0} (↑(New.FinPlace.q.{u_1} w)) j)
+                  (HSub.hSub.{u_2, u_2, u_2} ((New.partialHecke.{u_1, u_2} ρ (↑r) (HAdd.hAdd.{0, 0, 0} j 1)) x)
+                    ((New.partialHecke.{u_1, u_2} ρ (HAdd.hAdd.{0, 0, 0} (↑r) 1) (HAdd.hAdd.{0, 0, 0} j 1)) x))))
+New.partialHecke_mem_levelSpace.{u_1, u_2} : ∀ {E : Type u_1} {V : Type u_2} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E}
+  [inst_2 : AddCommGroup.{u_2} V] [inst_3 : _root_.Module.{0, u_2} ℂ V] {N j : ℕ}
+  {ρ : Representation.{0, u_1, u_2} ℂ (Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w)) V} {m : ℕ}
+  {x : V},
+  Membership.mem.{u_2, u_2} (New.levelSpace.{0, u_1, u_2} ρ (New.localIntGL.{u_1, 0} (Fin N) w)) x →
+    Membership.mem.{u_2, u_2}
+      (New.levelSpace.{0, u_1, u_2} ρ
+        (New.blockParahoric.{u_1} fun i => HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} i 1) m))
+      ((New.partialHecke.{u_1, u_2} ρ m j) x)
+New.partialHecke_top_eq_zero.{u_1, u_2} : ∀ {E : Type u_1} {V : Type u_2} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E}
+  [inst_2 : AddCommGroup.{u_2} V] [inst_3 : _root_.Module.{0, u_2} ℂ V] {N j : ℕ}
+  {ρ : Representation.{0, u_1, u_2} ℂ (Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w)) V},
+  Eq.{u_2 + 1} (New.partialHecke.{u_1, u_2} ρ N (HAdd.hAdd.{0, 0, 0} j 1)) 0
+New.partialHecke_zero_eq_heckeGL.{u_1, u_2} : ∀ {E : Type u_1} {V : Type u_2} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E}
+  [inst_2 : AddCommGroup.{u_2} V] [inst_3 : _root_.Module.{0, u_2} ℂ V] {N j : ℕ}
+  {ρ : Representation.{0, u_1, u_2} ℂ (Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w)) V},
+  Eq.{u_2 + 1} (New.partialHecke.{u_1, u_2} ρ 0 j) (New.heckeGL.{u_1, 0, 0, u_2} ρ j)
+New.partialHecke_zero_right.{u_1, u_2} : ∀ {E : Type u_1} {V : Type u_2} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {w : New.FinPlace.{u_1} E}
+  [inst_2 : AddCommGroup.{u_2} V] [inst_3 : _root_.Module.{0, u_2} ℂ V] {N : ℕ}
+  {ρ : Representation.{0, u_1, u_2} ℂ (Matrix.GeneralLinearGroup.{0, u_1} (Fin N) (New.LocField.{u_1} w)) V} {m : ℕ}
+  {x : V},
+  Membership.mem.{u_2, u_2} (New.levelSpace.{0, u_1, u_2} ρ (New.localIntGL.{u_1, 0} (Fin N) w)) x →
+    Eq.{u_2 + 1} ((New.partialHecke.{u_1, u_2} ρ m 0) x) x
+New.torusChar.congr_simp.{u_3} : ∀ {F : Type u_3} [inst : Field.{u_3} F] [inst_1 : Valued.{0, u_3} F (WithZero.{0} (Multiplicative.{0} ℤ))]
+  [inst_2 : CompactSpace.{u_3} ↥(Valued.integer.{u_3, 0} F)] {N : ℕ},
+  Eq.{u_3 + 1} New.torusChar.{u_3} New.torusChar.{u_3}

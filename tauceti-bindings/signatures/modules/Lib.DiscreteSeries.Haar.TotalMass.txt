@@ -1,0 +1,84 @@
+IsProperMap.monoidHom_id : ∀ {n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] {J : Matrix.{0, 0, 0} n n ℂ},
+  IsProperMap.{0, 0} ⇑(MonoidHom.id.{0} ↥(New.U.{0, 0} J))
+New.DiscreteSeries.integral_decay_le : ∀ {n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] {J : Matrix.{0, 0, 0} n n ℂ} {S : Type}
+  [inst_2 : Group.{0} S] [inst_3 : MeasurableSpace.{0} S] [New.IsHermitianInvolution.{0} J]
+  (ν : MeasureTheory.Measure.{0} S) [MeasurableMul.{0} S] [MeasureTheory.Measure.IsMulRightInvariant.{0} ν]
+  {j : MonoidHom.{0, 0} S ↥(New.U.{0, 0} J)} [inst_7 : TopologicalSpace.{0} S]
+  [MeasureTheory.IsFiniteMeasureOnCompacts.{0} ν] [BorelSpace.{0} S] [Nonempty.{1} n],
+  IsProperMap.{0, 0} ⇑j →
+    ∀ {c : ℕ},
+      LT.lt.{0} (HMul.hMul.{0, 0, 0} 8 (HPow.hPow.{0, 0, 0} (Fintype.card.{0} n) 2)) c →
+        ∀ (y : ↥(New.U.{0, 0} J)),
+          MeasureTheory.Integrable.{0, 0}
+              (fun s => HPow.hPow.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 2 (norm.{0} ↑↑(HMul.hMul.{0, 0, 0} (j s) y))) c) ν ∧
+            LE.le.{0}
+              (∫ (s : S), HPow.hPow.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 2 (norm.{0} ↑↑(HMul.hMul.{0, 0, 0} (j s) y))) c ∂ν)
+              (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} 16 c)
+                (MeasureTheory.Measure.real.{0} ν
+                  (Set.ofPred.{0} fun s => LE.le.{0} (norm.{0} (HSub.hSub.{0, 0, 0} (↑↑(j s)) 1)) 1)))
+New.DiscreteSeries.lintegral_decay_le : ∀ {n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] {J : Matrix.{0, 0, 0} n n ℂ} {S : Type}
+  [inst_2 : Group.{0} S] [inst_3 : MeasurableSpace.{0} S] [New.IsHermitianInvolution.{0} J]
+  (ν : MeasureTheory.Measure.{0} S) [MeasurableMul.{0} S] [MeasureTheory.Measure.IsMulRightInvariant.{0} ν]
+  {j : MonoidHom.{0, 0} S ↥(New.U.{0, 0} J)} [inst_7 : TopologicalSpace.{0} S]
+  [MeasureTheory.IsFiniteMeasureOnCompacts.{0} ν] [BorelSpace.{0} S] [Nonempty.{1} n],
+  IsProperMap.{0, 0} ⇑j →
+    ∀ {c : ℕ},
+      LT.lt.{0} (HMul.hMul.{0, 0, 0} 8 (HPow.hPow.{0, 0, 0} (Fintype.card.{0} n) 2)) c →
+        ∀ (y : ↥(New.U.{0, 0} J)),
+          LE.le.{0}
+            (∫⁻ (s : S),
+              ENNReal.ofReal
+                (HPow.hPow.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 2 (norm.{0} ↑↑(HMul.hMul.{0, 0, 0} (j s) y))) c) ∂ν)
+            (HMul.hMul.{0, 0, 0} (ENNReal.ofReal (HPow.hPow.{0, 0, 0} 16 c))
+              (ν (Set.ofPred.{0} fun s => LE.le.{0} (norm.{0} (HSub.hSub.{0, 0, 0} (↑↑(j s)) 1)) 1)))
+New.DiscreteSeries.measure_ball_le_covering : ∀ {n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] {J : Matrix.{0, 0, 0} n n ℂ} {S : Type}
+  [inst_2 : Group.{0} S] [inst_3 : MeasurableSpace.{0} S] [New.IsHermitianInvolution.{0} J]
+  (ν : MeasureTheory.Measure.{0} S) [MeasurableMul.{0} S] [MeasureTheory.Measure.IsMulRightInvariant.{0} ν]
+  (j : MonoidHom.{0, 0} S ↥(New.U.{0, 0} J)) (y : ↥(New.U.{0, 0} J)) {D R K : ℝ},
+  LE.le.{0} 1 D →
+    LE.le.{0} 1 R →
+      LE.le.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 D) (HPow.hPow.{0, 0, 0} R 2)) K →
+        LE.le.{0} (ν (Set.ofPred.{0} fun s => LE.le.{0} (norm.{0} ↑↑(HMul.hMul.{0, 0, 0} (j s) y)) R))
+          (HMul.hMul.{0, 0, 0}
+            (ENNReal.ofReal
+              (HPow.hPow.{0, 0, 0} K (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} (Fintype.card.{0} n) 2))))
+            (ν (Set.ofPred.{0} fun s => LE.le.{0} (norm.{0} (HSub.hSub.{0, 0, 0} (↑↑(j s)) 1)) (Inv.inv.{0} D))))
+New.DiscreteSeries.measure_ball_ne_top_of_isProperMap : ∀ {n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] {J : Matrix.{0, 0, 0} n n ℂ} {S : Type}
+  [inst_2 : Group.{0} S] [inst_3 : MeasurableSpace.{0} S] [New.IsHermitianInvolution.{0} J]
+  (ν : MeasureTheory.Measure.{0} S) {j : MonoidHom.{0, 0} S ↥(New.U.{0, 0} J)} [inst_5 : TopologicalSpace.{0} S]
+  [MeasureTheory.IsFiniteMeasureOnCompacts.{0} ν],
+  IsProperMap.{0, 0} ⇑j →
+    ∀ (R : ℝ), Ne.{1} (ν (Set.ofPred.{0} fun s => LE.le.{0} (norm.{0} (HSub.hSub.{0, 0, 0} (↑↑(j s)) 1)) R)) Top.top.{0}
+New.exists_unitary_mulVec_eq : ∀ {κ : Type} [inst : Fintype.{0} κ] [inst_1 : DecidableEq.{1} κ] (ω : κ → ℂ) {v : κ → ℂ},
+  Eq.{1} (dotProduct.{0, 0} (star.{0} ω) ω) (dotProduct.{0, 0} (star.{0} v) v) →
+    ∃ u, Eq.{1} (Matrix.mulVec.{0, 0, 0} (↑↑u) ω) v
+New.instIsProbabilityMeasureSubtypeGeneralLinearGroupComplexMemSubgroupUSignMatrixOfNatForallUnitsIntVolume : ∀ {n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n],
+  MeasureTheory.IsProbabilityMeasure.{0} MeasureTheory.volume.{0}
+New.isCompact_U_norm_le : ∀ {n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] {J : Matrix.{0, 0, 0} n n ℂ}
+  [New.IsHermitianInvolution.{0} J] (T : ℝ), IsCompact.{0} (Set.ofPred.{0} fun y => LE.le.{0} (norm.{0} ↑↑y) T)
+New.isProbabilityMeasure_haarU : ∀ {n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n],
+  MeasureTheory.IsProbabilityMeasure.{0} MeasureTheory.volume.{0}
+New.measurePreserving_normSq_sphereDensity : ∀ {κ : Type} [inst : Fintype.{0} κ] [Nonempty.{1} κ],
+  MeasureTheory.MeasurePreserving.{0, 0} (fun ω => norm.{0} (dotProduct.{0, 0} (star.{0} ω) ω)) MeasureTheory.volume.{0}
+    (MeasureTheory.Measure.withDensity.{0} (MeasureTheory.Measure.restrict.{0} MeasureTheory.volume.{0} (Set.Ioi.{0} 0))
+      fun r => ENNReal.ofReal (HDiv.hDiv.{0, 0, 0} (New.sphereDensity (Fintype.card.{0} κ) r) 2))
+New.measure_sublevel_ne_zero : ∀ {S : Type} [inst : Group.{0} S] [inst_1 : MeasurableSpace.{0} S] (ν : MeasureTheory.Measure.{0} S)
+  [inst_2 : TopologicalSpace.{0} S] [MeasureTheory.Measure.IsOpenPosMeasure.{0} ν] {f : S → ℝ} {r : ℝ},
+  autoParam.{0} (LT.lt.{0} (f 1) r) New.measure_sublevel_ne_zero._auto_1 →
+    autoParam.{0} (Continuous.{0, 0} f) New.measure_sublevel_ne_zero._auto_3 →
+      Ne.{1} (ν (Set.ofPred.{0} fun s => LE.le.{0} (f s) r)) 0
+New.volume_closedBall_eq_ofReal_pi_mul_sq : ∀ {R : ℝ},
+  LE.le.{0} 0 R →
+    Eq.{1} (MeasureTheory.volume.{0} (Metric.closedBall.{0} 0 R))
+      (ENNReal.ofReal (HMul.hMul.{0, 0, 0} Real.pi (HPow.hPow.{0, 0, 0} R 2)))
+New.volume_closedBall_pi_complex : ∀ {ι : Type} [inst : Fintype.{0} ι] {r : ℝ},
+  LE.le.{0} 0 r →
+    Eq.{1} (MeasureTheory.volume.{0} (Metric.closedBall.{0} 0 r))
+      (ENNReal.ofReal
+        (HPow.hPow.{0, 0, 0} (HMul.hMul.{0, 0, 0} Real.pi (HPow.hPow.{0, 0, 0} r 2)) (Fintype.card.{0} ι)))
+instMetricSpaceSubtypeGeneralLinearGroupComplexMemSubgroupU : {n : Type} →
+  [inst : Fintype.{0} n] →
+    [inst_1 : DecidableEq.{1} n] →
+      {J : Matrix.{0, 0, 0} n n ℂ} → [New.IsHermitianInvolution.{0} J] → MetricSpace.{0} ↥(New.U.{0, 0} J)
+instProperSpaceSubtypeGeneralLinearGroupComplexMemSubgroupU : ∀ {n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] {J : Matrix.{0, 0, 0} n n ℂ}
+  [inst_2 : New.IsHermitianInvolution.{0} J], ProperSpace.{0} ↥(New.U.{0, 0} J)

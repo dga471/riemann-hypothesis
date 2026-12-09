@@ -1,0 +1,1156 @@
+New.Heisenberg.{u_1} : (W : Type u_1) → [AddCommGroup.{u_1} W] → [TopologicalSpace.{u_1} W] → Type u_1
+New.Heisenberg.IsVacuum.{u_1} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      [inst_2 : MeasurableSpace.{u_1} W] →
+        New.Heisenberg.{u_1} W → outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W) → outParam.{u_1 + 1} (W → ℂ) → Prop
+New.Heisenberg.IsVacuum.Model.{u_1} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      (H : New.Heisenberg.{u_1} W) →
+        [inst_2 : MeasurableSpace.{u_1} W] →
+          {μ : MeasureTheory.Measure.{u_1} W} →
+            {e : W → ℂ} →
+              [he : New.Heisenberg.IsVacuum.{u_1} H μ e] →
+                [IsTopologicalAddGroup.{u_1} W] → [BorelSpace.{u_1} W] → [SecondCountableTopology.{u_1} W] → Type u_1
+New.Heisenberg.IsVacuum.Model.integrable.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] (v : New.Heisenberg.IsVacuum.Model.{u_1} H),
+  MeasureTheory.Integrable.{0, u_1} (↑v) μ
+New.Heisenberg.IsVacuum.Model.integral_mul_beta_mul_eq.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] (x : W) (v : New.Heisenberg.IsVacuum.Model.{u_1} H),
+  Eq.{1}
+    (∫ (y : W),
+      HMul.hMul.{0, 0, 0} (↑v y)
+        (HMul.hMul.{0, 0, 0} (New.Heisenberg.β.{u_1} H y x) (e (HSub.hSub.{u_1, u_1, u_1} x y))) ∂μ)
+    (↑v x)
+New.Heisenberg.IsVacuum.add_apply.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] (x : W) (v w : New.Heisenberg.IsVacuum.Model.{u_1} H),
+  Eq.{1} (↑(HAdd.hAdd.{u_1, u_1, u_1} v w) x) (HAdd.hAdd.{0, 0, 0} (↑v x) (↑w x))
+New.Heisenberg.IsVacuum.apply_neg.{u_1} : ∀ {W : Type u_1} {inst : AddCommGroup.{u_1} W} {inst_1 : TopologicalSpace.{u_1} W} {inst_2 : MeasurableSpace.{u_1} W}
+  (H : New.Heisenberg.{u_1} W) {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)} {e : outParam.{u_1 + 1} (W → ℂ)}
+  [self : New.Heisenberg.IsVacuum.{u_1} H μ e] (x : W), Eq.{1} (e (Neg.neg.{u_1} x)) (e x)
+New.Heisenberg.IsVacuum.apply_zero.{u_1} : ∀ {W : Type u_1} {inst : AddCommGroup.{u_1} W} {inst_1 : TopologicalSpace.{u_1} W} {inst_2 : MeasurableSpace.{u_1} W}
+  (H : New.Heisenberg.{u_1} W) {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)} {e : outParam.{u_1 + 1} (W → ℂ)}
+  [self : New.Heisenberg.IsVacuum.{u_1} H μ e], Eq.{1} (e 0) 1
+New.Heisenberg.IsVacuum.conj_apply.{u_1} : ∀ {W : Type u_1} {inst : AddCommGroup.{u_1} W} {inst_1 : TopologicalSpace.{u_1} W} {inst_2 : MeasurableSpace.{u_1} W}
+  (H : New.Heisenberg.{u_1} W) {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)} {e : outParam.{u_1 + 1} (W → ℂ)}
+  [self : New.Heisenberg.IsVacuum.{u_1} H μ e] (x : W), Eq.{1} ((starRingEnd.{0} ℂ) (e x)) (e x)
+New.Heisenberg.IsVacuum.conj_modelInner.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] (v w : New.Heisenberg.IsVacuum.Model.{u_1} H),
+  Eq.{1} ((starRingEnd.{0} ℂ) ((New.Heisenberg.IsVacuum.modelInner.{u_1} v) w))
+    ((New.Heisenberg.IsVacuum.modelInner.{u_1} w) v)
+New.Heisenberg.IsVacuum.cont.{u_1} : ∀ {W : Type u_1} {inst : AddCommGroup.{u_1} W} {inst_1 : TopologicalSpace.{u_1} W} {inst_2 : MeasurableSpace.{u_1} W}
+  (H : New.Heisenberg.{u_1} W) {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)} {e : outParam.{u_1 + 1} (W → ℂ)}
+  [self : New.Heisenberg.IsVacuum.{u_1} H μ e], Continuous.{u_1, 0} e
+New.Heisenberg.IsVacuum.continuous.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] (v : New.Heisenberg.IsVacuum.Model.{u_1} H), Continuous.{u_1, 0} ↑v
+New.Heisenberg.IsVacuum.eq_smul_one_of_commute.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] [inst_6 : MeasureTheory.Measure.IsAddHaarMeasure.{u_1} μ]
+  (T :
+    ContinuousLinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ) (New.Heisenberg.IsVacuum.Model.{u_1} H)
+      (New.Heisenberg.IsVacuum.Model.{u_1} H)),
+  (∀ (y : W), Commute.{u_1} T (New.Heisenberg.IsVacuum.heisenbergOp.{u_1} y)) →
+    Eq.{u_1 + 1} T (HSMul.hSMul.{0, u_1, u_1} (↑(T New.Heisenberg.IsVacuum.vacElem.{u_1}) 0) 1)
+New.Heisenberg.IsVacuum.eq_zero_of_modelInner_self.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] [MeasureTheory.Measure.IsAddHaarMeasure.{u_1} μ]
+  {v : New.Heisenberg.IsVacuum.Model.{u_1} H},
+  Eq.{1} ((New.Heisenberg.IsVacuum.modelInner.{u_1} v) v) 0 → Eq.{u_1 + 1} v 0
+New.Heisenberg.IsVacuum.exists_lift.{u_1, u_2, u_3} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] {X : Type u_2} [inst_3 : NormedAddCommGroup.{u_2} X]
+  [inst_4 : NormedSpace.{0, u_2} ℂ X] {Y : Type u_3} [inst_5 : NormedAddCommGroup.{u_3} Y]
+  [inst_6 : NormedSpace.{0, u_3} ℂ Y] [inst_7 : IsTopologicalAddGroup.{u_1} W] [inst_8 : BorelSpace.{u_1} W]
+  [inst_9 : SecondCountableTopology.{u_1} W] [inst_10 : MeasureTheory.Measure.IsAddHaarMeasure.{u_1} μ]
+  [CompleteSpace.{u_2} X] [CompleteSpace.{u_3} Y] {K : W → X},
+  Continuous.{u_1, u_2} K →
+    ∀ {C : ℝ},
+      (∀ (y : W), LE.le.{0} (norm.{u_2} (K y)) C) →
+        ∃ L,
+          ∀ (M : ContinuousLinearMap.{0, 0, u_2, u_3} (RingHom.id.{0} ℂ) X Y)
+            (N : ContinuousLinearMap.{0, 0, u_1, u_3} (RingHom.id.{0} ℂ) (New.Heisenberg.IsVacuum.Model.{u_1} H) Y),
+            (∀ (y : W),
+                Eq.{u_3 + 1} (M (K y))
+                  (N ((New.Heisenberg.IsVacuum.heisenbergOp.{u_1} y) New.Heisenberg.IsVacuum.vacElem.{u_1}))) →
+              ∀ (v : New.Heisenberg.IsVacuum.Model.{u_1} H), Eq.{u_3 + 1} (M (L v)) (N v)
+New.Heisenberg.IsVacuum.ext.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] {v w : New.Heisenberg.IsVacuum.Model.{u_1} H},
+  (∀ (x : W), Eq.{1} (↑v x) (↑w x)) → Eq.{u_1 + 1} v w
+New.Heisenberg.IsVacuum.ext_iff.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] {v w : New.Heisenberg.IsVacuum.Model.{u_1} H},
+  Eq.{u_1 + 1} v w ↔ ∀ (x : W), Eq.{1} (↑v x) (↑w x)
+New.Heisenberg.IsVacuum.heisenbergOp.{u_1} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      {H : New.Heisenberg.{u_1} W} →
+        [inst_2 : MeasurableSpace.{u_1} W] →
+          {μ : MeasureTheory.Measure.{u_1} W} →
+            {e : W → ℂ} →
+              [he : New.Heisenberg.IsVacuum.{u_1} H μ e] →
+                [inst_3 : IsTopologicalAddGroup.{u_1} W] →
+                  [inst_4 : BorelSpace.{u_1} W] →
+                    [inst_5 : SecondCountableTopology.{u_1} W] →
+                      [MeasureTheory.Measure.IsAddHaarMeasure.{u_1} μ] →
+                        W →
+                          ContinuousLinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ)
+                            (New.Heisenberg.IsVacuum.Model.{u_1} H) (New.Heisenberg.IsVacuum.Model.{u_1} H)
+New.Heisenberg.IsVacuum.heisenbergOp.congr_simp.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] [inst_6 : MeasureTheory.Measure.IsAddHaarMeasure.{u_1} μ] (x x_1 : W),
+  Eq.{u_1 + 1} x x_1 →
+    Eq.{u_1 + 1} (New.Heisenberg.IsVacuum.heisenbergOp.{u_1} x) (New.Heisenberg.IsVacuum.heisenbergOp.{u_1} x_1)
+New.Heisenberg.IsVacuum.heisenbergOp_apply.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] [inst_6 : MeasureTheory.Measure.IsAddHaarMeasure.{u_1} μ] (x : W)
+  (v : New.Heisenberg.IsVacuum.Model.{u_1} H) (y : W),
+  Eq.{1} (↑((New.Heisenberg.IsVacuum.heisenbergOp.{u_1} y) v) x)
+    (HMul.hMul.{0, 0, 0} (New.Heisenberg.β.{u_1} H y x) (↑v (HSub.hSub.{u_1, u_1, u_1} x y)))
+New.Heisenberg.IsVacuum.heisenbergRep.{u_1} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      {H : New.Heisenberg.{u_1} W} →
+        [inst_2 : MeasurableSpace.{u_1} W] →
+          {μ : MeasureTheory.Measure.{u_1} W} →
+            {e : W → ℂ} →
+              [he : New.Heisenberg.IsVacuum.{u_1} H μ e] →
+                [inst_3 : IsTopologicalAddGroup.{u_1} W] →
+                  [inst_4 : BorelSpace.{u_1} W] →
+                    [inst_5 : SecondCountableTopology.{u_1} W] →
+                      [MeasureTheory.Measure.IsAddHaarMeasure.{u_1} μ] →
+                        New.Heisenberg.Rep.{u_1, u_1} H (New.Heisenberg.IsVacuum.Model.{u_1} H)
+New.Heisenberg.IsVacuum.heisenbergRep.congr_simp.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] [inst_6 : MeasureTheory.Measure.IsAddHaarMeasure.{u_1} μ],
+  Eq.{u_1 + 1} New.Heisenberg.IsVacuum.heisenbergRep.{u_1} New.Heisenberg.IsVacuum.heisenbergRep.{u_1}
+New.Heisenberg.IsVacuum.hom_ext.{u_1, u_3} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] {Y : Type u_3} [inst_3 : NormedAddCommGroup.{u_3} Y]
+  [inst_4 : NormedSpace.{0, u_3} ℂ Y] [inst_5 : IsTopologicalAddGroup.{u_1} W] [inst_6 : BorelSpace.{u_1} W]
+  [inst_7 : SecondCountableTopology.{u_1} W] [inst_8 : MeasureTheory.Measure.IsAddHaarMeasure.{u_1} μ]
+  [CompleteSpace.{u_3} Y]
+  {L L' : ContinuousLinearMap.{0, 0, u_1, u_3} (RingHom.id.{0} ℂ) (New.Heisenberg.IsVacuum.Model.{u_1} H) Y},
+  (∀ (y : W),
+      Eq.{u_3 + 1} (L ((New.Heisenberg.IsVacuum.heisenbergOp.{u_1} y) New.Heisenberg.IsVacuum.vacElem.{u_1}))
+        (L' ((New.Heisenberg.IsVacuum.heisenbergOp.{u_1} y) New.Heisenberg.IsVacuum.vacElem.{u_1}))) →
+    Eq.{max (u_1 + 1) (u_3 + 1)} L L'
+New.Heisenberg.IsVacuum.integrable.{u_1} : ∀ {W : Type u_1} {inst : AddCommGroup.{u_1} W} {inst_1 : TopologicalSpace.{u_1} W} {inst_2 : MeasurableSpace.{u_1} W}
+  (H : New.Heisenberg.{u_1} W) {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)} {e : outParam.{u_1 + 1} (W → ℂ)}
+  [self : New.Heisenberg.IsVacuum.{u_1} H μ e], MeasureTheory.Integrable.{0, u_1} e μ
+New.Heisenberg.IsVacuum.integrable_norm_sq.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] (v : New.Heisenberg.IsVacuum.Model.{u_1} H),
+  MeasureTheory.Integrable.{0, u_1} (fun x => HPow.hPow.{0, 0, 0} (norm.{0} (↑v x)) 2) μ
+New.Heisenberg.IsVacuum.integral_form_eq_mul_modelInner.{u_1, u_4} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] [inst_6 : MeasureTheory.Measure.IsAddHaarMeasure.{u_1} μ]
+  [LocallyCompactSpace.{u_1} W] {Z : Type u_4} {m : MeasurableSpace.{u_4} Z} {ν : MeasureTheory.Measure.{u_4} Z}
+  (B :
+    Z →
+      ContinuousLinearMap.{0, 0, u_1, u_1} (starRingEnd.{0} ℂ) (New.Heisenberg.IsVacuum.Model.{u_1} H)
+        (ContinuousLinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℂ) (New.Heisenberg.IsVacuum.Model.{u_1} H) ℂ)),
+  (∀ (v w : New.Heisenberg.IsVacuum.Model.{u_1} H), MeasureTheory.Integrable.{0, u_4} (fun z => ((B z) v) w) ν) →
+    (∀ (x : W) (f g : New.Heisenberg.IsVacuum.Model.{u_1} H),
+        Eq.{1}
+          (∫ (z : Z),
+            ((B z) ((New.Heisenberg.IsVacuum.heisenbergOp.{u_1} x) f))
+              ((New.Heisenberg.IsVacuum.heisenbergOp.{u_1} x) g) ∂ν)
+          (∫ (z : Z), ((B z) f) g ∂ν)) →
+      ∀ (v w : New.Heisenberg.IsVacuum.Model.{u_1} H),
+        Eq.{1} (∫ (z : Z), ((B z) v) w ∂ν)
+          (HMul.hMul.{0, 0, 0}
+            (∫ (z : Z), ((B z) New.Heisenberg.IsVacuum.vacElem.{u_1}) New.Heisenberg.IsVacuum.vacElem.{u_1} ∂ν)
+            ((New.Heisenberg.IsVacuum.modelInner.{u_1} v) w))
+New.Heisenberg.IsVacuum.integral_norm_sq_eq_one.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  {mW : MeasurableSpace.{u_1} W} {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ},
+  New.Heisenberg.IsVacuum.{u_1} H μ e → Eq.{1} (∫ (x : W), HPow.hPow.{0, 0, 0} (norm.{0} (e x)) 2 ∂μ) 1
+New.Heisenberg.IsVacuum.integrated_apply_eq_integral.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] (x : W) (v w : New.Heisenberg.IsVacuum.Model.{u_1} H)
+  (R : New.Heisenberg.Rep.{u_1, u_1} H (New.Heisenberg.IsVacuum.Model.{u_1} H)),
+  Eq.{1} (↑(((New.Heisenberg.Rep.integrated.{u_1, u_1} R) v) w) x)
+    (∫ (y : W), HMul.hMul.{0, 0, 0} (↑v y) (↑((New.Heisenberg.Rep.ρ.{u_1, u_1} R y) w) x) ∂μ)
+New.Heisenberg.IsVacuum.integrated_eq_smul.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] [inst_6 : MeasureTheory.Measure.IsAddHaarMeasure.{u_1} μ]
+  (v w : New.Heisenberg.IsVacuum.Model.{u_1} H),
+  Eq.{u_1 + 1} (((New.Heisenberg.Rep.integrated.{u_1, u_1} New.Heisenberg.IsVacuum.heisenbergRep.{u_1}) v) w)
+    (HSMul.hSMul.{0, u_1, u_1} (↑w 0) v)
+New.Heisenberg.IsVacuum.integrated_vacElem.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] [inst_6 : MeasureTheory.Measure.IsAddHaarMeasure.{u_1} μ]
+  (v : New.Heisenberg.IsVacuum.Model.{u_1} H),
+  Eq.{u_1 + 1}
+    (((New.Heisenberg.Rep.integrated.{u_1, u_1} New.Heisenberg.IsVacuum.heisenbergRep.{u_1}) v)
+      New.Heisenberg.IsVacuum.vacElem.{u_1})
+    v
+New.Heisenberg.IsVacuum.kernelIntegral.{u_1, u_2, u_3} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      {H : New.Heisenberg.{u_1} W} →
+        [inst_2 : MeasurableSpace.{u_1} W] →
+          {μ : MeasureTheory.Measure.{u_1} W} →
+            {e : W → ℂ} →
+              [he : New.Heisenberg.IsVacuum.{u_1} H μ e] →
+                {X : Type u_2} →
+                  [inst_3 : NormedAddCommGroup.{u_2} X] →
+                    [inst_4 : NormedSpace.{0, u_2} ℂ X] →
+                      {Y : Type u_3} →
+                        [inst_5 : NormedAddCommGroup.{u_3} Y] →
+                          [inst_6 : NormedSpace.{0, u_3} ℂ Y] →
+                            [inst_7 : IsTopologicalAddGroup.{u_1} W] →
+                              [inst_8 : BorelSpace.{u_1} W] →
+                                [inst_9 : SecondCountableTopology.{u_1} W] →
+                                  (σ : RingHom.{0, 0} ℂ ℂ) →
+                                    [RingHomIsometric.{0, 0} σ] →
+                                      (K : W → ContinuousLinearMap.{0, 0, u_2, u_3} (RingHom.id.{0} ℂ) X Y) →
+                                        (∀ (x : X), Continuous.{u_1, u_3} fun x_1 => (K x_1) x) →
+                                          (∀ (y : W) (x : X), LE.le.{0} (norm.{u_3} ((K y) x)) (norm.{u_2} x)) →
+                                            ContinuousLinearMap.{0, 0, u_1, max u_3 u_2} σ
+                                              (New.Heisenberg.IsVacuum.Model.{u_1} H)
+                                              (ContinuousLinearMap.{0, 0, u_2, u_3} (RingHom.id.{0} ℂ) X Y)
+New.Heisenberg.IsVacuum.map_eq_integral.{u_1, u_3} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] {Y : Type u_3} [inst_3 : NormedAddCommGroup.{u_3} Y]
+  [inst_4 : NormedSpace.{0, u_3} ℂ Y] [inst_5 : IsTopologicalAddGroup.{u_1} W] [inst_6 : BorelSpace.{u_1} W]
+  [inst_7 : SecondCountableTopology.{u_1} W] [inst_8 : MeasureTheory.Measure.IsAddHaarMeasure.{u_1} μ]
+  (v : New.Heisenberg.IsVacuum.Model.{u_1} H) [CompleteSpace.{u_3} Y]
+  (T : ContinuousLinearMap.{0, 0, u_1, u_3} (RingHom.id.{0} ℂ) (New.Heisenberg.IsVacuum.Model.{u_1} H) Y),
+  Eq.{u_3 + 1} (T v)
+    (∫ (y : W),
+      HSMul.hSMul.{0, u_3, u_3} (↑v y)
+        (T ((New.Heisenberg.IsVacuum.heisenbergOp.{u_1} y) New.Heisenberg.IsVacuum.vacElem.{u_1})) ∂μ)
+New.Heisenberg.IsVacuum.mk.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] [inst_2 : MeasurableSpace.{u_1} W]
+  {H : New.Heisenberg.{u_1} W} {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)}
+  {e : outParam.{u_1 + 1} (W → ℂ)},
+  Continuous.{u_1, 0} e →
+    Eq.{1} (e 0) 1 →
+      (∀ (x : W), Eq.{1} (e (Neg.neg.{u_1} x)) (e x)) →
+        (∀ (x : W), Eq.{1} ((starRingEnd.{0} ℂ) (e x)) (e x)) →
+          (∀ (y x : W),
+              Eq.{1}
+                (∫ (z : W),
+                  HMul.hMul.{0, 0, 0} (e z)
+                    (HMul.hMul.{0, 0, 0} (New.Heisenberg.β.{u_1} H z y)
+                      (HMul.hMul.{0, 0, 0} (New.Heisenberg.β.{u_1} H (HAdd.hAdd.{u_1, u_1, u_1} z y) x)
+                        (e (HSub.hSub.{u_1, u_1, u_1} x (HAdd.hAdd.{u_1, u_1, u_1} z y))))) ∂μ)
+                (HMul.hMul.{0, 0, 0} (e y) (e x))) →
+            MeasureTheory.Integrable.{0, u_1} e μ → New.Heisenberg.IsVacuum.{u_1} H μ e
+New.Heisenberg.IsVacuum.modelInner.{u_1} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      {H : New.Heisenberg.{u_1} W} →
+        [inst_2 : MeasurableSpace.{u_1} W] →
+          {μ : MeasureTheory.Measure.{u_1} W} →
+            {e : W → ℂ} →
+              [he : New.Heisenberg.IsVacuum.{u_1} H μ e] →
+                [inst_3 : IsTopologicalAddGroup.{u_1} W] →
+                  [inst_4 : BorelSpace.{u_1} W] →
+                    [inst_5 : SecondCountableTopology.{u_1} W] →
+                      ContinuousLinearMap.{0, 0, u_1, u_1} (starRingEnd.{0} ℂ) (New.Heisenberg.IsVacuum.Model.{u_1} H)
+                        (ContinuousLinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℂ) (New.Heisenberg.IsVacuum.Model.{u_1} H)
+                          ℂ)
+New.Heisenberg.IsVacuum.modelInner_apply.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] (v w : New.Heisenberg.IsVacuum.Model.{u_1} H),
+  Eq.{1} ((New.Heisenberg.IsVacuum.modelInner.{u_1} v) w)
+    (∫ (x : W), HMul.hMul.{0, 0, 0} ((starRingEnd.{0} ℂ) (↑v x)) (↑w x) ∂μ)
+New.Heisenberg.IsVacuum.modelInner_heisenbergOp.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] [inst_6 : MeasureTheory.Measure.IsAddHaarMeasure.{u_1} μ] (x : W)
+  (v w : New.Heisenberg.IsVacuum.Model.{u_1} H),
+  Eq.{1}
+    ((New.Heisenberg.IsVacuum.modelInner.{u_1} ((New.Heisenberg.IsVacuum.heisenbergOp.{u_1} x) v))
+      ((New.Heisenberg.IsVacuum.heisenbergOp.{u_1} x) w))
+    ((New.Heisenberg.IsVacuum.modelInner.{u_1} v) w)
+New.Heisenberg.IsVacuum.modelInner_heisenbergOp_vacElem.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] [inst_6 : MeasureTheory.Measure.IsAddHaarMeasure.{u_1} μ] (x : W)
+  (v : New.Heisenberg.IsVacuum.Model.{u_1} H),
+  Eq.{1}
+    ((New.Heisenberg.IsVacuum.modelInner.{u_1}
+        ((New.Heisenberg.IsVacuum.heisenbergOp.{u_1} x) New.Heisenberg.IsVacuum.vacElem.{u_1}))
+      v)
+    (↑v x)
+New.Heisenberg.IsVacuum.modelInner_self.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] (v : New.Heisenberg.IsVacuum.Model.{u_1} H),
+  Eq.{1} ((New.Heisenberg.IsVacuum.modelInner.{u_1} v) v) ↑(∫ (x : W), HPow.hPow.{0, 0, 0} (norm.{0} (↑v x)) 2 ∂μ)
+New.Heisenberg.IsVacuum.modelSubmodule.{u_1} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      (H : New.Heisenberg.{u_1} W) →
+        [inst_2 : MeasurableSpace.{u_1} W] →
+          {μ : MeasureTheory.Measure.{u_1} W} →
+            {e : W → ℂ} →
+              [he : New.Heisenberg.IsVacuum.{u_1} H μ e] →
+                [IsTopologicalAddGroup.{u_1} W] →
+                  [BorelSpace.{u_1} W] → [SecondCountableTopology.{u_1} W] → Submodule.{0, u_1} ℂ (W → ℂ)
+New.Heisenberg.IsVacuum.norm_apply_le.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] (x : W) (v : New.Heisenberg.IsVacuum.Model.{u_1} H),
+  LE.le.{0} (norm.{0} (↑v x)) (norm.{u_1} v)
+New.Heisenberg.IsVacuum.norm_eq_integral_norm.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] (v : New.Heisenberg.IsVacuum.Model.{u_1} H),
+  Eq.{1} (norm.{u_1} v) (∫ (x : W), norm.{0} (↑v x) ∂μ)
+New.Heisenberg.IsVacuum.norm_le_one.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W} (x : W)
+  {mW : MeasurableSpace.{u_1} W} {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ},
+  New.Heisenberg.IsVacuum.{u_1} H μ e → LE.le.{0} (norm.{0} (e x)) 1
+New.Heisenberg.IsVacuum.rec.{u, u_1} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      [inst_2 : MeasurableSpace.{u_1} W] →
+        {H : New.Heisenberg.{u_1} W} →
+          {μ : MeasureTheory.Measure.{u_1} W} →
+            {e : W → ℂ} →
+              {motive : New.Heisenberg.IsVacuum.{u_1} H μ e → Sort u} →
+                ((cont : Continuous.{u_1, 0} e) →
+                    (apply_zero : Eq.{1} (e 0) 1) →
+                      (apply_neg : ∀ (x : W), Eq.{1} (e (Neg.neg.{u_1} x)) (e x)) →
+                        (conj_apply : ∀ (x : W), Eq.{1} ((starRingEnd.{0} ℂ) (e x)) (e x)) →
+                          (twisted_conv :
+                              ∀ (y x : W),
+                                Eq.{1}
+                                  (∫ (z : W),
+                                    HMul.hMul.{0, 0, 0} (e z)
+                                      (HMul.hMul.{0, 0, 0} (New.Heisenberg.β.{u_1} H z y)
+                                        (HMul.hMul.{0, 0, 0}
+                                          (New.Heisenberg.β.{u_1} H (HAdd.hAdd.{u_1, u_1, u_1} z y) x)
+                                          (e (HSub.hSub.{u_1, u_1, u_1} x (HAdd.hAdd.{u_1, u_1, u_1} z y))))) ∂μ)
+                                  (HMul.hMul.{0, 0, 0} (e y) (e x))) →
+                            (integrable : MeasureTheory.Integrable.{0, u_1} e μ) → motive ⋯) →
+                  (t : New.Heisenberg.IsVacuum.{u_1} H μ e) → motive t
+New.Heisenberg.IsVacuum.smul_apply.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] (x : W) (v : New.Heisenberg.IsVacuum.Model.{u_1} H) (c : ℂ),
+  Eq.{1} (↑(HSMul.hSMul.{0, u_1, u_1} c v) x) (HMul.hMul.{0, 0, 0} c (↑v x))
+New.Heisenberg.IsVacuum.toL1.{u_1} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      (H : New.Heisenberg.{u_1} W) →
+        [inst_2 : MeasurableSpace.{u_1} W] →
+          {μ : MeasureTheory.Measure.{u_1} W} →
+            {e : W → ℂ} →
+              [he : New.Heisenberg.IsVacuum.{u_1} H μ e] →
+                [inst_3 : IsTopologicalAddGroup.{u_1} W] →
+                  [inst_4 : BorelSpace.{u_1} W] →
+                    [inst_5 : SecondCountableTopology.{u_1} W] →
+                      LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ) (New.Heisenberg.IsVacuum.Model.{u_1} H)
+                        ↥(MeasureTheory.Lp.{0, u_1} ℂ 1 μ)
+New.Heisenberg.IsVacuum.twisted_conv.{u_1} : ∀ {W : Type u_1} {inst : AddCommGroup.{u_1} W} {inst_1 : TopologicalSpace.{u_1} W} {inst_2 : MeasurableSpace.{u_1} W}
+  {H : New.Heisenberg.{u_1} W} {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)} {e : outParam.{u_1 + 1} (W → ℂ)}
+  [self : New.Heisenberg.IsVacuum.{u_1} H μ e] (y x : W),
+  Eq.{1}
+    (∫ (z : W),
+      HMul.hMul.{0, 0, 0} (e z)
+        (HMul.hMul.{0, 0, 0} (New.Heisenberg.β.{u_1} H z y)
+          (HMul.hMul.{0, 0, 0} (New.Heisenberg.β.{u_1} H (HAdd.hAdd.{u_1, u_1, u_1} z y) x)
+            (e (HSub.hSub.{u_1, u_1, u_1} x (HAdd.hAdd.{u_1, u_1, u_1} z y))))) ∂μ)
+    (HMul.hMul.{0, 0, 0} (e y) (e x))
+New.Heisenberg.IsVacuum.vacElem.{u_1} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      {H : New.Heisenberg.{u_1} W} →
+        [inst_2 : MeasurableSpace.{u_1} W] →
+          {μ : MeasureTheory.Measure.{u_1} W} →
+            {e : W → ℂ} →
+              [he : New.Heisenberg.IsVacuum.{u_1} H μ e] →
+                [inst_3 : IsTopologicalAddGroup.{u_1} W] →
+                  [inst_4 : BorelSpace.{u_1} W] →
+                    [inst_5 : SecondCountableTopology.{u_1} W] → New.Heisenberg.IsVacuum.Model.{u_1} H
+New.Heisenberg.IsVacuum.vacElem_apply.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] (x : W), Eq.{1} (↑New.Heisenberg.IsVacuum.vacElem.{u_1} x) (e x)
+New.Heisenberg.IsVacuum.valueAt.{u_1} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      {H : New.Heisenberg.{u_1} W} →
+        [inst_2 : MeasurableSpace.{u_1} W] →
+          {μ : MeasureTheory.Measure.{u_1} W} →
+            {e : W → ℂ} →
+              [he : New.Heisenberg.IsVacuum.{u_1} H μ e] →
+                [inst_3 : IsTopologicalAddGroup.{u_1} W] →
+                  [inst_4 : BorelSpace.{u_1} W] →
+                    [inst_5 : SecondCountableTopology.{u_1} W] →
+                      W →
+                        ContinuousLinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℂ) (New.Heisenberg.IsVacuum.Model.{u_1} H) ℂ
+New.Heisenberg.IsVacuum.valueAt_apply.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] (x : W) (v : New.Heisenberg.IsVacuum.Model.{u_1} H),
+  Eq.{1} ((New.Heisenberg.IsVacuum.valueAt.{u_1} x) v) (↑v x)
+New.Heisenberg.IsVacuum.zero_apply.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W] (x : W), Eq.{1} (↑0 x) 0
+New.Heisenberg.MultiplierAction.{u_1, u_2} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      [inst_2 : MeasurableSpace.{u_1} W] →
+        New.Heisenberg.{u_1} W →
+          outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W) →
+            outParam.{u_1 + 1} (W → ℂ) →
+              (G : Type u_2) →
+                [inst_3 : Group.{u_2} G] →
+                  [TopologicalSpace.{u_2} G] →
+                    [DistribMulAction.{u_2, u_1} G W] → optParam.{u_2 + 1} (G → G → ℂ) 1 → Type u_2
+New.Heisenberg.MultiplierAction.beta_smul.{u_1, u_2} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] [inst_2 : MeasurableSpace.{u_1} W]
+  {H : New.Heisenberg.{u_1} W} {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)} {e : outParam.{u_1 + 1} (W → ℂ)}
+  {G : Type u_2} [inst_3 : Group.{u_2} G] [inst_4 : TopologicalSpace.{u_2} G] [inst_5 : DistribMulAction.{u_2, u_1} G W]
+  {c : optParam.{u_2 + 1} (G → G → ℂ) 1} (self : New.Heisenberg.MultiplierAction.{u_1, u_2} H μ e G c) (g : G)
+  (x y : W),
+  Eq.{1} (New.Heisenberg.β.{u_1} H (HSMul.hSMul.{u_2, u_1, u_1} g x) (HSMul.hSMul.{u_2, u_1, u_1} g y))
+    (New.Heisenberg.β.{u_1} H x y)
+New.Heisenberg.MultiplierAction.cocycle.{u_1, u_2} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] [inst_2 : MeasurableSpace.{u_1} W]
+  {H : New.Heisenberg.{u_1} W} {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)} {e : outParam.{u_1 + 1} (W → ℂ)}
+  {G : Type u_2} [inst_3 : Group.{u_2} G] [inst_4 : TopologicalSpace.{u_2} G] [inst_5 : DistribMulAction.{u_2, u_1} G W]
+  {c : optParam.{u_2 + 1} (G → G → ℂ) 1} (self : New.Heisenberg.MultiplierAction.{u_1, u_2} H μ e G c) (g h : G),
+  Eq.{1}
+    (HMul.hMul.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0} (New.Heisenberg.MultiplierAction.Δ.{u_1, u_2} self g)
+          (New.Heisenberg.MultiplierAction.Δ.{u_1, u_2} self h))
+        (New.Heisenberg.MultiplierAction.Δ.{u_1, u_2} self (Inv.inv.{u_2} (HMul.hMul.{u_2, u_2, u_2} g h))))
+      (∫ (x : W),
+        ∫ (y : W),
+          HMul.hMul.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (e (HSMul.hSMul.{u_2, u_1, u_1} h x))
+                (e (HSMul.hSMul.{u_2, u_1, u_1} (HMul.hMul.{u_2, u_2, u_2} g h) y)))
+              (New.Heisenberg.β.{u_1} H x y))
+            (e (HAdd.hAdd.{u_1, u_1, u_1} x y)) ∂μ ∂μ))
+    (c g h)
+New.Heisenberg.MultiplierAction.continuous_delta.{u_1, u_2} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] [inst_2 : MeasurableSpace.{u_1} W]
+  {H : New.Heisenberg.{u_1} W} {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)} {e : outParam.{u_1 + 1} (W → ℂ)}
+  {G : Type u_2} [inst_3 : Group.{u_2} G] [inst_4 : TopologicalSpace.{u_2} G] [inst_5 : DistribMulAction.{u_2, u_1} G W]
+  {c : optParam.{u_2 + 1} (G → G → ℂ) 1} (self : New.Heisenberg.MultiplierAction.{u_1, u_2} H μ e G c),
+  Continuous.{u_2, 0} (New.Heisenberg.MultiplierAction.Δ.{u_1, u_2} self)
+New.Heisenberg.MultiplierAction.ctorIdx.{u_1, u_2} : {W : Type u_1} →
+  {inst : AddCommGroup.{u_1} W} →
+    {inst_1 : TopologicalSpace.{u_1} W} →
+      {inst_2 : MeasurableSpace.{u_1} W} →
+        {H : New.Heisenberg.{u_1} W} →
+          {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)} →
+            {e : outParam.{u_1 + 1} (W → ℂ)} →
+              {G : Type u_2} →
+                {inst_3 : Group.{u_2} G} →
+                  {inst_4 : TopologicalSpace.{u_2} G} →
+                    {inst_5 : DistribMulAction.{u_2, u_1} G W} →
+                      {c : optParam.{u_2 + 1} (G → G → ℂ) 1} → New.Heisenberg.MultiplierAction.{u_1, u_2} H μ e G c → ℕ
+New.Heisenberg.MultiplierAction.measurePreserving.{u_1, u_2} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] [inst_2 : MeasurableSpace.{u_1} W]
+  {H : New.Heisenberg.{u_1} W} {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)} {e : outParam.{u_1 + 1} (W → ℂ)}
+  {G : Type u_2} [inst_3 : Group.{u_2} G] [inst_4 : TopologicalSpace.{u_2} G] [inst_5 : DistribMulAction.{u_2, u_1} G W]
+  {c : optParam.{u_2 + 1} (G → G → ℂ) 1} (self : New.Heisenberg.MultiplierAction.{u_1, u_2} H μ e G c) (g : G),
+  MeasureTheory.MeasurePreserving.{u_1, u_1} (fun x => HSMul.hSMul.{u_2, u_1, u_1} g x) μ μ
+New.Heisenberg.MultiplierAction.mk.{u_1, u_2} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      [inst_2 : MeasurableSpace.{u_1} W] →
+        {H : New.Heisenberg.{u_1} W} →
+          {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)} →
+            {e : outParam.{u_1 + 1} (W → ℂ)} →
+              {G : Type u_2} →
+                [inst_3 : Group.{u_2} G] →
+                  [inst_4 : TopologicalSpace.{u_2} G] →
+                    [inst_5 : DistribMulAction.{u_2, u_1} G W] →
+                      {c : optParam.{u_2 + 1} (G → G → ℂ) 1} →
+                        (∀ (g : G) (x y : W),
+                            Eq.{1}
+                              (New.Heisenberg.β.{u_1} H (HSMul.hSMul.{u_2, u_1, u_1} g x)
+                                (HSMul.hSMul.{u_2, u_1, u_1} g y))
+                              (New.Heisenberg.β.{u_1} H x y)) →
+                          (∀ (g : G),
+                              MeasureTheory.MeasurePreserving.{u_1, u_1} (fun x => HSMul.hSMul.{u_2, u_1, u_1} g x) μ
+                                μ) →
+                            (Δ : G → ℂ) →
+                              Continuous.{u_2, 0} Δ →
+                                Eq.{1} (Δ 1) 1 →
+                                  (∀ (g : G), Eq.{1} (Δ (Inv.inv.{u_2} g)) ((starRingEnd.{0} ℂ) (Δ g))) →
+                                    (∀ (g h : G),
+                                        Eq.{1}
+                                          (HMul.hMul.{0, 0, 0}
+                                            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Δ g) (Δ h))
+                                              (Δ (Inv.inv.{u_2} (HMul.hMul.{u_2, u_2, u_2} g h))))
+                                            (∫ (x : W),
+                                              ∫ (y : W),
+                                                HMul.hMul.{0, 0, 0}
+                                                  (HMul.hMul.{0, 0, 0}
+                                                    (HMul.hMul.{0, 0, 0} (e (HSMul.hSMul.{u_2, u_1, u_1} h x))
+                                                      (e
+                                                        (HSMul.hSMul.{u_2, u_1, u_1} (HMul.hMul.{u_2, u_2, u_2} g h)
+                                                          y)))
+                                                    (New.Heisenberg.β.{u_1} H x y))
+                                                  (e (HAdd.hAdd.{u_1, u_1, u_1} x y)) ∂μ ∂μ))
+                                          (c g h)) →
+                                      New.Heisenberg.MultiplierAction.{u_1, u_2} H μ e G c
+New.Heisenberg.MultiplierAction.mk.inj.{u_1, u_2} : ∀ {W : Type u_1} {inst : AddCommGroup.{u_1} W} {inst_1 : TopologicalSpace.{u_1} W} {inst_2 : MeasurableSpace.{u_1} W}
+  {H : New.Heisenberg.{u_1} W} {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)} {e : outParam.{u_1 + 1} (W → ℂ)}
+  {G : Type u_2} {inst_3 : Group.{u_2} G} {inst_4 : TopologicalSpace.{u_2} G} {inst_5 : DistribMulAction.{u_2, u_1} G W}
+  {c : G → G → ℂ}
+  {beta_smul :
+    ∀ (g : G) (x y : W),
+      Eq.{1} (New.Heisenberg.β.{u_1} H (HSMul.hSMul.{u_2, u_1, u_1} g x) (HSMul.hSMul.{u_2, u_1, u_1} g y))
+        (New.Heisenberg.β.{u_1} H x y)}
+  {measurePreserving :
+    ∀ (g : G), MeasureTheory.MeasurePreserving.{u_1, u_1} (fun x => HSMul.hSMul.{u_2, u_1, u_1} g x) μ μ}
+  {Δ : G → ℂ} {continuous_delta : Continuous.{u_2, 0} Δ} {Δ_one : Eq.{1} (Δ 1) 1}
+  {Δ_inv : ∀ (g : G), Eq.{1} (Δ (Inv.inv.{u_2} g)) ((starRingEnd.{0} ℂ) (Δ g))}
+  {cocycle :
+    ∀ (g h : G),
+      Eq.{1}
+        (HMul.hMul.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Δ g) (Δ h)) (Δ (Inv.inv.{u_2} (HMul.hMul.{u_2, u_2, u_2} g h))))
+          (∫ (x : W),
+            ∫ (y : W),
+              HMul.hMul.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} (e (HSMul.hSMul.{u_2, u_1, u_1} h x))
+                    (e (HSMul.hSMul.{u_2, u_1, u_1} (HMul.hMul.{u_2, u_2, u_2} g h) y)))
+                  (New.Heisenberg.β.{u_1} H x y))
+                (e (HAdd.hAdd.{u_1, u_1, u_1} x y)) ∂μ ∂μ))
+        (c g h)}
+  {beta_smul_1 :
+    ∀ (g : G) (x y : W),
+      Eq.{1} (New.Heisenberg.β.{u_1} H (HSMul.hSMul.{u_2, u_1, u_1} g x) (HSMul.hSMul.{u_2, u_1, u_1} g y))
+        (New.Heisenberg.β.{u_1} H x y)}
+  {measurePreserving_1 :
+    ∀ (g : G), MeasureTheory.MeasurePreserving.{u_1, u_1} (fun x => HSMul.hSMul.{u_2, u_1, u_1} g x) μ μ}
+  {Δ_1 : G → ℂ} {continuous_delta_1 : Continuous.{u_2, 0} Δ_1} {Δ_one_1 : Eq.{1} (Δ_1 1) 1}
+  {Δ_inv_1 : ∀ (g : G), Eq.{1} (Δ_1 (Inv.inv.{u_2} g)) ((starRingEnd.{0} ℂ) (Δ_1 g))}
+  {cocycle_1 :
+    ∀ (g h : G),
+      Eq.{1}
+        (HMul.hMul.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Δ_1 g) (Δ_1 h))
+            (Δ_1 (Inv.inv.{u_2} (HMul.hMul.{u_2, u_2, u_2} g h))))
+          (∫ (x : W),
+            ∫ (y : W),
+              HMul.hMul.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} (e (HSMul.hSMul.{u_2, u_1, u_1} h x))
+                    (e (HSMul.hSMul.{u_2, u_1, u_1} (HMul.hMul.{u_2, u_2, u_2} g h) y)))
+                  (New.Heisenberg.β.{u_1} H x y))
+                (e (HAdd.hAdd.{u_1, u_1, u_1} x y)) ∂μ ∂μ))
+        (c g h)},
+  Eq.{u_2 + 1}
+      (New.Heisenberg.MultiplierAction.mk.{u_1, u_2} beta_smul measurePreserving Δ continuous_delta Δ_one Δ_inv cocycle)
+      (New.Heisenberg.MultiplierAction.mk.{u_1, u_2} beta_smul_1 measurePreserving_1 Δ_1 continuous_delta_1 Δ_one_1
+        Δ_inv_1 cocycle_1) →
+    Eq.{u_2 + 1} Δ Δ_1
+New.Heisenberg.MultiplierAction.mk.injEq.{u_1, u_2} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] [inst_2 : MeasurableSpace.{u_1} W]
+  {H : New.Heisenberg.{u_1} W} {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)} {e : outParam.{u_1 + 1} (W → ℂ)}
+  {G : Type u_2} [inst_3 : Group.{u_2} G] [inst_4 : TopologicalSpace.{u_2} G] [inst_5 : DistribMulAction.{u_2, u_1} G W]
+  {c : G → G → ℂ}
+  (beta_smul :
+    ∀ (g : G) (x y : W),
+      Eq.{1} (New.Heisenberg.β.{u_1} H (HSMul.hSMul.{u_2, u_1, u_1} g x) (HSMul.hSMul.{u_2, u_1, u_1} g y))
+        (New.Heisenberg.β.{u_1} H x y))
+  (measurePreserving :
+    ∀ (g : G), MeasureTheory.MeasurePreserving.{u_1, u_1} (fun x => HSMul.hSMul.{u_2, u_1, u_1} g x) μ μ)
+  (Δ : G → ℂ) (continuous_delta : Continuous.{u_2, 0} Δ) (Δ_one : Eq.{1} (Δ 1) 1)
+  (Δ_inv : ∀ (g : G), Eq.{1} (Δ (Inv.inv.{u_2} g)) ((starRingEnd.{0} ℂ) (Δ g)))
+  (cocycle :
+    ∀ (g h : G),
+      Eq.{1}
+        (HMul.hMul.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Δ g) (Δ h)) (Δ (Inv.inv.{u_2} (HMul.hMul.{u_2, u_2, u_2} g h))))
+          (∫ (x : W),
+            ∫ (y : W),
+              HMul.hMul.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} (e (HSMul.hSMul.{u_2, u_1, u_1} h x))
+                    (e (HSMul.hSMul.{u_2, u_1, u_1} (HMul.hMul.{u_2, u_2, u_2} g h) y)))
+                  (New.Heisenberg.β.{u_1} H x y))
+                (e (HAdd.hAdd.{u_1, u_1, u_1} x y)) ∂μ ∂μ))
+        (c g h))
+  (beta_smul_1 :
+    ∀ (g : G) (x y : W),
+      Eq.{1} (New.Heisenberg.β.{u_1} H (HSMul.hSMul.{u_2, u_1, u_1} g x) (HSMul.hSMul.{u_2, u_1, u_1} g y))
+        (New.Heisenberg.β.{u_1} H x y))
+  (measurePreserving_1 :
+    ∀ (g : G), MeasureTheory.MeasurePreserving.{u_1, u_1} (fun x => HSMul.hSMul.{u_2, u_1, u_1} g x) μ μ)
+  (Δ_1 : G → ℂ) (continuous_delta_1 : Continuous.{u_2, 0} Δ_1) (Δ_one_1 : Eq.{1} (Δ_1 1) 1)
+  (Δ_inv_1 : ∀ (g : G), Eq.{1} (Δ_1 (Inv.inv.{u_2} g)) ((starRingEnd.{0} ℂ) (Δ_1 g)))
+  (cocycle_1 :
+    ∀ (g h : G),
+      Eq.{1}
+        (HMul.hMul.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Δ_1 g) (Δ_1 h))
+            (Δ_1 (Inv.inv.{u_2} (HMul.hMul.{u_2, u_2, u_2} g h))))
+          (∫ (x : W),
+            ∫ (y : W),
+              HMul.hMul.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} (e (HSMul.hSMul.{u_2, u_1, u_1} h x))
+                    (e (HSMul.hSMul.{u_2, u_1, u_1} (HMul.hMul.{u_2, u_2, u_2} g h) y)))
+                  (New.Heisenberg.β.{u_1} H x y))
+                (e (HAdd.hAdd.{u_1, u_1, u_1} x y)) ∂μ ∂μ))
+        (c g h)),
+  Eq.{1}
+    (Eq.{u_2 + 1}
+      (New.Heisenberg.MultiplierAction.mk.{u_1, u_2} beta_smul measurePreserving Δ continuous_delta Δ_one Δ_inv cocycle)
+      (New.Heisenberg.MultiplierAction.mk.{u_1, u_2} beta_smul_1 measurePreserving_1 Δ_1 continuous_delta_1 Δ_one_1
+        Δ_inv_1 cocycle_1))
+    (Eq.{u_2 + 1} Δ Δ_1)
+New.Heisenberg.MultiplierAction.mk.sizeOf_spec.{u_1, u_2} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] [inst_2 : MeasurableSpace.{u_1} W]
+  {H : New.Heisenberg.{u_1} W} {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)} {e : outParam.{u_1 + 1} (W → ℂ)}
+  {G : Type u_2} [inst_3 : Group.{u_2} G] [inst_4 : TopologicalSpace.{u_2} G] [inst_5 : DistribMulAction.{u_2, u_1} G W]
+  {c : optParam.{u_2 + 1} (G → G → ℂ) 1} [inst_6 : SizeOf.{u_1 + 1} W] [inst_7 : SizeOf.{u_2 + 1} G]
+  (beta_smul :
+    ∀ (g : G) (x y : W),
+      Eq.{1} (New.Heisenberg.β.{u_1} H (HSMul.hSMul.{u_2, u_1, u_1} g x) (HSMul.hSMul.{u_2, u_1, u_1} g y))
+        (New.Heisenberg.β.{u_1} H x y))
+  (measurePreserving :
+    ∀ (g : G), MeasureTheory.MeasurePreserving.{u_1, u_1} (fun x => HSMul.hSMul.{u_2, u_1, u_1} g x) μ μ)
+  (Δ : G → ℂ) (continuous_delta : Continuous.{u_2, 0} Δ) (Δ_one : Eq.{1} (Δ 1) 1)
+  (Δ_inv : ∀ (g : G), Eq.{1} (Δ (Inv.inv.{u_2} g)) ((starRingEnd.{0} ℂ) (Δ g)))
+  (cocycle :
+    ∀ (g h : G),
+      Eq.{1}
+        (HMul.hMul.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Δ g) (Δ h)) (Δ (Inv.inv.{u_2} (HMul.hMul.{u_2, u_2, u_2} g h))))
+          (∫ (x : W),
+            ∫ (y : W),
+              HMul.hMul.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} (e (HSMul.hSMul.{u_2, u_1, u_1} h x))
+                    (e (HSMul.hSMul.{u_2, u_1, u_1} (HMul.hMul.{u_2, u_2, u_2} g h) y)))
+                  (New.Heisenberg.β.{u_1} H x y))
+                (e (HAdd.hAdd.{u_1, u_1, u_1} x y)) ∂μ ∂μ))
+        (c g h)),
+  Eq.{1}
+    (sizeOf.{u_2 + 1}
+      (New.Heisenberg.MultiplierAction.mk.{u_1, u_2} beta_smul measurePreserving Δ continuous_delta Δ_one Δ_inv
+        cocycle))
+    (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (sizeOf.{0} continuous_delta)) (sizeOf.{0} Δ_one))
+New.Heisenberg.MultiplierAction.noConfusionType.{u, u_1, u_2} : Sort u →
+  {W : Type u_1} →
+    [inst : AddCommGroup.{u_1} W] →
+      [inst_1 : TopologicalSpace.{u_1} W] →
+        [inst_2 : MeasurableSpace.{u_1} W] →
+          {H : New.Heisenberg.{u_1} W} →
+            {μ : MeasureTheory.Measure.{u_1} W} →
+              {e : W → ℂ} →
+                {G : Type u_2} →
+                  [inst_3 : Group.{u_2} G] →
+                    [inst_4 : TopologicalSpace.{u_2} G] →
+                      [inst_5 : DistribMulAction.{u_2, u_1} G W] →
+                        {c : G → G → ℂ} →
+                          New.Heisenberg.MultiplierAction.{u_1, u_2} H μ e G c →
+                            {W' : Type u_1} →
+                              [inst' : AddCommGroup.{u_1} W'] →
+                                [inst'_1 : TopologicalSpace.{u_1} W'] →
+                                  [inst'_2 : MeasurableSpace.{u_1} W'] →
+                                    {H' : New.Heisenberg.{u_1} W'} →
+                                      {μ' : MeasureTheory.Measure.{u_1} W'} →
+                                        {e' : W' → ℂ} →
+                                          {G' : Type u_2} →
+                                            [inst'_3 : Group.{u_2} G'] →
+                                              [inst'_4 : TopologicalSpace.{u_2} G'] →
+                                                [inst'_5 : DistribMulAction.{u_2, u_1} G' W'] →
+                                                  {c' : G' → G' → ℂ} →
+                                                    New.Heisenberg.MultiplierAction.{u_1, u_2} H' μ' e' G' c' → Sort u
+New.Heisenberg.MultiplierAction.rec.{u, u_1, u_2} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      [inst_2 : MeasurableSpace.{u_1} W] →
+        {H : New.Heisenberg.{u_1} W} →
+          {μ : MeasureTheory.Measure.{u_1} W} →
+            {e : W → ℂ} →
+              {G : Type u_2} →
+                [inst_3 : Group.{u_2} G] →
+                  [inst_4 : TopologicalSpace.{u_2} G] →
+                    [inst_5 : DistribMulAction.{u_2, u_1} G W] →
+                      {c : G → G → ℂ} →
+                        {motive : New.Heisenberg.MultiplierAction.{u_1, u_2} H μ e G c → Sort u} →
+                          ((beta_smul :
+                                ∀ (g : G) (x y : W),
+                                  Eq.{1}
+                                    (New.Heisenberg.β.{u_1} H (HSMul.hSMul.{u_2, u_1, u_1} g x)
+                                      (HSMul.hSMul.{u_2, u_1, u_1} g y))
+                                    (New.Heisenberg.β.{u_1} H x y)) →
+                              (measurePreserving :
+                                  ∀ (g : G),
+                                    MeasureTheory.MeasurePreserving.{u_1, u_1}
+                                      (fun x => HSMul.hSMul.{u_2, u_1, u_1} g x) μ μ) →
+                                (Δ : G → ℂ) →
+                                  (continuous_delta : Continuous.{u_2, 0} Δ) →
+                                    (Δ_one : Eq.{1} (Δ 1) 1) →
+                                      (Δ_inv : ∀ (g : G), Eq.{1} (Δ (Inv.inv.{u_2} g)) ((starRingEnd.{0} ℂ) (Δ g))) →
+                                        (cocycle :
+                                            ∀ (g h : G),
+                                              Eq.{1}
+                                                (HMul.hMul.{0, 0, 0}
+                                                  (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Δ g) (Δ h))
+                                                    (Δ (Inv.inv.{u_2} (HMul.hMul.{u_2, u_2, u_2} g h))))
+                                                  (∫ (x : W),
+                                                    ∫ (y : W),
+                                                      HMul.hMul.{0, 0, 0}
+                                                        (HMul.hMul.{0, 0, 0}
+                                                          (HMul.hMul.{0, 0, 0} (e (HSMul.hSMul.{u_2, u_1, u_1} h x))
+                                                            (e
+                                                              (HSMul.hSMul.{u_2, u_1, u_1}
+                                                                (HMul.hMul.{u_2, u_2, u_2} g h) y)))
+                                                          (New.Heisenberg.β.{u_1} H x y))
+                                                        (e (HAdd.hAdd.{u_1, u_1, u_1} x y)) ∂μ ∂μ))
+                                                (c g h)) →
+                                          motive
+                                            (New.Heisenberg.MultiplierAction.mk.{u_1, u_2} beta_smul measurePreserving Δ
+                                              continuous_delta Δ_one Δ_inv cocycle)) →
+                            (t : New.Heisenberg.MultiplierAction.{u_1, u_2} H μ e G c) → motive t
+New.Heisenberg.MultiplierAction.Δ.{u_1, u_2} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      [inst_2 : MeasurableSpace.{u_1} W] →
+        {H : New.Heisenberg.{u_1} W} →
+          {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)} →
+            {e : outParam.{u_1 + 1} (W → ℂ)} →
+              {G : Type u_2} →
+                [inst_3 : Group.{u_2} G] →
+                  [inst_4 : TopologicalSpace.{u_2} G] →
+                    [inst_5 : DistribMulAction.{u_2, u_1} G W] →
+                      {c : optParam.{u_2 + 1} (G → G → ℂ) 1} →
+                        New.Heisenberg.MultiplierAction.{u_1, u_2} H μ e G c → G → ℂ
+New.Heisenberg.MultiplierAction.Δ_inv.{u_1, u_2} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] [inst_2 : MeasurableSpace.{u_1} W]
+  {H : New.Heisenberg.{u_1} W} {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)} {e : outParam.{u_1 + 1} (W → ℂ)}
+  {G : Type u_2} [inst_3 : Group.{u_2} G] [inst_4 : TopologicalSpace.{u_2} G] [inst_5 : DistribMulAction.{u_2, u_1} G W]
+  {c : optParam.{u_2 + 1} (G → G → ℂ) 1} (self : New.Heisenberg.MultiplierAction.{u_1, u_2} H μ e G c) (g : G),
+  Eq.{1} (New.Heisenberg.MultiplierAction.Δ.{u_1, u_2} self (Inv.inv.{u_2} g))
+    ((starRingEnd.{0} ℂ) (New.Heisenberg.MultiplierAction.Δ.{u_1, u_2} self g))
+New.Heisenberg.MultiplierAction.Δ_one.{u_1, u_2} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] [inst_2 : MeasurableSpace.{u_1} W]
+  {H : New.Heisenberg.{u_1} W} {μ : outParam.{u_1 + 1} (MeasureTheory.Measure.{u_1} W)} {e : outParam.{u_1 + 1} (W → ℂ)}
+  {G : Type u_2} [inst_3 : Group.{u_2} G] [inst_4 : TopologicalSpace.{u_2} G] [inst_5 : DistribMulAction.{u_2, u_1} G W]
+  {c : optParam.{u_2 + 1} (G → G → ℂ) 1} (self : New.Heisenberg.MultiplierAction.{u_1, u_2} H μ e G c),
+  Eq.{1} (New.Heisenberg.MultiplierAction.Δ.{u_1, u_2} self 1) 1
+New.Heisenberg.Rep.{u_1, u_2} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      New.Heisenberg.{u_1} W →
+        (X : Type u_2) → [inst : NormedAddCommGroup.{u_2} X] → [NormedSpace.{0, u_2} ℂ X] → Type (max u_1 u_2)
+New.Heisenberg.Rep.cont.{u_1, u_2} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  {X : Type u_2} [inst_2 : NormedAddCommGroup.{u_2} X] [inst_3 : NormedSpace.{0, u_2} ℂ X]
+  (self : New.Heisenberg.Rep.{u_1, u_2} H X),
+  Continuous.{max u_1 u_2, u_2} fun p => (New.Heisenberg.Rep.ρ.{u_1, u_2} self p.1) p.2
+New.Heisenberg.Rep.ctorIdx.{u_1, u_2} : {W : Type u_1} →
+  {inst : AddCommGroup.{u_1} W} →
+    {inst_1 : TopologicalSpace.{u_1} W} →
+      {H : New.Heisenberg.{u_1} W} →
+        {X : Type u_2} →
+          {inst_2 : NormedAddCommGroup.{u_2} X} →
+            {inst_3 : NormedSpace.{0, u_2} ℂ X} → New.Heisenberg.Rep.{u_1, u_2} H X → ℕ
+New.Heisenberg.Rep.integrated.{u_1, u_2} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      {H : New.Heisenberg.{u_1} W} →
+        [inst_2 : MeasurableSpace.{u_1} W] →
+          {μ : MeasureTheory.Measure.{u_1} W} →
+            {e : W → ℂ} →
+              [he : New.Heisenberg.IsVacuum.{u_1} H μ e] →
+                {X : Type u_2} →
+                  [inst_3 : NormedAddCommGroup.{u_2} X] →
+                    [inst_4 : NormedSpace.{0, u_2} ℂ X] →
+                      [inst_5 : IsTopologicalAddGroup.{u_1} W] →
+                        [inst_6 : BorelSpace.{u_1} W] →
+                          [inst_7 : SecondCountableTopology.{u_1} W] →
+                            New.Heisenberg.Rep.{u_1, u_2} H X →
+                              ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ)
+                                (New.Heisenberg.IsVacuum.Model.{u_1} H)
+                                (ContinuousLinearMap.{0, 0, u_2, u_2} (RingHom.id.{0} ℂ) X X)
+New.Heisenberg.Rep.integrated_apply.{u_1, u_2} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] {X : Type u_2} [inst_3 : NormedAddCommGroup.{u_2} X]
+  [inst_4 : NormedSpace.{0, u_2} ℂ X] [inst_5 : IsTopologicalAddGroup.{u_1} W] [inst_6 : BorelSpace.{u_1} W]
+  [inst_7 : SecondCountableTopology.{u_1} W] (R : New.Heisenberg.Rep.{u_1, u_2} H X)
+  (v : New.Heisenberg.IsVacuum.Model.{u_1} H) (f : X),
+  Eq.{u_2 + 1} (((New.Heisenberg.Rep.integrated.{u_1, u_2} R) v) f)
+    (∫ (y : W), HSMul.hSMul.{0, u_2, u_2} (↑v y) ((New.Heisenberg.Rep.ρ.{u_1, u_2} R y) f) ∂μ)
+New.Heisenberg.Rep.integrated_heisenbergOp.{u_1, u_2} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] {X : Type u_2} [inst_3 : NormedAddCommGroup.{u_2} X]
+  [inst_4 : NormedSpace.{0, u_2} ℂ X] [inst_5 : IsTopologicalAddGroup.{u_1} W] [inst_6 : BorelSpace.{u_1} W]
+  [inst_7 : SecondCountableTopology.{u_1} W] [inst_8 : MeasureTheory.Measure.IsAddHaarMeasure.{u_1} μ]
+  [CompleteSpace.{u_2} X] (R : New.Heisenberg.Rep.{u_1, u_2} H X) (x : W) (v : New.Heisenberg.IsVacuum.Model.{u_1} H)
+  (f : X),
+  Eq.{u_2 + 1} (((New.Heisenberg.Rep.integrated.{u_1, u_2} R) ((New.Heisenberg.IsVacuum.heisenbergOp.{u_1} x) v)) f)
+    ((New.Heisenberg.Rep.ρ.{u_1, u_2} R x) (((New.Heisenberg.Rep.integrated.{u_1, u_2} R) v) f))
+New.Heisenberg.Rep.map_integrated.{u_1, u_2, u_3} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] {X : Type u_2} [inst_3 : NormedAddCommGroup.{u_2} X]
+  [inst_4 : NormedSpace.{0, u_2} ℂ X] {Y : Type u_3} [inst_5 : NormedAddCommGroup.{u_3} Y]
+  [inst_6 : NormedSpace.{0, u_3} ℂ Y] [inst_7 : IsTopologicalAddGroup.{u_1} W] [inst_8 : BorelSpace.{u_1} W]
+  [inst_9 : SecondCountableTopology.{u_1} W] [CompleteSpace.{u_2} X] (R : New.Heisenberg.Rep.{u_1, u_2} H X)
+  (T : ContinuousLinearMap.{0, 0, u_2, u_3} (RingHom.id.{0} ℂ) X Y) (v : New.Heisenberg.IsVacuum.Model.{u_1} H) (f : X)
+  [CompleteSpace.{u_3} Y] {R' : New.Heisenberg.Rep.{u_1, u_3} H Y},
+  (∀ (y : W) (f : X),
+      Eq.{u_3 + 1} (T ((New.Heisenberg.Rep.ρ.{u_1, u_2} R y) f)) ((New.Heisenberg.Rep.ρ.{u_1, u_3} R' y) (T f))) →
+    Eq.{u_3 + 1} (T (((New.Heisenberg.Rep.integrated.{u_1, u_2} R) v) f))
+      (((New.Heisenberg.Rep.integrated.{u_1, u_3} R') v) (T f))
+New.Heisenberg.Rep.map_integrated_eq_integral.{u_1, u_2, u_3} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] {X : Type u_2} [inst_3 : NormedAddCommGroup.{u_2} X]
+  [inst_4 : NormedSpace.{0, u_2} ℂ X] {Y : Type u_3} [inst_5 : NormedAddCommGroup.{u_3} Y]
+  [inst_6 : NormedSpace.{0, u_3} ℂ Y] [inst_7 : IsTopologicalAddGroup.{u_1} W] [inst_8 : BorelSpace.{u_1} W]
+  [inst_9 : SecondCountableTopology.{u_1} W] [CompleteSpace.{u_2} X] (R : New.Heisenberg.Rep.{u_1, u_2} H X)
+  (T : ContinuousLinearMap.{0, 0, u_2, u_3} (RingHom.id.{0} ℂ) X Y) (v : New.Heisenberg.IsVacuum.Model.{u_1} H) (f : X)
+  [CompleteSpace.{u_3} Y],
+  Eq.{u_3 + 1} (T (((New.Heisenberg.Rep.integrated.{u_1, u_2} R) v) f))
+    (∫ (y : W), HSMul.hSMul.{0, u_3, u_3} (↑v y) (T ((New.Heisenberg.Rep.ρ.{u_1, u_2} R y) f)) ∂μ)
+New.Heisenberg.Rep.mk.{u_1, u_2} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      {H : New.Heisenberg.{u_1} W} →
+        {X : Type u_2} →
+          [inst_2 : NormedAddCommGroup.{u_2} X] →
+            [inst_3 : NormedSpace.{0, u_2} ℂ X] →
+              (ρ : W → ContinuousLinearMap.{0, 0, u_2, u_2} (RingHom.id.{0} ℂ) X X) →
+                (∀ (x y : W) (v : X),
+                    Eq.{u_2 + 1} ((ρ x) ((ρ y) v))
+                      (HSMul.hSMul.{0, u_2, u_2} (New.Heisenberg.β.{u_1} H x y)
+                        ((ρ (HAdd.hAdd.{u_1, u_1, u_1} x y)) v))) →
+                  (∀ (x : W) (v : X), Eq.{1} (norm.{u_2} ((ρ x) v)) (norm.{u_2} v)) →
+                    (Continuous.{max u_1 u_2, u_2} fun p => (ρ p.1) p.2) → New.Heisenberg.Rep.{u_1, u_2} H X
+New.Heisenberg.Rep.mk.congr_simp.{u_1, u_2} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  {X : Type u_2} [inst_2 : NormedAddCommGroup.{u_2} X] [inst_3 : NormedSpace.{0, u_2} ℂ X]
+  (ρ ρ_1 : W → ContinuousLinearMap.{0, 0, u_2, u_2} (RingHom.id.{0} ℂ) X X) (e_ρ : Eq.{max (u_1 + 1) (u_2 + 1)} ρ ρ_1)
+  (mul :
+    ∀ (x y : W) (v : X),
+      Eq.{u_2 + 1} ((ρ x) ((ρ y) v))
+        (HSMul.hSMul.{0, u_2, u_2} (New.Heisenberg.β.{u_1} H x y) ((ρ (HAdd.hAdd.{u_1, u_1, u_1} x y)) v)))
+  (norm_map : ∀ (x : W) (v : X), Eq.{1} (norm.{u_2} ((ρ x) v)) (norm.{u_2} v))
+  (cont : Continuous.{max u_1 u_2, u_2} fun p => (ρ p.1) p.2),
+  Eq.{max (u_1 + 1) (u_2 + 1)} (New.Heisenberg.Rep.mk.{u_1, u_2} ρ mul norm_map cont)
+    (New.Heisenberg.Rep.mk.{u_1, u_2} ρ_1 ⋯ ⋯ ⋯)
+New.Heisenberg.Rep.mk.inj.{u_1, u_2} : ∀ {W : Type u_1} {inst : AddCommGroup.{u_1} W} {inst_1 : TopologicalSpace.{u_1} W} {H : New.Heisenberg.{u_1} W}
+  {X : Type u_2} {inst_2 : NormedAddCommGroup.{u_2} X} {inst_3 : NormedSpace.{0, u_2} ℂ X}
+  {ρ : W → ContinuousLinearMap.{0, 0, u_2, u_2} (RingHom.id.{0} ℂ) X X}
+  {mul :
+    ∀ (x y : W) (v : X),
+      Eq.{u_2 + 1} ((ρ x) ((ρ y) v))
+        (HSMul.hSMul.{0, u_2, u_2} (New.Heisenberg.β.{u_1} H x y) ((ρ (HAdd.hAdd.{u_1, u_1, u_1} x y)) v))}
+  {norm_map : ∀ (x : W) (v : X), Eq.{1} (norm.{u_2} ((ρ x) v)) (norm.{u_2} v)}
+  {cont : Continuous.{max u_1 u_2, u_2} fun p => (ρ p.1) p.2}
+  {ρ_1 : W → ContinuousLinearMap.{0, 0, u_2, u_2} (RingHom.id.{0} ℂ) X X}
+  {mul_1 :
+    ∀ (x y : W) (v : X),
+      Eq.{u_2 + 1} ((ρ_1 x) ((ρ_1 y) v))
+        (HSMul.hSMul.{0, u_2, u_2} (New.Heisenberg.β.{u_1} H x y) ((ρ_1 (HAdd.hAdd.{u_1, u_1, u_1} x y)) v))}
+  {norm_map_1 : ∀ (x : W) (v : X), Eq.{1} (norm.{u_2} ((ρ_1 x) v)) (norm.{u_2} v)}
+  {cont_1 : Continuous.{max u_1 u_2, u_2} fun p => (ρ_1 p.1) p.2},
+  Eq.{max (u_1 + 1) (u_2 + 1)} (New.Heisenberg.Rep.mk.{u_1, u_2} ρ mul norm_map cont)
+      (New.Heisenberg.Rep.mk.{u_1, u_2} ρ_1 mul_1 norm_map_1 cont_1) →
+    Eq.{max (u_1 + 1) (u_2 + 1)} ρ ρ_1
+New.Heisenberg.Rep.mk.injEq.{u_1, u_2} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  {X : Type u_2} [inst_2 : NormedAddCommGroup.{u_2} X] [inst_3 : NormedSpace.{0, u_2} ℂ X]
+  (ρ : W → ContinuousLinearMap.{0, 0, u_2, u_2} (RingHom.id.{0} ℂ) X X)
+  (mul :
+    ∀ (x y : W) (v : X),
+      Eq.{u_2 + 1} ((ρ x) ((ρ y) v))
+        (HSMul.hSMul.{0, u_2, u_2} (New.Heisenberg.β.{u_1} H x y) ((ρ (HAdd.hAdd.{u_1, u_1, u_1} x y)) v)))
+  (norm_map : ∀ (x : W) (v : X), Eq.{1} (norm.{u_2} ((ρ x) v)) (norm.{u_2} v))
+  (cont : Continuous.{max u_1 u_2, u_2} fun p => (ρ p.1) p.2)
+  (ρ_1 : W → ContinuousLinearMap.{0, 0, u_2, u_2} (RingHom.id.{0} ℂ) X X)
+  (mul_1 :
+    ∀ (x y : W) (v : X),
+      Eq.{u_2 + 1} ((ρ_1 x) ((ρ_1 y) v))
+        (HSMul.hSMul.{0, u_2, u_2} (New.Heisenberg.β.{u_1} H x y) ((ρ_1 (HAdd.hAdd.{u_1, u_1, u_1} x y)) v)))
+  (norm_map_1 : ∀ (x : W) (v : X), Eq.{1} (norm.{u_2} ((ρ_1 x) v)) (norm.{u_2} v))
+  (cont_1 : Continuous.{max u_1 u_2, u_2} fun p => (ρ_1 p.1) p.2),
+  Eq.{1}
+    (Eq.{max (u_1 + 1) (u_2 + 1)} (New.Heisenberg.Rep.mk.{u_1, u_2} ρ mul norm_map cont)
+      (New.Heisenberg.Rep.mk.{u_1, u_2} ρ_1 mul_1 norm_map_1 cont_1))
+    (Eq.{max (u_1 + 1) (u_2 + 1)} ρ ρ_1)
+New.Heisenberg.Rep.mk.sizeOf_spec.{u_1, u_2} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  {X : Type u_2} [inst_2 : NormedAddCommGroup.{u_2} X] [inst_3 : NormedSpace.{0, u_2} ℂ X] [inst_4 : SizeOf.{u_1 + 1} W]
+  [inst_5 : SizeOf.{u_2 + 1} X] (ρ : W → ContinuousLinearMap.{0, 0, u_2, u_2} (RingHom.id.{0} ℂ) X X)
+  (mul :
+    ∀ (x y : W) (v : X),
+      Eq.{u_2 + 1} ((ρ x) ((ρ y) v))
+        (HSMul.hSMul.{0, u_2, u_2} (New.Heisenberg.β.{u_1} H x y) ((ρ (HAdd.hAdd.{u_1, u_1, u_1} x y)) v)))
+  (norm_map : ∀ (x : W) (v : X), Eq.{1} (norm.{u_2} ((ρ x) v)) (norm.{u_2} v))
+  (cont : Continuous.{max u_1 u_2, u_2} fun p => (ρ p.1) p.2),
+  Eq.{1} (sizeOf.{max (u_1 + 1) (u_2 + 1)} (New.Heisenberg.Rep.mk.{u_1, u_2} ρ mul norm_map cont))
+    (HAdd.hAdd.{0, 0, 0} 1 (sizeOf.{0} cont))
+New.Heisenberg.Rep.moveBy.{u_1, u_2, u_3} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      {H : New.Heisenberg.{u_1} W} →
+        [inst_2 : MeasurableSpace.{u_1} W] →
+          {μ : MeasureTheory.Measure.{u_1} W} →
+            {e : W → ℂ} →
+              {X : Type u_2} →
+                [inst_3 : NormedAddCommGroup.{u_2} X] →
+                  [inst_4 : NormedSpace.{0, u_2} ℂ X] →
+                    New.Heisenberg.Rep.{u_1, u_2} H X →
+                      {G : Type u_3} →
+                        [inst_5 : Group.{u_3} G] →
+                          [inst_6 : TopologicalSpace.{u_3} G] →
+                            [inst_7 : DistribMulAction.{u_3, u_1} G W] →
+                              [ContinuousSMul.{u_3, u_1} G W] →
+                                {c : G → G → ℂ} →
+                                  New.Heisenberg.MultiplierAction.{u_1, u_3} H μ e G c →
+                                    G → New.Heisenberg.Rep.{u_1, u_2} H X
+New.Heisenberg.Rep.moveBy_one.{u_1, u_2, u_3} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ} {X : Type u_2}
+  [inst_3 : NormedAddCommGroup.{u_2} X] [inst_4 : NormedSpace.{0, u_2} ℂ X] (R : New.Heisenberg.Rep.{u_1, u_2} H X)
+  {G : Type u_3} [inst_5 : Group.{u_3} G] [inst_6 : TopologicalSpace.{u_3} G] [inst_7 : DistribMulAction.{u_3, u_1} G W]
+  [inst_8 : ContinuousSMul.{u_3, u_1} G W] {c : G → G → ℂ} (A : New.Heisenberg.MultiplierAction.{u_1, u_3} H μ e G c),
+  Eq.{max (u_1 + 1) (u_2 + 1)} (New.Heisenberg.Rep.moveBy.{u_1, u_2, u_3} R A 1) R
+New.Heisenberg.Rep.moveBy_ρ.{u_1, u_2, u_3} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ} {X : Type u_2}
+  [inst_3 : NormedAddCommGroup.{u_2} X] [inst_4 : NormedSpace.{0, u_2} ℂ X] (R : New.Heisenberg.Rep.{u_1, u_2} H X)
+  {G : Type u_3} [inst_5 : Group.{u_3} G] [inst_6 : TopologicalSpace.{u_3} G] [inst_7 : DistribMulAction.{u_3, u_1} G W]
+  [inst_8 : ContinuousSMul.{u_3, u_1} G W] {c : G → G → ℂ} (A : New.Heisenberg.MultiplierAction.{u_1, u_3} H μ e G c)
+  (g : G) (x : W),
+  Eq.{u_2 + 1} (New.Heisenberg.Rep.ρ.{u_1, u_2} (New.Heisenberg.Rep.moveBy.{u_1, u_2, u_3} R A g) x)
+    (New.Heisenberg.Rep.ρ.{u_1, u_2} R (HSMul.hSMul.{u_3, u_1, u_1} g x))
+New.Heisenberg.Rep.mul.{u_1, u_2} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  {X : Type u_2} [inst_2 : NormedAddCommGroup.{u_2} X] [inst_3 : NormedSpace.{0, u_2} ℂ X]
+  (self : New.Heisenberg.Rep.{u_1, u_2} H X) (x y : W) (v : X),
+  Eq.{u_2 + 1} ((New.Heisenberg.Rep.ρ.{u_1, u_2} self x) ((New.Heisenberg.Rep.ρ.{u_1, u_2} self y) v))
+    (HSMul.hSMul.{0, u_2, u_2} (New.Heisenberg.β.{u_1} H x y)
+      ((New.Heisenberg.Rep.ρ.{u_1, u_2} self (HAdd.hAdd.{u_1, u_1, u_1} x y)) v))
+New.Heisenberg.Rep.noConfusionType.{u, u_1, u_2} : Sort u →
+  {W : Type u_1} →
+    [inst : AddCommGroup.{u_1} W] →
+      [inst_1 : TopologicalSpace.{u_1} W] →
+        {H : New.Heisenberg.{u_1} W} →
+          {X : Type u_2} →
+            [inst_2 : NormedAddCommGroup.{u_2} X] →
+              [inst_3 : NormedSpace.{0, u_2} ℂ X] →
+                New.Heisenberg.Rep.{u_1, u_2} H X →
+                  {W' : Type u_1} →
+                    [inst' : AddCommGroup.{u_1} W'] →
+                      [inst'_1 : TopologicalSpace.{u_1} W'] →
+                        {H' : New.Heisenberg.{u_1} W'} →
+                          {X' : Type u_2} →
+                            [inst'_2 : NormedAddCommGroup.{u_2} X'] →
+                              [inst'_3 : NormedSpace.{0, u_2} ℂ X'] → New.Heisenberg.Rep.{u_1, u_2} H' X' → Sort u
+New.Heisenberg.Rep.norm_map.{u_1, u_2} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  {X : Type u_2} [inst_2 : NormedAddCommGroup.{u_2} X] [inst_3 : NormedSpace.{0, u_2} ℂ X]
+  (self : New.Heisenberg.Rep.{u_1, u_2} H X) (x : W) (v : X),
+  Eq.{1} (norm.{u_2} ((New.Heisenberg.Rep.ρ.{u_1, u_2} self x) v)) (norm.{u_2} v)
+New.Heisenberg.Rep.rec.{u, u_1, u_2} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      {H : New.Heisenberg.{u_1} W} →
+        {X : Type u_2} →
+          [inst_2 : NormedAddCommGroup.{u_2} X] →
+            [inst_3 : NormedSpace.{0, u_2} ℂ X] →
+              {motive : New.Heisenberg.Rep.{u_1, u_2} H X → Sort u} →
+                ((ρ : W → ContinuousLinearMap.{0, 0, u_2, u_2} (RingHom.id.{0} ℂ) X X) →
+                    (mul :
+                        ∀ (x y : W) (v : X),
+                          Eq.{u_2 + 1} ((ρ x) ((ρ y) v))
+                            (HSMul.hSMul.{0, u_2, u_2} (New.Heisenberg.β.{u_1} H x y)
+                              ((ρ (HAdd.hAdd.{u_1, u_1, u_1} x y)) v))) →
+                      (norm_map : ∀ (x : W) (v : X), Eq.{1} (norm.{u_2} ((ρ x) v)) (norm.{u_2} v)) →
+                        (cont : Continuous.{max u_1 u_2, u_2} fun p => (ρ p.1) p.2) →
+                          motive (New.Heisenberg.Rep.mk.{u_1, u_2} ρ mul norm_map cont)) →
+                  (t : New.Heisenberg.Rep.{u_1, u_2} H X) → motive t
+New.Heisenberg.Rep.rho_zero_apply.{u_1, u_2} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  {X : Type u_2} [inst_2 : NormedAddCommGroup.{u_2} X] [inst_3 : NormedSpace.{0, u_2} ℂ X]
+  (R : New.Heisenberg.Rep.{u_1, u_2} H X) (w : X), Eq.{u_2 + 1} ((New.Heisenberg.Rep.ρ.{u_1, u_2} R 0) w) w
+New.Heisenberg.Rep.ρ.{u_1, u_2} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      {H : New.Heisenberg.{u_1} W} →
+        {X : Type u_2} →
+          [inst_2 : NormedAddCommGroup.{u_2} X] →
+            [inst_3 : NormedSpace.{0, u_2} ℂ X] →
+              New.Heisenberg.Rep.{u_1, u_2} H X → W → ContinuousLinearMap.{0, 0, u_2, u_2} (RingHom.id.{0} ℂ) X X
+New.Heisenberg.add_left.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] (self : New.Heisenberg.{u_1} W)
+  (x x' y : W),
+  Eq.{1} (New.Heisenberg.β.{u_1} self (HAdd.hAdd.{u_1, u_1, u_1} x x') y)
+    (HMul.hMul.{0, 0, 0} (New.Heisenberg.β.{u_1} self x y) (New.Heisenberg.β.{u_1} self x' y))
+New.Heisenberg.add_right.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] (self : New.Heisenberg.{u_1} W)
+  (x y y' : W),
+  Eq.{1} (New.Heisenberg.β.{u_1} self x (HAdd.hAdd.{u_1, u_1, u_1} y y'))
+    (HMul.hMul.{0, 0, 0} (New.Heisenberg.β.{u_1} self x y) (New.Heisenberg.β.{u_1} self x y'))
+New.Heisenberg.beta_mul_beta.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  (x y : W), Eq.{1} (HMul.hMul.{0, 0, 0} (New.Heisenberg.β.{u_1} H x y) (New.Heisenberg.β.{u_1} H y x)) 1
+New.Heisenberg.beta_ne_zero.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  (x y : W), Ne.{1} (New.Heisenberg.β.{u_1} H x y) 0
+New.Heisenberg.beta_neg_left.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  (x y : W), Eq.{1} (New.Heisenberg.β.{u_1} H (Neg.neg.{u_1} x) y) (New.Heisenberg.β.{u_1} H y x)
+New.Heisenberg.beta_neg_right.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  (x y : W), Eq.{1} (New.Heisenberg.β.{u_1} H x (Neg.neg.{u_1} y)) (New.Heisenberg.β.{u_1} H y x)
+New.Heisenberg.beta_zero_left.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W} (y : W),
+  Eq.{1} (New.Heisenberg.β.{u_1} H 0 y) 1
+New.Heisenberg.beta_zero_right.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W} (y : W),
+  Eq.{1} (New.Heisenberg.β.{u_1} H y 0) 1
+New.Heisenberg.conj_beta.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] {H : New.Heisenberg.{u_1} W}
+  (x y : W), Eq.{1} ((starRingEnd.{0} ℂ) (New.Heisenberg.β.{u_1} H x y)) (New.Heisenberg.β.{u_1} H y x)
+New.Heisenberg.cont.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] (self : New.Heisenberg.{u_1} W),
+  Continuous.{u_1, 0} fun p => New.Heisenberg.β.{u_1} self p.1 p.2
+New.Heisenberg.ctorIdx.{u_1} : {W : Type u_1} → {inst : AddCommGroup.{u_1} W} → {inst_1 : TopologicalSpace.{u_1} W} → New.Heisenberg.{u_1} W → ℕ
+New.Heisenberg.instAddCommGroupModel.{u_1} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      (H : New.Heisenberg.{u_1} W) →
+        [inst_2 : MeasurableSpace.{u_1} W] →
+          {μ : MeasureTheory.Measure.{u_1} W} →
+            {e : W → ℂ} →
+              [he : New.Heisenberg.IsVacuum.{u_1} H μ e] →
+                [inst_3 : IsTopologicalAddGroup.{u_1} W] →
+                  [inst_4 : BorelSpace.{u_1} W] →
+                    [inst_5 : SecondCountableTopology.{u_1} W] →
+                      AddCommGroup.{u_1} (New.Heisenberg.IsVacuum.Model.{u_1} H)
+New.Heisenberg.instCoeFunModelForallComplex.{u_1} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      (H : New.Heisenberg.{u_1} W) →
+        [inst_2 : MeasurableSpace.{u_1} W] →
+          {μ : MeasureTheory.Measure.{u_1} W} →
+            {e : W → ℂ} →
+              [he : New.Heisenberg.IsVacuum.{u_1} H μ e] →
+                [inst_3 : IsTopologicalAddGroup.{u_1} W] →
+                  [inst_4 : BorelSpace.{u_1} W] →
+                    [inst_5 : SecondCountableTopology.{u_1} W] →
+                      CoeFun.{u_1 + 1, u_1 + 1} (New.Heisenberg.IsVacuum.Model.{u_1} H) fun x => W → ℂ
+New.Heisenberg.instCompleteSpaceModel.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] (H : New.Heisenberg.{u_1} W)
+  [inst_2 : MeasurableSpace.{u_1} W] {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [he : New.Heisenberg.IsVacuum.{u_1} H μ e] [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [inst_5 : SecondCountableTopology.{u_1} W], CompleteSpace.{u_1} (New.Heisenberg.IsVacuum.Model.{u_1} H)
+New.Heisenberg.instModuleComplexModel.{u_1} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      (H : New.Heisenberg.{u_1} W) →
+        [inst_2 : MeasurableSpace.{u_1} W] →
+          {μ : MeasureTheory.Measure.{u_1} W} →
+            {e : W → ℂ} →
+              [he : New.Heisenberg.IsVacuum.{u_1} H μ e] →
+                [inst_3 : IsTopologicalAddGroup.{u_1} W] →
+                  [inst_4 : BorelSpace.{u_1} W] →
+                    [inst_5 : SecondCountableTopology.{u_1} W] →
+                      _root_.Module.{0, u_1} ℂ (New.Heisenberg.IsVacuum.Model.{u_1} H)
+New.Heisenberg.instNormedAddCommGroupModel.{u_1} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      (H : New.Heisenberg.{u_1} W) →
+        [inst_2 : MeasurableSpace.{u_1} W] →
+          {μ : MeasureTheory.Measure.{u_1} W} →
+            {e : W → ℂ} →
+              [he : New.Heisenberg.IsVacuum.{u_1} H μ e] →
+                [inst_3 : IsTopologicalAddGroup.{u_1} W] →
+                  [inst_4 : BorelSpace.{u_1} W] →
+                    [inst_5 : SecondCountableTopology.{u_1} W] →
+                      NormedAddCommGroup.{u_1} (New.Heisenberg.IsVacuum.Model.{u_1} H)
+New.Heisenberg.instNormedSpaceComplexModel.{u_1} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      (H : New.Heisenberg.{u_1} W) →
+        [inst_2 : MeasurableSpace.{u_1} W] →
+          {μ : MeasureTheory.Measure.{u_1} W} →
+            {e : W → ℂ} →
+              [he : New.Heisenberg.IsVacuum.{u_1} H μ e] →
+                [inst_3 : IsTopologicalAddGroup.{u_1} W] →
+                  [inst_4 : BorelSpace.{u_1} W] →
+                    [inst_5 : SecondCountableTopology.{u_1} W] →
+                      NormedSpace.{0, u_1} ℂ (New.Heisenberg.IsVacuum.Model.{u_1} H)
+New.Heisenberg.mk.{u_1} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      (β : W → W → ℂ) →
+        (∀ (x x' y : W), Eq.{1} (β (HAdd.hAdd.{u_1, u_1, u_1} x x') y) (HMul.hMul.{0, 0, 0} (β x y) (β x' y))) →
+          (∀ (x y y' : W), Eq.{1} (β x (HAdd.hAdd.{u_1, u_1, u_1} y y')) (HMul.hMul.{0, 0, 0} (β x y) (β x y'))) →
+            (∀ (x : W), Eq.{1} (β x x) 1) →
+              (∀ (x y : W), Eq.{1} (norm.{0} (β x y)) 1) →
+                (Continuous.{u_1, 0} fun p => β p.1 p.2) → New.Heisenberg.{u_1} W
+New.Heisenberg.mk.inj.{u_1} : ∀ {W : Type u_1} {inst : AddCommGroup.{u_1} W} {inst_1 : TopologicalSpace.{u_1} W} {β : W → W → ℂ}
+  {add_left : ∀ (x x' y : W), Eq.{1} (β (HAdd.hAdd.{u_1, u_1, u_1} x x') y) (HMul.hMul.{0, 0, 0} (β x y) (β x' y))}
+  {add_right : ∀ (x y y' : W), Eq.{1} (β x (HAdd.hAdd.{u_1, u_1, u_1} y y')) (HMul.hMul.{0, 0, 0} (β x y) (β x y'))}
+  {self_eq_one : ∀ (x : W), Eq.{1} (β x x) 1} {norm_eq_one : ∀ (x y : W), Eq.{1} (norm.{0} (β x y)) 1}
+  {cont : Continuous.{u_1, 0} fun p => β p.1 p.2} {β_1 : W → W → ℂ}
+  {add_left_1 :
+    ∀ (x x' y : W), Eq.{1} (β_1 (HAdd.hAdd.{u_1, u_1, u_1} x x') y) (HMul.hMul.{0, 0, 0} (β_1 x y) (β_1 x' y))}
+  {add_right_1 :
+    ∀ (x y y' : W), Eq.{1} (β_1 x (HAdd.hAdd.{u_1, u_1, u_1} y y')) (HMul.hMul.{0, 0, 0} (β_1 x y) (β_1 x y'))}
+  {self_eq_one_1 : ∀ (x : W), Eq.{1} (β_1 x x) 1} {norm_eq_one_1 : ∀ (x y : W), Eq.{1} (norm.{0} (β_1 x y)) 1}
+  {cont_1 : Continuous.{u_1, 0} fun p => β_1 p.1 p.2},
+  Eq.{u_1 + 1} (New.Heisenberg.mk.{u_1} β add_left add_right self_eq_one norm_eq_one cont)
+      (New.Heisenberg.mk.{u_1} β_1 add_left_1 add_right_1 self_eq_one_1 norm_eq_one_1 cont_1) →
+    Eq.{u_1 + 1} β β_1
+New.Heisenberg.mk.injEq.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] (β : W → W → ℂ)
+  (add_left : ∀ (x x' y : W), Eq.{1} (β (HAdd.hAdd.{u_1, u_1, u_1} x x') y) (HMul.hMul.{0, 0, 0} (β x y) (β x' y)))
+  (add_right : ∀ (x y y' : W), Eq.{1} (β x (HAdd.hAdd.{u_1, u_1, u_1} y y')) (HMul.hMul.{0, 0, 0} (β x y) (β x y')))
+  (self_eq_one : ∀ (x : W), Eq.{1} (β x x) 1) (norm_eq_one : ∀ (x y : W), Eq.{1} (norm.{0} (β x y)) 1)
+  (cont : Continuous.{u_1, 0} fun p => β p.1 p.2) (β_1 : W → W → ℂ)
+  (add_left_1 :
+    ∀ (x x' y : W), Eq.{1} (β_1 (HAdd.hAdd.{u_1, u_1, u_1} x x') y) (HMul.hMul.{0, 0, 0} (β_1 x y) (β_1 x' y)))
+  (add_right_1 :
+    ∀ (x y y' : W), Eq.{1} (β_1 x (HAdd.hAdd.{u_1, u_1, u_1} y y')) (HMul.hMul.{0, 0, 0} (β_1 x y) (β_1 x y')))
+  (self_eq_one_1 : ∀ (x : W), Eq.{1} (β_1 x x) 1) (norm_eq_one_1 : ∀ (x y : W), Eq.{1} (norm.{0} (β_1 x y)) 1)
+  (cont_1 : Continuous.{u_1, 0} fun p => β_1 p.1 p.2),
+  Eq.{1}
+    (Eq.{u_1 + 1} (New.Heisenberg.mk.{u_1} β add_left add_right self_eq_one norm_eq_one cont)
+      (New.Heisenberg.mk.{u_1} β_1 add_left_1 add_right_1 self_eq_one_1 norm_eq_one_1 cont_1))
+    (Eq.{u_1 + 1} β β_1)
+New.Heisenberg.mk.sizeOf_spec.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] [inst_2 : SizeOf.{u_1 + 1} W]
+  (β : W → W → ℂ)
+  (add_left : ∀ (x x' y : W), Eq.{1} (β (HAdd.hAdd.{u_1, u_1, u_1} x x') y) (HMul.hMul.{0, 0, 0} (β x y) (β x' y)))
+  (add_right : ∀ (x y y' : W), Eq.{1} (β x (HAdd.hAdd.{u_1, u_1, u_1} y y')) (HMul.hMul.{0, 0, 0} (β x y) (β x y')))
+  (self_eq_one : ∀ (x : W), Eq.{1} (β x x) 1) (norm_eq_one : ∀ (x y : W), Eq.{1} (norm.{0} (β x y)) 1)
+  (cont : Continuous.{u_1, 0} fun p => β p.1 p.2),
+  Eq.{1} (sizeOf.{u_1 + 1} (New.Heisenberg.mk.{u_1} β add_left add_right self_eq_one norm_eq_one cont))
+    (HAdd.hAdd.{0, 0, 0} 1 (sizeOf.{0} cont))
+New.Heisenberg.noConfusionType.{u, u_1} : Sort u →
+  {W : Type u_1} →
+    [inst : AddCommGroup.{u_1} W] →
+      [inst_1 : TopologicalSpace.{u_1} W] →
+        New.Heisenberg.{u_1} W →
+          {W' : Type u_1} →
+            [inst' : AddCommGroup.{u_1} W'] → [inst'_1 : TopologicalSpace.{u_1} W'] → New.Heisenberg.{u_1} W' → Sort u
+New.Heisenberg.norm_eq_one.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] (self : New.Heisenberg.{u_1} W)
+  (x y : W), Eq.{1} (norm.{0} (New.Heisenberg.β.{u_1} self x y)) 1
+New.Heisenberg.rec.{u, u_1} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] →
+    [inst_1 : TopologicalSpace.{u_1} W] →
+      {motive : New.Heisenberg.{u_1} W → Sort u} →
+        ((β : W → W → ℂ) →
+            (add_left :
+                ∀ (x x' y : W), Eq.{1} (β (HAdd.hAdd.{u_1, u_1, u_1} x x') y) (HMul.hMul.{0, 0, 0} (β x y) (β x' y))) →
+              (add_right :
+                  ∀ (x y y' : W),
+                    Eq.{1} (β x (HAdd.hAdd.{u_1, u_1, u_1} y y')) (HMul.hMul.{0, 0, 0} (β x y) (β x y'))) →
+                (self_eq_one : ∀ (x : W), Eq.{1} (β x x) 1) →
+                  (norm_eq_one : ∀ (x y : W), Eq.{1} (norm.{0} (β x y)) 1) →
+                    (cont : Continuous.{u_1, 0} fun p => β p.1 p.2) →
+                      motive (New.Heisenberg.mk.{u_1} β add_left add_right self_eq_one norm_eq_one cont)) →
+          (t : New.Heisenberg.{u_1} W) → motive t
+New.Heisenberg.self_eq_one.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] (self : New.Heisenberg.{u_1} W)
+  (x : W), Eq.{1} (New.Heisenberg.β.{u_1} self x x) 1
+New.Heisenberg.β.{u_1} : {W : Type u_1} →
+  [inst : AddCommGroup.{u_1} W] → [inst_1 : TopologicalSpace.{u_1} W] → New.Heisenberg.{u_1} W → W → W → ℂ

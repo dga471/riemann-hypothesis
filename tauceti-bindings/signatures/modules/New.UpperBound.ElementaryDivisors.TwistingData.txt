@@ -1,0 +1,383 @@
+New.Exponents : ℕ → ℕ → ℕ → Type
+New.FrobeniusCycle : ℕ → (W R : Type) → [inst : CommRing.{0} W] → [IsLocalRing.{0} W] → [CommRing.{0} R] → Type
+New.FrobeniusCycle.P : {N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] → [inst_1 : IsLocalRing.{0} W] → [inst_2 : CommRing.{0} R] → New.FrobeniusCycle N W R → ℕ
+New.FrobeniusCycle.abs_weight_defectWeight_le : ∀ {k N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R] [NeZero.{0} N]
+  (T : New.FrobeniusCycle N W R) {i : ZMod N} {a a' : Fin k} {α : Finsupp.{0, 0} (Prod.{0, 0} (Fin k) (ZMod N)) ℕ}
+  {d : ℝ},
+  (∀ (s : ZMod N), LE.le.{0} (∑ b, ↑(α (Prod.mk.{0, 0} b s))) d) →
+    LE.le.{0} (abs.{0} ((Finsupp.weight.{0, 0, 0} (T.defectWeight i a a')) α)) (HMul.hMul.{0, 0, 0} 2 d)
+New.FrobeniusCycle.card_residueField : ∀ {N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  (self : New.FrobeniusCycle N W R),
+  Eq.{1} (Nat.card.{0} (IsLocalRing.ResidueField.{0} W))
+    (HPow.hPow.{0, 0, 0} (HPow.hPow.{0, 0, 0} self.p self.frobExp) N)
+New.FrobeniusCycle.ctorIdx : {N : ℕ} →
+  {W R : Type} →
+    {inst : CommRing.{0} W} → {inst_1 : IsLocalRing.{0} W} → {inst_2 : CommRing.{0} R} → New.FrobeniusCycle N W R → ℕ
+New.FrobeniusCycle.deepForms : {N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] →
+      [inst_1 : IsLocalRing.{0} W] →
+        [inst_2 : CommRing.{0} R] →
+          [NeZero.{0} N] → New.FrobeniusCycle N W R → (k n : ℕ) → ℕ → ℕ → Submodule.{0, 0} R (New.Exponents N k n → R)
+New.FrobeniusCycle.deepIndicator : {k N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] →
+      [inst_1 : IsLocalRing.{0} W] →
+        [inst_2 : CommRing.{0} R] → New.FrobeniusCycle N W R → ℕ → Prod.{0, 0} (Fin k) (ZMod N) → ℕ
+New.FrobeniusCycle.defectConditions : {k N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] →
+      [inst_1 : IsLocalRing.{0} W] →
+        [inst_2 : CommRing.{0} R] →
+          [NeZero.{0} N] →
+            New.FrobeniusCycle N W R →
+              (n : ℕ) → Fin k → Fin k → Ideal.{0} R → ℝ → Submodule.{0, 0} R (New.Exponents N k n → R)
+New.FrobeniusCycle.defectWeight : {k N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] →
+      [inst_1 : IsLocalRing.{0} W] →
+        [inst_2 : CommRing.{0} R] → New.FrobeniusCycle N W R → ZMod N → Fin k → Fin k → Prod.{0, 0} (Fin k) (ZMod N) → ℝ
+New.FrobeniusCycle.defectWeight_eq_toTauCeti : ∀ {k N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R] [NeZero.{0} N]
+  (T : New.FrobeniusCycle N W R) {i : ZMod N} {a a' : Fin k},
+  Ne.{1} a a' →
+    ∀ (x : Prod.{0, 0} (Fin k) (ZMod N)),
+      Eq.{1} (T.defectWeight i a a' x) (TauCeti.FrobeniusCycle.defectWeight.{0, 0} T.toTauCeti a a' i x)
+New.FrobeniusCycle.depth : {N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] →
+      [inst_1 : IsLocalRing.{0} W] →
+        [inst_2 : CommRing.{0} R] → [NeZero.{0} N] → New.FrobeniusCycle N W R → (k n : ℕ) → ℕ → New.Exponents N k n → ℕ
+New.FrobeniusCycle.depth.congr_simp : ∀ {N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  [inst_3 : NeZero.{0} N] (T T_1 : New.FrobeniusCycle N W R),
+  Eq.{1} T T_1 →
+    ∀ (k n r r_1 : ℕ),
+      Eq.{1} r r_1 → ∀ (β β_1 : New.Exponents N k n), Eq.{1} β β_1 → Eq.{1} (T.depth k n r β) (T_1.depth k n r_1 β_1)
+New.FrobeniusCycle.diagonal_pow_depth : ∀ {k N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  [inst_3 : NeZero.{0} N] (T : New.FrobeniusCycle N W R) {n r : ℕ} (t : R),
+  Eq.{1} (Matrix.diagonal.{0, 0} fun β => HPow.hPow.{0, 0, 0} t (T.depth k n r β))
+    (Matrix.kroneckerPi.{0, 0, 0, 0} fun s =>
+      (New.symPowMatrix n)
+        (Matrix.diagonal.{0, 0} fun b => HPow.hPow.{0, 0, 0} t (T.deepIndicator r (Prod.mk.{0, 0} b s))))
+New.FrobeniusCycle.embedding : {N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] →
+      [inst_1 : IsLocalRing.{0} W] → [inst_2 : CommRing.{0} R] → New.FrobeniusCycle N W R → ZMod N → RingHom.{0, 0} W R
+New.FrobeniusCycle.finite_residueField : ∀ {N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  (T : New.FrobeniusCycle N W R), Finite.{1} (IsLocalRing.ResidueField.{0} W)
+New.FrobeniusCycle.five_le_P : ∀ {N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  (self : New.FrobeniusCycle N W R), LE.le.{0} 5 (HPow.hPow.{0, 0, 0} self.p self.frobExp)
+New.FrobeniusCycle.frobExp : {N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] → [inst_1 : IsLocalRing.{0} W] → [inst_2 : CommRing.{0} R] → New.FrobeniusCycle N W R → ℕ
+New.FrobeniusCycle.frobExp_pos : ∀ {N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  (T : New.FrobeniusCycle N W R), LT.lt.{0} 0 T.frobExp
+New.FrobeniusCycle.frobenius_congr : ∀ {N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  (self : New.FrobeniusCycle N W R) (s : ZMod N) (x : W),
+  Dvd.dvd.{0} (↑self.p)
+    (HSub.hSub.{0, 0, 0} ((self.embedding (HAdd.hAdd.{0, 0, 0} s 1)) x)
+      (HPow.hPow.{0, 0, 0} ((self.embedding s) x) (HPow.hPow.{0, 0, 0} self.p self.frobExp)))
+New.FrobeniusCycle.frobenius_pow_congr : ∀ {N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  (T : New.FrobeniusCycle N W R) (n : ℕ) (s : ZMod N) (x : W),
+  Dvd.dvd.{0} (↑T.p)
+    (HSub.hSub.{0, 0, 0} ((T.embedding (HAdd.hAdd.{0, 0, 0} s ↑n)) x)
+      (HPow.hPow.{0, 0, 0} ((T.embedding s) x) (HPow.hPow.{0, 0, 0} T.P n)))
+New.FrobeniusCycle.isEven : {N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] →
+      [inst_1 : IsLocalRing.{0} W] → [inst_2 : CommRing.{0} R] → New.FrobeniusCycle N W R → ZMod N → Bool
+New.FrobeniusCycle.isEven_succ : ∀ {N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  (self : New.FrobeniusCycle N W R) (s : ZMod N), Eq.{1} (self.isEven (HAdd.hAdd.{0, 0, 0} s 1)) !self.isEven s
+New.FrobeniusCycle.letterMatrix : {k N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] →
+      [inst_1 : IsLocalRing.{0} W] →
+        [inst_2 : CommRing.{0} R] →
+          New.FrobeniusCycle N W R →
+            ZMod N → MonoidHom.{0, 0} (Matrix.GeneralLinearGroup.{0, 0} (Fin k) W) (Matrix.{0, 0, 0} (Fin k) (Fin k) R)
+New.FrobeniusCycle.letterMatrix_apply : ∀ {k N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  (T : New.FrobeniusCycle N W R) (s : ZMod N) (g : Matrix.GeneralLinearGroup.{0, 0} (Fin k) W),
+  Eq.{1} ((T.letterMatrix s) g)
+    (Matrix.map.{0, 0, 0, 0} (ite.{1} (Eq.{1} (T.isEven s) true) (↑g) (Matrix.transpose.{0, 0, 0} ↑(Inv.inv.{0} g)))
+      ⇑(T.embedding s))
+New.FrobeniusCycle.letterRep : {k N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] →
+      [inst_1 : IsLocalRing.{0} W] →
+        [inst_2 : CommRing.{0} R] →
+          [inst_3 : NeZero.{0} N] →
+            New.FrobeniusCycle N W R →
+              (n : ℕ) →
+                MonoidHom.{0, 0} (Matrix.GeneralLinearGroup.{0, 0} (Fin k) W)
+                  (Matrix.{0, 0, 0} (New.Exponents N k n) (New.Exponents N k n) R)
+New.FrobeniusCycle.letterRep_apply : ∀ {k N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  [inst_3 : NeZero.{0} N] (T : New.FrobeniusCycle N W R) (n : ℕ) (g : Matrix.GeneralLinearGroup.{0, 0} (Fin k) W),
+  Eq.{1} ((T.letterRep n) g) (Matrix.kroneckerPi.{0, 0, 0, 0} fun s => (New.symPowMatrix n) ((T.letterMatrix s) g))
+New.FrobeniusCycle.letterRep_map : ∀ {k N : ℕ} {W R R' : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  [inst_3 : CommRing.{0} R'] (φ : RingHom.{0, 0} R R') [inst_4 : NeZero.{0} N] (T : New.FrobeniusCycle N W R) {n : ℕ}
+  {g : Matrix.GeneralLinearGroup.{0, 0} (Fin k) W},
+  Eq.{1} (((New.FrobeniusCycle.map φ T).letterRep n) g) (Matrix.map.{0, 0, 0, 0} ((T.letterRep n) g) ⇑φ)
+New.FrobeniusCycle.map : {N : ℕ} →
+  {W R R' : Type} →
+    [inst : CommRing.{0} W] →
+      [inst_1 : IsLocalRing.{0} W] →
+        [inst_2 : CommRing.{0} R] →
+          [inst_3 : CommRing.{0} R'] → RingHom.{0, 0} R R' → New.FrobeniusCycle N W R → New.FrobeniusCycle N W R'
+New.FrobeniusCycle.mk : {N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] →
+      [inst_1 : IsLocalRing.{0} W] →
+        [inst_2 : CommRing.{0} R] →
+          (p frobExp : ℕ) →
+            (embedding : ZMod N → RingHom.{0, 0} W R) →
+              (isEven : ZMod N → Bool) →
+                (sqrtPrime : R) →
+                  Nat.Prime p →
+                    LE.le.{0} 5 (HPow.hPow.{0, 0, 0} p frobExp) →
+                      Eq.{1} (HPow.hPow.{0, 0, 0} sqrtPrime 2) ↑p →
+                        (∀ (s : ZMod N) (x : W),
+                            Dvd.dvd.{0} (↑p)
+                              (HSub.hSub.{0, 0, 0} ((embedding (HAdd.hAdd.{0, 0, 0} s 1)) x)
+                                (HPow.hPow.{0, 0, 0} ((embedding s) x) (HPow.hPow.{0, 0, 0} p frobExp)))) →
+                          (∀ (s : ZMod N), Eq.{1} (isEven (HAdd.hAdd.{0, 0, 0} s 1)) !isEven s) →
+                            Eq.{1} (Nat.card.{0} (IsLocalRing.ResidueField.{0} W))
+                                (HPow.hPow.{0, 0, 0} (HPow.hPow.{0, 0, 0} p frobExp) N) →
+                              New.FrobeniusCycle N W R
+New.FrobeniusCycle.mk.inj : ∀ {N : ℕ} {W R : Type} {inst : CommRing.{0} W} {inst_1 : IsLocalRing.{0} W} {inst_2 : CommRing.{0} R} {p frobExp : ℕ}
+  {embedding : ZMod N → RingHom.{0, 0} W R} {isEven : ZMod N → Bool} {sqrtPrime : R} {prime : Nat.Prime p}
+  {five_le_P : LE.le.{0} 5 (HPow.hPow.{0, 0, 0} p frobExp)} {sqrtPrime_sq : Eq.{1} (HPow.hPow.{0, 0, 0} sqrtPrime 2) ↑p}
+  {frobenius_congr :
+    ∀ (s : ZMod N) (x : W),
+      Dvd.dvd.{0} (↑p)
+        (HSub.hSub.{0, 0, 0} ((embedding (HAdd.hAdd.{0, 0, 0} s 1)) x)
+          (HPow.hPow.{0, 0, 0} ((embedding s) x) (HPow.hPow.{0, 0, 0} p frobExp)))}
+  {isEven_succ : ∀ (s : ZMod N), Eq.{1} (isEven (HAdd.hAdd.{0, 0, 0} s 1)) !isEven s}
+  {card_residueField :
+    Eq.{1} (Nat.card.{0} (IsLocalRing.ResidueField.{0} W)) (HPow.hPow.{0, 0, 0} (HPow.hPow.{0, 0, 0} p frobExp) N)}
+  {p_1 frobExp_1 : ℕ} {embedding_1 : ZMod N → RingHom.{0, 0} W R} {isEven_1 : ZMod N → Bool} {sqrtPrime_1 : R}
+  {prime_1 : Nat.Prime p_1} {five_le_P_1 : LE.le.{0} 5 (HPow.hPow.{0, 0, 0} p_1 frobExp_1)}
+  {sqrtPrime_sq_1 : Eq.{1} (HPow.hPow.{0, 0, 0} sqrtPrime_1 2) ↑p_1}
+  {frobenius_congr_1 :
+    ∀ (s : ZMod N) (x : W),
+      Dvd.dvd.{0} (↑p_1)
+        (HSub.hSub.{0, 0, 0} ((embedding_1 (HAdd.hAdd.{0, 0, 0} s 1)) x)
+          (HPow.hPow.{0, 0, 0} ((embedding_1 s) x) (HPow.hPow.{0, 0, 0} p_1 frobExp_1)))}
+  {isEven_succ_1 : ∀ (s : ZMod N), Eq.{1} (isEven_1 (HAdd.hAdd.{0, 0, 0} s 1)) !isEven_1 s}
+  {card_residueField_1 :
+    Eq.{1} (Nat.card.{0} (IsLocalRing.ResidueField.{0} W)) (HPow.hPow.{0, 0, 0} (HPow.hPow.{0, 0, 0} p_1 frobExp_1) N)},
+  Eq.{1}
+      { p := p, frobExp := frobExp, embedding := embedding, isEven := isEven, sqrtPrime := sqrtPrime, prime := prime,
+        five_le_P := five_le_P, sqrtPrime_sq := sqrtPrime_sq, frobenius_congr := frobenius_congr,
+        isEven_succ := isEven_succ, card_residueField := card_residueField }
+      { p := p_1, frobExp := frobExp_1, embedding := embedding_1, isEven := isEven_1, sqrtPrime := sqrtPrime_1,
+        prime := prime_1, five_le_P := five_le_P_1, sqrtPrime_sq := sqrtPrime_sq_1,
+        frobenius_congr := frobenius_congr_1, isEven_succ := isEven_succ_1, card_residueField := card_residueField_1 } →
+    Eq.{1} p p_1 ∧
+      Eq.{1} frobExp frobExp_1 ∧ Eq.{1} embedding embedding_1 ∧ Eq.{1} isEven isEven_1 ∧ Eq.{1} sqrtPrime sqrtPrime_1
+New.FrobeniusCycle.mk.injEq : ∀ {N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R] (p frobExp : ℕ)
+  (embedding : ZMod N → RingHom.{0, 0} W R) (isEven : ZMod N → Bool) (sqrtPrime : R) (prime : Nat.Prime p)
+  (five_le_P : LE.le.{0} 5 (HPow.hPow.{0, 0, 0} p frobExp)) (sqrtPrime_sq : Eq.{1} (HPow.hPow.{0, 0, 0} sqrtPrime 2) ↑p)
+  (frobenius_congr :
+    ∀ (s : ZMod N) (x : W),
+      Dvd.dvd.{0} (↑p)
+        (HSub.hSub.{0, 0, 0} ((embedding (HAdd.hAdd.{0, 0, 0} s 1)) x)
+          (HPow.hPow.{0, 0, 0} ((embedding s) x) (HPow.hPow.{0, 0, 0} p frobExp))))
+  (isEven_succ : ∀ (s : ZMod N), Eq.{1} (isEven (HAdd.hAdd.{0, 0, 0} s 1)) !isEven s)
+  (card_residueField :
+    Eq.{1} (Nat.card.{0} (IsLocalRing.ResidueField.{0} W)) (HPow.hPow.{0, 0, 0} (HPow.hPow.{0, 0, 0} p frobExp) N))
+  (p_1 frobExp_1 : ℕ) (embedding_1 : ZMod N → RingHom.{0, 0} W R) (isEven_1 : ZMod N → Bool) (sqrtPrime_1 : R)
+  (prime_1 : Nat.Prime p_1) (five_le_P_1 : LE.le.{0} 5 (HPow.hPow.{0, 0, 0} p_1 frobExp_1))
+  (sqrtPrime_sq_1 : Eq.{1} (HPow.hPow.{0, 0, 0} sqrtPrime_1 2) ↑p_1)
+  (frobenius_congr_1 :
+    ∀ (s : ZMod N) (x : W),
+      Dvd.dvd.{0} (↑p_1)
+        (HSub.hSub.{0, 0, 0} ((embedding_1 (HAdd.hAdd.{0, 0, 0} s 1)) x)
+          (HPow.hPow.{0, 0, 0} ((embedding_1 s) x) (HPow.hPow.{0, 0, 0} p_1 frobExp_1))))
+  (isEven_succ_1 : ∀ (s : ZMod N), Eq.{1} (isEven_1 (HAdd.hAdd.{0, 0, 0} s 1)) !isEven_1 s)
+  (card_residueField_1 :
+    Eq.{1} (Nat.card.{0} (IsLocalRing.ResidueField.{0} W)) (HPow.hPow.{0, 0, 0} (HPow.hPow.{0, 0, 0} p_1 frobExp_1) N)),
+  Eq.{1}
+    (Eq.{1}
+      { p := p, frobExp := frobExp, embedding := embedding, isEven := isEven, sqrtPrime := sqrtPrime, prime := prime,
+        five_le_P := five_le_P, sqrtPrime_sq := sqrtPrime_sq, frobenius_congr := frobenius_congr,
+        isEven_succ := isEven_succ, card_residueField := card_residueField }
+      { p := p_1, frobExp := frobExp_1, embedding := embedding_1, isEven := isEven_1, sqrtPrime := sqrtPrime_1,
+        prime := prime_1, five_le_P := five_le_P_1, sqrtPrime_sq := sqrtPrime_sq_1,
+        frobenius_congr := frobenius_congr_1, isEven_succ := isEven_succ_1, card_residueField := card_residueField_1 })
+    (Eq.{1} p p_1 ∧
+      Eq.{1} frobExp frobExp_1 ∧ Eq.{1} embedding embedding_1 ∧ Eq.{1} isEven isEven_1 ∧ Eq.{1} sqrtPrime sqrtPrime_1)
+New.FrobeniusCycle.mk.sizeOf_spec : ∀ {N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  [inst_3 : SizeOf.{1} W] [inst_4 : SizeOf.{1} R] (p frobExp : ℕ) (embedding : ZMod N → RingHom.{0, 0} W R)
+  (isEven : ZMod N → Bool) (sqrtPrime : R) (prime : Nat.Prime p)
+  (five_le_P : LE.le.{0} 5 (HPow.hPow.{0, 0, 0} p frobExp)) (sqrtPrime_sq : Eq.{1} (HPow.hPow.{0, 0, 0} sqrtPrime 2) ↑p)
+  (frobenius_congr :
+    ∀ (s : ZMod N) (x : W),
+      Dvd.dvd.{0} (↑p)
+        (HSub.hSub.{0, 0, 0} ((embedding (HAdd.hAdd.{0, 0, 0} s 1)) x)
+          (HPow.hPow.{0, 0, 0} ((embedding s) x) (HPow.hPow.{0, 0, 0} p frobExp))))
+  (isEven_succ : ∀ (s : ZMod N), Eq.{1} (isEven (HAdd.hAdd.{0, 0, 0} s 1)) !isEven s)
+  (card_residueField :
+    Eq.{1} (Nat.card.{0} (IsLocalRing.ResidueField.{0} W)) (HPow.hPow.{0, 0, 0} (HPow.hPow.{0, 0, 0} p frobExp) N)),
+  Eq.{1}
+    (sizeOf.{1}
+      { p := p, frobExp := frobExp, embedding := embedding, isEven := isEven, sqrtPrime := sqrtPrime, prime := prime,
+        five_le_P := five_le_P, sqrtPrime_sq := sqrtPrime_sq, frobenius_congr := frobenius_congr,
+        isEven_succ := isEven_succ, card_residueField := card_residueField })
+    (HAdd.hAdd.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0}
+        (HAdd.hAdd.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0}
+            (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (sizeOf.{1} p)) (sizeOf.{1} frobExp))
+              (sizeOf.{1} sqrtPrime))
+            (sizeOf.{0} prime))
+          (sizeOf.{0} five_le_P))
+        (sizeOf.{0} sqrtPrime_sq))
+      (sizeOf.{0} card_residueField))
+New.FrobeniusCycle.noConfusionType.{u} : Sort u →
+  {N : ℕ} →
+    {W R : Type} →
+      [inst : CommRing.{0} W] →
+        [inst_1 : IsLocalRing.{0} W] →
+          [inst_2 : CommRing.{0} R] →
+            New.FrobeniusCycle N W R →
+              {N' : ℕ} →
+                {W' R' : Type} →
+                  [inst' : CommRing.{0} W'] →
+                    [inst'_1 : IsLocalRing.{0} W'] → [inst'_2 : CommRing.{0} R'] → New.FrobeniusCycle N' W' R' → Sort u
+New.FrobeniusCycle.one_add_val_sub_one_sub : ∀ {N : ℕ} [NeZero.{0} N] {i : ZMod N} (s : ZMod N),
+  Eq.{1} (HAdd.hAdd.{0, 0, 0} 1 (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} s 1) i).val)
+    (ite.{1} (Eq.{1} s i) N (HSub.hSub.{0, 0, 0} s i).val)
+New.FrobeniusCycle.one_lt_P : ∀ {N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  (T : New.FrobeniusCycle N W R), LT.lt.{0} 1 ↑T.P
+New.FrobeniusCycle.one_lt_q : ∀ {N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R] [NeZero.{0} N]
+  (T : New.FrobeniusCycle N W R), LT.lt.{0} 1 ↑T.q
+New.FrobeniusCycle.p : {N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] → [inst_1 : IsLocalRing.{0} W] → [inst_2 : CommRing.{0} R] → New.FrobeniusCycle N W R → ℕ
+New.FrobeniusCycle.p_dvd_embedding_of_mem_maximalIdeal : ∀ {N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R] [NeZero.{0} N]
+  (T : New.FrobeniusCycle N W R) (s : ZMod N) {y : W},
+  Membership.mem.{0, 0} (IsLocalRing.maximalIdeal.{0} W) y → Dvd.dvd.{0} (↑T.p) ((T.embedding s) y)
+New.FrobeniusCycle.p_dvd_letterMatrix_of_mem_parahoric : ∀ {k N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R] [NeZero.{0} N]
+  (T : New.FrobeniusCycle N W R) (s : ZMod N) {τ : Fin k → ℕ} {g : Matrix.GeneralLinearGroup.{0, 0} (Fin k) W},
+  Membership.mem.{0, 0} (New.parahoric W τ) g →
+    ∀ (i j : Fin k),
+      (Eq.{1} (T.isEven s) true → LT.lt.{0} (τ i) (τ j)) →
+        (Eq.{1} (T.isEven s) false → LT.lt.{0} (τ j) (τ i)) → Dvd.dvd.{0} (↑T.p) ((T.letterMatrix s) g i j)
+New.FrobeniusCycle.p_dvd_letterMatrix_of_mem_parahoric_of_isEven : ∀ {k N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R] [NeZero.{0} N]
+  (T : New.FrobeniusCycle N W R) (s : ZMod N) {τ : Fin k → ℕ} {g : Matrix.GeneralLinearGroup.{0, 0} (Fin k) W},
+  Membership.mem.{0, 0} (New.parahoric W τ) g →
+    Eq.{1} (T.isEven s) true → ∀ {i j : Fin k}, LT.lt.{0} (τ i) (τ j) → Dvd.dvd.{0} (↑T.p) ((T.letterMatrix s) g i j)
+New.FrobeniusCycle.p_dvd_letterMatrix_of_mem_parahoric_of_not_isEven : ∀ {k N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R] [NeZero.{0} N]
+  (T : New.FrobeniusCycle N W R) (s : ZMod N) {τ : Fin k → ℕ} {g : Matrix.GeneralLinearGroup.{0, 0} (Fin k) W},
+  Membership.mem.{0, 0} (New.parahoric W τ) g →
+    Eq.{1} (T.isEven s) false → ∀ {i j : Fin k}, LT.lt.{0} (τ j) (τ i) → Dvd.dvd.{0} (↑T.p) ((T.letterMatrix s) g i j)
+New.FrobeniusCycle.polyAction : {k N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] →
+      [inst_1 : IsLocalRing.{0} W] →
+        [inst_2 : CommRing.{0} R] →
+          [NeZero.{0} N] →
+            New.FrobeniusCycle N W R →
+              MonoidHom.{0, 0} (Matrix.GeneralLinearGroup.{0, 0} (Fin k) W)
+                (AlgHom.{0, 0, 0} R (MvPolynomial.{0, 0} (Prod.{0, 0} (Fin k) (ZMod N)) R)
+                  (MvPolynomial.{0, 0} (Prod.{0, 0} (Fin k) (ZMod N)) R))
+New.FrobeniusCycle.polyAction_X : ∀ {k N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  [inst_3 : NeZero.{0} N] (T : New.FrobeniusCycle N W R) {g : Matrix.GeneralLinearGroup.{0, 0} (Fin k) W}
+  {x : Prod.{0, 0} (Fin k) (ZMod N)},
+  Eq.{1} ((T.polyAction g) (MvPolynomial.X.{0, 0} x))
+    (∑ b,
+      HMul.hMul.{0, 0, 0} (MvPolynomial.C.{0, 0} ((T.letterMatrix x.2) g b x.1))
+        (MvPolynomial.X.{0, 0} (Prod.mk.{0, 0} b x.2)))
+New.FrobeniusCycle.polyAction_polyOfCoeffs : ∀ {k N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  [inst_3 : NeZero.{0} N] (T : New.FrobeniusCycle N W R) {n : ℕ} {g : Matrix.GeneralLinearGroup.{0, 0} (Fin k) W}
+  (F : New.Exponents N k n → R),
+  Eq.{1} ((T.polyAction g) (New.polyOfCoeffs.{0} F))
+    (New.polyOfCoeffs.{0} (Matrix.mulVec.{0, 0, 0} ((T.letterRep n) g) F))
+New.FrobeniusCycle.prime : ∀ {N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  (self : New.FrobeniusCycle N W R), Nat.Prime self.p
+New.FrobeniusCycle.q : {N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] → [inst_1 : IsLocalRing.{0} W] → [inst_2 : CommRing.{0} R] → New.FrobeniusCycle N W R → ℕ
+New.FrobeniusCycle.rec.{u} : {N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] →
+      [inst_1 : IsLocalRing.{0} W] →
+        [inst_2 : CommRing.{0} R] →
+          {motive : New.FrobeniusCycle N W R → Sort u} →
+            ((p frobExp : ℕ) →
+                (embedding : ZMod N → RingHom.{0, 0} W R) →
+                  (isEven : ZMod N → Bool) →
+                    (sqrtPrime : R) →
+                      (prime : Nat.Prime p) →
+                        (five_le_P : LE.le.{0} 5 (HPow.hPow.{0, 0, 0} p frobExp)) →
+                          (sqrtPrime_sq : Eq.{1} (HPow.hPow.{0, 0, 0} sqrtPrime 2) ↑p) →
+                            (frobenius_congr :
+                                ∀ (s : ZMod N) (x : W),
+                                  Dvd.dvd.{0} (↑p)
+                                    (HSub.hSub.{0, 0, 0} ((embedding (HAdd.hAdd.{0, 0, 0} s 1)) x)
+                                      (HPow.hPow.{0, 0, 0} ((embedding s) x) (HPow.hPow.{0, 0, 0} p frobExp)))) →
+                              (isEven_succ : ∀ (s : ZMod N), Eq.{1} (isEven (HAdd.hAdd.{0, 0, 0} s 1)) !isEven s) →
+                                (card_residueField :
+                                    Eq.{1} (Nat.card.{0} (IsLocalRing.ResidueField.{0} W))
+                                      (HPow.hPow.{0, 0, 0} (HPow.hPow.{0, 0, 0} p frobExp) N)) →
+                                  motive
+                                    { p := p, frobExp := frobExp, embedding := embedding, isEven := isEven,
+                                      sqrtPrime := sqrtPrime, prime := prime, five_le_P := five_le_P,
+                                      sqrtPrime_sq := sqrtPrime_sq, frobenius_congr := frobenius_congr,
+                                      isEven_succ := isEven_succ, card_residueField := card_residueField }) →
+              (t : New.FrobeniusCycle N W R) → motive t
+New.FrobeniusCycle.rootVar : {k N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] →
+      [inst_1 : IsLocalRing.{0} W] →
+        [inst_2 : CommRing.{0} R] → New.FrobeniusCycle N W R → Fin k → Fin k → ZMod N → Prod.{0, 0} (Fin k) (ZMod N)
+New.FrobeniusCycle.rootVar_fst : ∀ {k N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  (T : New.FrobeniusCycle N W R) (a a' : Fin k) (s : ZMod N),
+  Eq.{1} (T.rootVar a a' s).1 (ite.{1} (Eq.{1} (T.isEven s) true) a' a)
+New.FrobeniusCycle.rootVar_snd : ∀ {k N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  (T : New.FrobeniusCycle N W R) (a a' : Fin k) (s : ZMod N), Eq.{1} (T.rootVar a a' s).2 s
+New.FrobeniusCycle.sqrtPrime : {N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] → [inst_1 : IsLocalRing.{0} W] → [inst_2 : CommRing.{0} R] → New.FrobeniusCycle N W R → R
+New.FrobeniusCycle.sqrtPrime_ne_zero : ∀ {N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  (T : New.FrobeniusCycle N W R) [CharZero.{0} R], Ne.{1} T.sqrtPrime 0
+New.FrobeniusCycle.sqrtPrime_sq : ∀ {N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  (self : New.FrobeniusCycle N W R), Eq.{1} (HPow.hPow.{0, 0, 0} self.sqrtPrime 2) ↑self.p
+New.FrobeniusCycle.toTauCeti : {N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] →
+      [inst_1 : IsLocalRing.{0} W] →
+        [inst_2 : CommRing.{0} R] → New.FrobeniusCycle N W R → TauCeti.FrobeniusCycle.{0, 0} W R N
+New.FrobeniusCycle.translatesIn : {k N : ℕ} →
+  {W R : Type} →
+    [inst : CommRing.{0} W] →
+      [inst_1 : IsLocalRing.{0} W] →
+        [inst_2 : CommRing.{0} R] →
+          [NeZero.{0} N] →
+            New.FrobeniusCycle N W R →
+              (n : ℕ) →
+                (Fin k → ℕ) → Ideal.{0} R → Set.{0} (New.Exponents N k n) → Submodule.{0, 0} R (New.Exponents N k n → R)
+New.FrobeniusCycle.twistedAction_toTauCeti : ∀ {k N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  [inst_3 : NeZero.{0} N] (T : New.FrobeniusCycle N W R) (g : Matrix.GeneralLinearGroup.{0, 0} (Fin k) W),
+  Eq.{1} ((TauCeti.FrobeniusCycle.twistedAction.{0, 0} T.toTauCeti) g) (T.polyAction g)
+New.defectThreshold : ℕ → ℕ → ℕ
+New.three_mul_le_defectThreshold : ∀ {k : ℕ}, LT.lt.{0} 0 k → ∀ (c : ℕ), LE.le.{0} (HMul.hMul.{0, 0, 0} 3 c) (New.defectThreshold k c)
+New.twoBlock : (k : ℕ) → ℕ → Fin k → ℕ
+TauCeti.FrobeniusCycle.mk.congr_simp.{u_1, u_2} : ∀ {W : Type u_1} [inst : CommRing.{u_1} W] [inst_1 : IsLocalRing.{u_1} W] {R : Type u_2} [inst_2 : CommRing.{u_2} R]
+  {N : ℕ} (p p_1 : ℕ) (e_p : Eq.{1} p p_1) (prime : Nat.Prime p) (e e_1 : ℕ) (e_e : Eq.{1} e e_1)
+  (five_le_pow : LE.le.{0} 5 (HPow.hPow.{0, 0, 0} p e)) (ι ι_1 : ZMod N → RingHom.{u_1, u_2} W R)
+  (e_ι : Eq.{max (u_1 + 1) (u_2 + 1)} ι ι_1) (isEven isEven_1 : ZMod N → Bool) (e_isEven : Eq.{1} isEven isEven_1)
+  (isEven_add_one : ∀ (s : ZMod N), Eq.{1} (isEven (HAdd.hAdd.{0, 0, 0} s 1)) !isEven s) (w w_1 : R)
+  (e_w : Eq.{u_2 + 1} w w_1) (w_sq : Eq.{u_2 + 1} (HPow.hPow.{u_2, 0, u_2} w 2) ↑p)
+  (card_residueField :
+    Eq.{1} (Nat.card.{u_1} (IsLocalRing.ResidueField.{u_1} W)) (HPow.hPow.{0, 0, 0} (HPow.hPow.{0, 0, 0} p e) N))
+  (dvd_ι_add_one_sub_pow :
+    ∀ (s : ZMod N) (y : W),
+      Dvd.dvd.{u_2} (↑p)
+        (HSub.hSub.{u_2, u_2, u_2} ((ι (HAdd.hAdd.{0, 0, 0} s 1)) y)
+          (HPow.hPow.{u_2, 0, u_2} ((ι s) y) (HPow.hPow.{0, 0, 0} p e)))),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+    (TauCeti.FrobeniusCycle.mk.{u_1, u_2} p prime e five_le_pow ι isEven isEven_add_one w w_sq card_residueField
+      dvd_ι_add_one_sub_pow)
+    (TauCeti.FrobeniusCycle.mk.{u_1, u_2} p_1 ⋯ e_1 ⋯ ι_1 isEven_1 ⋯ w_1 ⋯ ⋯ ⋯)

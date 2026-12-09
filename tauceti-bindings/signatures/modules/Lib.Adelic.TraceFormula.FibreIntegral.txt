@@ -1,0 +1,223 @@
+New.IsImage : {G Γ : Type} →
+  [inst : Group.{0} G] →
+    [inst_1 : TopologicalSpace.{0} G] →
+      [inst_2 : Group.{0} Γ] →
+        [inst_3 : TopologicalSpace.{0} Γ] →
+          [inst_4 : MeasurableSpace.{0} Γ] →
+            ContinuousMonoidHom.{0, 0} Γ G →
+              {H : Subgroup.{0} Γ} →
+                MeasureTheory.Measure.{0} ↥H →
+                  Set.{0} G → ↥(New.TestFunction (Prod.{0, 0} Γ G)) → ↥(New.TestFunction G) → Prop
+New.IsInvariantDistribution : {G Γ : Type} →
+  [inst : Group.{0} G] →
+    [inst_1 : TopologicalSpace.{0} G] →
+      [IsTopologicalGroup.{0} G] →
+        [T2Space.{0} G] →
+          [inst_4 : Group.{0} Γ] →
+            [inst_5 : TopologicalSpace.{0} Γ] →
+              ContinuousMonoidHom.{0, 0} Γ G →
+                Set.{0} G → LinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥(New.TestFunction G) ℂ → Prop
+New.IsInvariantDistribution.eq_zero : ∀ {G Γ : Type} [inst : Group.{0} G] [inst_1 : TopologicalSpace.{0} G] [inst_2 : IsTopologicalGroup.{0} G]
+  [inst_3 : T2Space.{0} G] [inst_4 : Group.{0} Γ] [inst_5 : TopologicalSpace.{0} Γ] {j : ContinuousMonoidHom.{0, 0} Γ G}
+  {C : Set.{0} G} {I : LinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥(New.TestFunction G) ℂ},
+  New.IsInvariantDistribution j C I →
+    ∀ (f : ↥(New.TestFunction G)), (∀ (y : G), Membership.mem.{0, 0} C y → Eq.{1} (↑f y) 0) → Eq.{1} (I f) 0
+New.IsInvariantDistribution.eq_zero_of_isImage : ∀ {Γ : Type} [inst : Group.{0} Γ] [inst_1 : TopologicalSpace.{0} Γ] [IsTopologicalGroup.{0} Γ]
+  [inst_3 : MeasurableSpace.{0} Γ] {H : Subgroup.{0} Γ} [BorelSpace.{0} Γ] {G : Type} [inst_5 : Group.{0} G]
+  [inst_6 : TopologicalSpace.{0} G] [inst_7 : NonarchimedeanGroup.{0} G] [inst_8 : T2Space.{0} G]
+  [WeaklyLocallyCompactSpace.{0} G] {j : ContinuousMonoidHom.{0, 0} Γ G} {C X : Set.{0} G}
+  {I : LinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥(New.TestFunction G) ℂ},
+  New.IsInvariantDistribution j C I →
+    New.IsSlice j H C X →
+      ∀ (μ : MeasureTheory.Measure.{0} Γ) [MeasureTheory.Measure.IsHaarMeasure.{0} μ] {ν : MeasureTheory.Measure.{0} ↥H}
+        [MeasureTheory.Measure.IsHaarMeasure.{0} ν] {Ψ : ↥(New.TestFunction (Prod.{0, 0} Γ G))},
+        (∀ (y : G), Membership.mem.{0, 0} X y → Eq.{1} (∫ (g : Γ), ↑Ψ (Prod.mk.{0, 0} g y) ∂μ) 0) →
+          ∀ {f : ↥(New.TestFunction G)}, New.IsImage j ν X Ψ f → Eq.{1} (I f) 0
+New.IsInvariantDistribution.map_compactMean : ∀ {G Γ : Type} [inst : Group.{0} G] [inst_1 : TopologicalSpace.{0} G] [inst_2 : IsTopologicalGroup.{0} G]
+  [inst_3 : T2Space.{0} G] [inst_4 : Group.{0} Γ] [inst_5 : TopologicalSpace.{0} Γ] {j : ContinuousMonoidHom.{0, 0} Γ G}
+  {C : Set.{0} G} {I : LinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥(New.TestFunction G) ℂ} {L : Subgroup.{0} Γ}
+  [inst_6 : CompactSpace.{0} ↥L] [inst_7 : IsTopologicalGroup.{0} Γ],
+  New.IsInvariantDistribution j C I →
+    ∀ (f : ↥(New.TestFunction G)), Eq.{1} (I ((New.compactMean.{0, 0} (New.TestFunction.conjugate j) L) f)) (I f)
+New.IsInvariantDistribution.map_conjugate : ∀ {G Γ : Type} [inst : Group.{0} G] [inst_1 : TopologicalSpace.{0} G] [inst_2 : IsTopologicalGroup.{0} G]
+  [inst_3 : T2Space.{0} G] [inst_4 : Group.{0} Γ] [inst_5 : TopologicalSpace.{0} Γ] {j : ContinuousMonoidHom.{0, 0} Γ G}
+  {C : Set.{0} G} {I : LinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥(New.TestFunction G) ℂ},
+  New.IsInvariantDistribution j C I →
+    ∀ (g : Γ) (f : ↥(New.TestFunction G)), Eq.{1} (I (((New.TestFunction.conjugate j) g) f)) (I f)
+New.IsInvariantDistribution.mk : ∀ {G Γ : Type} [inst : Group.{0} G] [inst_1 : TopologicalSpace.{0} G] [inst_2 : IsTopologicalGroup.{0} G]
+  [inst_3 : T2Space.{0} G] [inst_4 : Group.{0} Γ] [inst_5 : TopologicalSpace.{0} Γ] {j : ContinuousMonoidHom.{0, 0} Γ G}
+  {C : Set.{0} G} {I : LinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥(New.TestFunction G) ℂ},
+  (∀ (g : Γ) (f : ↥(New.TestFunction G)), Eq.{1} (I (((New.TestFunction.conjugate j) g) f)) (I f)) →
+    (∀ (f : ↥(New.TestFunction G)), (∀ (y : G), Membership.mem.{0, 0} C y → Eq.{1} (↑f y) 0) → Eq.{1} (I f) 0) →
+      New.IsInvariantDistribution j C I
+New.IsInvariantDistribution.rec.{u} : {G Γ : Type} →
+  [inst : Group.{0} G] →
+    [inst_1 : TopologicalSpace.{0} G] →
+      [inst_2 : IsTopologicalGroup.{0} G] →
+        [inst_3 : T2Space.{0} G] →
+          [inst_4 : Group.{0} Γ] →
+            [inst_5 : TopologicalSpace.{0} Γ] →
+              {j : ContinuousMonoidHom.{0, 0} Γ G} →
+                {C : Set.{0} G} →
+                  {I : LinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥(New.TestFunction G) ℂ} →
+                    {motive : New.IsInvariantDistribution j C I → Sort u} →
+                      ((map_conjugate :
+                            ∀ (g : Γ) (f : ↥(New.TestFunction G)),
+                              Eq.{1} (I (((New.TestFunction.conjugate j) g) f)) (I f)) →
+                          (eq_zero :
+                              ∀ (f : ↥(New.TestFunction G)),
+                                (∀ (y : G), Membership.mem.{0, 0} C y → Eq.{1} (↑f y) 0) → Eq.{1} (I f) 0) →
+                            motive ⋯) →
+                        (t : New.IsInvariantDistribution j C I) → motive t
+New.IsSlice : {G Γ : Type} →
+  [inst : Group.{0} G] →
+    [inst_1 : TopologicalSpace.{0} G] →
+      [inst_2 : Group.{0} Γ] →
+        [inst_3 : TopologicalSpace.{0} Γ] →
+          ContinuousMonoidHom.{0, 0} Γ G → Subgroup.{0} Γ → Set.{0} G → Set.{0} G → Prop
+New.IsSlice.conj_mem_iff : ∀ {G Γ : Type} [inst : Group.{0} G] [inst_1 : TopologicalSpace.{0} G] [inst_2 : Group.{0} Γ]
+  [inst_3 : TopologicalSpace.{0} Γ] {j : ContinuousMonoidHom.{0, 0} Γ G} {H : Subgroup.{0} Γ} {C X : Set.{0} G},
+  New.IsSlice j H C X →
+    ∀ (y : G),
+      Membership.mem.{0, 0} X y →
+        ∀ (g : Γ),
+          Membership.mem.{0, 0} X (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (j g)) y) (j g)) ↔
+            Membership.mem.{0, 0} H g
+New.IsSlice.eventually_exists_conj_mem : ∀ {G Γ : Type} [inst : Group.{0} G] [inst_1 : TopologicalSpace.{0} G] [inst_2 : Group.{0} Γ]
+  [inst_3 : TopologicalSpace.{0} Γ] {j : ContinuousMonoidHom.{0, 0} Γ G} {H : Subgroup.{0} Γ} {C X : Set.{0} G},
+  New.IsSlice j H C X →
+    ∀ (O : Set.{0} Γ),
+      Membership.mem.{0, 0} (nhds.{0} 1) O →
+        ∀ (y : G),
+          Membership.mem.{0, 0} X y →
+            ∀ᶠ (x : G) in nhdsWithin.{0} y C,
+              ∃ o,
+                Membership.mem.{0, 0} O o ∧
+                  Membership.mem.{0, 0} X (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (j o)) x) (j o))
+New.IsSlice.exists_isImage : ∀ {Γ : Type} [inst : Group.{0} Γ] [inst_1 : TopologicalSpace.{0} Γ] [IsTopologicalGroup.{0} Γ]
+  [inst_3 : MeasurableSpace.{0} Γ] {H : Subgroup.{0} Γ} [BorelSpace.{0} Γ] {G : Type} [inst_5 : Group.{0} G]
+  [inst_6 : TopologicalSpace.{0} G] [NonarchimedeanGroup.{0} G] [T2Space.{0} G] [WeaklyLocallyCompactSpace.{0} G]
+  {j : ContinuousMonoidHom.{0, 0} Γ G} {C X : Set.{0} G},
+  New.IsSlice j H C X →
+    ∀ (ν : MeasureTheory.Measure.{0} ↥H) [MeasureTheory.Measure.IsHaarMeasure.{0} ν]
+      (Ψ : ↥(New.TestFunction (Prod.{0, 0} Γ G))), ∃ f, New.IsImage j ν X Ψ f
+New.IsSlice.isClosed : ∀ {G Γ : Type} [inst : Group.{0} G] [inst_1 : TopologicalSpace.{0} G] [inst_2 : Group.{0} Γ]
+  [inst_3 : TopologicalSpace.{0} Γ] {j : ContinuousMonoidHom.{0, 0} Γ G} {H : Subgroup.{0} Γ} {C X : Set.{0} G},
+  New.IsSlice j H C X → IsClosed.{0} C
+New.IsSlice.isClosed_subgroup : ∀ {G Γ : Type} [inst : Group.{0} G] [inst_1 : TopologicalSpace.{0} G] [inst_2 : Group.{0} Γ]
+  [inst_3 : TopologicalSpace.{0} Γ] {j : ContinuousMonoidHom.{0, 0} Γ G} {H : Subgroup.{0} Γ} {C X : Set.{0} G},
+  New.IsSlice j H C X → IsClosed.{0} ↑H
+New.IsSlice.mem_iff : ∀ {G Γ : Type} [inst : Group.{0} G] [inst_1 : TopologicalSpace.{0} G] [inst_2 : Group.{0} Γ]
+  [inst_3 : TopologicalSpace.{0} Γ] {j : ContinuousMonoidHom.{0, 0} Γ G} {H : Subgroup.{0} Γ} {C X : Set.{0} G},
+  New.IsSlice j H C X →
+    ∀ (x : G),
+      Membership.mem.{0, 0} C x ↔
+        ∃ g, Membership.mem.{0, 0} X (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (j g)) x) (j g))
+New.IsSlice.mk : ∀ {G Γ : Type} [inst : Group.{0} G] [inst_1 : TopologicalSpace.{0} G] [inst_2 : Group.{0} Γ]
+  [inst_3 : TopologicalSpace.{0} Γ] {j : ContinuousMonoidHom.{0, 0} Γ G} {H : Subgroup.{0} Γ} {C X : Set.{0} G},
+  IsClosed.{0} ↑H →
+    IsClosed.{0} C →
+      (∀ (x : G),
+          Membership.mem.{0, 0} C x ↔
+            ∃ g, Membership.mem.{0, 0} X (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (j g)) x) (j g))) →
+        (∀ (y : G),
+            Membership.mem.{0, 0} X y →
+              ∀ (g : Γ),
+                Membership.mem.{0, 0} X (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (j g)) y) (j g)) ↔
+                  Membership.mem.{0, 0} H g) →
+          (∀ (O : Set.{0} Γ),
+              Membership.mem.{0, 0} (nhds.{0} 1) O →
+                ∀ (y : G),
+                  Membership.mem.{0, 0} X y →
+                    ∀ᶠ (x : G) in nhdsWithin.{0} y C,
+                      ∃ o,
+                        Membership.mem.{0, 0} O o ∧
+                          Membership.mem.{0, 0} X
+                            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (j o)) x) (j o))) →
+            New.IsSlice j H C X
+New.IsSlice.rec.{u} : {G Γ : Type} →
+  [inst : Group.{0} G] →
+    [inst_1 : TopologicalSpace.{0} G] →
+      [inst_2 : Group.{0} Γ] →
+        [inst_3 : TopologicalSpace.{0} Γ] →
+          {j : ContinuousMonoidHom.{0, 0} Γ G} →
+            {H : Subgroup.{0} Γ} →
+              {C X : Set.{0} G} →
+                {motive : New.IsSlice j H C X → Sort u} →
+                  ((isClosed_subgroup : IsClosed.{0} ↑H) →
+                      (isClosed : IsClosed.{0} C) →
+                        (mem_iff :
+                            ∀ (x : G),
+                              Membership.mem.{0, 0} C x ↔
+                                ∃ g,
+                                  Membership.mem.{0, 0} X
+                                    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (j g)) x) (j g))) →
+                          (conj_mem_iff :
+                              ∀ (y : G),
+                                Membership.mem.{0, 0} X y →
+                                  ∀ (g : Γ),
+                                    Membership.mem.{0, 0} X
+                                        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (j g)) y) (j g)) ↔
+                                      Membership.mem.{0, 0} H g) →
+                            (eventually_exists_conj_mem :
+                                ∀ (O : Set.{0} Γ),
+                                  Membership.mem.{0, 0} (nhds.{0} 1) O →
+                                    ∀ (y : G),
+                                      Membership.mem.{0, 0} X y →
+                                        ∀ᶠ (x : G) in nhdsWithin.{0} y C,
+                                          ∃ o,
+                                            Membership.mem.{0, 0} O o ∧
+                                              Membership.mem.{0, 0} X
+                                                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (j o)) x)
+                                                  (j o))) →
+                              motive ⋯) →
+                    (t : New.IsSlice j H C X) → motive t
+New.TestFunction.conjugate : {G Γ : Type} →
+  [inst : Group.{0} G] →
+    [inst_1 : TopologicalSpace.{0} G] →
+      [IsTopologicalGroup.{0} G] →
+        [T2Space.{0} G] →
+          [inst_4 : Group.{0} Γ] →
+            [inst_5 : TopologicalSpace.{0} Γ] →
+              ContinuousMonoidHom.{0, 0} Γ G → Representation.{0, 0, 0} ℂ Γ ↥(New.TestFunction G)
+New.TestFunction.conjugate.congr_simp : ∀ {G Γ : Type} [inst : Group.{0} G] [inst_1 : TopologicalSpace.{0} G] [inst_2 : IsTopologicalGroup.{0} G]
+  [inst_3 : T2Space.{0} G] [inst_4 : Group.{0} Γ] [inst_5 : TopologicalSpace.{0} Γ]
+  (j j_1 : ContinuousMonoidHom.{0, 0} Γ G),
+  Eq.{1} j j_1 → Eq.{1} (New.TestFunction.conjugate j) (New.TestFunction.conjugate j_1)
+New.TestFunction.conjugate_apply : ∀ {G Γ : Type} [inst : Group.{0} G] [inst_1 : TopologicalSpace.{0} G] [inst_2 : IsTopologicalGroup.{0} G]
+  [inst_3 : T2Space.{0} G] [inst_4 : Group.{0} Γ] [inst_5 : TopologicalSpace.{0} Γ] (j : ContinuousMonoidHom.{0, 0} Γ G)
+  (g : Γ) (f : ↥(New.TestFunction G)) (x : G),
+  Eq.{1} (↑(((New.TestFunction.conjugate j) g) f) x)
+    (↑f (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (j g)) x) (j g)))
+New.TestFunction.eval : {Y : Type} → [inst : TopologicalSpace.{0} Y] → Y → LinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) ↥(New.TestFunction Y) ℂ
+New.TestFunction.eval_apply : ∀ {Y : Type} [inst : TopologicalSpace.{0} Y] (x : Y) (f : ↥(New.TestFunction Y)),
+  Eq.{1} ((New.TestFunction.eval x) f) (↑f x)
+New.TestFunction.hasCompactSupport : ∀ {Y : Type} [inst : TopologicalSpace.{0} Y] (f : ↥(New.TestFunction Y)), HasCompactSupport.{0, 0} ↑f
+New.TestFunction.integrable : ∀ {Y : Type} [inst : TopologicalSpace.{0} Y] [inst_1 : MeasurableSpace.{0} Y] [OpensMeasurableSpace.{0} Y]
+  (f : ↥(New.TestFunction Y)) (μ : MeasureTheory.Measure.{0} Y) [MeasureTheory.IsFiniteMeasureOnCompacts.{0} μ],
+  MeasureTheory.Integrable.{0, 0} (↑f) μ
+New.TestFunction.integrable_prodMk_left : ∀ {Y Z : Type} [inst : TopologicalSpace.{0} Y] [inst_1 : TopologicalSpace.{0} Z] [inst_2 : MeasurableSpace.{0} Y]
+  [OpensMeasurableSpace.{0} Y] (Ψ : ↥(New.TestFunction (Prod.{0, 0} Y Z))) (μ : MeasureTheory.Measure.{0} Y)
+  [MeasureTheory.IsFiniteMeasureOnCompacts.{0} μ] (z : Z),
+  MeasureTheory.Integrable.{0, 0} (fun y => ↑Ψ (Prod.mk.{0, 0} y z)) μ
+New.TestFunction.isLocallyConstant : ∀ {Y : Type} [inst : TopologicalSpace.{0} Y] (f : ↥(New.TestFunction Y)), IsLocallyConstant.{0, 0} ↑f
+New.TestFunction.isSmoothRep_conjugate : ∀ {G Γ : Type} [inst : Group.{0} G] [inst_1 : TopologicalSpace.{0} G] [inst_2 : IsTopologicalGroup.{0} G]
+  [inst_3 : T2Space.{0} G] [inst_4 : Group.{0} Γ] [inst_5 : TopologicalSpace.{0} Γ]
+  (j : ContinuousMonoidHom.{0, 0} Γ G), New.IsSmoothRep.{0, 0} (New.TestFunction.conjugate j)
+New.TestFunction.sum_compactMean_conjugate_eq_zero : ∀ {G Γ : Type} [inst : Group.{0} G] [inst_1 : TopologicalSpace.{0} G] [inst_2 : IsTopologicalGroup.{0} G]
+  [inst_3 : T2Space.{0} G] [inst_4 : Group.{0} Γ] [inst_5 : TopologicalSpace.{0} Γ] {j : ContinuousMonoidHom.{0, 0} Γ G}
+  {K : Subgroup.{0} Γ} [inst_6 : CompactSpace.{0} ↥K] [inst_7 : IsTopologicalGroup.{0} Γ] {ι : Type}
+  [inst_8 : Fintype.{0} ι] {κ : ι → Γ} {φ : ↥(New.TestFunction G)},
+  (∀ (k : Γ),
+      Membership.mem.{0, 0} K k →
+        Eq.{1} (∑ i, (New.TestFunction.translate (Prod.mk.{0, 0} 1 (j (HMul.hMul.{0, 0, 0} (κ i) k)))) φ) 0) →
+    ∀ (x : G),
+      Eq.{1} (∑ i, ↑((New.compactMean.{0, 0} (New.TestFunction.conjugate j) K) φ) (HMul.hMul.{0, 0, 0} x (j (κ i)))) 0
+New.fiberIntegral : {G Γ : Type} →
+  [inst : Group.{0} G] →
+    [inst_1 : TopologicalSpace.{0} G] →
+      [inst_2 : Group.{0} Γ] →
+        [inst_3 : TopologicalSpace.{0} Γ] →
+          [inst_4 : MeasurableSpace.{0} Γ] →
+            ContinuousMonoidHom.{0, 0} Γ G →
+              {H : Subgroup.{0} Γ} → MeasureTheory.Measure.{0} ↥H → ↥(New.TestFunction (Prod.{0, 0} Γ G)) → Γ → G → ℂ

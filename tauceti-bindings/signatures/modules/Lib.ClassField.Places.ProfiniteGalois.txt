@@ -1,0 +1,144 @@
+New.DiscreteUnits.ofBase_bijective.{u_1, u_2, u_3} : ∀ (Γ : Type u_1) {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω],
+  Function.Bijective.{u_2 + 1, u_3 + 1} ⇑(New.DiscreteUnits.ofBase.{u_1, u_2, u_3} Γ Ω)
+New.continuous_of_equivariant_emb.{u_1, u_2, u_3, u_4, u_5, u_6} : ∀ {Γ : Type u_1} {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω] {Γ' : Type u_4} {L : Type u_5}
+  {Ω' : Type u_6} [inst_6 : Group.{u_4} Γ'] [inst_7 : TopologicalSpace.{u_4} Γ'] [inst_8 : Field.{u_5} L]
+  [inst_9 : Field.{u_6} Ω'] [inst_10 : Algebra.{u_5, u_6} L Ω'] [inst_11 : MulSemiringAction.{u_4, u_6} Γ' Ω']
+  (j : RingHom.{u_3, u_6} Ω Ω') [New.IsProGalois.{u_4, u_5, u_6} Γ' L Ω'] {φ : Γ' → Γ},
+  (∀ (g : Γ') (x : Ω), Eq.{u_6 + 1} (j (HSMul.hSMul.{u_1, u_3, u_3} (φ g) x)) (HSMul.hSMul.{u_4, u_6, u_6} g (j x))) →
+    Continuous.{u_4, u_1} φ
+New.eq_fixingSubgroup_of_isProGalois.{u_1, u_2, u_3, u_5} : ∀ {Γ : Type u_1} {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω] {L : Type u_5}
+  [inst_6 : Field.{u_5} L] [inst_7 : Algebra.{u_2, u_5} K L] [inst_8 : Algebra.{u_5, u_3} L Ω]
+  [IsScalarTower.{u_2, u_5, u_3} K L Ω] {V : Subgroup.{u_1} Γ} [J : New.IsProGalois.{u_1, u_5, u_3} (↥V) L Ω],
+  Eq.{u_1 + 1} V (fixingSubgroup.{u_1, u_3} Γ (Set.range.{u_3, u_5 + 1} ⇑(algebraMap.{u_5, u_3} L Ω))) ∧
+    Eq.{1} (Subgroup.index.{u_1} V) (Module.finrank.{u_2, u_5} K L)
+New.exists_apply_smul_eq_of_comp_algebraMap_eq.{u_1, u_2, u_3, u_6} : ∀ (Γ : Type u_1) {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω] {Ω' : Type u_6}
+  [inst_6 : Field.{u_6} Ω'] (j j' : RingHom.{u_3, u_6} Ω Ω'),
+  Eq.{max (u_2 + 1) (u_6 + 1)} (RingHom.comp.{u_2, u_3, u_6} j (algebraMap.{u_2, u_3} K Ω))
+      (RingHom.comp.{u_2, u_3, u_6} j' (algebraMap.{u_2, u_3} K Ω)) →
+    ∃ g, ∀ (x : Ω), Eq.{u_6 + 1} (j (HSMul.hSMul.{u_1, u_3, u_3} g x)) (j' x)
+New.exists_galois_restrict.{u_1, u_2, u_3, u_4, u_5, u_6} : ∀ (Γ : Type u_1) {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω] (Γ' : Type u_4) {L : Type u_5}
+  {Ω' : Type u_6} [inst_6 : Group.{u_4} Γ'] [inst_7 : TopologicalSpace.{u_4} Γ'] [inst_8 : Field.{u_5} L]
+  [inst_9 : Field.{u_6} Ω'] [inst_10 : Algebra.{u_5, u_6} L Ω'] [inst_11 : MulSemiringAction.{u_4, u_6} Γ' Ω']
+  (j : RingHom.{u_3, u_6} Ω Ω') [New.IsProGalois.{u_4, u_5, u_6} Γ' L Ω'],
+  (∀ (g : Γ') (x : K),
+      Eq.{u_6 + 1} (HSMul.hSMul.{u_4, u_6, u_6} g (j ((algebraMap.{u_2, u_3} K Ω) x)))
+        (j ((algebraMap.{u_2, u_3} K Ω) x))) →
+    ∃ φ,
+      ∀ (g : Γ') (x : Ω), Eq.{u_6 + 1} (j (HSMul.hSMul.{u_1, u_3, u_3} (φ g) x)) (HSMul.hSMul.{u_4, u_6, u_6} g (j x))
+New.finiteDimensional_fixedFieldOf.{u_1, u_2, u_3} : ∀ {Γ : Type u_1} {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω] (U : Subgroup.{u_1} Γ)
+  [Fact (IsOpen.{u_1} ↑U)], FiniteDimensional.{u_2, u_3} K ↥(New.fixedFieldOf.{u_1, u_2, u_3} U)
+New.finrank_fixedFieldOf.{u_1, u_2, u_3} : ∀ {Γ : Type u_1} {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω] (H : Subgroup.{u_1} Γ)
+  [h : IsClosed.{u_1} ↑H],
+  Eq.{1} (Module.finrank.{u_2, u_3} K ↥(New.fixedFieldOf.{u_1, u_2, u_3} H)) (Subgroup.index.{u_1} H)
+New.fixedFieldOf_fixingSubgroup.{u_1, u_2, u_3} : ∀ {Γ : Type u_1} {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω]
+  (L : IntermediateField.{u_2, u_3} K Ω),
+  Eq.{u_3 + 1} (New.fixedFieldOf.{u_1, u_2, u_3} (fixingSubgroup.{u_1, u_3} Γ ↑L)) L
+New.fixingSubgroup_fixedFieldOf.{u_1, u_2, u_3} : ∀ {Γ : Type u_1} {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω] (H : Subgroup.{u_1} Γ)
+  [h : IsClosed.{u_1} ↑H], Eq.{u_1 + 1} (fixingSubgroup.{u_1, u_3} Γ ↑(New.fixedFieldOf.{u_1, u_2, u_3} H)) H
+New.index_range_eq_finrank_of_smul_eq_smul.{u_1, u_2, u_3, u_4, u_5} : ∀ {Γ : Type u_1} {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω] {Γ' : Type u_4} {L : Type u_5}
+  [inst_6 : Group.{u_4} Γ'] [inst_7 : TopologicalSpace.{u_4} Γ'] [inst_8 : Field.{u_5} L]
+  [inst_9 : Algebra.{u_2, u_5} K L] [inst_10 : Algebra.{u_5, u_3} L Ω] [inst_11 : MulSemiringAction.{u_4, u_3} Γ' Ω]
+  [IsScalarTower.{u_2, u_5, u_3} K L Ω] [J : New.IsProGalois.{u_4, u_5, u_3} Γ' L Ω] (φ : MonoidHom.{u_4, u_1} Γ' Γ),
+  (∀ (g : Γ') (x : Ω), Eq.{u_3 + 1} (HSMul.hSMul.{u_1, u_3, u_3} (φ g) x) (HSMul.hSMul.{u_4, u_3, u_3} g x)) →
+    Eq.{1} (Subgroup.index.{u_1} (MonoidHom.range.{u_4, u_1} φ)) (Module.finrank.{u_2, u_5} K L)
+New.instFactIsOpenCoeSubgroup_lib.{u_1} : ∀ {Γ : Type u_1} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ] (U : OpenSubgroup.{u_1} Γ),
+  Fact (IsOpen.{u_1} ↑↑U)
+New.instIsAlgClosureΩOfCharZero.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [CharZero.{u_1} K] [inst_2 : Algebra.{u_1, 0} K New.Ω],
+  IsAlgClosure.{u_1, 0} K New.Ω
+New.instIsClosedCoeSubgroupOfContinuousMul_lib.{u_1} : ∀ {Γ : Type u_1} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ] (U : Subgroup.{u_1} Γ)
+  [Fact (IsOpen.{u_1} ↑U)] [ContinuousMul.{u_1} Γ], IsClosed.{u_1} ↑U
+New.instIsProGaloisAlgEquivOfIsGalois.{u_2, u_3} : ∀ {K : Type u_2} {Ω : Type u_3} [inst : Field.{u_2} K] [inst_1 : Field.{u_3} Ω] [inst_2 : Algebra.{u_2, u_3} K Ω]
+  [IsGalois.{u_2, u_3} K Ω], New.IsProGalois.{u_3, u_2, u_3} Gal(Ω/K) K Ω
+New.instIsProGaloisSubtypeMemSubgroupIntermediateFieldFixedFieldOf.{u_1, u_2, u_3} : ∀ {Γ : Type u_1} {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω] (H : Subgroup.{u_1} Γ)
+  [h : IsClosed.{u_1} ↑H], New.IsProGalois.{u_1, u_3, u_3} (↥H) (↥(New.fixedFieldOf.{u_1, u_2, u_3} H)) Ω
+New.instNumberFieldSubtypeMemIntermediateFieldFixedFieldOf.{u_1, u_2, u_3} : ∀ {Γ : Type u_1} {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω] (U : Subgroup.{u_1} Γ)
+  [Fact (IsOpen.{u_1} ↑U)] [NumberField.{u_2} K], NumberField.{u_3} ↥(New.fixedFieldOf.{u_1, u_2, u_3} U)
+New.isClosedEmbedding_galois_restrict.{u_1, u_2, u_3, u_4, u_5} : ∀ {Γ : Type u_1} {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω] {Γ' : Type u_4} {L : Type u_5}
+  [inst_6 : Group.{u_4} Γ'] [inst_7 : TopologicalSpace.{u_4} Γ'] [inst_8 : Field.{u_5} L]
+  [inst_9 : Algebra.{u_2, u_5} K L] [inst_10 : Algebra.{u_5, u_3} L Ω] [inst_11 : MulSemiringAction.{u_4, u_3} Γ' Ω]
+  [IsScalarTower.{u_2, u_5, u_3} K L Ω] [J : New.IsProGalois.{u_4, u_5, u_3} Γ' L Ω] (φ : MonoidHom.{u_4, u_1} Γ' Γ),
+  autoParam.{0}
+      (∀ (g : Γ') (x : Ω), Eq.{u_3 + 1} (HSMul.hSMul.{u_1, u_3, u_3} (φ g) x) (HSMul.hSMul.{u_4, u_3, u_3} g x))
+      New.isClosedEmbedding_galois_restrict._auto_1 →
+    Topology.IsClosedEmbedding.{u_4, u_1} ⇑φ ∧
+      Eq.{u_1 + 1} (MonoidHom.range.{u_4, u_1} φ)
+          (fixingSubgroup.{u_1, u_3} Γ (Set.range.{u_3, u_5 + 1} ⇑(algebraMap.{u_5, u_3} L Ω))) ∧
+        Eq.{1} (Subgroup.index.{u_1} (MonoidHom.range.{u_4, u_1} φ)) (Module.finrank.{u_2, u_5} K L)
+New.isClosedEmbedding_of_smul_eq_smul.{u_1, u_2, u_3, u_4, u_5} : ∀ {Γ : Type u_1} {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω] {Γ' : Type u_4} {L : Type u_5}
+  [inst_6 : Group.{u_4} Γ'] [inst_7 : TopologicalSpace.{u_4} Γ'] [inst_8 : Field.{u_5} L]
+  [inst_9 : Algebra.{u_5, u_3} L Ω] [inst_10 : MulSemiringAction.{u_4, u_3} Γ' Ω]
+  [J : New.IsProGalois.{u_4, u_5, u_3} Γ' L Ω] (φ : MonoidHom.{u_4, u_1} Γ' Γ),
+  (∀ (g : Γ') (x : Ω), Eq.{u_3 + 1} (HSMul.hSMul.{u_1, u_3, u_3} (φ g) x) (HSMul.hSMul.{u_4, u_3, u_3} g x)) →
+    Topology.IsClosedEmbedding.{u_4, u_1} ⇑φ
+New.isClosed_setOf_smul.{u_1, u_2, u_3} : ∀ {Γ : Type u_1} {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω] (x : Ω) (P : Ω → Prop),
+  IsClosed.{u_1} (Set.ofPred.{u_1} fun g => P (HSMul.hSMul.{u_1, u_3, u_3} g x))
+New.isLocallyConstant_smul.{u_1, u_2, u_3} : ∀ {Γ : Type u_1} {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω] (x : Ω),
+  IsLocallyConstant.{u_1, u_3} fun g => HSMul.hSMul.{u_1, u_3, u_3} g x
+New.isOpenEmbedding_galois_restrict.{u_1, u_2, u_3, u_4, u_5} : ∀ {Γ : Type u_1} {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω] {Γ' : Type u_4} {L : Type u_5}
+  [inst_6 : Group.{u_4} Γ'] [inst_7 : TopologicalSpace.{u_4} Γ'] [inst_8 : Field.{u_5} L]
+  [inst_9 : Algebra.{u_2, u_5} K L] [inst_10 : Algebra.{u_5, u_3} L Ω] [inst_11 : MulSemiringAction.{u_4, u_3} Γ' Ω]
+  [IsScalarTower.{u_2, u_5, u_3} K L Ω] [J : New.IsProGalois.{u_4, u_5, u_3} Γ' L Ω] (φ : MonoidHom.{u_4, u_1} Γ' Γ),
+  (∀ (g : Γ') (x : Ω), Eq.{u_3 + 1} (HSMul.hSMul.{u_1, u_3, u_3} (φ g) x) (HSMul.hSMul.{u_4, u_3, u_3} g x)) →
+    ∀ [Module.Finite.{u_2, u_5} K L], Topology.IsOpenEmbedding.{u_4, u_1} ⇑φ
+New.proGaloisEquiv.{u_1, u_2, u_3} : (Γ : Type u_1) →
+  {K : Type u_2} →
+    {Ω : Type u_3} →
+      [inst : Group.{u_1} Γ] →
+        [inst_1 : TopologicalSpace.{u_1} Γ] →
+          [inst_2 : Field.{u_2} K] →
+            [inst_3 : Field.{u_3} Ω] →
+              [inst_4 : Algebra.{u_2, u_3} K Ω] →
+                [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] →
+                  [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω] → ContinuousMulEquiv.{u_1, u_3} Γ Gal(Ω/K)
+New.proGaloisEquiv_apply.{u_1, u_2, u_3} : ∀ (Γ : Type u_1) {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω] (g : Γ) (x : Ω),
+  Eq.{u_3 + 1} (((New.proGaloisEquiv.{u_1, u_2, u_3} Γ) g) x) (HSMul.hSMul.{u_1, u_3, u_3} g x)
+New.range_eq_fixingSubgroup_of_smul_eq_smul.{u_1, u_2, u_3, u_4, u_5} : ∀ {Γ : Type u_1} {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω] {Γ' : Type u_4} {L : Type u_5}
+  [inst_6 : Group.{u_4} Γ'] [inst_7 : TopologicalSpace.{u_4} Γ'] [inst_8 : Field.{u_5} L]
+  [inst_9 : Algebra.{u_5, u_3} L Ω] [inst_10 : MulSemiringAction.{u_4, u_3} Γ' Ω]
+  [J : New.IsProGalois.{u_4, u_5, u_3} Γ' L Ω] (φ : MonoidHom.{u_4, u_1} Γ' Γ),
+  (∀ (g : Γ') (x : Ω), Eq.{u_3 + 1} (HSMul.hSMul.{u_1, u_3, u_3} (φ g) x) (HSMul.hSMul.{u_4, u_3, u_3} g x)) →
+    Eq.{u_1 + 1} (MonoidHom.range.{u_4, u_1} φ)
+      (fixingSubgroup.{u_1, u_3} Γ (Set.range.{u_3, u_5 + 1} ⇑(algebraMap.{u_5, u_3} L Ω)))
+New.toAlgAut_surjective.{u_1, u_2, u_3} : ∀ (Γ : Type u_1) {K : Type u_2} {Ω : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : TopologicalSpace.{u_1} Γ]
+  [inst_2 : Field.{u_2} K] [inst_3 : Field.{u_3} Ω] [inst_4 : Algebra.{u_2, u_3} K Ω]
+  [inst_5 : MulSemiringAction.{u_1, u_3} Γ Ω] [G : New.IsProGalois.{u_1, u_2, u_3} Γ K Ω],
+  Function.Surjective.{u_1 + 1, u_3 + 1} ⇑(MulSemiringAction.toAlgAut.{u_1, u_2, u_3} Γ K Ω)
+New.Ω.fieldEmb.{u_1} : (K : Type u_1) → [inst : Field.{u_1} K] → [NumberField.{u_1} K] → RingHom.{u_1, 0} K New.Ω

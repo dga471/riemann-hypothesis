@@ -1,0 +1,1949 @@
+New.Exchange.IsOrthoIntegral.{u_1, u_2, u_3} : {n : Type u_1} →
+  [DecidableEq.{u_1 + 1} n] →
+    {m : Type u_2} →
+      [Fintype.{u_2} m] →
+        {E : Type u_3} →
+          [inst : Field.{u_3} E] → [inst_1 : NumberField.{u_3} E] → Matrix.{u_2, u_1, u_3} m n (New.𝔸.{u_3} E) → Prop
+New.Exchange.IsOrthoIntegral.block_diag.{u_1, u_2, u_3, u_4, u_5} : ∀ {E : Type u_3} [inst : Field.{u_3} E] [inst_1 : New.CMType.{u_3} E] {n : Type u_4} [inst_2 : DecidableEq.{u_4 + 1} n]
+  {p : Type u_1} [inst_3 : Fintype.{u_1} p] {m : Type u_5} {q : Type u_2} [inst_4 : DecidableEq.{u_2 + 1} q]
+  [inst_5 : Fintype.{u_5} m] {A : Matrix.{u_5, u_4, u_3} m n (New.𝔸.{u_3} E)},
+  New.Exchange.IsOrthoIntegral.{u_4, u_5, u_3} A →
+    ∀ {B : Matrix.{u_1, u_2, u_3} p q (New.𝔸.{u_3} E)},
+      New.Exchange.IsOrthoIntegral.{u_2, u_1, u_3} B →
+        New.Exchange.IsOrthoIntegral.{max u_2 u_4, max u_1 u_5, u_3}
+          (Matrix.fromBlocks.{u_4, u_2, u_5, u_1, u_3} A 0 0 B)
+New.Exchange.IsOrthoIntegral.congr_simp.{u_1, u_2, u_3} : ∀ {n : Type u_1} {inst : DecidableEq.{u_1 + 1} n} [inst_1 : DecidableEq.{u_1 + 1} n] {m : Type u_2}
+  [inst_2 : Fintype.{u_2} m] {E : Type u_3} [inst_3 : Field.{u_3} E] [inst_4 : NumberField.{u_3} E]
+  (M M_1 : Matrix.{u_2, u_1, u_3} m n (New.𝔸.{u_3} E)),
+  Eq.{(max u_2 u_1 u_3) + 1} M M_1 →
+    Eq.{1} (New.Exchange.IsOrthoIntegral.{u_1, u_2, u_3} M) (New.Exchange.IsOrthoIntegral.{u_1, u_2, u_3} M_1)
+New.Exchange.IsOrthoIntegral.conjTranspose_map_mul_map.{u_1, u_2, u_3} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : DecidableEq.{u_2 + 1} n]
+  {m : Type u_3} [inst_3 : Fintype.{u_3} m] {A : Matrix.{u_3, u_2, u_1} m n (New.𝔸.{u_1} E)},
+  New.Exchange.IsOrthoIntegral.{u_2, u_3, u_1} A →
+    ∀ (w : NumberField.InfinitePlace.{u_1} E),
+      Eq.{u_2 + 1}
+        (HMul.hMul.{max u_2 u_3, max u_2 u_3, u_2}
+          (Matrix.conjTranspose.{0, u_3, u_2} (Matrix.map.{u_1, 0, u_3, u_2} A ⇑(New.evalInf.{u_1} w)))
+          (Matrix.map.{u_1, 0, u_3, u_2} A ⇑(New.evalInf.{u_1} w)))
+        1
+New.Exchange.IsOrthoIntegral.mul.{u_1, u_2, u_3, u_4} : ∀ {E : Type u_3} [inst : Field.{u_3} E] [inst_1 : New.CMType.{u_3} E] {n : Type u_1} [inst_2 : DecidableEq.{u_1 + 1} n]
+  {m : Type u_4} {q : Type u_2} [inst_3 : DecidableEq.{u_2 + 1} q] [inst_4 : Fintype.{u_4} m]
+  {A : Matrix.{u_4, u_1, u_3} m n (New.𝔸.{u_3} E)},
+  New.Exchange.IsOrthoIntegral.{u_1, u_4, u_3} A →
+    ∀ [inst_5 : Fintype.{u_1} n] {B : Matrix.{u_1, u_2, u_3} n q (New.𝔸.{u_3} E)},
+      New.Exchange.IsOrthoIntegral.{u_2, u_1, u_3} B →
+        New.Exchange.IsOrthoIntegral.{u_2, u_4, u_3}
+          (HMul.hMul.{max (max u_3 u_1) u_4, max (max u_3 u_1) u_2, max (max u_3 u_4) u_2} A B)
+New.Exchange.IsOrthoIntegral.of_eq_submatrix_mul.{u_1, u_2, u_3, u_4, u_5} : ∀ {E : Type u_3} [inst : Field.{u_3} E] [inst_1 : New.CMType.{u_3} E] {n : Type u_5} [inst_2 : DecidableEq.{u_5 + 1} n]
+  {p : Type u_1} [inst_3 : Fintype.{u_1} p] {m : Type u_4} {q : Type u_2} [inst_4 : DecidableEq.{u_2 + 1} q]
+  [inst_5 : Fintype.{u_4} m] {A : Matrix.{u_4, u_5, u_3} m n (New.𝔸.{u_3} E)},
+  New.Exchange.IsOrthoIntegral.{u_5, u_4, u_3} A →
+    ∀ {C : Matrix.{u_1, u_2, u_3} p q (New.𝔸.{u_3} E)} (e : p → n),
+      New.Exchange.IsOrthoIntegral.{u_2, u_1, u_3} C →
+        ∀ {B : Matrix.{u_4, u_2, u_3} m q (New.𝔸.{u_3} E)},
+          Eq.{max (max (u_3 + 1) (u_4 + 1)) (u_2 + 1)} B
+              (HMul.hMul.{max (max u_3 u_1) u_4, max (max u_3 u_1) u_2, max (max u_3 u_4) u_2}
+                (Matrix.submatrix.{u_3, u_4, u_4, u_5, u_1} A id.{u_4 + 1} e) C) →
+            autoParam.{0} (Function.Injective.{u_1 + 1, u_5 + 1} e)
+                New.Exchange.IsOrthoIntegral.of_eq_submatrix_mul._auto_1 →
+              New.Exchange.IsOrthoIntegral.{u_2, u_4, u_3} B
+New.Exchange.IsOrthoIntegral.of_stdForm.{u_1, u_2} : ∀ {E : Type u_2} [inst : Field.{u_2} E] [inst_1 : New.CMType.{u_2} E] {n : Type u_1} [inst_2 : DecidableEq.{u_1 + 1} n]
+  [inst_3 : Fintype.{u_1} n] (s : n → Units.{0} ℤ),
+  New.Exchange.IsOrthoIntegral.{u_1, u_1, u_2} (New.stdForm.{u_2, u_1} E s)
+New.Exchange.IsOrthoIntegral.one.{u_1, u_2} : ∀ {E : Type u_2} [inst : Field.{u_2} E] [inst_1 : New.CMType.{u_2} E] {n : Type u_1} [inst_2 : DecidableEq.{u_1 + 1} n]
+  [inst_3 : Fintype.{u_1} n], New.Exchange.IsOrthoIntegral.{u_1, u_1, u_2} 1
+New.Exchange.IsOrthoIntegral.snd_mem_Ô.{u_1, u_2, u_3} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : DecidableEq.{u_2 + 1} n]
+  {m : Type u_3} [inst_3 : Fintype.{u_3} m] {A : Matrix.{u_3, u_2, u_1} m n (New.𝔸.{u_1} E)},
+  New.Exchange.IsOrthoIntegral.{u_2, u_3, u_1} A →
+    ∀ (i : m) (k : n), Membership.mem.{u_1, u_1} (New.Ô.{u_1} E) (A i k).2
+New.Exchange.IsOrthoIntegral.submatrix_cols.{u_1, u_2, u_3, u_4} : ∀ {E : Type u_4} [inst : Field.{u_4} E] [inst_1 : New.CMType.{u_4} E] {n : Type u_2} [inst_2 : DecidableEq.{u_2 + 1} n]
+  {p : Type u_1} [inst_3 : DecidableEq.{u_1 + 1} p] {m : Type u_3} [inst_4 : Fintype.{u_3} m]
+  {A : Matrix.{u_3, u_2, u_4} m n (New.𝔸.{u_4} E)},
+  New.Exchange.IsOrthoIntegral.{u_2, u_3, u_4} A →
+    ∀ (e : p → n),
+      autoParam.{0} (Function.Injective.{u_1 + 1, u_2 + 1} e) New.Exchange.IsOrthoIntegral.submatrix_cols._auto_1 →
+        New.Exchange.IsOrthoIntegral.{u_1, u_3, u_4} (Matrix.submatrix.{u_4, u_3, u_3, u_2, u_1} A id.{u_3 + 1} e)
+New.Exchange.hyperbolicSum.{u_1, u_4, u_5} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      [New.WeilData.{u_1} E] →
+        {n₀ : Type u_4} →
+          (p : Type u_5) →
+            [inst_3 : Fintype.{u_4} n₀] →
+              [inst_4 : DecidableEq.{u_4 + 1} n₀] →
+                [inst_5 : Fintype.{u_5} p] →
+                  [inst_6 : DecidableEq.{u_5 + 1} p] →
+                    {s₀ : n₀ → Units.{0} ℤ} →
+                      New.Space.{u_1, u_4} E n₀ s₀ →
+                        New.Space.{u_1, max u_4 u_5} E (Sum.{u_5, u_4} (Sum.{u_5, u_5} p p) n₀)
+                          (Sum.elim.{u_5, u_4, 1} (New.hyperbolicSigns.{u_5} p) s₀)
+New.Exchange.isOrthoIntegral_hyperbolicSpace.{u_1, u_2} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {p : Type u_2} [inst_2 : Fintype.{u_2} p]
+  [inst_3 : DecidableEq.{u_2 + 1} p] [inst_4 : New.WeilData.{u_1} E],
+  New.Exchange.IsOrthoIntegral.{u_2, u_2, u_1} ↑(New.Space.x.{u_1, u_2} (New.hyperbolicSpace.{u_1, u_2} E p)) ∧
+    New.Exchange.IsOrthoIntegral.{u_2, u_2, u_1}
+      ↑(Inv.inv.{max u_1 u_2} (New.Space.x.{u_1, u_2} (New.hyperbolicSpace.{u_1, u_2} E p)))
+New.Exchange.isOrthoIntegral_hyperbolicSpace_x.{u_1, u_2} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {p : Type u_2} [inst_2 : Fintype.{u_2} p]
+  [inst_3 : DecidableEq.{u_2 + 1} p] [inst_4 : New.WeilData.{u_1} E],
+  New.Exchange.IsOrthoIntegral.{u_2, u_2, u_1} ↑(New.Space.x.{u_1, u_2} (New.hyperbolicSpace.{u_1, u_2} E p))
+New.Exchange.isOrthoIntegral_hyperbolicSpace_x_inv.{u_1, u_2} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {p : Type u_2} [inst_2 : Fintype.{u_2} p]
+  [inst_3 : DecidableEq.{u_2 + 1} p] [inst_4 : New.WeilData.{u_1} E],
+  New.Exchange.IsOrthoIntegral.{u_2, u_2, u_1}
+    ↑(Inv.inv.{max u_1 u_2} (New.Space.x.{u_1, u_2} (New.hyperbolicSpace.{u_1, u_2} E p)))
+New.Exchange.splittingOfGram.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                [inst_4 : New.WeilData.{u_1} E] →
+                  {n₀ : Type u_4} →
+                    {p : Type u_5} →
+                      [inst_5 : Fintype.{u_4} n₀] →
+                        [inst_6 : DecidableEq.{u_4 + 1} n₀] →
+                          [inst_7 : Fintype.{u_5} p] →
+                            [inst_8 : DecidableEq.{u_5 + 1} p] →
+                              {s₀ : n₀ → Units.{0} ℤ} →
+                                {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                                  (M : Matrix.{u_2, max u_4 u_5, u_1} n (Sum.{u_5, u_4} (Sum.{u_5, u_5} p p) n₀) E) →
+                                    Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_5 + 1)}
+                                        (HMul.hMul.{max (max (max u_1 u_2) u_4) u_5, max (max (max u_1 u_2) u_4) u_5,
+                                            max (max u_1 u_4) u_5}
+                                          (HMul.hMul.{max (max (max u_1 u_2) u_4) u_5, max u_1 u_2,
+                                              max (max (max u_1 u_2) u_4) u_5}
+                                            (Matrix.conjTranspose.{u_1, u_2, max u_4 u_5} M) (New.Space.J.{u_1, u_2} V))
+                                          M)
+                                        (New.Space.J.{u_1, max u_4 u_5}
+                                          (New.Exchange.hyperbolicSum.{u_1, u_4, u_5} p V₀)) →
+                                      Eq.{1} (Fintype.card.{u_2} n)
+                                          (HAdd.hAdd.{0, 0, 0} (Fintype.card.{u_4} n₀)
+                                            (HMul.hMul.{0, 0, 0} 2 (Fintype.card.{u_5} p))) →
+                                        New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p
+New.G.adeleMatrix_inv.{u_1, u_2} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} [inst_4 : NumberField.IsCMField.{u_1} E]
+  (g : New.G.{u_1, u_2} E s),
+  Eq.{max (u_1 + 1) (u_2 + 1)} (New.G.adeleMatrix.{u_1, u_2} (Inv.inv.{max u_1 u_2} g))
+    (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+      (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2} (New.stdForm.{u_1, u_2} E s)
+        (Matrix.conjTranspose.{u_1, u_2, u_2} (New.G.adeleMatrix.{u_1, u_2} g)))
+      (New.stdForm.{u_1, u_2} E s))
+New.G.conjTranspose_adeleMatrix_mul_stdForm_mul_adeleMatrix.{u_1, u_2} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} [inst_4 : NumberField.IsCMField.{u_1} E]
+  (g : New.G.{u_1, u_2} E s),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+    (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+      (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+        (Matrix.conjTranspose.{u_1, u_2, u_2} (New.G.adeleMatrix.{u_1, u_2} g)) (New.stdForm.{u_1, u_2} E s))
+      (New.G.adeleMatrix.{u_1, u_2} g))
+    (New.stdForm.{u_1, u_2} E s)
+New.G.ofMatrix.congr_simp.{u_1, u_2} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] [inst_2 : NumberField.IsCMField.{u_1} E]
+  {n : Type u_2} [inst_3 : Fintype.{u_2} n] [inst_4 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ}
+  (m m_1 : Matrix.{u_2, u_2, u_1} n n (New.𝔸.{u_1} E)) (e_m : Eq.{(max u_2 u_1) + 1} m m_1)
+  (h :
+    Eq.{max (u_1 + 1) (u_2 + 1)}
+      (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+        (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2} (Matrix.conjTranspose.{u_1, u_2, u_2} m)
+          (New.stdForm.{u_1, u_2} E s))
+        m)
+      (New.stdForm.{u_1, u_2} E s)),
+  Eq.{(max u_2 u_1) + 1} (New.G.ofMatrix.{u_1, u_2} m h) (New.G.ofMatrix.{u_1, u_2} m_1 ⋯)
+New.Space.Splitting.{u_1, u_2, u_4, u_7} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              New.Space.{u_1, u_2} E n s →
+                {n₀ : Type u_4} →
+                  [inst_4 : Fintype.{u_4} n₀] →
+                    [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                      {s₀ : n₀ → Units.{0} ℤ} →
+                        New.Space.{u_1, u_4} E n₀ s₀ →
+                          (p : Type u_7) →
+                            [Fintype.{u_7} p] → [DecidableEq.{u_7 + 1} p] → Type (max (max (max u_1 u_2) u_4) u_7)
+New.Space.Splitting.ActsOnFrame.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  {p : Type u_5} →
+                    [inst_4 : Fintype.{u_4} n₀] →
+                      [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                        [inst_6 : Fintype.{u_5} p] →
+                          [inst_7 : DecidableEq.{u_5 + 1} p] →
+                            {s₀ : n₀ → Units.{0} ℤ} →
+                              {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                                New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p →
+                                  New.G.{u_1, u_2} E s → Matrix.{u_5, u_5, u_1} p p (New.𝔸.{u_1} E) → Prop
+New.Space.Splitting.ActsOnFrame.inv.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {g : New.G.{u_1, u_2} E s} {V : New.Space.{u_1, u_2} E n s}
+  {n₀ : Type u_4} {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀]
+  [inst_6 : Fintype.{u_5} p] [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ}
+  {V₀ : New.Space.{u_1, u_4} E n₀ s₀} (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p)
+  {a : Matrix.GeneralLinearGroup.{u_5, u_1} p (New.𝔸.{u_1} E)},
+  New.Space.Splitting.ActsOnFrame.{u_1, u_2, u_4, u_5} D g ↑a →
+    New.Space.Splitting.ActsOnFrame.{u_1, u_2, u_4, u_5} D (Inv.inv.{max u_1 u_2} g) ↑(Inv.inv.{max u_1 u_5} a)
+New.Space.Splitting.ActsOnFrame.isUnit.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {g : New.G.{u_1, u_2} E s} {V : New.Space.{u_1, u_2} E n s}
+  {n₀ : Type u_4} {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀]
+  [inst_6 : Fintype.{u_5} p] [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ}
+  {V₀ : New.Space.{u_1, u_4} E n₀ s₀} (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p)
+  {a : Matrix.{u_5, u_5, u_1} p p (New.𝔸.{u_1} E)},
+  New.Space.Splitting.ActsOnFrame.{u_1, u_2, u_4, u_5} D g a → IsUnit.{max u_1 u_5} a
+New.Space.Splitting.IsAdapted.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  {p : Type u_5} →
+                    [inst_4 : Fintype.{u_4} n₀] →
+                      [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                        [inst_6 : Fintype.{u_5} p] →
+                          [inst_7 : DecidableEq.{u_5 + 1} p] →
+                            {s₀ : n₀ → Units.{0} ℤ} →
+                              {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                                New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p →
+                                  New.G.{u_1, u_2} E s → Matrix.GeneralLinearGroup.{u_5, u_1} p (New.𝔸.{u_1} E) → Prop
+New.Space.Splitting.IsMixedLaw.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  {p : Type u_5} →
+                    [inst_4 : Fintype.{u_4} n₀] →
+                      [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                        [inst_6 : Fintype.{u_5} p] →
+                          [inst_7 : DecidableEq.{u_5 + 1} p] →
+                            {s₀ : n₀ → Units.{0} ℤ} →
+                              {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                                [inst_8 : New.WeilData.{u_1} E] →
+                                  New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p →
+                                    ((p → New.𝔸.{u_1} E) →
+                                        ContinuousLinearMap.{0, 0, max u_2 u_1, max u_4 u_1} (RingHom.id.{0} ℂ)
+                                          (New.𝒮.{u_1, u_2} V) (New.𝒮.{u_1, u_4} V₀)) →
+                                      Prop
+New.Space.Splitting.actsOnFrame_levi.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p) (a : Matrix.GeneralLinearGroup.{u_5, u_1} p (New.𝔸.{u_1} E))
+  (g : New.G.{u_1, u_4} E s₀),
+  New.Space.Splitting.ActsOnFrame.{u_1, u_2, u_4, u_5} D
+    ((New.Space.Splitting.levi.{u_1, u_2, u_4, u_5} D) (Prod.mk.{max u_1 u_5, max u_1 u_4} a g)) ↑a
+New.Space.Splitting.actsOnFrame_radicalElement.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  [inst_8 : New.WeilData.{u_1} E] (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p)
+  (c : Matrix.{u_4, u_5, u_1} n₀ p (New.𝔸.{u_1} E)) (b : Matrix.{u_5, u_5, u_1} p p (New.𝔸.{u_1} E)),
+  New.Space.Splitting.ActsOnFrame.{u_1, u_2, u_4, u_5} D (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D c b)
+    1
+New.Space.Splitting.adeleMatrix_levi.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p) (a : Matrix.GeneralLinearGroup.{u_5, u_1} p (New.𝔸.{u_1} E))
+  (g₀ : New.G.{u_1, u_4} E s₀),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+    (New.G.adeleMatrix.{u_1, u_2}
+      ((New.Space.Splitting.levi.{u_1, u_2, u_4, u_5} D) (Prod.mk.{max u_1 u_5, max u_1 u_4} a g₀)))
+    (HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+      (HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+        (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_5, max u_1 u_2}
+          (HMul.hMul.{max (max u_1 u_2) u_5, max u_1 u_5, max (max u_1 u_2) u_5}
+            (New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} D) ↑a)
+          (New.Space.Splitting.kCoord.{u_1, u_2, u_4, u_5} D))
+        (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_4, max u_1 u_2}
+          (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_4, max (max u_1 u_2) u_4}
+            (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D) (New.G.adeleMatrix.{u_1, u_4} g₀))
+          (New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} D)))
+      (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_5, max u_1 u_2}
+        (HMul.hMul.{max (max u_1 u_2) u_5, max u_1 u_5, max (max u_1 u_2) u_5}
+          (New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} D)
+          (Matrix.conjTranspose.{u_1, u_5, u_5} ↑(Inv.inv.{max u_1 u_5} a)))
+        (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D)))
+New.Space.Splitting.card_eq.{u_1, u_2, u_4, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] {s₀ : n₀ → Units.{0} ℤ}
+  {V₀ : New.Space.{u_1, u_4} E n₀ s₀} {p : Type u_7} [inst_6 : Fintype.{u_7} p] [inst_7 : DecidableEq.{u_7 + 1} p]
+  (self : New.Space.Splitting.{u_1, u_2, u_4, u_7} V V₀ p),
+  Eq.{1} (Fintype.card.{u_2} n)
+    (HAdd.hAdd.{0, 0, 0} (Fintype.card.{u_4} n₀) (HMul.hMul.{0, 0, 0} 2 (Fintype.card.{u_7} p)))
+New.Space.Splitting.comp.{u_1, u_2, u_3, u_4, u_5, u_6} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        {n₁ : Type u_3} →
+          [inst_2 : Fintype.{u_2} n] →
+            [inst_3 : DecidableEq.{u_2 + 1} n] →
+              {s : n → Units.{0} ℤ} →
+                [inst_4 : Fintype.{u_3} n₁] →
+                  [inst_5 : DecidableEq.{u_3 + 1} n₁] →
+                    {s₁ : n₁ → Units.{0} ℤ} →
+                      {V₁ : New.Space.{u_1, u_3} E n₁ s₁} →
+                        {V : New.Space.{u_1, u_2} E n s} →
+                          {n₀ : Type u_4} →
+                            {p : Type u_5} →
+                              {q : Type u_6} →
+                                [inst_6 : Fintype.{u_4} n₀] →
+                                  [inst_7 : DecidableEq.{u_4 + 1} n₀] →
+                                    [inst_8 : Fintype.{u_5} p] →
+                                      [inst_9 : DecidableEq.{u_5 + 1} p] →
+                                        {s₀ : n₀ → Units.{0} ℤ} →
+                                          {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                                            New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p →
+                                              [inst_10 : Fintype.{u_6} q] →
+                                                [inst_11 : DecidableEq.{u_6 + 1} q] →
+                                                  New.Space.Splitting.{u_1, u_4, u_3, u_6} V₀ V₁ q →
+                                                    New.Space.Splitting.{u_1, u_2, u_3, max u_6 u_5} V V₁
+                                                      (Sum.{u_5, u_6} p q)
+New.Space.Splitting.congr_simp.{u_1, u_2, u_4, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} (V V_1 : New.Space.{u_1, u_2} E n s),
+  Eq.{max (u_1 + 1) (u_2 + 1)} V V_1 →
+    ∀ {n₀ : Type u_4} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] {s₀ : n₀ → Units.{0} ℤ}
+      (V₀ V₀_1 : New.Space.{u_1, u_4} E n₀ s₀),
+      Eq.{max (u_1 + 1) (u_4 + 1)} V₀ V₀_1 →
+        ∀ (p : Type u_7) [inst_6 : Fintype.{u_7} p] {inst_7 : DecidableEq.{u_7 + 1} p}
+          [inst_8 : DecidableEq.{u_7 + 1} p],
+          Eq.{(max (max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1)) (u_7 + 1)) + 1}
+            (New.Space.Splitting.{u_1, u_2, u_4, u_7} V V₀ p) (New.Space.Splitting.{u_1, u_2, u_4, u_7} V_1 V₀_1 p)
+New.Space.Splitting.conjTranspose_iCoord.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1)}
+    (Matrix.conjTranspose.{u_1, u_4, u_2} (New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} D))
+    (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_4, max (max u_1 u_2) u_4}
+      (HMul.hMul.{max u_1 u_2, max (max u_1 u_2) u_4, max (max u_1 u_2) u_4} (New.stdForm.{u_1, u_2} E s)
+        (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D))
+      (New.stdForm.{u_1, u_4} E s₀))
+New.Space.Splitting.conjTranspose_kCoord.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_5 + 1)}
+    (Matrix.conjTranspose.{u_1, u_5, u_2} (New.Space.Splitting.kCoord.{u_1, u_2, u_4, u_5} D))
+    (HMul.hMul.{max u_1 u_2, max (max u_1 u_2) u_5, max (max u_1 u_2) u_5} (New.stdForm.{u_1, u_2} E s)
+      (New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} D))
+New.Space.Splitting.conjTranspose_lCoord.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_5 + 1)}
+    (Matrix.conjTranspose.{u_1, u_5, u_2} (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D))
+    (HMul.hMul.{max u_1 u_2, max (max u_1 u_2) u_5, max (max u_1 u_2) u_5} (New.stdForm.{u_1, u_2} E s)
+      (New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} D))
+New.Space.Splitting.continuous_radicalElement.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  [inst_8 : New.WeilData.{u_1} E] (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  Continuous.{max (max u_1 u_4) u_5, max u_1 u_2} fun q =>
+    New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D q.1 q.2
+New.Space.Splitting.coord_mul_frame.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  (Eq.{max (u_1 + 1) (u_5 + 1)}
+        (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_5, max u_1 u_5}
+          (New.Space.Splitting.kCoord.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} D))
+        1 ∧
+      Eq.{max (u_1 + 1) (u_5 + 1)}
+          (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_5, max u_1 u_5}
+            (New.Space.Splitting.kCoord.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} D))
+          0 ∧
+        Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_5 + 1)}
+          (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_4, max (max u_1 u_4) u_5}
+            (New.Space.Splitting.kCoord.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D))
+          0) ∧
+    (Eq.{max (u_1 + 1) (u_5 + 1)}
+          (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_5, max u_1 u_5}
+            (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} D))
+          0 ∧
+        Eq.{max (u_1 + 1) (u_5 + 1)}
+            (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_5, max u_1 u_5}
+              (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} D))
+            1 ∧
+          Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_5 + 1)}
+            (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_4, max (max u_1 u_4) u_5}
+              (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D))
+            0) ∧
+      Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_5 + 1)}
+          (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_5, max (max u_1 u_4) u_5}
+            (New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} D))
+          0 ∧
+        Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_5 + 1)}
+            (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_5, max (max u_1 u_4) u_5}
+              (New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} D))
+            0 ∧
+          Eq.{max (u_1 + 1) (u_4 + 1)}
+            (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_4, max u_1 u_4}
+              (New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D))
+            1
+New.Space.Splitting.coord_mul_frame_mul.{u_1, u_2, u_4, u_5, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p) {m : Type u_7},
+  (∀ (X : Matrix.{u_5, u_7, u_1} p m (New.𝔸.{u_1} E)),
+      Eq.{max (max (u_1 + 1) (u_5 + 1)) (u_7 + 1)}
+          (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_7, max (max u_1 u_5) u_7}
+            (New.Space.Splitting.kCoord.{u_1, u_2, u_4, u_5} D)
+            (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_5) u_7, max (max u_1 u_2) u_7}
+              (New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} D) X))
+          X ∧
+        Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+            (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+              (New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} D)
+              (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_5) u_7, max (max u_1 u_2) u_7}
+                (New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} D) X))
+            0 ∧
+          Eq.{max (max (u_1 + 1) (u_5 + 1)) (u_7 + 1)}
+              (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_7, max (max u_1 u_5) u_7}
+                (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D)
+                (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_5) u_7, max (max u_1 u_2) u_7}
+                  (New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} D) X))
+              0 ∧
+            Eq.{max (max (u_1 + 1) (u_5 + 1)) (u_7 + 1)}
+                (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_7, max (max u_1 u_5) u_7}
+                  (New.Space.Splitting.kCoord.{u_1, u_2, u_4, u_5} D)
+                  (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_5) u_7, max (max u_1 u_2) u_7}
+                    (New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} D) X))
+                0 ∧
+              Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+                  (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+                    (New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} D)
+                    (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_5) u_7, max (max u_1 u_2) u_7}
+                      (New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} D) X))
+                  0 ∧
+                Eq.{max (max (u_1 + 1) (u_5 + 1)) (u_7 + 1)}
+                  (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_7, max (max u_1 u_5) u_7}
+                    (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D)
+                    (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_5) u_7, max (max u_1 u_2) u_7}
+                      (New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} D) X))
+                  X) ∧
+    (∀ (X : Matrix.{u_4, u_7, u_1} n₀ m (New.𝔸.{u_1} E)),
+        Eq.{max (max (u_1 + 1) (u_5 + 1)) (u_7 + 1)}
+            (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_7, max (max u_1 u_5) u_7}
+              (New.Space.Splitting.kCoord.{u_1, u_2, u_4, u_5} D)
+              (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_4) u_7, max (max u_1 u_2) u_7}
+                (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D) X))
+            0 ∧
+          Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+              (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+                (New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} D)
+                (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_4) u_7, max (max u_1 u_2) u_7}
+                  (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D) X))
+              X ∧
+            Eq.{max (max (u_1 + 1) (u_5 + 1)) (u_7 + 1)}
+              (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_7, max (max u_1 u_5) u_7}
+                (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D)
+                (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_4) u_7, max (max u_1 u_2) u_7}
+                  (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D) X))
+              0) ∧
+      ∀ (X : Matrix.{u_2, u_7, u_1} n m (New.𝔸.{u_1} E)),
+        Eq.{max (max (u_1 + 1) (u_5 + 1)) (u_7 + 1)}
+            (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_7, max (max u_1 u_5) u_7}
+              (Matrix.conjTranspose.{u_1, u_2, u_5} (New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} D))
+              (HMul.hMul.{max u_1 u_2, max (max u_1 u_2) u_7, max (max u_1 u_2) u_7} (New.stdForm.{u_1, u_2} E s) X))
+            (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_7, max (max u_1 u_5) u_7}
+              (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D) X) ∧
+          Eq.{max (max (u_1 + 1) (u_5 + 1)) (u_7 + 1)}
+              (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_7, max (max u_1 u_5) u_7}
+                (Matrix.conjTranspose.{u_1, u_2, u_5} (New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} D))
+                (HMul.hMul.{max u_1 u_2, max (max u_1 u_2) u_7, max (max u_1 u_2) u_7} (New.stdForm.{u_1, u_2} E s) X))
+              (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_7, max (max u_1 u_5) u_7}
+                (New.Space.Splitting.kCoord.{u_1, u_2, u_4, u_5} D) X) ∧
+            Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+              (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+                (Matrix.conjTranspose.{u_1, u_2, u_4} (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D))
+                (HMul.hMul.{max u_1 u_2, max (max u_1 u_2) u_7, max (max u_1 u_2) u_7} (New.stdForm.{u_1, u_2} E s) X))
+              (HMul.hMul.{max u_1 u_4, max (max u_1 u_4) u_7, max (max u_1 u_4) u_7} (New.stdForm.{u_1, u_4} E s₀)
+                (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+                  (New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} D) X))
+New.Space.Splitting.ctorIdx.{u_1, u_2, u_4, u_7} : {E : Type u_1} →
+  {inst : Field.{u_1} E} →
+    {inst_1 : New.CMType.{u_1} E} →
+      {n : Type u_2} →
+        {inst_2 : Fintype.{u_2} n} →
+          {inst_3 : DecidableEq.{u_2 + 1} n} →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  {inst_4 : Fintype.{u_4} n₀} →
+                    {inst_5 : DecidableEq.{u_4 + 1} n₀} →
+                      {s₀ : n₀ → Units.{0} ℤ} →
+                        {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                          {p : Type u_7} →
+                            {inst_6 : Fintype.{u_7} p} →
+                              {inst_7 : DecidableEq.{u_7 + 1} p} → New.Space.Splitting.{u_1, u_2, u_4, u_7} V V₀ p → ℕ
+New.Space.Splitting.exists_eq_radicalElement_iff.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {g : New.G.{u_1, u_2} E s} {V : New.Space.{u_1, u_2} E n s}
+  {n₀ : Type u_4} {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀]
+  [inst_6 : Fintype.{u_5} p] [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ}
+  {V₀ : New.Space.{u_1, u_4} E n₀ s₀} [inst_8 : New.WeilData.{u_1} E]
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  (∃ c b, Eq.{max (u_1 + 1) (u_2 + 1)} g (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D c b)) ↔
+    New.Space.Splitting.ActsOnFrame.{u_1, u_2, u_4, u_5} D g 1 ∧
+      Eq.{max (u_1 + 1) (u_4 + 1)}
+        (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_4, max u_1 u_4}
+          (New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} D)
+          (HMul.hMul.{max u_1 u_2, max (max u_1 u_2) u_4, max (max u_1 u_2) u_4} (New.G.adeleMatrix.{u_1, u_2} g)
+            (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D)))
+        1
+New.Space.Splitting.exists_eq_radicalElement_mul_levi.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {g : New.G.{u_1, u_2} E s} {V : New.Space.{u_1, u_2} E n s}
+  {n₀ : Type u_4} {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀]
+  [inst_6 : Fintype.{u_5} p] [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ}
+  {V₀ : New.Space.{u_1, u_4} E n₀ s₀} [inst_8 : New.WeilData.{u_1} E]
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p) {a : Matrix.{u_5, u_5, u_1} p p (New.𝔸.{u_1} E)},
+  New.Space.Splitting.ActsOnFrame.{u_1, u_2, u_4, u_5} D g a →
+    ∃ c b t g₀,
+      Eq.{max (u_1 + 1) (u_2 + 1)} g
+          (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+            (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D c b)
+            ((New.Space.Splitting.levi.{u_1, u_2, u_4, u_5} D) (Prod.mk.{max u_1 u_5, max u_1 u_4} t g₀))) ∧
+        Eq.{max (u_1 + 1) (u_5 + 1)} (↑t) a ∧
+          Eq.{max (u_1 + 1) (u_4 + 1)} (New.G.adeleMatrix.{u_1, u_4} g₀)
+            (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_4, max u_1 u_4}
+              (New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} D)
+              (HMul.hMul.{max u_1 u_2, max (max u_1 u_2) u_4, max (max u_1 u_2) u_4} (New.G.adeleMatrix.{u_1, u_2} g)
+                (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D)))
+New.Space.Splitting.exists_isAdapted_and_frame_eq.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  [inst_8 : New.WeilData.{u_1} E] (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p)
+  (t : Matrix.GeneralLinearGroup.{u_5, u_1} p (New.𝔸.{u_1} E)),
+  ∃ γ,
+    New.Space.Splitting.IsAdapted.{u_1, u_2, u_4, u_5} D γ t ∧
+      ∃ e,
+        Eq.{max (u_4 + 1) (u_5 + 1)} (Function.comp.{max (u_4 + 1) (u_5 + 1), u_2 + 1, 1} s ⇑e)
+            (Sum.elim.{u_5, u_4, 1} (New.hyperbolicSigns.{u_5} p) s₀) ∧
+          Eq.{max (max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1)) (u_5 + 1)}
+            (HMul.hMul.{max (max (max u_1 u_2) u_4) u_5, max (max (max u_1 u_4) u_5) u_4,
+                max (max (max u_1 u_2) u_5) u_4}
+              (New.Space.Splitting.frameAt.{u_1, u_2, u_4, u_5} D 1 t)
+              (Matrix.fromBlocks.{u_5, u_4, u_5, u_4, u_1}
+                (↑(New.Space.x.{u_1, u_5} (New.hyperbolicSpace.{u_1, u_5} E p))) 0 0 1))
+            (Matrix.submatrix.{u_1, u_2, u_2, u_2, max u_4 u_5} (New.G.adeleMatrix.{u_1, u_2} γ) id.{u_2 + 1} ⇑e)
+New.Space.Splitting.exists_isCompact_rat_mul_radicalElement_mem.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  [inst_8 : New.WeilData.{u_1} E] (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  ∃ K,
+    IsCompact.{max u_1 u_2} K ∧
+      ∀ (c : Matrix.{u_4, u_5, u_1} n₀ p (New.𝔸.{u_1} E)) (b : Matrix.{u_5, u_5, u_1} p p (New.𝔸.{u_1} E)),
+        ∃ y z,
+          Membership.mem.{max u_1 u_2, max u_1 u_2} (New.Space.Γ.{u_1, u_2} V)
+              (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D y z) ∧
+            Membership.mem.{max u_1 u_2, max u_1 u_2} K
+              (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+                (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D y z)
+                (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D c b))
+New.Space.Splitting.exists_levi_mul_radicalElement_eq.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  [inst_8 : New.WeilData.{u_1} E] (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p)
+  (c : Matrix.{u_4, u_5, u_1} n₀ p (New.𝔸.{u_1} E)) (b : Matrix.{u_5, u_5, u_1} p p (New.𝔸.{u_1} E)),
+  ∃ a b',
+    Eq.{max (u_1 + 1) (u_2 + 1)}
+      (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+        ((New.Space.Splitting.levi.{u_1, u_2, u_4, u_5} D) (Prod.mk.{max u_1 u_5, max u_1 u_4} a 1))
+        (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D c b'))
+      (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+        (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+          (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D c b')
+          (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D c b))
+        ((New.Space.Splitting.levi.{u_1, u_2, u_4, u_5} D) (Prod.mk.{max u_1 u_5, max u_1 u_4} a 1)))
+New.Space.Splitting.frameAt.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  {p : Type u_5} →
+                    [inst_4 : Fintype.{u_4} n₀] →
+                      [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                        [inst_6 : Fintype.{u_5} p] →
+                          [inst_7 : DecidableEq.{u_5 + 1} p] →
+                            {s₀ : n₀ → Units.{0} ℤ} →
+                              {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                                New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p →
+                                  New.G.{u_1, u_2} E s →
+                                    Matrix.GeneralLinearGroup.{u_5, u_1} p (New.𝔸.{u_1} E) →
+                                      Matrix.{u_2, max u_4 u_5, u_1} n (Sum.{u_5, u_4} (Sum.{u_5, u_5} p p) n₀)
+                                        (New.𝔸.{u_1} E)
+New.Space.Splitting.gram_eq_hyperbolicSum.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  [inst_8 : New.WeilData.{u_1} E] (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  have M :=
+    Matrix.fromCols.{u_1, u_2, u_5, u_4}
+      (Matrix.fromCols.{u_1, u_2, u_5, u_5} (New.Space.Splitting.l.{u_1, u_2, u_4, u_5} D)
+        (New.Space.Splitting.k.{u_1, u_2, u_4, u_5} D))
+      (New.Space.Splitting.i.{u_1, u_2, u_4, u_5} D);
+  Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_5 + 1)}
+    (HMul.hMul.{max (max (max u_1 u_2) u_4) u_5, max (max (max u_1 u_2) u_4) u_5, max (max u_1 u_4) u_5}
+      (HMul.hMul.{max (max (max u_1 u_2) u_4) u_5, max u_1 u_2, max (max (max u_1 u_2) u_4) u_5}
+        (Matrix.conjTranspose.{u_1, u_2, max u_4 u_5} M) (New.Space.J.{u_1, u_2} V))
+      M)
+    (New.Space.J.{u_1, max u_4 u_5} (New.Exchange.hyperbolicSum.{u_1, u_4, u_5} p V₀))
+New.Space.Splitting.gram_frameAt.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p) (g : New.G.{u_1, u_2} E s)
+  (t : Matrix.GeneralLinearGroup.{u_5, u_1} p (New.𝔸.{u_1} E)),
+  Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_5 + 1)}
+    (HMul.hMul.{max (max (max u_1 u_2) u_4) u_5, max (max (max u_1 u_2) u_4) u_5, max (max u_1 u_4) u_5}
+      (HMul.hMul.{max (max (max u_1 u_2) u_4) u_5, max u_1 u_2, max (max (max u_1 u_2) u_4) u_5}
+        (Matrix.conjTranspose.{u_1, u_2, max u_4 u_5} (New.Space.Splitting.frameAt.{u_1, u_2, u_4, u_5} D g t))
+        (New.stdForm.{u_1, u_2} E s))
+      (New.Space.Splitting.frameAt.{u_1, u_2, u_4, u_5} D g t))
+    (Matrix.fromBlocks.{u_5, u_4, u_5, u_4, u_1} (Matrix.fromBlocks.{u_5, u_5, u_5, u_5, u_1} 0 1 1 0) 0 0
+      (New.stdForm.{u_1, u_4} E s₀))
+New.Space.Splitting.gram_ii.{u_1, u_2, u_4, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] {s₀ : n₀ → Units.{0} ℤ}
+  {V₀ : New.Space.{u_1, u_4} E n₀ s₀} {p : Type u_7} [inst_6 : Fintype.{u_7} p] [inst_7 : DecidableEq.{u_7 + 1} p]
+  (self : New.Space.Splitting.{u_1, u_2, u_4, u_7} V V₀ p),
+  Eq.{max (u_1 + 1) (u_4 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_4, max u_1 u_4}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4}
+        (Matrix.conjTranspose.{u_1, u_2, u_4} (New.Space.Splitting.i.{u_1, u_2, u_4, u_7} self))
+        (New.Space.J.{u_1, u_2} V))
+      (New.Space.Splitting.i.{u_1, u_2, u_4, u_7} self))
+    (New.Space.J.{u_1, u_4} V₀)
+New.Space.Splitting.gram_ik.{u_1, u_2, u_4, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] {s₀ : n₀ → Units.{0} ℤ}
+  {V₀ : New.Space.{u_1, u_4} E n₀ s₀} {p : Type u_7} [inst_6 : Fintype.{u_7} p] [inst_7 : DecidableEq.{u_7 + 1} p]
+  (self : New.Space.Splitting.{u_1, u_2, u_4, u_7} V V₀ p),
+  Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4}
+        (Matrix.conjTranspose.{u_1, u_2, u_4} (New.Space.Splitting.i.{u_1, u_2, u_4, u_7} self))
+        (New.Space.J.{u_1, u_2} V))
+      (New.Space.Splitting.k.{u_1, u_2, u_4, u_7} self))
+    0
+New.Space.Splitting.gram_il.{u_1, u_2, u_4, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] {s₀ : n₀ → Units.{0} ℤ}
+  {V₀ : New.Space.{u_1, u_4} E n₀ s₀} {p : Type u_7} [inst_6 : Fintype.{u_7} p] [inst_7 : DecidableEq.{u_7 + 1} p]
+  (self : New.Space.Splitting.{u_1, u_2, u_4, u_7} V V₀ p),
+  Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4}
+        (Matrix.conjTranspose.{u_1, u_2, u_4} (New.Space.Splitting.i.{u_1, u_2, u_4, u_7} self))
+        (New.Space.J.{u_1, u_2} V))
+      (New.Space.Splitting.l.{u_1, u_2, u_4, u_7} self))
+    0
+New.Space.Splitting.gram_ki.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_5 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_4, max (max u_1 u_4) u_5}
+      (HMul.hMul.{max (max u_1 u_2) u_5, max u_1 u_2, max (max u_1 u_2) u_5}
+        (Matrix.conjTranspose.{u_1, u_2, u_5} (New.Space.Splitting.k.{u_1, u_2, u_4, u_5} D))
+        (New.Space.J.{u_1, u_2} V))
+      (New.Space.Splitting.i.{u_1, u_2, u_4, u_5} D))
+    0
+New.Space.Splitting.gram_kk.{u_1, u_2, u_4, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] {s₀ : n₀ → Units.{0} ℤ}
+  {V₀ : New.Space.{u_1, u_4} E n₀ s₀} {p : Type u_7} [inst_6 : Fintype.{u_7} p] [inst_7 : DecidableEq.{u_7 + 1} p]
+  (self : New.Space.Splitting.{u_1, u_2, u_4, u_7} V V₀ p),
+  Eq.{max (u_1 + 1) (u_7 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+      (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7}
+        (Matrix.conjTranspose.{u_1, u_2, u_7} (New.Space.Splitting.k.{u_1, u_2, u_4, u_7} self))
+        (New.Space.J.{u_1, u_2} V))
+      (New.Space.Splitting.k.{u_1, u_2, u_4, u_7} self))
+    0
+New.Space.Splitting.gram_kl.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  Eq.{max (u_1 + 1) (u_5 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_5, max u_1 u_5}
+      (HMul.hMul.{max (max u_1 u_2) u_5, max u_1 u_2, max (max u_1 u_2) u_5}
+        (Matrix.conjTranspose.{u_1, u_2, u_5} (New.Space.Splitting.k.{u_1, u_2, u_4, u_5} D))
+        (New.Space.J.{u_1, u_2} V))
+      (New.Space.Splitting.l.{u_1, u_2, u_4, u_5} D))
+    1
+New.Space.Splitting.gram_li.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_5 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_4, max (max u_1 u_4) u_5}
+      (HMul.hMul.{max (max u_1 u_2) u_5, max u_1 u_2, max (max u_1 u_2) u_5}
+        (Matrix.conjTranspose.{u_1, u_2, u_5} (New.Space.Splitting.l.{u_1, u_2, u_4, u_5} D))
+        (New.Space.J.{u_1, u_2} V))
+      (New.Space.Splitting.i.{u_1, u_2, u_4, u_5} D))
+    0
+New.Space.Splitting.gram_lk.{u_1, u_2, u_4, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] {s₀ : n₀ → Units.{0} ℤ}
+  {V₀ : New.Space.{u_1, u_4} E n₀ s₀} {p : Type u_7} [inst_6 : Fintype.{u_7} p] [inst_7 : DecidableEq.{u_7 + 1} p]
+  (self : New.Space.Splitting.{u_1, u_2, u_4, u_7} V V₀ p),
+  Eq.{max (u_1 + 1) (u_7 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+      (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7}
+        (Matrix.conjTranspose.{u_1, u_2, u_7} (New.Space.Splitting.l.{u_1, u_2, u_4, u_7} self))
+        (New.Space.J.{u_1, u_2} V))
+      (New.Space.Splitting.k.{u_1, u_2, u_4, u_7} self))
+    1
+New.Space.Splitting.gram_ll.{u_1, u_2, u_4, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] {s₀ : n₀ → Units.{0} ℤ}
+  {V₀ : New.Space.{u_1, u_4} E n₀ s₀} {p : Type u_7} [inst_6 : Fintype.{u_7} p] [inst_7 : DecidableEq.{u_7 + 1} p]
+  (self : New.Space.Splitting.{u_1, u_2, u_4, u_7} V V₀ p),
+  Eq.{max (u_1 + 1) (u_7 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+      (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7}
+        (Matrix.conjTranspose.{u_1, u_2, u_7} (New.Space.Splitting.l.{u_1, u_2, u_4, u_7} self))
+        (New.Space.J.{u_1, u_2} V))
+      (New.Space.Splitting.l.{u_1, u_2, u_4, u_7} self))
+    0
+New.Space.Splitting.i.{u_1, u_2, u_4, u_7} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  [inst_4 : Fintype.{u_4} n₀] →
+                    [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                      {s₀ : n₀ → Units.{0} ℤ} →
+                        {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                          {p : Type u_7} →
+                            [inst_6 : Fintype.{u_7} p] →
+                              [inst_7 : DecidableEq.{u_7 + 1} p] →
+                                New.Space.Splitting.{u_1, u_2, u_4, u_7} V V₀ p → Matrix.{u_2, u_4, u_1} n n₀ E
+New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  {p : Type u_5} →
+                    [inst_4 : Fintype.{u_4} n₀] →
+                      [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                        [inst_6 : Fintype.{u_5} p] →
+                          [inst_7 : DecidableEq.{u_5 + 1} p] →
+                            {s₀ : n₀ → Units.{0} ℤ} →
+                              {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                                New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p →
+                                  Matrix.{u_2, u_4, u_1} n n₀ (New.𝔸.{u_1} E)
+New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  {p : Type u_5} →
+                    [inst_4 : Fintype.{u_4} n₀] →
+                      [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                        [inst_6 : Fintype.{u_5} p] →
+                          [inst_7 : DecidableEq.{u_5 + 1} p] →
+                            {s₀ : n₀ → Units.{0} ℤ} →
+                              {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                                New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p →
+                                  Matrix.{u_4, u_2, u_1} n₀ n (New.𝔸.{u_1} E)
+New.Space.Splitting.iCoord_mul_iAdelic.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  Eq.{max (u_1 + 1) (u_4 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_4, max u_1 u_4}
+      (New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D))
+    1
+New.Space.Splitting.iCoord_mul_iAdelic_mul.{u_1, u_2, u_4, u_5, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p) {m : Type u_7}
+  (X : Matrix.{u_4, u_7, u_1} n₀ m (New.𝔸.{u_1} E)),
+  Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+      (New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} D)
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_4) u_7, max (max u_1 u_2) u_7}
+        (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D) X))
+    X
+New.Space.Splitting.iCoord_mul_kAdelic.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_5 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_5, max (max u_1 u_4) u_5}
+      (New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} D))
+    0
+New.Space.Splitting.iCoord_mul_kAdelic_mul.{u_1, u_2, u_4, u_5, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p) {m : Type u_7} (X : Matrix.{u_5, u_7, u_1} p m (New.𝔸.{u_1} E)),
+  Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+      (New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} D)
+      (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_5) u_7, max (max u_1 u_2) u_7}
+        (New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} D) X))
+    0
+New.Space.Splitting.iCoord_mul_lAdelic.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_5 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_5, max (max u_1 u_4) u_5}
+      (New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} D))
+    0
+New.Space.Splitting.iCoord_mul_lAdelic_mul.{u_1, u_2, u_4, u_5, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p) {m : Type u_7} (X : Matrix.{u_5, u_7, u_1} p m (New.𝔸.{u_1} E)),
+  Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+      (New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} D)
+      (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_5) u_7, max (max u_1 u_2) u_7}
+        (New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} D) X))
+    0
+New.Space.Splitting.k.{u_1, u_2, u_4, u_7} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  [inst_4 : Fintype.{u_4} n₀] →
+                    [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                      {s₀ : n₀ → Units.{0} ℤ} →
+                        {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                          {p : Type u_7} →
+                            [inst_6 : Fintype.{u_7} p] →
+                              [inst_7 : DecidableEq.{u_7 + 1} p] →
+                                New.Space.Splitting.{u_1, u_2, u_4, u_7} V V₀ p → Matrix.{u_2, u_7, u_1} n p E
+New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  {p : Type u_5} →
+                    [inst_4 : Fintype.{u_4} n₀] →
+                      [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                        [inst_6 : Fintype.{u_5} p] →
+                          [inst_7 : DecidableEq.{u_5 + 1} p] →
+                            {s₀ : n₀ → Units.{0} ℤ} →
+                              {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                                New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p →
+                                  Matrix.{u_2, u_5, u_1} n p (New.𝔸.{u_1} E)
+New.Space.Splitting.kAdelic_mulVec_mem_ratVectors.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p) {b : p → New.𝔸.{u_1} E},
+  Membership.mem.{max u_1 u_5, max u_1 u_5} (New.ratVectors.{u_1, u_5} E p) b →
+    Membership.mem.{max u_2 u_1, max u_1 u_2} (New.Space.ratVectors.{u_1, u_2} V)
+      (Matrix.mulVec.{u_1, u_2, u_5} (New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} D) b)
+New.Space.Splitting.kCoord.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  {p : Type u_5} →
+                    [inst_4 : Fintype.{u_4} n₀] →
+                      [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                        [inst_6 : Fintype.{u_5} p] →
+                          [inst_7 : DecidableEq.{u_5 + 1} p] →
+                            {s₀ : n₀ → Units.{0} ℤ} →
+                              {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                                New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p →
+                                  Matrix.{u_5, u_2, u_1} p n (New.𝔸.{u_1} E)
+New.Space.Splitting.kCoord_mul_iAdelic.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_5 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_4, max (max u_1 u_4) u_5}
+      (New.Space.Splitting.kCoord.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D))
+    0
+New.Space.Splitting.kCoord_mul_iAdelic_mul.{u_1, u_2, u_4, u_5, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p) {m : Type u_7}
+  (X : Matrix.{u_4, u_7, u_1} n₀ m (New.𝔸.{u_1} E)),
+  Eq.{max (max (u_1 + 1) (u_5 + 1)) (u_7 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_7, max (max u_1 u_5) u_7}
+      (New.Space.Splitting.kCoord.{u_1, u_2, u_4, u_5} D)
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_4) u_7, max (max u_1 u_2) u_7}
+        (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D) X))
+    0
+New.Space.Splitting.kCoord_mul_kAdelic.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  Eq.{max (u_1 + 1) (u_5 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_5, max u_1 u_5}
+      (New.Space.Splitting.kCoord.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} D))
+    1
+New.Space.Splitting.kCoord_mul_kAdelic_mul.{u_1, u_2, u_4, u_5, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p) {m : Type u_7} (X : Matrix.{u_5, u_7, u_1} p m (New.𝔸.{u_1} E)),
+  Eq.{max (max (u_1 + 1) (u_5 + 1)) (u_7 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_7, max (max u_1 u_5) u_7}
+      (New.Space.Splitting.kCoord.{u_1, u_2, u_4, u_5} D)
+      (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_5) u_7, max (max u_1 u_2) u_7}
+        (New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} D) X))
+    X
+New.Space.Splitting.kCoord_mul_lAdelic.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  Eq.{max (u_1 + 1) (u_5 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_5, max u_1 u_5}
+      (New.Space.Splitting.kCoord.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} D))
+    0
+New.Space.Splitting.kCoord_mul_lAdelic_mul.{u_1, u_2, u_4, u_5, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p) {m : Type u_7} (X : Matrix.{u_5, u_7, u_1} p m (New.𝔸.{u_1} E)),
+  Eq.{max (max (u_1 + 1) (u_5 + 1)) (u_7 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_7, max (max u_1 u_5) u_7}
+      (New.Space.Splitting.kCoord.{u_1, u_2, u_4, u_5} D)
+      (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_5) u_7, max (max u_1 u_2) u_7}
+        (New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} D) X))
+    0
+New.Space.Splitting.l.{u_1, u_2, u_4, u_7} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  [inst_4 : Fintype.{u_4} n₀] →
+                    [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                      {s₀ : n₀ → Units.{0} ℤ} →
+                        {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                          {p : Type u_7} →
+                            [inst_6 : Fintype.{u_7} p] →
+                              [inst_7 : DecidableEq.{u_7 + 1} p] →
+                                New.Space.Splitting.{u_1, u_2, u_4, u_7} V V₀ p → Matrix.{u_2, u_7, u_1} n p E
+New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  {p : Type u_5} →
+                    [inst_4 : Fintype.{u_4} n₀] →
+                      [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                        [inst_6 : Fintype.{u_5} p] →
+                          [inst_7 : DecidableEq.{u_5 + 1} p] →
+                            {s₀ : n₀ → Units.{0} ℤ} →
+                              {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                                New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p →
+                                  Matrix.{u_2, u_5, u_1} n p (New.𝔸.{u_1} E)
+New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  {p : Type u_5} →
+                    [inst_4 : Fintype.{u_4} n₀] →
+                      [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                        [inst_6 : Fintype.{u_5} p] →
+                          [inst_7 : DecidableEq.{u_5 + 1} p] →
+                            {s₀ : n₀ → Units.{0} ℤ} →
+                              {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                                New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p →
+                                  Matrix.{u_5, u_2, u_1} p n (New.𝔸.{u_1} E)
+New.Space.Splitting.lCoord_mul_adeleMatrix.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {g : New.G.{u_1, u_2} E s} {V : New.Space.{u_1, u_2} E n s}
+  {n₀ : Type u_4} {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀]
+  [inst_6 : Fintype.{u_5} p] [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ}
+  {V₀ : New.Space.{u_1, u_4} E n₀ s₀} (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p)
+  {a : Matrix.GeneralLinearGroup.{u_5, u_1} p (New.𝔸.{u_1} E)},
+  New.Space.Splitting.ActsOnFrame.{u_1, u_2, u_4, u_5} D g ↑a →
+    Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_5 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_5, max u_1 u_2, max (max u_1 u_2) u_5}
+        (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D) (New.G.adeleMatrix.{u_1, u_2} g))
+      (HMul.hMul.{max u_1 u_5, max (max u_1 u_2) u_5, max (max u_1 u_2) u_5}
+        (Matrix.conjTranspose.{u_1, u_5, u_5} ↑(Inv.inv.{max u_1 u_5} a))
+        (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D))
+New.Space.Splitting.lCoord_mul_iAdelic.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_5 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_4, max (max u_1 u_4) u_5}
+      (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D))
+    0
+New.Space.Splitting.lCoord_mul_iAdelic_mul.{u_1, u_2, u_4, u_5, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p) {m : Type u_7}
+  (X : Matrix.{u_4, u_7, u_1} n₀ m (New.𝔸.{u_1} E)),
+  Eq.{max (max (u_1 + 1) (u_5 + 1)) (u_7 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_7, max (max u_1 u_5) u_7}
+      (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D)
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_4) u_7, max (max u_1 u_2) u_7}
+        (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D) X))
+    0
+New.Space.Splitting.lCoord_mul_inv_adeleMatrix.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {g : New.G.{u_1, u_2} E s} {V : New.Space.{u_1, u_2} E n s}
+  {n₀ : Type u_4} {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀]
+  [inst_6 : Fintype.{u_5} p] [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ}
+  {V₀ : New.Space.{u_1, u_4} E n₀ s₀} (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p)
+  {a : Matrix.{u_5, u_5, u_1} p p (New.𝔸.{u_1} E)},
+  New.Space.Splitting.ActsOnFrame.{u_1, u_2, u_4, u_5} D g a →
+    Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_5 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_5, max u_1 u_2, max (max u_1 u_2) u_5}
+        (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D) (New.G.adeleMatrix.{u_1, u_2} (Inv.inv.{max u_1 u_2} g)))
+      (HMul.hMul.{max u_1 u_5, max (max u_1 u_2) u_5, max (max u_1 u_2) u_5} (Matrix.conjTranspose.{u_1, u_5, u_5} a)
+        (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D))
+New.Space.Splitting.lCoord_mul_kAdelic.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  Eq.{max (u_1 + 1) (u_5 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_5, max u_1 u_5}
+      (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} D))
+    0
+New.Space.Splitting.lCoord_mul_kAdelic_mul.{u_1, u_2, u_4, u_5, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p) {m : Type u_7} (X : Matrix.{u_5, u_7, u_1} p m (New.𝔸.{u_1} E)),
+  Eq.{max (max (u_1 + 1) (u_5 + 1)) (u_7 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_7, max (max u_1 u_5) u_7}
+      (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D)
+      (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_5) u_7, max (max u_1 u_2) u_7}
+        (New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} D) X))
+    0
+New.Space.Splitting.lCoord_mul_lAdelic.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  Eq.{max (u_1 + 1) (u_5 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_5, max u_1 u_5}
+      (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} D))
+    1
+New.Space.Splitting.lCoord_mul_lAdelic_mul.{u_1, u_2, u_4, u_5, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p) {m : Type u_7} (X : Matrix.{u_5, u_7, u_1} p m (New.𝔸.{u_1} E)),
+  Eq.{max (max (u_1 + 1) (u_5 + 1)) (u_7 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_7, max (max u_1 u_5) u_7}
+      (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D)
+      (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_5) u_7, max (max u_1 u_2) u_7}
+        (New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} D) X))
+    X
+New.Space.Splitting.levi.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  {p : Type u_5} →
+                    [inst_4 : Fintype.{u_4} n₀] →
+                      [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                        [inst_6 : Fintype.{u_5} p] →
+                          [inst_7 : DecidableEq.{u_5 + 1} p] →
+                            {s₀ : n₀ → Units.{0} ℤ} →
+                              {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                                New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p →
+                                  MonoidHom.{max (max u_4 u_1) u_1 u_5, max u_2 u_1}
+                                    (Prod.{max u_1 u_5, max u_4 u_1}
+                                      (Matrix.GeneralLinearGroup.{u_5, u_1} p (New.𝔸.{u_1} E)) (New.G.{u_1, u_4} E s₀))
+                                    (New.G.{u_1, u_2} E s)
+New.Space.Splitting.levi_conj_radicalElement.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  [inst_8 : New.WeilData.{u_1} E] (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p)
+  (c : Matrix.{u_4, u_5, u_1} n₀ p (New.𝔸.{u_1} E)) (b : Matrix.{u_5, u_5, u_1} p p (New.𝔸.{u_1} E))
+  (a : Matrix.GeneralLinearGroup.{u_5, u_1} p (New.𝔸.{u_1} E)) (g : New.G.{u_1, u_4} E s₀),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+    (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+      ((New.Space.Splitting.levi.{u_1, u_2, u_4, u_5} D) (Prod.mk.{max u_1 u_5, max u_1 u_4} a g))
+      (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D c b))
+    (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+      (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D
+        (HMul.hMul.{max (max u_1 u_4) u_5, max u_1 u_5, max (max u_1 u_4) u_5}
+          (HMul.hMul.{max u_1 u_4, max (max u_1 u_4) u_5, max (max u_1 u_4) u_5} (New.G.adeleMatrix.{u_1, u_4} g) c)
+          (Matrix.conjTranspose.{u_1, u_5, u_5} ↑a))
+        (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5} (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5} (↑a) b)
+          (Matrix.conjTranspose.{u_1, u_5, u_5} ↑a)))
+      ((New.Space.Splitting.levi.{u_1, u_2, u_4, u_5} D) (Prod.mk.{max u_1 u_5, max u_1 u_4} a g)))
+New.Space.Splitting.levi_mem_Gamma.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p) (a : Matrix.GeneralLinearGroup.{u_5, u_1} p E)
+  {g₀ : New.G.{u_1, u_4} E s₀},
+  Membership.mem.{max u_1 u_4, max u_1 u_4} (New.Space.Γ.{u_1, u_4} V₀) g₀ →
+    Membership.mem.{max u_1 u_2, max u_1 u_2} (New.Space.Γ.{u_1, u_2} V)
+      ((New.Space.Splitting.levi.{u_1, u_2, u_4, u_5} D)
+        (Prod.mk.{max u_1 u_5, max u_1 u_4} ((Matrix.GeneralLinearGroup.map.{u_5, u_1, u_1} New.toAdele.{u_1}) a) g₀))
+New.Space.Splitting.levi_mul_iAdelic.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p) (a : Matrix.GeneralLinearGroup.{u_5, u_1} p (New.𝔸.{u_1} E))
+  (g : New.G.{u_1, u_4} E s₀),
+  Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1)}
+    (HMul.hMul.{max u_1 u_2, max (max u_1 u_2) u_4, max (max u_1 u_2) u_4}
+      (New.G.adeleMatrix.{u_1, u_2}
+        ((New.Space.Splitting.levi.{u_1, u_2, u_4, u_5} D) (Prod.mk.{max u_1 u_5, max u_1 u_4} a g)))
+      (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D))
+    (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_4, max (max u_1 u_2) u_4}
+      (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D) (New.G.adeleMatrix.{u_1, u_4} g))
+New.Space.Splitting.levi_mul_lAdelic.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p) (a : Matrix.GeneralLinearGroup.{u_5, u_1} p (New.𝔸.{u_1} E))
+  (g : New.G.{u_1, u_4} E s₀),
+  Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_5 + 1)}
+    (HMul.hMul.{max u_1 u_2, max (max u_1 u_2) u_5, max (max u_1 u_2) u_5}
+      (New.G.adeleMatrix.{u_1, u_2}
+        ((New.Space.Splitting.levi.{u_1, u_2, u_4, u_5} D) (Prod.mk.{max u_1 u_5, max u_1 u_4} a g)))
+      (New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} D))
+    (HMul.hMul.{max (max u_1 u_2) u_5, max u_1 u_5, max (max u_1 u_2) u_5}
+      (New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} D)
+      (Matrix.conjTranspose.{u_1, u_5, u_5} ↑(Inv.inv.{max u_1 u_5} a)))
+New.Space.Splitting.mk.{u_1, u_2, u_4, u_7} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  [inst_4 : Fintype.{u_4} n₀] →
+                    [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                      {s₀ : n₀ → Units.{0} ℤ} →
+                        {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                          {p : Type u_7} →
+                            [inst_6 : Fintype.{u_7} p] →
+                              [inst_7 : DecidableEq.{u_7 + 1} p] →
+                                (k l : Matrix.{u_2, u_7, u_1} n p E) →
+                                  (i : Matrix.{u_2, u_4, u_1} n n₀ E) →
+                                    Eq.{max (u_1 + 1) (u_7 + 1)}
+                                        (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+                                          (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7}
+                                            (Matrix.conjTranspose.{u_1, u_2, u_7} k) (New.Space.J.{u_1, u_2} V))
+                                          k)
+                                        0 →
+                                      Eq.{max (u_1 + 1) (u_7 + 1)}
+                                          (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+                                            (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7}
+                                              (Matrix.conjTranspose.{u_1, u_2, u_7} l) (New.Space.J.{u_1, u_2} V))
+                                            l)
+                                          0 →
+                                        Eq.{max (u_1 + 1) (u_7 + 1)}
+                                            (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+                                              (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7}
+                                                (Matrix.conjTranspose.{u_1, u_2, u_7} l) (New.Space.J.{u_1, u_2} V))
+                                              k)
+                                            1 →
+                                          Eq.{max (u_1 + 1) (u_4 + 1)}
+                                              (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_4, max u_1 u_4}
+                                                (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4}
+                                                  (Matrix.conjTranspose.{u_1, u_2, u_4} i) (New.Space.J.{u_1, u_2} V))
+                                                i)
+                                              (New.Space.J.{u_1, u_4} V₀) →
+                                            Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+                                                (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7,
+                                                    max (max u_1 u_4) u_7}
+                                                  (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4}
+                                                    (Matrix.conjTranspose.{u_1, u_2, u_4} i) (New.Space.J.{u_1, u_2} V))
+                                                  k)
+                                                0 →
+                                              Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+                                                  (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7,
+                                                      max (max u_1 u_4) u_7}
+                                                    (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2,
+                                                        max (max u_1 u_2) u_4}
+                                                      (Matrix.conjTranspose.{u_1, u_2, u_4} i)
+                                                      (New.Space.J.{u_1, u_2} V))
+                                                    l)
+                                                  0 →
+                                                Eq.{1} (Fintype.card.{u_2} n)
+                                                    (HAdd.hAdd.{0, 0, 0} (Fintype.card.{u_4} n₀)
+                                                      (HMul.hMul.{0, 0, 0} 2 (Fintype.card.{u_7} p))) →
+                                                  New.Space.Splitting.{u_1, u_2, u_4, u_7} V V₀ p
+New.Space.Splitting.mk.inj.{u_1, u_2, u_4, u_7} : ∀ {E : Type u_1} {inst : Field.{u_1} E} {inst_1 : New.CMType.{u_1} E} {n : Type u_2} {inst_2 : Fintype.{u_2} n}
+  {inst_3 : DecidableEq.{u_2 + 1} n} {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {inst_4 : Fintype.{u_4} n₀} {inst_5 : DecidableEq.{u_4 + 1} n₀} {s₀ : n₀ → Units.{0} ℤ}
+  {V₀ : New.Space.{u_1, u_4} E n₀ s₀} {p : Type u_7} {inst_6 : Fintype.{u_7} p} {inst_7 : DecidableEq.{u_7 + 1} p}
+  {k l : Matrix.{u_2, u_7, u_1} n p E} {i : Matrix.{u_2, u_4, u_1} n n₀ E}
+  {gram_kk :
+    Eq.{max (u_1 + 1) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7} (Matrix.conjTranspose.{u_1, u_2, u_7} k)
+          (New.Space.J.{u_1, u_2} V))
+        k)
+      0}
+  {gram_ll :
+    Eq.{max (u_1 + 1) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7} (Matrix.conjTranspose.{u_1, u_2, u_7} l)
+          (New.Space.J.{u_1, u_2} V))
+        l)
+      0}
+  {gram_lk :
+    Eq.{max (u_1 + 1) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7} (Matrix.conjTranspose.{u_1, u_2, u_7} l)
+          (New.Space.J.{u_1, u_2} V))
+        k)
+      1}
+  {gram_ii :
+    Eq.{max (u_1 + 1) (u_4 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_4, max u_1 u_4}
+        (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4} (Matrix.conjTranspose.{u_1, u_2, u_4} i)
+          (New.Space.J.{u_1, u_2} V))
+        i)
+      (New.Space.J.{u_1, u_4} V₀)}
+  {gram_ik :
+    Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4} (Matrix.conjTranspose.{u_1, u_2, u_4} i)
+          (New.Space.J.{u_1, u_2} V))
+        k)
+      0}
+  {gram_il :
+    Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4} (Matrix.conjTranspose.{u_1, u_2, u_4} i)
+          (New.Space.J.{u_1, u_2} V))
+        l)
+      0}
+  {card_eq :
+    Eq.{1} (Fintype.card.{u_2} n)
+      (HAdd.hAdd.{0, 0, 0} (Fintype.card.{u_4} n₀) (HMul.hMul.{0, 0, 0} 2 (Fintype.card.{u_7} p)))}
+  {k_1 l_1 : Matrix.{u_2, u_7, u_1} n p E} {i_1 : Matrix.{u_2, u_4, u_1} n n₀ E}
+  {gram_kk_1 :
+    Eq.{max (u_1 + 1) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7}
+          (Matrix.conjTranspose.{u_1, u_2, u_7} k_1) (New.Space.J.{u_1, u_2} V))
+        k_1)
+      0}
+  {gram_ll_1 :
+    Eq.{max (u_1 + 1) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7}
+          (Matrix.conjTranspose.{u_1, u_2, u_7} l_1) (New.Space.J.{u_1, u_2} V))
+        l_1)
+      0}
+  {gram_lk_1 :
+    Eq.{max (u_1 + 1) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7}
+          (Matrix.conjTranspose.{u_1, u_2, u_7} l_1) (New.Space.J.{u_1, u_2} V))
+        k_1)
+      1}
+  {gram_ii_1 :
+    Eq.{max (u_1 + 1) (u_4 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_4, max u_1 u_4}
+        (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4}
+          (Matrix.conjTranspose.{u_1, u_2, u_4} i_1) (New.Space.J.{u_1, u_2} V))
+        i_1)
+      (New.Space.J.{u_1, u_4} V₀)}
+  {gram_ik_1 :
+    Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4}
+          (Matrix.conjTranspose.{u_1, u_2, u_4} i_1) (New.Space.J.{u_1, u_2} V))
+        k_1)
+      0}
+  {gram_il_1 :
+    Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4}
+          (Matrix.conjTranspose.{u_1, u_2, u_4} i_1) (New.Space.J.{u_1, u_2} V))
+        l_1)
+      0}
+  {card_eq_1 :
+    Eq.{1} (Fintype.card.{u_2} n)
+      (HAdd.hAdd.{0, 0, 0} (Fintype.card.{u_4} n₀) (HMul.hMul.{0, 0, 0} 2 (Fintype.card.{u_7} p)))},
+  Eq.{max (max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1)) (u_7 + 1)}
+      (New.Space.Splitting.mk.{u_1, u_2, u_4, u_7} k l i gram_kk gram_ll gram_lk gram_ii gram_ik gram_il card_eq)
+      (New.Space.Splitting.mk.{u_1, u_2, u_4, u_7} k_1 l_1 i_1 gram_kk_1 gram_ll_1 gram_lk_1 gram_ii_1 gram_ik_1
+        gram_il_1 card_eq_1) →
+    Eq.{(max u_2 u_7 u_1) + 1} k k_1 ∧ Eq.{(max u_2 u_7 u_1) + 1} l l_1 ∧ Eq.{(max u_2 u_4 u_1) + 1} i i_1
+New.Space.Splitting.mk.injEq.{u_1, u_2, u_4, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] {s₀ : n₀ → Units.{0} ℤ}
+  {V₀ : New.Space.{u_1, u_4} E n₀ s₀} {p : Type u_7} [inst_6 : Fintype.{u_7} p] [inst_7 : DecidableEq.{u_7 + 1} p]
+  (k l : Matrix.{u_2, u_7, u_1} n p E) (i : Matrix.{u_2, u_4, u_1} n n₀ E)
+  (gram_kk :
+    Eq.{max (u_1 + 1) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7} (Matrix.conjTranspose.{u_1, u_2, u_7} k)
+          (New.Space.J.{u_1, u_2} V))
+        k)
+      0)
+  (gram_ll :
+    Eq.{max (u_1 + 1) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7} (Matrix.conjTranspose.{u_1, u_2, u_7} l)
+          (New.Space.J.{u_1, u_2} V))
+        l)
+      0)
+  (gram_lk :
+    Eq.{max (u_1 + 1) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7} (Matrix.conjTranspose.{u_1, u_2, u_7} l)
+          (New.Space.J.{u_1, u_2} V))
+        k)
+      1)
+  (gram_ii :
+    Eq.{max (u_1 + 1) (u_4 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_4, max u_1 u_4}
+        (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4} (Matrix.conjTranspose.{u_1, u_2, u_4} i)
+          (New.Space.J.{u_1, u_2} V))
+        i)
+      (New.Space.J.{u_1, u_4} V₀))
+  (gram_ik :
+    Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4} (Matrix.conjTranspose.{u_1, u_2, u_4} i)
+          (New.Space.J.{u_1, u_2} V))
+        k)
+      0)
+  (gram_il :
+    Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4} (Matrix.conjTranspose.{u_1, u_2, u_4} i)
+          (New.Space.J.{u_1, u_2} V))
+        l)
+      0)
+  (card_eq :
+    Eq.{1} (Fintype.card.{u_2} n)
+      (HAdd.hAdd.{0, 0, 0} (Fintype.card.{u_4} n₀) (HMul.hMul.{0, 0, 0} 2 (Fintype.card.{u_7} p))))
+  (k_1 l_1 : Matrix.{u_2, u_7, u_1} n p E) (i_1 : Matrix.{u_2, u_4, u_1} n n₀ E)
+  (gram_kk_1 :
+    Eq.{max (u_1 + 1) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7}
+          (Matrix.conjTranspose.{u_1, u_2, u_7} k_1) (New.Space.J.{u_1, u_2} V))
+        k_1)
+      0)
+  (gram_ll_1 :
+    Eq.{max (u_1 + 1) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7}
+          (Matrix.conjTranspose.{u_1, u_2, u_7} l_1) (New.Space.J.{u_1, u_2} V))
+        l_1)
+      0)
+  (gram_lk_1 :
+    Eq.{max (u_1 + 1) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7}
+          (Matrix.conjTranspose.{u_1, u_2, u_7} l_1) (New.Space.J.{u_1, u_2} V))
+        k_1)
+      1)
+  (gram_ii_1 :
+    Eq.{max (u_1 + 1) (u_4 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_4, max u_1 u_4}
+        (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4}
+          (Matrix.conjTranspose.{u_1, u_2, u_4} i_1) (New.Space.J.{u_1, u_2} V))
+        i_1)
+      (New.Space.J.{u_1, u_4} V₀))
+  (gram_ik_1 :
+    Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4}
+          (Matrix.conjTranspose.{u_1, u_2, u_4} i_1) (New.Space.J.{u_1, u_2} V))
+        k_1)
+      0)
+  (gram_il_1 :
+    Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4}
+          (Matrix.conjTranspose.{u_1, u_2, u_4} i_1) (New.Space.J.{u_1, u_2} V))
+        l_1)
+      0)
+  (card_eq_1 :
+    Eq.{1} (Fintype.card.{u_2} n)
+      (HAdd.hAdd.{0, 0, 0} (Fintype.card.{u_4} n₀) (HMul.hMul.{0, 0, 0} 2 (Fintype.card.{u_7} p)))),
+  Eq.{1}
+    (Eq.{max (max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1)) (u_7 + 1)}
+      (New.Space.Splitting.mk.{u_1, u_2, u_4, u_7} k l i gram_kk gram_ll gram_lk gram_ii gram_ik gram_il card_eq)
+      (New.Space.Splitting.mk.{u_1, u_2, u_4, u_7} k_1 l_1 i_1 gram_kk_1 gram_ll_1 gram_lk_1 gram_ii_1 gram_ik_1
+        gram_il_1 card_eq_1))
+    (Eq.{(max u_2 u_7 u_1) + 1} k k_1 ∧ Eq.{(max u_2 u_7 u_1) + 1} l l_1 ∧ Eq.{(max u_2 u_4 u_1) + 1} i i_1)
+New.Space.Splitting.mk.sizeOf_spec.{u_1, u_2, u_4, u_7} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] {s₀ : n₀ → Units.{0} ℤ}
+  {V₀ : New.Space.{u_1, u_4} E n₀ s₀} {p : Type u_7} [inst_6 : Fintype.{u_7} p] [inst_7 : DecidableEq.{u_7 + 1} p]
+  [inst_8 : SizeOf.{u_1 + 1} E] [inst_9 : SizeOf.{u_2 + 1} n] [inst_10 : SizeOf.{u_4 + 1} n₀]
+  [inst_11 : SizeOf.{u_7 + 1} p] (k l : Matrix.{u_2, u_7, u_1} n p E) (i : Matrix.{u_2, u_4, u_1} n n₀ E)
+  (gram_kk :
+    Eq.{max (u_1 + 1) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7} (Matrix.conjTranspose.{u_1, u_2, u_7} k)
+          (New.Space.J.{u_1, u_2} V))
+        k)
+      0)
+  (gram_ll :
+    Eq.{max (u_1 + 1) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7} (Matrix.conjTranspose.{u_1, u_2, u_7} l)
+          (New.Space.J.{u_1, u_2} V))
+        l)
+      0)
+  (gram_lk :
+    Eq.{max (u_1 + 1) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7} (Matrix.conjTranspose.{u_1, u_2, u_7} l)
+          (New.Space.J.{u_1, u_2} V))
+        k)
+      1)
+  (gram_ii :
+    Eq.{max (u_1 + 1) (u_4 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_4, max u_1 u_4}
+        (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4} (Matrix.conjTranspose.{u_1, u_2, u_4} i)
+          (New.Space.J.{u_1, u_2} V))
+        i)
+      (New.Space.J.{u_1, u_4} V₀))
+  (gram_ik :
+    Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4} (Matrix.conjTranspose.{u_1, u_2, u_4} i)
+          (New.Space.J.{u_1, u_2} V))
+        k)
+      0)
+  (gram_il :
+    Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7, max (max u_1 u_4) u_7}
+        (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4} (Matrix.conjTranspose.{u_1, u_2, u_4} i)
+          (New.Space.J.{u_1, u_2} V))
+        l)
+      0)
+  (card_eq :
+    Eq.{1} (Fintype.card.{u_2} n)
+      (HAdd.hAdd.{0, 0, 0} (Fintype.card.{u_4} n₀) (HMul.hMul.{0, 0, 0} 2 (Fintype.card.{u_7} p)))),
+  Eq.{1}
+    (sizeOf.{max (max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1)) (u_7 + 1)}
+      (New.Space.Splitting.mk.{u_1, u_2, u_4, u_7} k l i gram_kk gram_ll gram_lk gram_ii gram_ik gram_il card_eq))
+    (HAdd.hAdd.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0}
+        (HAdd.hAdd.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0}
+            (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (sizeOf.{0} gram_kk)) (sizeOf.{0} gram_ll))
+              (sizeOf.{0} gram_lk))
+            (sizeOf.{0} gram_ii))
+          (sizeOf.{0} gram_ik))
+        (sizeOf.{0} gram_il))
+      (sizeOf.{0} card_eq))
+New.Space.Splitting.noConfusionType.{u, u_1, u_2, u_4, u_7} : Sort u →
+  {E : Type u_1} →
+    [inst : Field.{u_1} E] →
+      [inst_1 : New.CMType.{u_1} E] →
+        {n : Type u_2} →
+          [inst_2 : Fintype.{u_2} n] →
+            [inst_3 : DecidableEq.{u_2 + 1} n] →
+              {s : n → Units.{0} ℤ} →
+                {V : New.Space.{u_1, u_2} E n s} →
+                  {n₀ : Type u_4} →
+                    [inst_4 : Fintype.{u_4} n₀] →
+                      [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                        {s₀ : n₀ → Units.{0} ℤ} →
+                          {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                            {p : Type u_7} →
+                              [inst_6 : Fintype.{u_7} p] →
+                                [inst_7 : DecidableEq.{u_7 + 1} p] →
+                                  New.Space.Splitting.{u_1, u_2, u_4, u_7} V V₀ p →
+                                    {E' : Type u_1} →
+                                      [inst' : Field.{u_1} E'] →
+                                        [inst'_1 : New.CMType.{u_1} E'] →
+                                          {n' : Type u_2} →
+                                            [inst'_2 : Fintype.{u_2} n'] →
+                                              [inst'_3 : DecidableEq.{u_2 + 1} n'] →
+                                                {s' : n' → Units.{0} ℤ} →
+                                                  {V' : New.Space.{u_1, u_2} E' n' s'} →
+                                                    {n₀' : Type u_4} →
+                                                      [inst'_4 : Fintype.{u_4} n₀'] →
+                                                        [inst'_5 : DecidableEq.{u_4 + 1} n₀'] →
+                                                          {s₀' : n₀' → Units.{0} ℤ} →
+                                                            {V₀' : New.Space.{u_1, u_4} E' n₀' s₀'} →
+                                                              {p' : Type u_7} →
+                                                                [inst'_6 : Fintype.{u_7} p'] →
+                                                                  [inst'_7 : DecidableEq.{u_7 + 1} p'] →
+                                                                    New.Space.Splitting.{u_1, u_2, u_4, u_7} V' V₀' p' →
+                                                                      Sort u
+New.Space.Splitting.ofDualFrames.{u_1, u_5} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {p : Type u_5} →
+        [inst_2 : Fintype.{u_5} p] →
+          [inst_3 : DecidableEq.{u_5 + 1} p] →
+            {t : Sum.{u_5, u_5} p p → Units.{0} ℤ} →
+              {W : New.Space.{u_1, u_5} E (Sum.{u_5, u_5} p p) t} →
+                (k l : Matrix.{u_5, u_5, u_1} (Sum.{u_5, u_5} p p) p E) →
+                  Eq.{max (u_1 + 1) (u_5 + 1)}
+                        (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5}
+                          (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5} (Matrix.conjTranspose.{u_1, u_5, u_5} k)
+                            (New.Space.J.{u_1, u_5} W))
+                          k)
+                        0 ∧
+                      Eq.{max (u_1 + 1) (u_5 + 1)}
+                          (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5}
+                            (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5} (Matrix.conjTranspose.{u_1, u_5, u_5} l)
+                              (New.Space.J.{u_1, u_5} W))
+                            l)
+                          0 ∧
+                        Eq.{max (u_1 + 1) (u_5 + 1)}
+                          (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5}
+                            (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5} (Matrix.conjTranspose.{u_1, u_5, u_5} l)
+                              (New.Space.J.{u_1, u_5} W))
+                            k)
+                          1 →
+                    New.Space.Splitting.{u_1, u_5, 0, u_5} W (New.stdSpace.{u_1, 0} E Empty) p
+New.Space.Splitting.ofDualFrames_i.{u_1, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {p : Type u_5} [inst_2 : Fintype.{u_5} p]
+  [inst_3 : DecidableEq.{u_5 + 1} p] {t : Sum.{u_5, u_5} p p → Units.{0} ℤ}
+  {W : New.Space.{u_1, u_5} E (Sum.{u_5, u_5} p p) t} (k l : Matrix.{u_5, u_5, u_1} (Sum.{u_5, u_5} p p) p E)
+  (h :
+    Eq.{max (u_1 + 1) (u_5 + 1)}
+        (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5}
+          (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5} (Matrix.conjTranspose.{u_1, u_5, u_5} k)
+            (New.Space.J.{u_1, u_5} W))
+          k)
+        0 ∧
+      Eq.{max (u_1 + 1) (u_5 + 1)}
+          (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5}
+            (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5} (Matrix.conjTranspose.{u_1, u_5, u_5} l)
+              (New.Space.J.{u_1, u_5} W))
+            l)
+          0 ∧
+        Eq.{max (u_1 + 1) (u_5 + 1)}
+          (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5}
+            (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5} (Matrix.conjTranspose.{u_1, u_5, u_5} l)
+              (New.Space.J.{u_1, u_5} W))
+            k)
+          1),
+  Eq.{(max u_5 u_1) + 1} (New.Space.Splitting.i.{u_1, u_5, 0, u_5} (New.Space.Splitting.ofDualFrames.{u_1, u_5} k l h))
+    0
+New.Space.Splitting.ofDualFrames_k.{u_1, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {p : Type u_5} [inst_2 : Fintype.{u_5} p]
+  [inst_3 : DecidableEq.{u_5 + 1} p] {t : Sum.{u_5, u_5} p p → Units.{0} ℤ}
+  {W : New.Space.{u_1, u_5} E (Sum.{u_5, u_5} p p) t} (k l : Matrix.{u_5, u_5, u_1} (Sum.{u_5, u_5} p p) p E)
+  (h :
+    Eq.{max (u_1 + 1) (u_5 + 1)}
+        (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5}
+          (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5} (Matrix.conjTranspose.{u_1, u_5, u_5} k)
+            (New.Space.J.{u_1, u_5} W))
+          k)
+        0 ∧
+      Eq.{max (u_1 + 1) (u_5 + 1)}
+          (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5}
+            (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5} (Matrix.conjTranspose.{u_1, u_5, u_5} l)
+              (New.Space.J.{u_1, u_5} W))
+            l)
+          0 ∧
+        Eq.{max (u_1 + 1) (u_5 + 1)}
+          (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5}
+            (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5} (Matrix.conjTranspose.{u_1, u_5, u_5} l)
+              (New.Space.J.{u_1, u_5} W))
+            k)
+          1),
+  Eq.{(max u_5 u_1) + 1} (New.Space.Splitting.k.{u_1, u_5, 0, u_5} (New.Space.Splitting.ofDualFrames.{u_1, u_5} k l h))
+    k
+New.Space.Splitting.ofDualFrames_l.{u_1, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {p : Type u_5} [inst_2 : Fintype.{u_5} p]
+  [inst_3 : DecidableEq.{u_5 + 1} p] {t : Sum.{u_5, u_5} p p → Units.{0} ℤ}
+  {W : New.Space.{u_1, u_5} E (Sum.{u_5, u_5} p p) t} (k l : Matrix.{u_5, u_5, u_1} (Sum.{u_5, u_5} p p) p E)
+  (h :
+    Eq.{max (u_1 + 1) (u_5 + 1)}
+        (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5}
+          (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5} (Matrix.conjTranspose.{u_1, u_5, u_5} k)
+            (New.Space.J.{u_1, u_5} W))
+          k)
+        0 ∧
+      Eq.{max (u_1 + 1) (u_5 + 1)}
+          (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5}
+            (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5} (Matrix.conjTranspose.{u_1, u_5, u_5} l)
+              (New.Space.J.{u_1, u_5} W))
+            l)
+          0 ∧
+        Eq.{max (u_1 + 1) (u_5 + 1)}
+          (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5}
+            (HMul.hMul.{max u_1 u_5, max u_1 u_5, max u_1 u_5} (Matrix.conjTranspose.{u_1, u_5, u_5} l)
+              (New.Space.J.{u_1, u_5} W))
+            k)
+          1),
+  Eq.{(max u_5 u_1) + 1} (New.Space.Splitting.l.{u_1, u_5, 0, u_5} (New.Space.Splitting.ofDualFrames.{u_1, u_5} k l h))
+    l
+New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  {p : Type u_5} →
+                    [inst_4 : Fintype.{u_4} n₀] →
+                      [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                        [inst_6 : Fintype.{u_5} p] →
+                          [inst_7 : DecidableEq.{u_5 + 1} p] →
+                            {s₀ : n₀ → Units.{0} ℤ} →
+                              {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                                [New.WeilData.{u_1} E] →
+                                  New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p →
+                                    Matrix.{u_4, u_5, u_1} n₀ p (New.𝔸.{u_1} E) →
+                                      Matrix.{u_5, u_5, u_1} p p (New.𝔸.{u_1} E) → New.G.{u_1, u_2} E s
+New.Space.Splitting.radicalElement_inv.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  [inst_8 : New.WeilData.{u_1} E] (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p)
+  (c : Matrix.{u_4, u_5, u_1} n₀ p (New.𝔸.{u_1} E)) (b : Matrix.{u_5, u_5, u_1} p p (New.𝔸.{u_1} E)),
+  Eq.{max (u_1 + 1) (u_2 + 1)} (Inv.inv.{max u_1 u_2} (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D c b))
+    (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D (Neg.neg.{max (max u_1 u_4) u_5} c)
+      (Neg.neg.{max u_1 u_5} b))
+New.Space.Splitting.radicalElement_mem_Gamma.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  [inst_8 : New.WeilData.{u_1} E] (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p)
+  (c : Matrix.{u_4, u_5, u_1} n₀ p E) {b : Matrix.{u_5, u_5, u_1} p p (New.𝔸.{u_1} E)},
+  Membership.mem.{max u_1 u_5, max u_1 u_5} (New.ratMatrices.{u_1, u_5, u_5} E p p) b →
+    Membership.mem.{max u_1 u_2, max u_1 u_2} (New.Space.Γ.{u_1, u_2} V)
+      (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D
+        (HMul.hMul.{max u_1 u_4, max (max u_1 u_4) u_5, max (max u_1 u_4) u_5}
+          (↑(Inv.inv.{max u_1 u_4} (New.Space.x.{u_1, u_4} V₀))) (Matrix.map.{u_1, u_1, u_4, u_5} c ⇑New.toAdele.{u_1}))
+        b)
+New.Space.Splitting.radicalElement_mul.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  [inst_8 : New.WeilData.{u_1} E] (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p)
+  (c : Matrix.{u_4, u_5, u_1} n₀ p (New.𝔸.{u_1} E)) (b : Matrix.{u_5, u_5, u_1} p p (New.𝔸.{u_1} E))
+  (c' : Matrix.{u_4, u_5, u_1} n₀ p (New.𝔸.{u_1} E)) (b' : Matrix.{u_5, u_5, u_1} p p (New.𝔸.{u_1} E)),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+    (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2} (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D c b)
+      (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D c' b'))
+    (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D
+      (HAdd.hAdd.{max (max u_1 u_4) u_5, max (max u_1 u_4) u_5, max (max u_1 u_4) u_5} c c')
+      (HAdd.hAdd.{max u_1 u_5, max u_1 u_5, max u_1 u_5}
+        (HAdd.hAdd.{max u_1 u_5, max u_1 u_5, max u_1 u_5} b
+          (HMul.hMul.{max (max u_1 u_4) u_5, max (max u_1 u_4) u_5, max u_1 u_5}
+            (HMul.hMul.{max (max u_1 u_4) u_5, max u_1 u_4, max (max u_1 u_4) u_5}
+              (HSMul.hSMul.{u_1, max (max u_1 u_4) u_5, max (max u_1 u_4) u_5} (New.toAdele.{u_1} New.WeilData.j.{u_1})
+                (Matrix.conjTranspose.{u_1, u_4, u_5} c))
+              (New.stdForm.{u_1, u_4} E s₀))
+            c'))
+        b'))
+New.Space.Splitting.radicalElement_mul_iAdelic.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  [inst_8 : New.WeilData.{u_1} E] (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p)
+  (c : Matrix.{u_4, u_5, u_1} n₀ p (New.𝔸.{u_1} E)) (b : Matrix.{u_5, u_5, u_1} p p (New.𝔸.{u_1} E)),
+  Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1)}
+    (HMul.hMul.{max u_1 u_2, max (max u_1 u_2) u_4, max (max u_1 u_2) u_4}
+      (New.G.adeleMatrix.{u_1, u_2} (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D c b))
+      (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D))
+    (HAdd.hAdd.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_4, max (max u_1 u_2) u_4}
+      (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D)
+      (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_4) u_5, max (max u_1 u_2) u_4}
+        (New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} D)
+        (HMul.hMul.{max (max u_1 u_4) u_5, max u_1 u_4, max (max u_1 u_4) u_5} (Matrix.conjTranspose.{u_1, u_4, u_5} c)
+          (New.stdForm.{u_1, u_4} E s₀))))
+New.Space.Splitting.radicalElement_zero_mul.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  [inst_8 : New.WeilData.{u_1} E] (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p)
+  (c : Matrix.{u_4, u_5, u_1} n₀ p (New.𝔸.{u_1} E)) (b b' : Matrix.{u_5, u_5, u_1} p p (New.𝔸.{u_1} E)),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+    (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2} (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D 0 b)
+      (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D c b'))
+    (New.Space.Splitting.radicalElement.{u_1, u_2, u_4, u_5} D c
+      (HAdd.hAdd.{max u_1 u_5, max u_1 u_5, max u_1 u_5} b b'))
+New.Space.Splitting.rec.{u, u_1, u_2, u_4, u_7} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  [inst_4 : Fintype.{u_4} n₀] →
+                    [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                      {s₀ : n₀ → Units.{0} ℤ} →
+                        {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                          {p : Type u_7} →
+                            [inst_6 : Fintype.{u_7} p] →
+                              [inst_7 : DecidableEq.{u_7 + 1} p] →
+                                {motive : New.Space.Splitting.{u_1, u_2, u_4, u_7} V V₀ p → Sort u} →
+                                  ((k l : Matrix.{u_2, u_7, u_1} n p E) →
+                                      (i : Matrix.{u_2, u_4, u_1} n n₀ E) →
+                                        (gram_kk :
+                                            Eq.{max (u_1 + 1) (u_7 + 1)}
+                                              (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+                                                (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7}
+                                                  (Matrix.conjTranspose.{u_1, u_2, u_7} k) (New.Space.J.{u_1, u_2} V))
+                                                k)
+                                              0) →
+                                          (gram_ll :
+                                              Eq.{max (u_1 + 1) (u_7 + 1)}
+                                                (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+                                                  (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2, max (max u_1 u_2) u_7}
+                                                    (Matrix.conjTranspose.{u_1, u_2, u_7} l) (New.Space.J.{u_1, u_2} V))
+                                                  l)
+                                                0) →
+                                            (gram_lk :
+                                                Eq.{max (u_1 + 1) (u_7 + 1)}
+                                                  (HMul.hMul.{max (max u_1 u_2) u_7, max (max u_1 u_2) u_7, max u_1 u_7}
+                                                    (HMul.hMul.{max (max u_1 u_2) u_7, max u_1 u_2,
+                                                        max (max u_1 u_2) u_7}
+                                                      (Matrix.conjTranspose.{u_1, u_2, u_7} l)
+                                                      (New.Space.J.{u_1, u_2} V))
+                                                    k)
+                                                  1) →
+                                              (gram_ii :
+                                                  Eq.{max (u_1 + 1) (u_4 + 1)}
+                                                    (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_4,
+                                                        max u_1 u_4}
+                                                      (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2,
+                                                          max (max u_1 u_2) u_4}
+                                                        (Matrix.conjTranspose.{u_1, u_2, u_4} i)
+                                                        (New.Space.J.{u_1, u_2} V))
+                                                      i)
+                                                    (New.Space.J.{u_1, u_4} V₀)) →
+                                                (gram_ik :
+                                                    Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+                                                      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7,
+                                                          max (max u_1 u_4) u_7}
+                                                        (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2,
+                                                            max (max u_1 u_2) u_4}
+                                                          (Matrix.conjTranspose.{u_1, u_2, u_4} i)
+                                                          (New.Space.J.{u_1, u_2} V))
+                                                        k)
+                                                      0) →
+                                                  (gram_il :
+                                                      Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_7 + 1)}
+                                                        (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_7,
+                                                            max (max u_1 u_4) u_7}
+                                                          (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2,
+                                                              max (max u_1 u_2) u_4}
+                                                            (Matrix.conjTranspose.{u_1, u_2, u_4} i)
+                                                            (New.Space.J.{u_1, u_2} V))
+                                                          l)
+                                                        0) →
+                                                    (card_eq :
+                                                        Eq.{1} (Fintype.card.{u_2} n)
+                                                          (HAdd.hAdd.{0, 0, 0} (Fintype.card.{u_4} n₀)
+                                                            (HMul.hMul.{0, 0, 0} 2 (Fintype.card.{u_7} p)))) →
+                                                      motive
+                                                        (New.Space.Splitting.mk.{u_1, u_2, u_4, u_7} k l i gram_kk
+                                                          gram_ll gram_lk gram_ii gram_ik gram_il card_eq)) →
+                                    (t : New.Space.Splitting.{u_1, u_2, u_4, u_7} V V₀ p) → motive t
+New.Space.Splitting.siegelParabolic.{u_1, u_2, u_3} : {E : Type u_1} →
+  {p : Type u_2} →
+    [inst : Field.{u_1} E] →
+      [inst_1 : New.CMType.{u_1} E] →
+        [inst_2 : Fintype.{u_2} p] →
+          [inst_3 : DecidableEq.{u_2 + 1} p] →
+            {n : Type u_3} →
+              [inst_4 : Fintype.{u_3} n] →
+                [inst_5 : DecidableEq.{u_3 + 1} n] →
+                  {s : n → Units.{0} ℤ} →
+                    {V : New.Space.{u_1, u_3} E n s} →
+                      New.Space.Splitting.{u_1, u_3, 0, u_2} V (New.stdSpace.{u_1, 0} E Empty) p →
+                        Subgroup.{max u_1 u_3} ↥(New.U.{u_3, u_1} (New.Space.J.{u_1, u_3} V))
+New.Space.Splitting.siegelParabolic_sup_symm_eq_top.{u_1, u_2, u_3} : ∀ {E : Type u_1} {p : Type u_2} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] [inst_2 : Fintype.{u_2} p]
+  [inst_3 : DecidableEq.{u_2 + 1} p] {n : Type u_3} [inst_4 : Fintype.{u_3} n] [inst_5 : DecidableEq.{u_3 + 1} n]
+  {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_3} E n s}
+  (D : New.Space.Splitting.{u_1, u_3, 0, u_2} V (New.stdSpace.{u_1, 0} E Empty) p) [New.WeilData.{u_1} E],
+  Eq.{max (u_1 + 1) (u_3 + 1)}
+    (New.Space.Splitting.siegelParabolic.{u_1, u_2, u_3} D ⊔
+      New.Space.Splitting.siegelParabolic.{u_1, u_2, u_3} (New.Space.Splitting.symm.{u_1, u_3, 0, u_2} D))
+    Top.top.{max u_1 u_3}
+New.Space.Splitting.sum_frame_mul_coord_eq_one.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+    (HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+      (HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+        (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_5, max u_1 u_2}
+          (New.Space.Splitting.kAdelic.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.kCoord.{u_1, u_2, u_4, u_5} D))
+        (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_4, max u_1 u_2}
+          (New.Space.Splitting.iAdelic.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.iCoord.{u_1, u_2, u_4, u_5} D)))
+      (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_5, max u_1 u_2}
+        (New.Space.Splitting.lAdelic.{u_1, u_2, u_4, u_5} D) (New.Space.Splitting.lCoord.{u_1, u_2, u_4, u_5} D)))
+    1
+New.Space.Splitting.sum_rat_frame_mul_coord_eq_one.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} {V : New.Space.{u_1, u_2} E n s} {n₀ : Type u_4}
+  {p : Type u_5} [inst_4 : Fintype.{u_4} n₀] [inst_5 : DecidableEq.{u_4 + 1} n₀] [inst_6 : Fintype.{u_5} p]
+  [inst_7 : DecidableEq.{u_5 + 1} p] {s₀ : n₀ → Units.{0} ℤ} {V₀ : New.Space.{u_1, u_4} E n₀ s₀}
+  (D : New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+    (HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+      (HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+        (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_5, max u_1 u_2}
+          (New.Space.Splitting.k.{u_1, u_2, u_4, u_5} D)
+          (HMul.hMul.{max (max u_1 u_2) u_5, max u_1 u_2, max (max u_1 u_2) u_5}
+            (Matrix.conjTranspose.{u_1, u_2, u_5} (New.Space.Splitting.l.{u_1, u_2, u_4, u_5} D))
+            (New.Space.J.{u_1, u_2} V)))
+        (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_4, max u_1 u_2}
+          (New.Space.Splitting.i.{u_1, u_2, u_4, u_5} D)
+          (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4}
+            (HMul.hMul.{max u_1 u_4, max (max u_1 u_2) u_4, max (max u_1 u_2) u_4}
+              (Inv.inv.{max u_1 u_4} (New.Space.J.{u_1, u_4} V₀))
+              (Matrix.conjTranspose.{u_1, u_2, u_4} (New.Space.Splitting.i.{u_1, u_2, u_4, u_5} D)))
+            (New.Space.J.{u_1, u_2} V))))
+      (HMul.hMul.{max (max u_1 u_2) u_5, max (max u_1 u_2) u_5, max u_1 u_2}
+        (New.Space.Splitting.l.{u_1, u_2, u_4, u_5} D)
+        (HMul.hMul.{max (max u_1 u_2) u_5, max u_1 u_2, max (max u_1 u_2) u_5}
+          (Matrix.conjTranspose.{u_1, u_2, u_5} (New.Space.Splitting.k.{u_1, u_2, u_4, u_5} D))
+          (New.Space.J.{u_1, u_2} V))))
+    1
+New.Space.Splitting.symm.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      {n : Type u_2} →
+        [inst_2 : Fintype.{u_2} n] →
+          [inst_3 : DecidableEq.{u_2 + 1} n] →
+            {s : n → Units.{0} ℤ} →
+              {V : New.Space.{u_1, u_2} E n s} →
+                {n₀ : Type u_4} →
+                  {p : Type u_5} →
+                    [inst_4 : Fintype.{u_4} n₀] →
+                      [inst_5 : DecidableEq.{u_4 + 1} n₀] →
+                        [inst_6 : Fintype.{u_5} p] →
+                          [inst_7 : DecidableEq.{u_5 + 1} p] →
+                            {s₀ : n₀ → Units.{0} ℤ} →
+                              {V₀ : New.Space.{u_1, u_4} E n₀ s₀} →
+                                New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p →
+                                  New.Space.Splitting.{u_1, u_2, u_4, u_5} V V₀ p
+New.Space.gram_at_point_eq_map.{u_1, u_2, u_4, u_5} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} [inst_2 : Fintype.{u_2} n]
+  [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} (V : New.Space.{u_1, u_2} E n s) {a : Type u_4}
+  {b : Type u_5} (A : Matrix.{u_2, u_4, u_1} n a E) (B : Matrix.{u_2, u_5, u_1} n b E),
+  Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_5 + 1)}
+    (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_5, max (max u_1 u_4) u_5}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4}
+        (Matrix.conjTranspose.{u_1, u_2, u_4}
+          (HMul.hMul.{max u_1 u_2, max (max u_1 u_2) u_4, max (max u_1 u_2) u_4}
+            (↑(Inv.inv.{max u_1 u_2} (New.Space.x.{u_1, u_2} V)))
+            (Matrix.map.{u_1, u_1, u_2, u_4} A ⇑New.toAdele.{u_1})))
+        (New.stdForm.{u_1, u_2} E s))
+      (HMul.hMul.{max u_1 u_2, max (max u_1 u_2) u_5, max (max u_1 u_2) u_5}
+        (↑(Inv.inv.{max u_1 u_2} (New.Space.x.{u_1, u_2} V))) (Matrix.map.{u_1, u_1, u_2, u_5} B ⇑New.toAdele.{u_1})))
+    (Matrix.map.{u_1, u_1, u_4, u_5}
+      (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_5, max (max u_1 u_4) u_5}
+        (HMul.hMul.{max (max u_1 u_2) u_4, max u_1 u_2, max (max u_1 u_2) u_4} (Matrix.conjTranspose.{u_1, u_2, u_4} A)
+          (New.Space.J.{u_1, u_2} V))
+        B)
+      ⇑New.toAdele.{u_1})
+New.Space.ratMap_mulVec_vecAtPoint.{u_1, u_2, u_3} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] {n : Type u_2} {n₁ : Type u_3}
+  [inst_2 : Fintype.{u_2} n] [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ} [inst_4 : Fintype.{u_3} n₁]
+  [inst_5 : DecidableEq.{u_3 + 1} n₁] {s₁ : n₁ → Units.{0} ℤ} {V₁ : New.Space.{u_1, u_3} E n₁ s₁}
+  (V : New.Space.{u_1, u_2} E n s) (i : Matrix.{u_2, u_3, u_1} n n₁ E) (y : n₁ → E),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+    (Matrix.mulVec.{u_1, u_2, u_3} (New.Space.ratMap.{u_1, u_2, u_3} V V₁ i) ((New.Space.vecAtPoint.{u_1, u_3} V₁) y))
+    ((New.Space.vecAtPoint.{u_1, u_2} V) (Matrix.mulVec.{u_1, u_2, u_3} i y))
+New.hyperbolicSigns.{u_1} : (p : Type u_1) → Sum.{u_1, u_1} p p → Units.{0} ℤ
+New.hyperbolicSpace.{u_1, u_2} : (E : Type u_1) →
+  [inst : Field.{u_1} E] →
+    [inst_1 : New.CMType.{u_1} E] →
+      (p : Type u_2) →
+        [inst_2 : Fintype.{u_2} p] →
+          [inst_3 : DecidableEq.{u_2 + 1} p] →
+            [New.WeilData.{u_1} E] → New.Space.{u_1, u_2} E (Sum.{u_2, u_2} p p) (New.hyperbolicSigns.{u_2} p)
+New.hyperbolicSpace_J.{u_1, u_2} : ∀ (E : Type u_1) [inst : Field.{u_1} E] [inst_1 : New.CMType.{u_1} E] (p : Type u_2) [inst_2 : Fintype.{u_2} p]
+  [inst_3 : DecidableEq.{u_2 + 1} p] [inst_4 : New.WeilData.{u_1} E],
+  Eq.{(max u_2 u_1) + 1} (New.Space.J.{u_1, u_2} (New.hyperbolicSpace.{u_1, u_2} E p))
+    (Matrix.fromBlocks.{u_2, u_2, u_2, u_2, u_1} 0 1 1 0)
+New.signs_comp_refl.{u_1} : ∀ {m : Sort u_1} {t : m → Units.{0} ℤ}, Eq.{max 1 u_1} (Function.comp.{u_1, u_1, 1} t ⇑(Equiv.refl.{u_1} m)) t
+New.stdForm_mul_stdForm_mul.{u_1, u_2, u_3} : ∀ {E : Type u_1} [inst : Field.{u_1} E] [inst_1 : NumberField.{u_1} E] {n : Type u_2} {n₁ : Type u_3}
+  [inst_2 : Fintype.{u_2} n] [inst_3 : DecidableEq.{u_2 + 1} n] {s : n → Units.{0} ℤ}
+  (a : Matrix.{u_2, u_3, u_1} n n₁ (New.𝔸.{u_1} E)),
+  Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)}
+    (HMul.hMul.{max u_1 u_2, max (max u_1 u_2) u_3, max (max u_1 u_2) u_3} (New.stdForm.{u_1, u_2} E s)
+      (HMul.hMul.{max u_1 u_2, max (max u_1 u_2) u_3, max (max u_1 u_2) u_3} (New.stdForm.{u_1, u_2} E s) a))
+    a

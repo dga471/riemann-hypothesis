@@ -1,0 +1,49 @@
+New.div_pow_le_norm_regularL : ∀ {N : ℕ} [inst : NeZero.{0} N] (χ : DirichletCharacter.{0} ℂ N) {s : ℂ} {l : ℝ},
+  LE.le.{0} (HPow.hPow.{0, 0, 0} 10 10) l →
+    LE.le.{0} (↑N) (Real.exp l) →
+      (Eq.{1} (HPow.hPow.{0, 0, 0} χ 2) 1 →
+          ∀ (z : ℂ),
+            LE.le.{0} (norm.{0} (HSub.hSub.{0, 0, 0} z 1)) (HDiv.hDiv.{0, 0, 0} 1 l) →
+              LE.le.{0} (HDiv.hDiv.{0, 0, 0} 1 l) (norm.{0} (New.regularL N inst χ z))) →
+        LE.le.{0} (HAdd.hAdd.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} l 25))) s.re →
+          LE.le.{0} (norm.{0} s) (HMul.hMul.{0, 0, 0} (3 / 2) (Real.exp l)) →
+            LE.le.{0} (HDiv.hDiv.{0, 0, 0} 12 (HPow.hPow.{0, 0, 0} l 22)) (norm.{0} (New.regularL N inst χ s))
+New.eventually_le_norm_regularL : ∀ {N : ℕ} [inst : NeZero.{0} N] (χ : DirichletCharacter.{0} ℂ N),
+  ∀ᶠ (r : ℝ) in nhds.{0} 0,
+    ∀ (s : ℂ), LE.le.{0} (norm.{0} (HSub.hSub.{0, 0, 0} s 1)) r → LE.le.{0} r (norm.{0} (New.regularL N inst χ s))
+New.norm_logDeriv_entireL_le : ∀ {N : ℕ} [inst : NeZero.{0} N] (χ : DirichletCharacter.{0} ℂ N) {s : ℂ} {l : ℝ},
+  LE.le.{0} (HPow.hPow.{0, 0, 0} 10 10) l →
+    LE.le.{0} (↑N) (Real.exp l) →
+      (Eq.{1} (HPow.hPow.{0, 0, 0} χ 2) 1 →
+          ∀ (z : ℂ),
+            LE.le.{0} (norm.{0} (HSub.hSub.{0, 0, 0} z 1)) (HDiv.hDiv.{0, 0, 0} 1 l) →
+              LE.le.{0} (HDiv.hDiv.{0, 0, 0} 1 l) (norm.{0} (New.regularL N inst χ z))) →
+        LE.le.{0} (HSub.hSub.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} l 25))) s.re →
+          LE.le.{0} (norm.{0} s) (Real.exp l) →
+            Ne.{1} (New.entireL χ s) 0 ∧
+              LE.le.{0} (norm.{0} (logDeriv.{0, 0} (New.entireL χ) s))
+                (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} l 25))
+New.norm_logDeriv_regularL_le : ∀ {N : ℕ} [inst : NeZero.{0} N] (χ : DirichletCharacter.{0} ℂ N) {s : ℂ} {l : ℝ},
+  LE.le.{0} (HPow.hPow.{0, 0, 0} 10 10) l →
+    LE.le.{0} (↑N) (Real.exp l) →
+      (Eq.{1} (HPow.hPow.{0, 0, 0} χ 2) 1 →
+          ∀ (z : ℂ),
+            LE.le.{0} (norm.{0} (HSub.hSub.{0, 0, 0} z 1)) (HDiv.hDiv.{0, 0, 0} 1 l) →
+              LE.le.{0} (HDiv.hDiv.{0, 0, 0} 1 l) (norm.{0} (New.regularL N inst χ z))) →
+        LE.le.{0} (HSub.hSub.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} l 25))) s.re →
+          LE.le.{0} (norm.{0} s) (Real.exp l) →
+            Ne.{1} (New.regularL N inst χ s) 0 ∧
+              LE.le.{0} (norm.{0} (logDeriv.{0, 0} (New.regularL N inst χ) s)) (HPow.hPow.{0, 0, 0} l 25)
+New.pow_three_le_mul_norm_regularL_pow : ∀ {N : ℕ} [inst : NeZero.{0} N] (χ : DirichletCharacter.{0} ℂ N) {s : ℂ} {l : ℝ},
+  LE.le.{0} (HPow.hPow.{0, 0, 0} 10 10) l →
+    LE.le.{0} (↑N) (Real.exp l) →
+      ∀ {η : ℝ},
+        LT.lt.{0} 0 η →
+          LE.le.{0} η 1 →
+            (Eq.{1} (HPow.hPow.{0, 0, 0} χ 2) 1 →
+                LE.le.{0} (HDiv.hDiv.{0, 0, 0} 1 l) (norm.{0} (HSub.hSub.{0, 0, 0} s 1))) →
+              LE.le.{0} (HAdd.hAdd.{0, 0, 0} 1 η) s.re →
+                LE.le.{0} (norm.{0} s) (HMul.hMul.{0, 0, 0} (3 / 2) (Real.exp l)) →
+                  LE.le.{0} (HPow.hPow.{0, 0, 0} η 3)
+                    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 256 (HPow.hPow.{0, 0, 0} l 7))
+                      (HPow.hPow.{0, 0, 0} (norm.{0} (New.regularL N inst χ s)) 4))

@@ -1,0 +1,571 @@
+Matrix.submatrix_mul_of_eq_zero_outside.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} : ∀ {R : Type u_1} {m : Type u_2} {n : Type u_3} {k : Type u_4} {a : Type u_5} {b : Type u_6} {c : Type u_7}
+  [inst : AddCommMonoid.{u_1} R] [inst_1 : Mul.{u_1} R] [inst_2 : Fintype.{u_3} n] [inst_3 : Fintype.{u_6} b]
+  (A : Matrix.{u_2, u_3, u_1} m n R) (B : Matrix.{u_3, u_4, u_1} n k R) (u : a → m) (e : b → n) (v : c → k),
+  Function.Injective.{u_6 + 1, u_3 + 1} e →
+    (∀ (i : a) (j : c),
+        ∀ t ∉ Set.range.{u_3, u_6 + 1} e, Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (A (u i) t) (B t (v j))) 0) →
+      Eq.{max (max (u_1 + 1) (u_5 + 1)) (u_7 + 1)}
+        (Matrix.submatrix.{u_1, u_5, u_2, u_4, u_7}
+          (HMul.hMul.{max (max u_1 u_2) u_3, max (max u_1 u_3) u_4, max (max u_1 u_2) u_4} A B) u v)
+        (HMul.hMul.{max (max u_1 u_5) u_6, max (max u_1 u_6) u_7, max (max u_1 u_5) u_7}
+          (Matrix.submatrix.{u_1, u_5, u_2, u_3, u_6} A u e) (Matrix.submatrix.{u_1, u_6, u_3, u_4, u_7} B e v))
+Membership.mem.isIntMatrix.{u_1, u_3} : ∀ {A : Type u_1} {n : Type u_3} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} [inst_1 : Fintype.{u_3} n]
+  [inst_2 : DecidableEq.{u_3 + 1} n] {k : Matrix.GeneralLinearGroup.{u_3, u_1} n A},
+  Membership.mem.{max u_1 u_3, max u_3 u_1} (New.intGL.{u_1, u_3} n R) k → New.IsIntMatrix.{u_1, u_3, u_3} R ↑k
+Membership.mem.isIntMatrix_inv.{u_1, u_3} : ∀ {A : Type u_1} {n : Type u_3} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} [inst_1 : Fintype.{u_3} n]
+  [inst_2 : DecidableEq.{u_3 + 1} n] {k : Matrix.GeneralLinearGroup.{u_3, u_1} n A},
+  Membership.mem.{max u_1 u_3, max u_3 u_1} (New.intGL.{u_1, u_3} n R) k →
+    New.IsIntMatrix.{u_1, u_3, u_3} R ↑(Inv.inv.{max u_1 u_3} k)
+New.Filling.mem_span_unit_iff.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {g : Units.{u_1} A} {x : A},
+  Membership.mem.{u_1, u_1} (Submodule.span.{u_1, u_1} (↥R) (singleton.{u_1, u_1} ↑g)) x ↔
+    Membership.mem.{u_1, u_1} R (HMul.hMul.{u_1, u_1, u_1} (↑(Inv.inv.{u_1} g)) x)
+New.Floors.IsHermitianUnit.{u_1, u_4} : {A : Type u_1} →
+  [inst : CommRing.{u_1} A] →
+    {n : Type u_4} →
+      [Fintype.{u_4} n] → [DecidableEq.{u_4 + 1} n] → [StarRing.{u_1} A] → Matrix.{u_4, u_4, u_1} n n A → Prop
+New.Floors.IsHermitianUnit.conjTranspose_eq.{u_1, u_4} : ∀ {A : Type u_1} {inst : CommRing.{u_1} A} {n : Type u_4} {inst_1 : Fintype.{u_4} n} {inst_2 : DecidableEq.{u_4 + 1} n}
+  {inst_3 : StarRing.{u_1} A} {J : Matrix.{u_4, u_4, u_1} n n A} [self : New.Floors.IsHermitianUnit.{u_1, u_4} J],
+  Eq.{max (u_1 + 1) (u_4 + 1)} (Matrix.conjTranspose.{u_1, u_4, u_4} J) J
+New.Floors.IsHermitianUnit.isUnit.{u_1, u_4} : ∀ {A : Type u_1} {inst : CommRing.{u_1} A} {n : Type u_4} {inst_1 : Fintype.{u_4} n} {inst_2 : DecidableEq.{u_4 + 1} n}
+  {inst_3 : StarRing.{u_1} A} {J : Matrix.{u_4, u_4, u_1} n n A} [self : New.Floors.IsHermitianUnit.{u_1, u_4} J],
+  IsUnit.{max u_1 u_4} J
+New.Floors.IsHermitianUnit.mk.{u_1, u_4} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {n : Type u_4} [inst_1 : Fintype.{u_4} n] [inst_2 : DecidableEq.{u_4 + 1} n]
+  [inst_3 : StarRing.{u_1} A] {J : Matrix.{u_4, u_4, u_1} n n A},
+  Eq.{max (u_1 + 1) (u_4 + 1)} (Matrix.conjTranspose.{u_1, u_4, u_4} J) J →
+    IsUnit.{max u_1 u_4} J → New.Floors.IsHermitianUnit.{u_1, u_4} J
+New.Floors.IsHermitianUnit.rec.{u, u_1, u_4} : {A : Type u_1} →
+  [inst : CommRing.{u_1} A] →
+    {n : Type u_4} →
+      [inst_1 : Fintype.{u_4} n] →
+        [inst_2 : DecidableEq.{u_4 + 1} n] →
+          [inst_3 : StarRing.{u_1} A] →
+            {J : Matrix.{u_4, u_4, u_1} n n A} →
+              {motive : New.Floors.IsHermitianUnit.{u_1, u_4} J → Sort u} →
+                ((conjTranspose_eq : Eq.{max (u_1 + 1) (u_4 + 1)} (Matrix.conjTranspose.{u_1, u_4, u_4} J) J) →
+                    (isUnit : IsUnit.{max u_1 u_4} J) → motive ⋯) →
+                  (t : New.Floors.IsHermitianUnit.{u_1, u_4} J) → motive t
+New.Floors.hyperbolicGram.congr_simp.{u_1, u_4, u_5} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {μ : Type u_4} (σ : Type u_5) {inst_1 : DecidableEq.{u_5 + 1} σ}
+  [inst_2 : DecidableEq.{u_5 + 1} σ] (T T_1 : Matrix.{u_4, u_4, u_1} μ μ R),
+  Eq.{(max u_4 u_1) + 1} T T_1 →
+    ∀ (a a_1 : Sum.{u_5, max u_5 u_4} σ (Sum.{u_4, u_5} μ σ)),
+      Eq.{max (u_5 + 1) ((max u_5 u_4) + 1)} a a_1 →
+        ∀ (a_2 a_3 : Sum.{u_5, max u_5 u_4} σ (Sum.{u_4, u_5} μ σ)),
+          Eq.{max (u_5 + 1) ((max u_5 u_4) + 1)} a_2 a_3 →
+            Eq.{u_1 + 1} (New.Floors.hyperbolicGram.{u_1, u_4, u_5} σ T a a_2)
+              (New.Floors.hyperbolicGram.{u_1, u_4, u_5} σ T_1 a_1 a_3)
+New.HasLeftInv.{u_1, u_2, u_3} : {R : Type u_1} →
+  {n : Type u_2} →
+    {k : Type u_3} →
+      [DecidableEq.{u_3 + 1} k] → [CommRing.{u_1} R] → [Fintype.{u_2} n] → Matrix.{u_2, u_3, u_1} n k R → Prop
+New.HasLeftInv.card_eq_finrank_colSpan : ∀ {E : Type} [inst : Field.{0} E] {σ τ : Type} [inst_1 : Fintype.{0} τ] [inst_2 : DecidableEq.{1} τ]
+  [inst_3 : Fintype.{0} σ] {v : Matrix.{0, 0, 0} σ τ E},
+  New.HasLeftInv.{0, 0, 0} v → Eq.{1} (Fintype.card.{0} τ) (Module.finrank.{0, 0} E ↥(New.colSpan.{0, 0, 0} v))
+New.HasLeftInv.injective_mulVec.{u_1, u_2, u_3} : ∀ {R : Type u_1} {n : Type u_2} {k : Type u_3} [inst : DecidableEq.{u_3 + 1} k] [inst_1 : CommRing.{u_1} R]
+  [inst_2 : Fintype.{u_2} n] [inst_3 : Fintype.{u_3} k] {X : Matrix.{u_2, u_3, u_1} n k R},
+  New.HasLeftInv.{u_1, u_2, u_3} X →
+    Function.Injective.{max (u_1 + 1) (u_3 + 1), max (u_1 + 1) (u_2 + 1)} (Matrix.mulVec.{u_1, u_2, u_3} X)
+New.HasLeftInv.map.{u_1, u_2, u_3, u_4} : ∀ {R : Type u_1} {n : Type u_2} {k : Type u_3} [inst : DecidableEq.{u_3 + 1} k] [inst_1 : CommRing.{u_1} R]
+  [inst_2 : Fintype.{u_2} n] {S : Type u_4} [inst_3 : CommRing.{u_4} S] {X : Matrix.{u_2, u_3, u_1} n k R},
+  New.HasLeftInv.{u_1, u_2, u_3} X →
+    ∀ (φ : RingHom.{u_1, u_4} R S), New.HasLeftInv.{u_4, u_2, u_3} (Matrix.map.{u_1, u_4, u_2, u_3} X ⇑φ)
+New.HasLeftInv.mul.{u_1, u_2, u_3, u_4} : ∀ {R : Type u_1} {n : Type u_2} {k : Type u_3} [inst : DecidableEq.{u_3 + 1} k] [inst_1 : CommRing.{u_1} R]
+  [inst_2 : Fintype.{u_2} n] {m : Type u_4} [inst_3 : Fintype.{u_3} k] [inst_4 : DecidableEq.{u_4 + 1} m]
+  {X : Matrix.{u_2, u_3, u_1} n k R} {Y : Matrix.{u_3, u_4, u_1} k m R},
+  New.HasLeftInv.{u_1, u_2, u_3} X →
+    New.HasLeftInv.{u_1, u_3, u_4} Y →
+      New.HasLeftInv.{u_1, u_2, u_4}
+        (HMul.hMul.{max (max u_1 u_2) u_3, max (max u_1 u_3) u_4, max (max u_1 u_2) u_4} X Y)
+New.HasLeftInv.of_map_mul_eq_one.{u_1, u_2, u_3, u_4} : ∀ {R : Type u_1} {n : Type u_2} {k : Type u_3} [inst : DecidableEq.{u_3 + 1} k] [inst_1 : CommRing.{u_1} R]
+  [inst_2 : Fintype.{u_2} n] {S : Type u_4} [inst_3 : CommRing.{u_4} S] [Fintype.{u_3} k] (f : RingHom.{u_1, u_4} R S)
+  [IsLocalHom.{u_1, u_4, max u_1 u_4} f] {X : Matrix.{u_2, u_3, u_1} n k R} (L : Matrix.{u_3, u_2, u_1} k n R),
+  Eq.{max (u_3 + 1) (u_4 + 1)}
+      (HMul.hMul.{max (max u_2 u_3) u_4, max (max u_2 u_3) u_4, max u_3 u_4} (Matrix.map.{u_1, u_4, u_3, u_2} L ⇑f)
+        (Matrix.map.{u_1, u_4, u_2, u_3} X ⇑f))
+      1 →
+    New.HasLeftInv.{u_1, u_2, u_3} X
+New.HasLeftInv.of_mul.{u_1, u_2, u_3, u_4} : ∀ {R : Type u_1} {n : Type u_2} {k : Type u_3} [inst : DecidableEq.{u_3 + 1} k] [inst_1 : CommRing.{u_1} R]
+  [inst_2 : Fintype.{u_2} n] {l : Type u_4} [inst_3 : Fintype.{u_4} l] {Y : Matrix.{u_4, u_2, u_1} l n R}
+  {X : Matrix.{u_2, u_3, u_1} n k R},
+  New.HasLeftInv.{u_1, u_4, u_3} (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_3, max (max u_1 u_3) u_4} Y X) →
+    New.HasLeftInv.{u_1, u_2, u_3} X
+New.IsAdelic.{u_1} : {A : Type u_1} →
+  [inst : CommRing.{u_1} A] →
+    [StarRing.{u_1} A] → [TopologicalSpace.{u_1} A] → outParam.{u_1 + 1} (Subring.{u_1} A) → Prop
+New.IsAdelic.exists_norm_neg_one.{u_1} : ∀ {A : Type u_1} {inst : CommRing.{u_1} A} {inst_1 : StarRing.{u_1} A} {inst_2 : TopologicalSpace.{u_1} A}
+  {R : outParam.{u_1 + 1} (Subring.{u_1} A)} [self : New.IsAdelic.{u_1} R],
+  ∃ c, Membership.mem.{u_1, u_1} R c ∧ Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (star.{u_1} c) c) (-1)
+New.IsAdelic.exists_skew_unit.{u_1} : ∀ {A : Type u_1} {inst : CommRing.{u_1} A} {inst_1 : StarRing.{u_1} A} {inst_2 : TopologicalSpace.{u_1} A}
+  {R : outParam.{u_1 + 1} (Subring.{u_1} A)} [self : New.IsAdelic.{u_1} R],
+  ∃ i,
+    Membership.mem.{u_1, u_1} R i ∧
+      ∃ τ,
+        Membership.mem.{u_1, u_1} R τ ∧
+          Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (Neg.neg.{u_1} i) i) 1 ∧
+            Eq.{u_1 + 1} (star.{u_1} i) (Neg.neg.{u_1} i) ∧ Eq.{u_1 + 1} (HAdd.hAdd.{u_1, u_1, u_1} τ (star.{u_1} τ)) 1
+New.IsAdelic.isOpen_isCompact.{u_1} : ∀ {A : Type u_1} {inst : CommRing.{u_1} A} {inst_1 : StarRing.{u_1} A} {inst_2 : TopologicalSpace.{u_1} A}
+  {R : outParam.{u_1 + 1} (Subring.{u_1} A)} [self : New.IsAdelic.{u_1} R], IsOpen.{u_1} ↑R ∧ IsCompact.{u_1} ↑R
+New.IsAdelic.isValuationPair.{u_1} : ∀ {A : Type u_1} {inst : CommRing.{u_1} A} {inst_1 : StarRing.{u_1} A} {inst_2 : TopologicalSpace.{u_1} A}
+  {R : outParam.{u_1 + 1} (Subring.{u_1} A)} [self : New.IsAdelic.{u_1} R], New.IsValuationPair.{u_1} R
+New.IsAdelic.mk.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] [inst_1 : StarRing.{u_1} A] [inst_2 : TopologicalSpace.{u_1} A]
+  {R : outParam.{u_1 + 1} (Subring.{u_1} A)} [toIsStarStable : New.IsStarStable.{u_1} R],
+  IsOpen.{u_1} ↑R ∧ IsCompact.{u_1} ↑R →
+    New.IsValuationPair.{u_1} R →
+      (∃ i,
+          Membership.mem.{u_1, u_1} R i ∧
+            ∃ τ,
+              Membership.mem.{u_1, u_1} R τ ∧
+                Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (Neg.neg.{u_1} i) i) 1 ∧
+                  Eq.{u_1 + 1} (star.{u_1} i) (Neg.neg.{u_1} i) ∧
+                    Eq.{u_1 + 1} (HAdd.hAdd.{u_1, u_1, u_1} τ (star.{u_1} τ)) 1) →
+        (∃ c, Membership.mem.{u_1, u_1} R c ∧ Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (star.{u_1} c) c) (-1)) →
+          New.IsAdelic.{u_1} R
+New.IsAdelic.rec.{u, u_1} : {A : Type u_1} →
+  [inst : CommRing.{u_1} A] →
+    [inst_1 : StarRing.{u_1} A] →
+      [inst_2 : TopologicalSpace.{u_1} A] →
+        {R : Subring.{u_1} A} →
+          {motive : New.IsAdelic.{u_1} R → Sort u} →
+            ([toIsStarStable : New.IsStarStable.{u_1} R] →
+                (isOpen_isCompact : IsOpen.{u_1} ↑R ∧ IsCompact.{u_1} ↑R) →
+                  (isValuationPair : New.IsValuationPair.{u_1} R) →
+                    (exists_skew_unit :
+                        ∃ i,
+                          Membership.mem.{u_1, u_1} R i ∧
+                            ∃ τ,
+                              Membership.mem.{u_1, u_1} R τ ∧
+                                Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (Neg.neg.{u_1} i) i) 1 ∧
+                                  Eq.{u_1 + 1} (star.{u_1} i) (Neg.neg.{u_1} i) ∧
+                                    Eq.{u_1 + 1} (HAdd.hAdd.{u_1, u_1, u_1} τ (star.{u_1} τ)) 1) →
+                      (exists_norm_neg_one :
+                          ∃ c,
+                            Membership.mem.{u_1, u_1} R c ∧
+                              Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (star.{u_1} c) c) (-1)) →
+                        motive ⋯) →
+              (t : New.IsAdelic.{u_1} R) → motive t
+New.IsAdelic.toIsStarStable.{u_1} : ∀ {A : Type u_1} {inst : CommRing.{u_1} A} {inst_1 : StarRing.{u_1} A} {inst_2 : TopologicalSpace.{u_1} A}
+  {R : outParam.{u_1 + 1} (Subring.{u_1} A)} [self : New.IsAdelic.{u_1} R], New.IsStarStable.{u_1} R
+New.IsHeckeFunction.dual.{u_1, u_3, u_6} : ∀ {n : Type u_1} [inst : Fintype.{u_1} n] [inst_1 : DecidableEq.{u_1 + 1} n] {A : Type u_3} {F : Type u_6}
+  [inst_2 : CommSemiring.{u_3} A] [inst_3 : Field.{u_6} F] {O : ValuationSubring.{u_6} F}
+  {f : Matrix.GeneralLinearGroup.{u_1, u_6} n F → A},
+  New.IsHeckeFunction.{u_3, max u_1 u_6} (New.intGL.{u_6, u_1} n (ValuationSubring.toSubring.{u_6} O)) f →
+    ∀ (σ : RingHom.{u_3, u_3} A A),
+      New.IsHeckeFunction.{u_3, max u_1 u_6} (New.intGL.{u_6, u_1} n (ValuationSubring.toSubring.{u_6} O)) fun g =>
+        σ (f (Inv.inv.{max u_1 u_6} g))
+New.IsHeckeFunction.heckeFun_adjoint.{u_1, u_3, u_4, u_5, u_6, u_7} : ∀ {n : Type u_1} [inst : Fintype.{u_1} n] [inst_1 : DecidableEq.{u_1 + 1} n] {A : Type u_3} {W : Type u_4}
+  {W' : Type u_5} {F : Type u_6} [inst_2 : CommSemiring.{u_3} A] [inst_3 : AddCommMonoid.{u_4} W]
+  [inst_4 : _root_.Module.{u_3, u_4} A W] [inst_5 : AddCommMonoid.{u_5} W'] [inst_6 : _root_.Module.{u_3, u_5} A W']
+  [inst_7 : Field.{u_6} F] {O : ValuationSubring.{u_6} F}
+  {π : Representation.{u_3, max u_6 u_1, u_4} A (Matrix.GeneralLinearGroup.{u_1, u_6} n F) W}
+  {π' : Representation.{u_3, max u_6 u_1, u_5} A (Matrix.GeneralLinearGroup.{u_1, u_6} n F) W'}
+  {f : Matrix.GeneralLinearGroup.{u_1, u_6} n F → A} {v : W},
+  New.IsHeckeFunction.{u_3, max u_1 u_6} (New.intGL.{u_6, u_1} n (ValuationSubring.toSubring.{u_6} O)) f →
+    ∀ {σ : RingHom.{u_3, u_3} A A} {Z : Type u_7} [inst_8 : AddCommMonoid.{u_7} Z]
+      [inst_9 : _root_.Module.{u_3, u_7} A Z]
+      (B : LinearMap.{u_3, u_3, u_4, max u_7 u_5} σ W (LinearMap.{u_3, u_3, u_5, u_7} (RingHom.id.{u_3} A) W' Z))
+      {v' : W'},
+      Membership.mem.{u_4, u_4}
+          (New.levelSpace.{u_3, max u_1 u_6, u_4} π (New.intGL.{u_6, u_1} n (ValuationSubring.toSubring.{u_6} O))) v →
+        (∀ (g : Matrix.GeneralLinearGroup.{u_1, u_6} n F) (x : W) (y : W'),
+            Eq.{u_7 + 1} ((B ((π g) x)) ((π' g) y)) ((B x) y)) →
+          Membership.mem.{u_5, u_5}
+              (New.levelSpace.{u_3, max u_1 u_6, u_5} π' (New.intGL.{u_6, u_1} n (ValuationSubring.toSubring.{u_6} O)))
+              v' →
+            (New.IsHeckeFunction.{u_3, max u_1 u_6} (New.intGL.{u_6, u_1} n (ValuationSubring.toSubring.{u_6} O))
+                fun g => σ (f (Inv.inv.{max u_1 u_6} g))) ∧
+              Eq.{u_7 + 1}
+                ((B
+                    ((New.heckeFun.{u_3, max u_1 u_6, u_4} π
+                        (New.intGL.{u_6, u_1} n (ValuationSubring.toSubring.{u_6} O)) f)
+                      v))
+                  v')
+                ((B v)
+                  ((New.heckeFun.{u_3, max u_1 u_6, u_5} π'
+                      (New.intGL.{u_6, u_1} n (ValuationSubring.toSubring.{u_6} O)) fun g =>
+                      σ (f (Inv.inv.{max u_1 u_6} g)))
+                    v'))
+New.IsHeckeFunction.heckeFun_comm.{u_1, u_3, u_4, u_6} : ∀ {n : Type u_1} [inst : Fintype.{u_1} n] [inst_1 : DecidableEq.{u_1 + 1} n] {A : Type u_3} {W : Type u_4}
+  {F : Type u_6} [inst_2 : CommSemiring.{u_3} A] [inst_3 : AddCommMonoid.{u_4} W]
+  [inst_4 : _root_.Module.{u_3, u_4} A W] [inst_5 : Field.{u_6} F] {O : ValuationSubring.{u_6} F}
+  {π : Representation.{u_3, max u_6 u_1, u_4} A (Matrix.GeneralLinearGroup.{u_1, u_6} n F) W}
+  {f f' : Matrix.GeneralLinearGroup.{u_1, u_6} n F → A} {v : W},
+  New.IsHeckeFunction.{u_3, max u_1 u_6} (New.intGL.{u_6, u_1} n (ValuationSubring.toSubring.{u_6} O)) f →
+    New.IsHeckeFunction.{u_3, max u_1 u_6} (New.intGL.{u_6, u_1} n (ValuationSubring.toSubring.{u_6} O)) f' →
+      Membership.mem.{u_4, u_4}
+          (New.levelSpace.{u_3, max u_1 u_6, u_4} π (New.intGL.{u_6, u_1} n (ValuationSubring.toSubring.{u_6} O))) v →
+        Eq.{u_4 + 1}
+          ((New.heckeFun.{u_3, max u_1 u_6, u_4} π (New.intGL.{u_6, u_1} n (ValuationSubring.toSubring.{u_6} O)) f)
+            ((New.heckeFun.{u_3, max u_1 u_6, u_4} π (New.intGL.{u_6, u_1} n (ValuationSubring.toSubring.{u_6} O)) f')
+              v))
+          ((New.heckeFun.{u_3, max u_1 u_6, u_4} π (New.intGL.{u_6, u_1} n (ValuationSubring.toSubring.{u_6} O)) f')
+            ((New.heckeFun.{u_3, max u_1 u_6, u_4} π (New.intGL.{u_6, u_1} n (ValuationSubring.toSubring.{u_6} O)) f)
+              v))
+New.IsIntMatrix.{u_1, u_3, u_4} : {A : Type u_1} →
+  [inst : CommRing.{u_1} A] → Subring.{u_1} A → {m : Type u_3} → {n : Type u_4} → Matrix.{u_3, u_4, u_1} m n A → Prop
+New.IsIntMatrix.add.{u_1, u_3, u_4} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {m : Type u_3} {n : Type u_4}
+  {M N : Matrix.{u_3, u_4, u_1} m n A},
+  New.IsIntMatrix.{u_1, u_3, u_4} R M →
+    New.IsIntMatrix.{u_1, u_3, u_4} R N →
+      New.IsIntMatrix.{u_1, u_3, u_4} R
+        (HAdd.hAdd.{max (max u_1 u_3) u_4, max (max u_1 u_3) u_4, max (max u_1 u_3) u_4} M N)
+New.IsIntMatrix.conjTranspose.{u_1, u_2, u_4} : ∀ {A : Type u_1} {l : Type u_2} {μ : Type u_4} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A}
+  {M : Matrix.{u_2, u_4, u_1} l μ A} [inst_1 : StarRing.{u_1} A] [New.IsStarStable.{u_1} R],
+  New.IsIntMatrix.{u_1, u_2, u_4} R M → New.IsIntMatrix.{u_1, u_4, u_2} R (Matrix.conjTranspose.{u_1, u_2, u_4} M)
+New.IsIntMatrix.exists_integral_lift.{u_1, u_3, u_4} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {m : Type u_3} {n : Type u_4}
+  {M : Matrix.{u_3, u_4, u_1} m n A},
+  New.IsIntMatrix.{u_1, u_3, u_4} R M →
+    ∃ M₀, Eq.{max (max (u_1 + 1) (u_3 + 1)) (u_4 + 1)} (Matrix.map.{u_1, u_1, u_3, u_4} M₀ Subtype.val.{u_1 + 1}) M
+New.IsIntMatrix.isInt_splitGram.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {𝔰 : New.Shape} {T : New.Shape.Form.{u_1} 𝔰 A},
+  New.IsIntMatrix.{u_1, 0, 0} R T → New.IsIntMatrix.{u_1, 0, 0} R (New.splitGram.{u_1} T)
+New.IsIntMatrix.mul.{u_1, u_2, u_3, u_4} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {l : Type u_2} {m : Type u_3} {n : Type u_4}
+  {M : Matrix.{u_3, u_4, u_1} m n A} [inst_1 : Fintype.{u_4} n] {N : Matrix.{u_4, u_2, u_1} n l A},
+  New.IsIntMatrix.{u_1, u_3, u_4} R M →
+    New.IsIntMatrix.{u_1, u_4, u_2} R N →
+      New.IsIntMatrix.{u_1, u_3, u_2} R
+        (HMul.hMul.{max (max u_1 u_3) u_4, max (max u_1 u_2) u_4, max (max u_1 u_2) u_3} M N)
+New.IsIntMatrix.mulVec.{u_1, u_3, u_4} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {m : Type u_3} {n : Type u_4}
+  {M : Matrix.{u_3, u_4, u_1} m n A} [inst_1 : Fintype.{u_4} n] {v : n → A},
+  New.IsIntMatrix.{u_1, u_3, u_4} R M →
+    Membership.mem.{max u_1 u_4, max u_1 u_4} (New.intVectors.{u_1, u_4} R n) v →
+      Membership.mem.{max u_3 u_1, max u_1 u_3} (New.intVectors.{u_1, u_3} R m) (Matrix.mulVec.{u_1, u_3, u_4} M v)
+New.IsIntMatrix.neg.{u_1, u_2, u_4} : ∀ {A : Type u_1} {l : Type u_2} {μ : Type u_4} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A}
+  {M : Matrix.{u_2, u_4, u_1} l μ A},
+  New.IsIntMatrix.{u_1, u_2, u_4} R M → New.IsIntMatrix.{u_1, u_2, u_4} R (Neg.neg.{max (max u_1 u_2) u_4} M)
+New.IsIntMatrix.of_intGL_mul_mul.{u_1, u_2, u_3} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {m : Type u_2} {n : Type u_3}
+  [inst_1 : Fintype.{u_3} n] {M : Matrix.{u_2, u_3, u_1} m n A} [inst_2 : DecidableEq.{u_3 + 1} n]
+  [inst_3 : Fintype.{u_2} m] [inst_4 : DecidableEq.{u_2 + 1} m] {a : Matrix.GeneralLinearGroup.{u_3, u_1} n A}
+  {b : Matrix.GeneralLinearGroup.{u_2, u_1} m A},
+  Membership.mem.{max u_1 u_3, max u_3 u_1} (New.intGL.{u_1, u_3} n R) a →
+    Membership.mem.{max u_1 u_2, max u_2 u_1} (New.intGL.{u_1, u_2} m R) b →
+      New.IsIntMatrix.{u_1, u_2, u_3} R
+          (HMul.hMul.{max (max u_1 u_2) u_3, max u_1 u_3, max (max u_1 u_2) u_3}
+            (HMul.hMul.{max u_1 u_2, max (max u_1 u_2) u_3, max (max u_1 u_2) u_3} (↑b) M) ↑a) →
+        New.IsIntMatrix.{u_1, u_2, u_3} R M
+New.IsIntMatrix.one.{u_1, u_4} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {n : Type u_4} [inst_1 : DecidableEq.{u_4 + 1} n],
+  New.IsIntMatrix.{u_1, u_4, u_4} R 1
+New.IsIntMatrix.smul.{u_1, u_3, u_4} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {m : Type u_3} {n : Type u_4}
+  {M : Matrix.{u_3, u_4, u_1} m n A} {a : A},
+  Membership.mem.{u_1, u_1} R a →
+    New.IsIntMatrix.{u_1, u_3, u_4} R M →
+      New.IsIntMatrix.{u_1, u_3, u_4} R (HSMul.hSMul.{u_1, max (max u_1 u_3) u_4, max (max u_1 u_3) u_4} a M)
+New.IsIntMatrix.sub.{u_1, u_3, u_4} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {m : Type u_3} {n : Type u_4}
+  {M N : Matrix.{u_3, u_4, u_1} m n A},
+  New.IsIntMatrix.{u_1, u_3, u_4} R M →
+    New.IsIntMatrix.{u_1, u_3, u_4} R N →
+      New.IsIntMatrix.{u_1, u_3, u_4} R
+        (HSub.hSub.{max (max u_1 u_3) u_4, max (max u_1 u_3) u_4, max (max u_1 u_3) u_4} M N)
+New.IsIntMatrix.transpose.{u_1, u_3, u_4} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {m : Type u_3} {n : Type u_4}
+  {M : Matrix.{u_3, u_4, u_1} m n A},
+  New.IsIntMatrix.{u_1, u_3, u_4} R M → New.IsIntMatrix.{u_1, u_4, u_3} R (Matrix.transpose.{u_1, u_3, u_4} M)
+New.IsIntMatrix.vecMul.{u_1, u_3, u_4} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {m : Type u_3} {n : Type u_4}
+  [inst_1 : Fintype.{u_4} n] {M : Matrix.{u_4, u_3, u_1} n m A} {v : n → A},
+  New.IsIntMatrix.{u_1, u_4, u_3} R M →
+    Membership.mem.{max u_1 u_4, max u_1 u_4} (New.intVectors.{u_1, u_4} R n) v →
+      Membership.mem.{max u_3 u_1, max u_1 u_3} (New.intVectors.{u_1, u_3} R m) (Matrix.vecMul.{u_1, u_4, u_3} v M)
+New.IsPrimitiveMatrix.{u_1, u_2, u_3} : {R : Type u_1} →
+  {n : Type u_2} →
+    {k : Type u_3} →
+      [DecidableEq.{u_3 + 1} k] →
+        [inst : CommRing.{u_1} R] → [Fintype.{u_2} n] → Subring.{u_1} R → Matrix.{u_2, u_3, u_1} n k R → Prop
+New.IsPrimitiveMatrix.congr_simp.{u_1, u_2, u_3} : ∀ {R : Type u_1} {n : Type u_2} {k : Type u_3} {inst : DecidableEq.{u_3 + 1} k} [inst_1 : DecidableEq.{u_3 + 1} k]
+  [inst_2 : CommRing.{u_1} R] [inst_3 : Fintype.{u_2} n] (O O_1 : Subring.{u_1} R),
+  Eq.{u_1 + 1} O O_1 →
+    ∀ (X X_1 : Matrix.{u_2, u_3, u_1} n k R),
+      Eq.{(max u_2 u_3 u_1) + 1} X X_1 →
+        Eq.{1} (New.IsPrimitiveMatrix.{u_1, u_2, u_3} O X) (New.IsPrimitiveMatrix.{u_1, u_2, u_3} O_1 X_1)
+New.IsPrimitiveMatrix.hasLeftInv.{u_1, u_2, u_3} : ∀ {R : Type u_1} {n : Type u_2} {k : Type u_3} [inst : DecidableEq.{u_3 + 1} k] [inst_1 : CommRing.{u_1} R]
+  [inst_2 : Fintype.{u_2} n] {O : Subring.{u_1} R} {X : Matrix.{u_2, u_3, u_1} n k R},
+  New.IsPrimitiveMatrix.{u_1, u_2, u_3} O X → New.HasLeftInv.{u_1, u_2, u_3} X
+New.IsPrimitiveMatrix.preimageLattice_eq_colLattice.{u_1, u_2, u_3} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {m : Type u_2} {n : Type u_3}
+  [inst_1 : Fintype.{u_3} n] {M : Matrix.{u_2, u_3, u_1} m n A} [inst_2 : DecidableEq.{u_3 + 1} n]
+  [inst_3 : Fintype.{u_2} m] {a : Matrix.{u_3, u_3, u_1} n n A},
+  New.IsPrimitiveMatrix.{u_1, u_2, u_3} R (HMul.hMul.{max (max u_1 u_2) u_3, max u_1 u_3, max (max u_1 u_2) u_3} M a) →
+    Eq.{max (u_1 + 1) (u_3 + 1)} (New.preimageLattice.{u_1, u_2, u_3} R M) (New.colLattice.{u_1, u_3, u_3} R a)
+New.IsPrimitiveMatrix.preimageLattice_eq_intVectors.{u_1, u_2, u_3} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {m : Type u_2} {n : Type u_3}
+  [inst_1 : Fintype.{u_3} n] {M : Matrix.{u_2, u_3, u_1} m n A} [inst_2 : DecidableEq.{u_3 + 1} n]
+  [inst_3 : Fintype.{u_2} m],
+  New.IsPrimitiveMatrix.{u_1, u_2, u_3} R M →
+    Eq.{max (u_1 + 1) (u_3 + 1)} (New.preimageLattice.{u_1, u_2, u_3} R M) (New.intVectors.{u_1, u_3} R n)
+New.IsPrimitiveMatrix.submatrix_cols.{u_1, u_2, u_3, u_4} : ∀ {R : Type u_1} {n : Type u_2} {k : Type u_3} [inst : DecidableEq.{u_3 + 1} k] [inst_1 : CommRing.{u_1} R]
+  [inst_2 : Fintype.{u_2} n] {j : Type u_4} [inst_3 : DecidableEq.{u_4 + 1} j] {O : Subring.{u_1} R}
+  {X : Matrix.{u_2, u_3, u_1} n k R},
+  New.IsPrimitiveMatrix.{u_1, u_2, u_3} O X →
+    ∀ {p : j → k},
+      Function.Injective.{u_4 + 1, u_3 + 1} p →
+        New.IsPrimitiveMatrix.{u_1, u_2, u_4} O (Matrix.submatrix.{u_1, u_2, u_2, u_3, u_4} X id.{u_2 + 1} p)
+New.IsStarStable.{u_1} : {A : Type u_1} → [inst : CommRing.{u_1} A] → Subring.{u_1} A → [StarRing.{u_1} A] → Prop
+New.IsStarStable.mk.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} [inst_1 : StarRing.{u_1} A],
+  (∀ {a : A}, Membership.mem.{u_1, u_1} R a → Membership.mem.{u_1, u_1} R (star.{u_1} a)) → New.IsStarStable.{u_1} R
+New.IsStarStable.rec.{u, u_1} : {A : Type u_1} →
+  [inst : CommRing.{u_1} A] →
+    {R : Subring.{u_1} A} →
+      [inst_1 : StarRing.{u_1} A] →
+        {motive : New.IsStarStable.{u_1} R → Sort u} →
+          ((star_mem : ∀ {a : A}, Membership.mem.{u_1, u_1} R a → Membership.mem.{u_1, u_1} R (star.{u_1} a)) →
+              motive ⋯) →
+            (t : New.IsStarStable.{u_1} R) → motive t
+New.IsStarStable.star_mem.{u_1} : ∀ {A : Type u_1} {inst : CommRing.{u_1} A} {R : Subring.{u_1} A} {inst_1 : StarRing.{u_1} A}
+  [self : New.IsStarStable.{u_1} R] {a : A}, Membership.mem.{u_1, u_1} R a → Membership.mem.{u_1, u_1} R (star.{u_1} a)
+New.IsUnimodular.{u_1, u_4} : {A : Type u_1} →
+  [inst : CommRing.{u_1} A] →
+    Subring.{u_1} A →
+      {n : Type u_4} →
+        [Fintype.{u_4} n] → [DecidableEq.{u_4 + 1} n] → [StarRing.{u_1} A] → Matrix.{u_4, u_4, u_1} n n A → Prop
+New.IsUnimodular.isIntMatrix.{u_1, u_3} : ∀ {A : Type u_1} {n : Type u_3} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} [inst_1 : Fintype.{u_3} n]
+  [inst_2 : DecidableEq.{u_3 + 1} n] [inst_3 : StarRing.{u_1} A] {J : Matrix.{u_3, u_3, u_1} n n A},
+  New.IsUnimodular.{u_1, u_3} R J → New.IsIntMatrix.{u_1, u_3, u_3} R J
+New.IsUnimodular.isUnit_det_and_isIntMatrix_inv.{u_1, u_3} : ∀ {A : Type u_1} {n : Type u_3} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} [inst_1 : Fintype.{u_3} n]
+  [inst_2 : DecidableEq.{u_3 + 1} n] [inst_3 : StarRing.{u_1} A] {J : Matrix.{u_3, u_3, u_1} n n A},
+  New.IsUnimodular.{u_1, u_3} R J →
+    IsUnit.{u_1} (Matrix.det.{u_1, u_3} J) ∧ New.IsIntMatrix.{u_1, u_3, u_3} R (Inv.inv.{max u_1 u_3} J)
+New.IsUnimodular.mem_unitaryLevel.{u_1, u_3} : ∀ {A : Type u_1} {n : Type u_3} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} [inst_1 : Fintype.{u_3} n]
+  [inst_2 : DecidableEq.{u_3 + 1} n] {u : Units.{u_1} A} [inst_3 : StarRing.{u_1} A] {J : Matrix.{u_3, u_3, u_1} n n A}
+  {x : ↥(New.U.{u_3, u_1} J)} [New.IsStarStable.{u_1} R],
+  New.IsUnimodular.{u_1, u_3} R J →
+    Membership.mem.{u_1, u_1} R ↑u →
+      New.IsIntMatrix.{u_1, u_3, u_3} R
+          (HSMul.hSMul.{u_1, max u_1 u_3, max u_1 u_3} (Inv.inv.{u_1} u)
+            (HSub.hSub.{max u_1 u_3, max u_1 u_3, max u_1 u_3} (↑↑x) 1)) →
+        Membership.mem.{max u_1 u_3, max u_1 u_3} (New.unitaryLevel.{u_1, u_3} R u J) x
+New.IsUnimodular.splitGram.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {𝔰 : New.Shape} [inst_1 : StarRing.{u_1} A]
+  {T : New.Shape.Form.{u_1} 𝔰 A}, New.IsUnimodular.{u_1, 0} R T → New.IsUnimodular.{u_1, 0} R (New.splitGram.{u_1} T)
+New.IsValuationPair.{u_1} : {A : Type u_1} → [inst : CommRing.{u_1} A] → Subring.{u_1} A → Prop
+New.IsValuationPair.smith_normal_form.{u_1, u_2} : ∀ {A : Type u_1} {n : Type u_2} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} [inst_1 : Fintype.{u_2} n]
+  [inst_2 : DecidableEq.{u_2 + 1} n],
+  New.IsValuationPair.{u_1} R →
+    ∀ (y : Matrix.{u_2, u_2, u_1} n n A),
+      ∃ k,
+        Membership.mem.{max u_1 u_2, max u_2 u_1} (New.intGL.{u_1, u_2} n R) k ∧
+          ∃ k',
+            Membership.mem.{max u_1 u_2, max u_2 u_1} (New.intGL.{u_1, u_2} n R) k' ∧
+              ∃ d,
+                Eq.{max (u_1 + 1) (u_2 + 1)} y
+                  (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+                    (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2} (↑k) (Matrix.diagonal.{u_1, u_2} d)) ↑k')
+New.IsValuationPair.top.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] (R : Subring.{u_1} A),
+  New.IsValuationPair.{u_1} R → New.IsValuationPair.{u_1} Top.top.{u_1}
+New.U.cutAt.{u_1, u_2} : {A : Type u_1} →
+  [inst : CommRing.{u_1} A] →
+    {n : Type u_2} →
+      [inst_1 : Fintype.{u_2} n] →
+        [inst_2 : DecidableEq.{u_2 + 1} n] →
+          {e : A} →
+            IsIdempotentElem.{u_1} e →
+              [inst_3 : StarRing.{u_1} A] →
+                Eq.{u_1 + 1} (star.{u_1} e) e →
+                  MonoidHom.{max u_1 u_2, max u_1 u_2} ↥(New.U.{u_2, u_1} 1) ↥(New.U.{u_2, u_1} 1)
+New.colLattice.{u_1, u_3, u_4} : {A : Type u_1} →
+  [inst : CommRing.{u_1} A] →
+    (R : Subring.{u_1} A) →
+      {m : Type u_3} →
+        {n : Type u_4} → Matrix.{u_3, u_4, u_1} m n A → [Fintype.{u_4} n] → Submodule.{u_1, max u_1 u_3} (↥R) (m → A)
+New.colLattice_eq_span.{u_1, u_2, u_3} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {m : Type u_2} {n : Type u_3}
+  [inst_1 : Fintype.{u_3} n] {M : Matrix.{u_2, u_3, u_1} m n A},
+  Eq.{max (u_1 + 1) (u_2 + 1)} (New.colLattice.{u_1, u_2, u_3} R M)
+    (Submodule.span.{u_1, max u_1 u_2} (↥R) (Set.range.{max u_1 u_2, u_3 + 1} (Matrix.col.{u_1, u_2, u_3} M)))
+New.colLattice_le.{u_1, u_2, u_3} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {m : Type u_2} {n : Type u_3}
+  [inst_1 : Fintype.{u_3} n] {M : Matrix.{u_2, u_3, u_1} m n A} {L : Submodule.{u_1, max u_1 u_2} (↥R) (m → A)},
+  (∀ (j : n), Membership.mem.{max u_1 u_2, max u_1 u_2} L (Matrix.col.{u_1, u_2, u_3} M j)) →
+    LE.le.{max u_1 u_2} (New.colLattice.{u_1, u_2, u_3} R M) L
+New.colSpan.{u_1, u_2, u_3} : {R : Type u_1} →
+  {n : Type u_2} →
+    {k : Type u_3} →
+      [inst : CommRing.{u_1} R] →
+        Matrix.{u_2, u_3, u_1} n k R → [Fintype.{u_3} k] → Submodule.{u_1, max u_1 u_2} R (n → R)
+New.col_mem_colLattice.{u_1, u_2, u_3} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {m : Type u_2} {n : Type u_3}
+  [inst_1 : Fintype.{u_3} n] {M : Matrix.{u_2, u_3, u_1} m n A} (j : n),
+  Membership.mem.{max u_1 u_2, max u_1 u_2} (New.colLattice.{u_1, u_2, u_3} R M) (Matrix.col.{u_1, u_2, u_3} M j)
+New.conj_mem_unitaryLevel.{u_1, u_3} : ∀ {A : Type u_1} {n : Type u_3} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} [inst_1 : Fintype.{u_3} n]
+  [inst_2 : DecidableEq.{u_3 + 1} n] {u : Units.{u_1} A} [inst_3 : StarRing.{u_1} A] {J : Matrix.{u_3, u_3, u_1} n n A}
+  {x y : ↥(New.U.{u_3, u_1} J)},
+  Membership.mem.{max u_1 u_3, max u_1 u_3} (New.unitaryLevel.{u_1, u_3} R 1 J) y →
+    Membership.mem.{max u_1 u_3, max u_1 u_3} (New.unitaryLevel.{u_1, u_3} R u J) x →
+      Membership.mem.{max u_1 u_3, max u_1 u_3} (New.unitaryLevel.{u_1, u_3} R u J)
+        (HMul.hMul.{max u_1 u_3, max u_1 u_3, max u_1 u_3} (HMul.hMul.{max u_1 u_3, max u_1 u_3, max u_1 u_3} y x)
+          (Inv.inv.{max u_1 u_3} y))
+New.cutGL.{u_1, u_2} : {A : Type u_1} →
+  [inst : CommRing.{u_1} A] →
+    {n : Type u_2} →
+      [inst_1 : Fintype.{u_2} n] →
+        [inst_2 : DecidableEq.{u_2 + 1} n] →
+          {e : A} →
+            IsIdempotentElem.{u_1} e →
+              MonoidHom.{max u_1 u_2, max u_1 u_2} (Matrix.GeneralLinearGroup.{u_2, u_1} n A)
+                (Matrix.GeneralLinearGroup.{u_2, u_1} n A)
+New.denomIndex.{u_1} : {A : Type u_1} → [inst : CommRing.{u_1} A] → Subring.{u_1} A → A → ℕ
+New.exists_generalized_inverse.{u_1, u_5, u_6} : ∀ {k : Type u_1} [inst : Field.{u_1} k] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommGroup.{u_5} M]
+  [inst_2 : AddCommGroup.{u_6} N] [inst_3 : _root_.Module.{u_1, u_5} k M] [inst_4 : _root_.Module.{u_1, u_6} k N]
+  (f : LinearMap.{u_1, u_1, u_5, u_6} (RingHom.id.{u_1} k) M N), ∃ s, ∀ (x : M), Eq.{u_6 + 1} (f (s (f x))) (f x)
+New.exists_invTransposeGL_inv_eq.{u_1, u_2} : ∀ {n : Type u_1} [inst : Fintype.{u_1} n] [inst_1 : DecidableEq.{u_1 + 1} n] {R : Type u_2} [inst_2 : CommRing.{u_2} R]
+  {O : Subring.{u_2} R},
+  New.IsValuationPair.{u_2} O →
+    ∀ (g : Matrix.GeneralLinearGroup.{u_1, u_2} n R),
+      ∃ k,
+        Membership.mem.{max u_1 u_2, max u_1 u_2} (New.intGL.{u_2, u_1} n O) k ∧
+          Eq.{max (u_1 + 1) (u_2 + 1)} (New.invTransposeGL.{u_1, u_2} (Inv.inv.{max u_2 u_1} g))
+            (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+              (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2} (New.invTransposeGL.{u_1, u_2} k) g) k)
+New.exists_isIntMatrix_mul_eq.{u_1, u_2, u_3, u_4} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {m : Type u_2} {n : Type u_3}
+  [inst_1 : Fintype.{u_3} n] {l : Type u_4} [inst_2 : Fintype.{u_4} l] {B : Matrix.{u_2, u_3, u_1} m n A}
+  {C : Matrix.{u_2, u_4, u_1} m l A},
+  LE.le.{max u_1 u_2} (New.colLattice.{u_1, u_2, u_4} R C) (New.colLattice.{u_1, u_2, u_3} R B) →
+    ∃ U,
+      New.IsIntMatrix.{u_1, u_3, u_4} R U ∧
+        Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_4 + 1)}
+          (HMul.hMul.{max (max u_1 u_2) u_3, max (max u_1 u_3) u_4, max (max u_1 u_2) u_4} B U) C
+New.exists_mulVec_eq_of_annihilator.{u_1, u_2, u_3} : ∀ {F : Type u_1} {ι : Type u_2} {α : Type u_3} [inst : Field.{u_1} F] [inst_1 : Fintype.{u_2} ι]
+  [inst_2 : Fintype.{u_3} α] (P P' : Matrix.{u_2, u_3, u_1} ι α F) (s s' : Set.{u_3} α) (X Y : α → F),
+  (∀ (l : ι → F),
+      (∀ (b : α), Membership.mem.{u_3, u_3} s b → Eq.{u_1 + 1} (Matrix.vecMul.{u_1, u_2, u_3} l P b) 0) →
+        (∀ (b : α), Membership.mem.{u_3, u_3} s' b → Eq.{u_1 + 1} (Matrix.vecMul.{u_1, u_2, u_3} l P' b) 0) →
+          Eq.{u_1 + 1} (dotProduct.{u_1, u_3} (Matrix.vecMul.{u_1, u_2, u_3} l P) X)
+            (dotProduct.{u_1, u_3} (Matrix.vecMul.{u_1, u_2, u_3} l P') Y)) →
+    ∃ x y,
+      Eq.{max (u_1 + 1) (u_2 + 1)} (Matrix.mulVec.{u_1, u_2, u_3} P x) (Matrix.mulVec.{u_1, u_2, u_3} P' y) ∧
+        (∀ b ∉ s, Eq.{u_1 + 1} (x b) (X b)) ∧ ∀ b ∉ s', Eq.{u_1 + 1} (y b) (Y b)
+New.exists_mul_add_mul_eq_one.{u_1, u_2, u_3, u_4} : ∀ {k : Type u_1} {l : Type u_2} {m : Type u_3} {n : Type u_4} [inst : Field.{u_1} k] [inst_1 : Fintype.{u_4} n]
+  {x : Matrix.{u_3, u_4, u_1} m n k} [inst_2 : Fintype.{u_2} l] [inst_3 : Fintype.{u_3} m]
+  [inst_4 : DecidableEq.{u_4 + 1} n] {y : Matrix.{u_4, u_2, u_1} n l k},
+  LE.le.{max u_1 u_4} (LinearMap.ker.{u_1, u_1, max u_1 u_4, max u_1 u_3} (Matrix.mulVecLin.{u_1, u_3, u_4} x))
+      (LinearMap.range.{u_1, u_1, max u_1 u_2, max u_1 u_4} (Matrix.mulVecLin.{u_1, u_4, u_2} y)) →
+    ∃ e b,
+      Eq.{max (u_1 + 1) (u_4 + 1)}
+        (HAdd.hAdd.{max u_1 u_4, max u_1 u_4, max u_1 u_4}
+          (HMul.hMul.{max (max u_1 u_2) u_4, max (max u_1 u_2) u_4, max u_1 u_4} y e)
+          (HMul.hMul.{max (max u_1 u_3) u_4, max (max u_1 u_3) u_4, max u_1 u_4} b x))
+        1
+New.exists_unit_leadingCoord_colLattice.{u_1, u_3, u_4} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {n : Type u_3} [inst_1 : Fintype.{u_3} n]
+  [inst_2 : DecidableEq.{u_3 + 1} n] {α : Type u_4} [inst_3 : LinearOrder.{u_4} α] {wt : n → α}
+  {b : Matrix.GeneralLinearGroup.{u_3, u_1} n A},
+  Matrix.BlockTriangular.{u_1, u_4, u_3} (↑b) wt →
+    ∀ (i : n),
+      (∀ (j : n), Eq.{u_4 + 1} (wt j) (wt i) → Eq.{u_3 + 1} j i) →
+        ∃ c,
+          Eq.{u_1 + 1} (↑c) (↑b i i) ∧
+            ∀ (t : A),
+              (∃ v,
+                  Membership.mem.{max u_1 u_3, max u_1 u_3} (New.colLattice.{u_1, u_3, u_3} R ↑b) v ∧
+                    (∀ (j : n), LT.lt.{u_4} (wt i) (wt j) → Eq.{u_1 + 1} (v j) 0) ∧ Eq.{u_1 + 1} (v i) t) ↔
+                Membership.mem.{u_1, u_1} R (HMul.hMul.{u_1, u_1, u_1} (↑(Inv.inv.{u_1} c)) t)
+New.hasLeftInv_map_iff_of_surjective.{u_1, u_2, u_3, u_4} : ∀ {R : Type u_1} {n : Type u_2} {k : Type u_3} [inst : DecidableEq.{u_3 + 1} k] [inst_1 : CommRing.{u_1} R]
+  [inst_2 : Fintype.{u_2} n] {S : Type u_4} [inst_3 : CommRing.{u_4} S] [Fintype.{u_3} k] (f : RingHom.{u_1, u_4} R S)
+  [IsLocalHom.{u_1, u_4, max u_1 u_4} f],
+  Function.Surjective.{u_1 + 1, u_4 + 1} ⇑f →
+    ∀ {X : Matrix.{u_2, u_3, u_1} n k R},
+      New.HasLeftInv.{u_4, u_2, u_3} (Matrix.map.{u_1, u_4, u_2, u_3} X ⇑f) ↔ New.HasLeftInv.{u_1, u_2, u_3} X
+New.intVectors.{u_1, u_5} : {A : Type u_1} →
+  [inst : CommRing.{u_1} A] → (R : Subring.{u_1} A) → (n : Type u_5) → Submodule.{u_1, max u_1 u_5} (↥R) (n → A)
+New.invTransposeGL.{u_1, u_2} : {n : Type u_1} →
+  [inst : Fintype.{u_1} n] →
+    [inst_1 : DecidableEq.{u_1 + 1} n] →
+      {R : Type u_2} →
+        [inst_2 : CommRing.{u_2} R] →
+          MulEquiv.{max u_2 u_1, max u_2 u_1} (Matrix.GeneralLinearGroup.{u_1, u_2} n R)
+            (Matrix.GeneralLinearGroup.{u_1, u_2} n R)
+New.invTransposeGL_apply.{u_1, u_2} : ∀ {n : Type u_1} [inst : Fintype.{u_1} n] [inst_1 : DecidableEq.{u_1 + 1} n] {R : Type u_2} [inst_2 : CommRing.{u_2} R]
+  (g : Matrix.GeneralLinearGroup.{u_1, u_2} n R),
+  Eq.{max (u_1 + 1) (u_2 + 1)} (New.invTransposeGL.{u_1, u_2} g) (New.transposeGL.{u_1, u_2} (Inv.inv.{max u_2 u_1} g))
+New.invTransposeGL_mem_intGL.{u_1, u_2} : ∀ {n : Type u_1} [inst : Fintype.{u_1} n] [inst_1 : DecidableEq.{u_1 + 1} n] {R : Type u_2} [inst_2 : CommRing.{u_2} R]
+  {O : Subring.{u_2} R} (k : Matrix.GeneralLinearGroup.{u_1, u_2} n R),
+  Membership.mem.{max u_2 u_1, max u_1 u_2} (New.intGL.{u_2, u_1} n O) (New.invTransposeGL.{u_1, u_2} k) ↔
+    Membership.mem.{max u_1 u_2, max u_1 u_2} (New.intGL.{u_2, u_1} n O) k
+New.isOpen_intVectors.{u_1, u_3} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {n : Type u_3} [Fintype.{u_3} n]
+  [inst_2 : TopologicalSpace.{u_1} A], IsOpen.{u_1} ↑R → IsOpen.{max u_1 u_3} ↑(New.intVectors.{u_1, u_3} R n)
+New.isValuationPair_iff.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A},
+  New.IsValuationPair.{u_1} R ↔ Subring.IsValuationPair.{u_1} R
+New.isValuationPair_valuationSubring.{u_3} : ∀ {F : Type u_3} [inst : Field.{u_3} F] (O : ValuationSubring.{u_3} F),
+  New.IsValuationPair.{u_3} (ValuationSubring.toSubring.{u_3} O)
+New.liftIntegralFn.{u_1, u_2, u_3, u_4} : {A : Type u_1} →
+  [inst : CommRing.{u_1} A] →
+    {R : Subring.{u_1} A} →
+      {m : Type u_2} →
+        {n : Type u_3} →
+          [Fintype.{u_3} n] →
+            {B : Type u_4} →
+              (↥R → B) →
+                [Fintype.{u_2} m] →
+                  LinearMap.{0, 0, max (max u_2 u_3) u_4, max (max u_1 u_2) u_3} (RingHom.id.{0} ℂ)
+                    (Matrix.{u_2, u_3, u_4} m n B → ℂ) (Matrix.{u_2, u_3, u_1} m n A → ℂ)
+New.liftIntegralFn_map_subtype.{u_1, u_2, u_3, u_4} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {m : Type u_2} {n : Type u_3}
+  [inst_1 : Fintype.{u_3} n] {B : Type u_4} (π : ↥R → B) [inst_2 : Fintype.{u_2} m]
+  (f : Matrix.{u_2, u_3, u_4} m n B → ℂ) (M₀ : Matrix.{u_2, u_3, u_1} m n ↥R),
+  Eq.{1} ((New.liftIntegralFn.{u_1, u_2, u_3, u_4} π) f (Matrix.map.{u_1, u_1, u_2, u_3} M₀ ⇑(Subring.subtype.{u_1} R)))
+    (f (Matrix.map.{u_1, u_4, u_2, u_3} M₀ π))
+New.liftIntegralFn_mul.{u_1, u_2, u_3, u_4} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {m : Type u_2} {n : Type u_3}
+  [inst_1 : Fintype.{u_3} n] {M : Matrix.{u_2, u_3, u_1} m n A} [inst_2 : DecidableEq.{u_3 + 1} n] {B : Type u_4}
+  [inst_3 : CommRing.{u_4} B] (π : RingHom.{u_1, u_4} (↥R) B) [inst_4 : Fintype.{u_2} m]
+  [inst_5 : DecidableEq.{u_2 + 1} m] (f : Matrix.{u_2, u_3, u_4} m n B → ℂ)
+  (a : Matrix.GeneralLinearGroup.{u_3, u_1} n ↥R) (b : Matrix.GeneralLinearGroup.{u_2, u_1} m ↥R),
+  Eq.{1}
+    ((New.liftIntegralFn.{u_1, u_2, u_3, u_4} ⇑π) f
+      (HMul.hMul.{max (max u_1 u_2) u_3, max u_1 u_3, max (max u_1 u_2) u_3}
+        (HMul.hMul.{max u_1 u_2, max (max u_1 u_2) u_3, max (max u_1 u_2) u_3}
+          (↑((Matrix.GeneralLinearGroup.map.{u_2, u_1, u_1} (Subring.subtype.{u_1} R)) b)) M)
+        ↑((Matrix.GeneralLinearGroup.map.{u_3, u_1, u_1} (Subring.subtype.{u_1} R)) a)))
+    ((New.liftIntegralFn.{u_1, u_2, u_3, u_4} ⇑π)
+      (fun S =>
+        f
+          (HMul.hMul.{max (max u_2 u_3) u_4, max u_3 u_4, max (max u_2 u_3) u_4}
+            (HMul.hMul.{max u_2 u_4, max (max u_2 u_3) u_4, max (max u_2 u_3) u_4}
+              (↑((Matrix.GeneralLinearGroup.map.{u_2, u_1, u_4} π) b)) S)
+            ↑((Matrix.GeneralLinearGroup.map.{u_3, u_1, u_4} π) a)))
+      M)
+New.liftIntegralFn_of_not_isIntMatrix.{u_1, u_2, u_3, u_4} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {m : Type u_2} {n : Type u_3}
+  [inst_1 : Fintype.{u_3} n] {M : Matrix.{u_2, u_3, u_1} m n A} {B : Type u_4} (π : ↥R → B) [inst_2 : Fintype.{u_2} m]
+  (f : Matrix.{u_2, u_3, u_4} m n B → ℂ),
+  ¬New.IsIntMatrix.{u_1, u_2, u_3} R M → Eq.{1} ((New.liftIntegralFn.{u_1, u_2, u_3, u_4} π) f M) 0
+New.mem_besselU.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {𝔰 : New.Shape} [inst_1 : StarRing.{u_1} A] {T : New.Shape.Form.{u_1} 𝔰 A}
+  {x : ↥(New.Shape.Form.G.{u_1} T)},
+  Membership.mem.{u_1, u_1} New.besselU.{u_1} x ↔
+    ∀ (i j : New.SplitIndex 𝔰.ϱ 𝔰.MiddleIndex),
+      LE.le.{0} (New.BesselIndex.level j) (New.BesselIndex.level i) → Eq.{u_1 + 1} (↑↑x i j) (1 i j)
+New.mem_unitaryLevel_def.{u_1, u_3} : ∀ {A : Type u_1} {n : Type u_3} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} [inst_1 : Fintype.{u_3} n]
+  [inst_2 : DecidableEq.{u_3 + 1} n] {u : Units.{u_1} A} [inst_3 : StarRing.{u_1} A] {J : Matrix.{u_3, u_3, u_1} n n A}
+  {x : ↥(New.U.{u_3, u_1} J)},
+  Membership.mem.{max u_1 u_3, max u_1 u_3} (New.unitaryLevel.{u_1, u_3} R u J) x ↔
+    Membership.mem.{max u_1 u_3, max u_3 u_1} (New.intGL.{u_1, u_3} n R) ↑x ∧
+      New.IsIntMatrix.{u_1, u_3, u_3} R
+        (HSMul.hSMul.{u_1, max u_1 u_3, max u_1 u_3} (Inv.inv.{u_1} u)
+          (HSub.hSub.{max u_1 u_3, max u_1 u_3, max u_1 u_3} (↑↑x) 1))
+New.mulVec_mem_intVectors_iff.{u_1, u_3} : ∀ {A : Type u_1} {n : Type u_3} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} [inst_1 : Fintype.{u_3} n]
+  [inst_2 : DecidableEq.{u_3 + 1} n] {k : Matrix.GeneralLinearGroup.{u_3, u_1} n A},
+  Membership.mem.{max u_1 u_3, max u_3 u_1} (New.intGL.{u_1, u_3} n R) k →
+    ∀ {w : n → A},
+      Membership.mem.{max u_3 u_1, max u_1 u_3} (New.intVectors.{u_1, u_3} R n) (Matrix.mulVec.{u_1, u_3, u_3} (↑k) w) ↔
+        Membership.mem.{max u_1 u_3, max u_1 u_3} (New.intVectors.{u_1, u_3} R n) w
+New.preimageLattice.{u_1, u_3, u_4} : {A : Type u_1} →
+  [inst : CommRing.{u_1} A] →
+    (R : Subring.{u_1} A) →
+      {m : Type u_3} →
+        {n : Type u_4} → Matrix.{u_3, u_4, u_1} m n A → [Fintype.{u_4} n] → Submodule.{u_1, max u_1 u_4} (↥R) (n → A)
+New.single_mem_intVectors.{u_1, u_3} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} {n : Type u_3} [inst_1 : DecidableEq.{u_3 + 1} n]
+  (j : n), Membership.mem.{max u_1 u_3, max u_1 u_3} (New.intVectors.{u_1, u_3} R n) (Pi.single.{u_3, u_1} j 1)
+New.splitGram_mul_splitGram_eq_one.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {𝔰 : New.Shape} {T T' : New.Shape.Form.{u_1} 𝔰 A},
+  Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} T T') 1 →
+    Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (New.splitGram.{u_1} T) (New.splitGram.{u_1} T')) 1
+New.submoduleIndex.{u_1, u_3} : {A : Type u_1} →
+  [inst : CommRing.{u_1} A] →
+    {R : Subring.{u_1} A} →
+      {m : Type u_3} → Submodule.{u_1, max u_1 u_3} (↥R) (m → A) → Submodule.{u_1, max u_1 u_3} (↥R) (m → A) → ℕ
+New.transposeGL_mem_intGL_iff.{u_1, u_2} : ∀ {n : Type u_1} [inst : Fintype.{u_1} n] [inst_1 : DecidableEq.{u_1 + 1} n] {R : Type u_2} [inst_2 : CommRing.{u_2} R]
+  {O : Subring.{u_2} R} (k : Matrix.GeneralLinearGroup.{u_1, u_2} n R),
+  Membership.mem.{max u_2 u_1, max u_1 u_2} (New.intGL.{u_2, u_1} n O) (New.transposeGL.{u_1, u_2} k) ↔
+    Membership.mem.{max u_1 u_2, max u_1 u_2} (New.intGL.{u_2, u_1} n O) k
+New.unitaryLevel.{u_1, u_4} : {A : Type u_1} →
+  [inst : CommRing.{u_1} A] →
+    Subring.{u_1} A →
+      {n : Type u_4} →
+        [inst_1 : Fintype.{u_4} n] →
+          [inst_2 : DecidableEq.{u_4 + 1} n] →
+            Units.{u_1} A →
+              [inst_3 : StarRing.{u_1} A] →
+                (J : Matrix.{u_4, u_4, u_1} n n A) → Subgroup.{max u_1 u_4} ↥(New.U.{u_4, u_1} J)
+New.unitaryLevel_one.{u_1, u_3} : ∀ {A : Type u_1} {n : Type u_3} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} [inst_1 : Fintype.{u_3} n]
+  [inst_2 : DecidableEq.{u_3 + 1} n] [inst_3 : StarRing.{u_1} A] {J : Matrix.{u_3, u_3, u_1} n n A},
+  Eq.{max (u_1 + 1) (u_3 + 1)} (New.unitaryLevel.{u_1, u_3} R 1 J)
+    (Subgroup.subgroupOf.{max u_1 u_3} (New.intGL.{u_1, u_3} n R) (New.U.{u_3, u_1} J))
+New.vecMul_mem_intVectors_iff.{u_1, u_3} : ∀ {A : Type u_1} {n : Type u_3} [inst : CommRing.{u_1} A] {R : Subring.{u_1} A} [inst_1 : Fintype.{u_3} n]
+  [inst_2 : DecidableEq.{u_3 + 1} n] {k : Matrix.GeneralLinearGroup.{u_3, u_1} n A},
+  Membership.mem.{max u_1 u_3, max u_3 u_1} (New.intGL.{u_1, u_3} n R) k →
+    ∀ {w : n → A},
+      Membership.mem.{max u_3 u_1, max u_1 u_3} (New.intVectors.{u_1, u_3} R n) (Matrix.vecMul.{u_1, u_3, u_3} w ↑k) ↔
+        Membership.mem.{max u_1 u_3, max u_1 u_3} (New.intVectors.{u_1, u_3} R n) w

@@ -1,0 +1,254 @@
+New.CMLattice : ℕ → Type
+New.CMLattice.a₁ : {d : ℕ} → New.CMLattice d → ℂ
+New.CMLattice.a₁_sq : ∀ {d : ℕ} (self : New.CMLattice d),
+  Eq.{1} (HPow.hPow.{0, 0, 0} self.a₁ 2) (HMul.hMul.{0, 0, 0} 12 (self.weierstrassP self.t))
+New.CMLattice.ctorIdx : {d : ℕ} → New.CMLattice d → ℕ
+New.CMLattice.derivWeierstrassP_t_eq_zero : ∀ {d : ℕ} (C : New.CMLattice d), Eq.{1} (C.derivWeierstrassP C.t) 0
+New.CMLattice.g₂_eq : ∀ {d : ℕ} (self : New.CMLattice d),
+  Eq.{1} self.g₂ (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 12 (HPow.hPow.{0, 0, 0} (self.weierstrassP self.t) 2)) 4)
+New.CMLattice.mk : {d : ℕ} →
+  (periodPair : PeriodPair) →
+    (t a₁ : ℂ) →
+      Eq.{1} periodPair.g₂
+          (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 12 (HPow.hPow.{0, 0, 0} (periodPair.weierstrassP t) 2)) 4) →
+        (∀ [NeZero.{0} d] {a : ℂ},
+            Membership.mem.{0, 0} (New.quadInt d) a →
+              ∀ ⦃x : ℂ⦄,
+                Membership.mem.{0, 0} periodPair.lattice x →
+                  Membership.mem.{0, 0} periodPair.lattice (HMul.hMul.{0, 0, 0} a x)) →
+          Membership.mem.{0, 0} periodPair.lattice (HAdd.hAdd.{0, 0, 0} t t) →
+            t ∉ periodPair.lattice →
+              (∀ [NeZero.{0} d],
+                  HMul.hMul.{0, 0, 0} (New.quadGen d) t ∉ periodPair.lattice ∧
+                    HMul.hMul.{0, 0, 0} ((starRingEnd.{0} ℂ) (New.quadGen d)) t ∉ periodPair.lattice) →
+                Eq.{1} (HPow.hPow.{0, 0, 0} a₁ 2) (HMul.hMul.{0, 0, 0} 12 (periodPair.weierstrassP t)) → New.CMLattice d
+New.CMLattice.mk.inj : ∀ {d : ℕ} {periodPair : PeriodPair} {t a₁ : ℂ}
+  {g₂_eq :
+    Eq.{1} periodPair.g₂
+      (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 12 (HPow.hPow.{0, 0, 0} (periodPair.weierstrassP t) 2)) 4)}
+  {mul_mem_of_quadInt :
+    ∀ [NeZero.{0} d] {a : ℂ},
+      Membership.mem.{0, 0} (New.quadInt d) a →
+        ∀ ⦃x : ℂ⦄,
+          Membership.mem.{0, 0} periodPair.lattice x →
+            Membership.mem.{0, 0} periodPair.lattice (HMul.hMul.{0, 0, 0} a x)}
+  {two_t_mem : Membership.mem.{0, 0} periodPair.lattice (HAdd.hAdd.{0, 0, 0} t t)} {t_notMem : t ∉ periodPair.lattice}
+  {quadGen_mul_t_notMem :
+    ∀ [NeZero.{0} d],
+      HMul.hMul.{0, 0, 0} (New.quadGen d) t ∉ periodPair.lattice ∧
+        HMul.hMul.{0, 0, 0} ((starRingEnd.{0} ℂ) (New.quadGen d)) t ∉ periodPair.lattice}
+  {a₁_sq : Eq.{1} (HPow.hPow.{0, 0, 0} a₁ 2) (HMul.hMul.{0, 0, 0} 12 (periodPair.weierstrassP t))}
+  {periodPair_1 : PeriodPair} {t_1 a₁_1 : ℂ}
+  {g₂_eq_1 :
+    Eq.{1} periodPair_1.g₂
+      (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 12 (HPow.hPow.{0, 0, 0} (periodPair_1.weierstrassP t_1) 2)) 4)}
+  {mul_mem_of_quadInt_1 :
+    ∀ [NeZero.{0} d] {a : ℂ},
+      Membership.mem.{0, 0} (New.quadInt d) a →
+        ∀ ⦃x : ℂ⦄,
+          Membership.mem.{0, 0} periodPair_1.lattice x →
+            Membership.mem.{0, 0} periodPair_1.lattice (HMul.hMul.{0, 0, 0} a x)}
+  {two_t_mem_1 : Membership.mem.{0, 0} periodPair_1.lattice (HAdd.hAdd.{0, 0, 0} t_1 t_1)}
+  {t_notMem_1 : t_1 ∉ periodPair_1.lattice}
+  {quadGen_mul_t_notMem_1 :
+    ∀ [NeZero.{0} d],
+      HMul.hMul.{0, 0, 0} (New.quadGen d) t_1 ∉ periodPair_1.lattice ∧
+        HMul.hMul.{0, 0, 0} ((starRingEnd.{0} ℂ) (New.quadGen d)) t_1 ∉ periodPair_1.lattice}
+  {a₁_sq_1 : Eq.{1} (HPow.hPow.{0, 0, 0} a₁_1 2) (HMul.hMul.{0, 0, 0} 12 (periodPair_1.weierstrassP t_1))},
+  Eq.{1}
+      { periodPair := periodPair, t := t, a₁ := a₁, g₂_eq := g₂_eq, mul_mem_of_quadInt := mul_mem_of_quadInt,
+        two_t_mem := two_t_mem, t_notMem := t_notMem, quadGen_mul_t_notMem := quadGen_mul_t_notMem, a₁_sq := a₁_sq }
+      { periodPair := periodPair_1, t := t_1, a₁ := a₁_1, g₂_eq := g₂_eq_1, mul_mem_of_quadInt := mul_mem_of_quadInt_1,
+        two_t_mem := two_t_mem_1, t_notMem := t_notMem_1, quadGen_mul_t_notMem := quadGen_mul_t_notMem_1,
+        a₁_sq := a₁_sq_1 } →
+    Eq.{1} periodPair periodPair_1 ∧ Eq.{1} t t_1 ∧ Eq.{1} a₁ a₁_1
+New.CMLattice.mk.injEq : ∀ {d : ℕ} (periodPair : PeriodPair) (t a₁ : ℂ)
+  (g₂_eq :
+    Eq.{1} periodPair.g₂
+      (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 12 (HPow.hPow.{0, 0, 0} (periodPair.weierstrassP t) 2)) 4))
+  (mul_mem_of_quadInt :
+    ∀ [NeZero.{0} d] {a : ℂ},
+      Membership.mem.{0, 0} (New.quadInt d) a →
+        ∀ ⦃x : ℂ⦄,
+          Membership.mem.{0, 0} periodPair.lattice x →
+            Membership.mem.{0, 0} periodPair.lattice (HMul.hMul.{0, 0, 0} a x))
+  (two_t_mem : Membership.mem.{0, 0} periodPair.lattice (HAdd.hAdd.{0, 0, 0} t t)) (t_notMem : t ∉ periodPair.lattice)
+  (quadGen_mul_t_notMem :
+    ∀ [NeZero.{0} d],
+      HMul.hMul.{0, 0, 0} (New.quadGen d) t ∉ periodPair.lattice ∧
+        HMul.hMul.{0, 0, 0} ((starRingEnd.{0} ℂ) (New.quadGen d)) t ∉ periodPair.lattice)
+  (a₁_sq : Eq.{1} (HPow.hPow.{0, 0, 0} a₁ 2) (HMul.hMul.{0, 0, 0} 12 (periodPair.weierstrassP t)))
+  (periodPair_1 : PeriodPair) (t_1 a₁_1 : ℂ)
+  (g₂_eq_1 :
+    Eq.{1} periodPair_1.g₂
+      (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 12 (HPow.hPow.{0, 0, 0} (periodPair_1.weierstrassP t_1) 2)) 4))
+  (mul_mem_of_quadInt_1 :
+    ∀ [NeZero.{0} d] {a : ℂ},
+      Membership.mem.{0, 0} (New.quadInt d) a →
+        ∀ ⦃x : ℂ⦄,
+          Membership.mem.{0, 0} periodPair_1.lattice x →
+            Membership.mem.{0, 0} periodPair_1.lattice (HMul.hMul.{0, 0, 0} a x))
+  (two_t_mem_1 : Membership.mem.{0, 0} periodPair_1.lattice (HAdd.hAdd.{0, 0, 0} t_1 t_1))
+  (t_notMem_1 : t_1 ∉ periodPair_1.lattice)
+  (quadGen_mul_t_notMem_1 :
+    ∀ [NeZero.{0} d],
+      HMul.hMul.{0, 0, 0} (New.quadGen d) t_1 ∉ periodPair_1.lattice ∧
+        HMul.hMul.{0, 0, 0} ((starRingEnd.{0} ℂ) (New.quadGen d)) t_1 ∉ periodPair_1.lattice)
+  (a₁_sq_1 : Eq.{1} (HPow.hPow.{0, 0, 0} a₁_1 2) (HMul.hMul.{0, 0, 0} 12 (periodPair_1.weierstrassP t_1))),
+  Eq.{1}
+    (Eq.{1}
+      { periodPair := periodPair, t := t, a₁ := a₁, g₂_eq := g₂_eq, mul_mem_of_quadInt := mul_mem_of_quadInt,
+        two_t_mem := two_t_mem, t_notMem := t_notMem, quadGen_mul_t_notMem := quadGen_mul_t_notMem, a₁_sq := a₁_sq }
+      { periodPair := periodPair_1, t := t_1, a₁ := a₁_1, g₂_eq := g₂_eq_1, mul_mem_of_quadInt := mul_mem_of_quadInt_1,
+        two_t_mem := two_t_mem_1, t_notMem := t_notMem_1, quadGen_mul_t_notMem := quadGen_mul_t_notMem_1,
+        a₁_sq := a₁_sq_1 })
+    (Eq.{1} periodPair periodPair_1 ∧ Eq.{1} t t_1 ∧ Eq.{1} a₁ a₁_1)
+New.CMLattice.mk.sizeOf_spec : ∀ {d : ℕ} (periodPair : PeriodPair) (t a₁ : ℂ)
+  (g₂_eq :
+    Eq.{1} periodPair.g₂
+      (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 12 (HPow.hPow.{0, 0, 0} (periodPair.weierstrassP t) 2)) 4))
+  (mul_mem_of_quadInt :
+    ∀ [NeZero.{0} d] {a : ℂ},
+      Membership.mem.{0, 0} (New.quadInt d) a →
+        ∀ ⦃x : ℂ⦄,
+          Membership.mem.{0, 0} periodPair.lattice x →
+            Membership.mem.{0, 0} periodPair.lattice (HMul.hMul.{0, 0, 0} a x))
+  (two_t_mem : Membership.mem.{0, 0} periodPair.lattice (HAdd.hAdd.{0, 0, 0} t t)) (t_notMem : t ∉ periodPair.lattice)
+  (quadGen_mul_t_notMem :
+    ∀ [NeZero.{0} d],
+      HMul.hMul.{0, 0, 0} (New.quadGen d) t ∉ periodPair.lattice ∧
+        HMul.hMul.{0, 0, 0} ((starRingEnd.{0} ℂ) (New.quadGen d)) t ∉ periodPair.lattice)
+  (a₁_sq : Eq.{1} (HPow.hPow.{0, 0, 0} a₁ 2) (HMul.hMul.{0, 0, 0} 12 (periodPair.weierstrassP t))),
+  Eq.{1}
+    (sizeOf.{1}
+      { periodPair := periodPair, t := t, a₁ := a₁, g₂_eq := g₂_eq, mul_mem_of_quadInt := mul_mem_of_quadInt,
+        two_t_mem := two_t_mem, t_notMem := t_notMem, quadGen_mul_t_notMem := quadGen_mul_t_notMem, a₁_sq := a₁_sq })
+    (HAdd.hAdd.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0}
+        (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (sizeOf.{1} periodPair)) (sizeOf.{1} t))
+          (sizeOf.{1} a₁))
+        (sizeOf.{0} g₂_eq))
+      (sizeOf.{0} a₁_sq))
+New.CMLattice.mul_mem_of_quadInt : ∀ {d : ℕ} (self : New.CMLattice d) [NeZero.{0} d] {a : ℂ},
+  Membership.mem.{0, 0} (New.quadInt d) a →
+    ∀ ⦃x : ℂ⦄, Membership.mem.{0, 0} self.lattice x → Membership.mem.{0, 0} self.lattice (HMul.hMul.{0, 0, 0} a x)
+New.CMLattice.multiplier : {d : ℕ} → New.CMLattice d → ℂ → ℂ
+New.CMLattice.noConfusionType.{u} : Sort u → {d : ℕ} → New.CMLattice d → {d' : ℕ} → New.CMLattice d' → Sort u
+New.CMLattice.periodPair : {d : ℕ} → New.CMLattice d → PeriodPair
+New.CMLattice.quadGen_mul_t_notMem : ∀ {d : ℕ} (self : New.CMLattice d) [NeZero.{0} d],
+  HMul.hMul.{0, 0, 0} (New.quadGen d) self.t ∉ self.lattice ∧
+    HMul.hMul.{0, 0, 0} ((starRingEnd.{0} ℂ) (New.quadGen d)) self.t ∉ self.lattice
+New.CMLattice.rec.{u} : {d : ℕ} →
+  {motive : New.CMLattice d → Sort u} →
+    ((periodPair : PeriodPair) →
+        (t a₁ : ℂ) →
+          (g₂_eq :
+              Eq.{1} periodPair.g₂
+                (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 12 (HPow.hPow.{0, 0, 0} (periodPair.weierstrassP t) 2)) 4)) →
+            (mul_mem_of_quadInt :
+                ∀ [NeZero.{0} d] {a : ℂ},
+                  Membership.mem.{0, 0} (New.quadInt d) a →
+                    ∀ ⦃x : ℂ⦄,
+                      Membership.mem.{0, 0} periodPair.lattice x →
+                        Membership.mem.{0, 0} periodPair.lattice (HMul.hMul.{0, 0, 0} a x)) →
+              (two_t_mem : Membership.mem.{0, 0} periodPair.lattice (HAdd.hAdd.{0, 0, 0} t t)) →
+                (t_notMem : t ∉ periodPair.lattice) →
+                  (quadGen_mul_t_notMem :
+                      ∀ [NeZero.{0} d],
+                        HMul.hMul.{0, 0, 0} (New.quadGen d) t ∉ periodPair.lattice ∧
+                          HMul.hMul.{0, 0, 0} ((starRingEnd.{0} ℂ) (New.quadGen d)) t ∉ periodPair.lattice) →
+                    (a₁_sq : Eq.{1} (HPow.hPow.{0, 0, 0} a₁ 2) (HMul.hMul.{0, 0, 0} 12 (periodPair.weierstrassP t))) →
+                      motive
+                        { periodPair := periodPair, t := t, a₁ := a₁, g₂_eq := g₂_eq,
+                          mul_mem_of_quadInt := mul_mem_of_quadInt, two_t_mem := two_t_mem, t_notMem := t_notMem,
+                          quadGen_mul_t_notMem := quadGen_mul_t_notMem, a₁_sq := a₁_sq }) →
+      (t : New.CMLattice d) → motive t
+New.CMLattice.sections : {d : ℕ} → New.CMLattice d → ℕ → Submodule.{0, 0} ℂ (ℂ → ℂ)
+New.CMLattice.t : {d : ℕ} → New.CMLattice d → ℂ
+New.CMLattice.t_notMem : ∀ {d : ℕ} (self : New.CMLattice d), self.t ∉ self.lattice
+New.CMLattice.translatedX : {d : ℕ} → New.CMLattice d → ℂ → ℂ
+New.CMLattice.translatedY : {d : ℕ} → New.CMLattice d → ℂ → ℂ
+New.CMLattice.translatedYThetaCube : {d : ℕ} → New.CMLattice d → ℂ → ℂ
+New.CMLattice.translatedY_zero : ∀ {d : ℕ} (C : New.CMLattice d), Eq.{1} (C.translatedY 0) 0
+New.CMLattice.twistedTranslate : {d : ℕ} → New.CMLattice d → ℕ → ℂ → (ℂ → ℂ) → ℂ → ℂ
+New.CMLattice.two_t_mem : ∀ {d : ℕ} (self : New.CMLattice d), Membership.mem.{0, 0} self.lattice (HAdd.hAdd.{0, 0, 0} self.t self.t)
+New.CMLattice.Λ : {d : ℕ} → New.CMLattice d → Submodule.{0, 0} ℤ ℂ
+New.CMLattice.θ : {d : ℕ} → New.CMLattice d → ℂ → ℂ
+New.IsAppellHumbert.finrank_thetaSpace_nsmul : ∀ {L : PeriodPair} {m : ℕ} {χ : ℂ → ℂ} [h : New.IsAppellHumbert.{0} L.hermitianForm χ] [NeZero.{0} m],
+  Eq.{1}
+    (Module.finrank.{0, 0} ℂ ↥(New.thetaSpace.{0} (HPow.hPow.{0, 0, 0} χ m) (HSMul.hSMul.{0, 0, 0} m L.hermitianForm)))
+    m
+New.analyticAt_derivWeierstrassP : ∀ (L : PeriodPair) {z : ℂ}, z ∉ L.lattice → AnalyticAt.{0, 0, 0} ℂ L.derivWeierstrassP z
+New.analyticAt_weierstrassP : ∀ (L : PeriodPair) {z : ℂ}, z ∉ L.lattice → AnalyticAt.{0, 0, 0} ℂ L.weierstrassP z
+New.area_eq_norm_sq_mul_abs_im : ∀ (L : PeriodPair),
+  Eq.{1} L.area
+    (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{0} L.ω₂) 2)
+      (abs.{0} (HMul.hMul.{0, 0, 0} L.ω₁ (Inv.inv.{0} L.ω₂)).im))
+New.area_pos : ∀ (L : PeriodPair), LT.lt.{0} 0 L.area
+New.deriv_sigma_ne_zero : ∀ {L : PeriodPair} {z : ℂ}, Membership.mem.{0, 0} L.lattice z → Ne.{1} (deriv.{0, 0} L.σ z) 0
+New.deriv_sigma_zero : ∀ {L : PeriodPair}, Eq.{1} (deriv.{0, 0} L.σ 0) 1
+New.differentiable_sigma : ∀ {L : PeriodPair}, Differentiable.{0, 0, 0} ℂ L.σ
+New.exists_isIsogeny_of_mul_mem_lattice : ∀ {L M : PeriodPair} {a : ℂ},
+  (∀ (x : ℂ), Membership.mem.{0, 0} L.lattice x → Membership.mem.{0, 0} M.lattice (HMul.hMul.{0, 0, 0} a x)) →
+    ∃ N, L.IsIsogeny M a N
+New.exists_lattice_eq_mul_tau : ∀ (L : PeriodPair),
+  ∃ a τ e,
+    (∀ (p : Prod.{0, 0} ℤ ℤ),
+        Eq.{1} (↑(e p)) (HMul.hMul.{0, 0, 0} a (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} ↑p.1 ↑τ) ↑p.2))) ∧
+      Ne.{1} a 0 ∧ Eq.{1} L.area (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{0} a) 2) τ.im)
+New.g₂_pow_three_sub_g₃_sq_eq_discriminant : ∀ {L : PeriodPair} {a : ℂ} {τ : UpperHalfPlane} {e : Equiv.{1, 1} (Prod.{0, 0} ℤ ℤ) ↥L.lattice},
+  (∀ (p : Prod.{0, 0} ℤ ℤ),
+      Eq.{1} (↑(e p)) (HMul.hMul.{0, 0, 0} a (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} ↑p.1 ↑τ) ↑p.2))) →
+    Eq.{1} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} L.g₂ 3) (HMul.hMul.{0, 0, 0} 27 (HPow.hPow.{0, 0, 0} L.g₃ 2)))
+      (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ↑Real.pi) a) 12)
+        (ModularForm.discriminant τ))
+New.hermitianForm_apply : ∀ (L : PeriodPair) (l z : ℂ),
+  Eq.{1} ((L.hermitianForm l) z)
+    (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} ↑Real.pi ↑L.area) (HMul.hMul.{0, 0, 0} z ((starRingEnd.{0} ℂ) l)))
+New.instIsPosRiemannComplexHermitianForm : ∀ {L : PeriodPair}, New.IsPosRiemann.{0} L.hermitianForm
+New.isAppellHumbert_hermitianForm : ∀ {L : PeriodPair}, New.IsAppellHumbert.{0} L.hermitianForm (New.sigmaSign L)
+New.riemannForm_hermitianForm : ∀ (L : PeriodPair) (u v : ℂ),
+  Eq.{1} (((New.riemannForm.{0} L.hermitianForm) u) v)
+    (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} ((starRingEnd.{0} ℂ) u) v).im L.area)
+New.sigmaSign : PeriodPair → ℂ → ℂ
+New.sigma_add_mul_sigma_sub : ∀ {L : PeriodPair} {u v : ℂ},
+  u ∉ L.lattice →
+    v ∉ L.lattice →
+      Eq.{1} (HMul.hMul.{0, 0, 0} (L.σ (HAdd.hAdd.{0, 0, 0} u v)) (L.σ (HSub.hSub.{0, 0, 0} u v)))
+        (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (L.weierstrassP v) (L.weierstrassP u))
+          (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (L.σ u) 2) (HPow.hPow.{0, 0, 0} (L.σ v) 2)))
+New.sigma_add_of_mem_lattice : ∀ {L : PeriodPair} {l : ℂ},
+  Membership.mem.{0, 0} L.lattice l →
+    ∀ (z : ℂ),
+      Eq.{1} (L.σ (HAdd.hAdd.{0, 0, 0} z l))
+        (HMul.hMul.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (New.sigmaSign L l)
+            (Complex.exp (HAdd.hAdd.{0, 0, 0} ((L.hermitianForm l) z) (HDiv.hDiv.{0, 0, 0} ((L.hermitianForm l) l) 2))))
+          (L.σ z))
+New.sigma_apply_zero : ∀ {L : PeriodPair}, Eq.{1} (L.σ 0) 0
+New.sigma_eq_zero_iff : ∀ {L : PeriodPair} {z : ℂ}, Eq.{1} (L.σ z) 0 ↔ Membership.mem.{0, 0} L.lattice z
+New.sigma_mem_thetaSpace : ∀ {L : PeriodPair}, Membership.mem.{0, 0} (New.thetaSpace.{0} (New.sigmaSign L) L.hermitianForm) L.σ
+New.sigma_neg : ∀ {L : PeriodPair} (z : ℂ), Eq.{1} (L.σ (Neg.neg.{0} z)) (Neg.neg.{0} (L.σ z))
+New.sigma_two_mul : ∀ (L : PeriodPair) {z : ℂ},
+  z ∉ L.lattice →
+    Eq.{1} (L.σ (HMul.hMul.{0, 0, 0} 2 z))
+      (HMul.hMul.{0, 0, 0} (Neg.neg.{0} (L.derivWeierstrassP z)) (HPow.hPow.{0, 0, 0} (L.σ z) 4))
+New.taylorVia.{u_1} : {K : Type u_1} → [inst : Semiring.{u_1} K] → RingHom.{0, u_1} ℂ K → (ℂ → ℂ) → PowerSeries.{u_1} K
+New.weierstrass_disc_ne_zero : ∀ (L : PeriodPair),
+  Ne.{1} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} L.g₂ 3) (HMul.hMul.{0, 0, 0} 27 (HPow.hPow.{0, 0, 0} L.g₃ 2))) 0
+PeriodPair.IsIsogeny : PeriodPair → PeriodPair → ℂ → ℕ → Prop
+PeriodPair.IsIsogeny.conj_self : ∀ {L : PeriodPair} {a : ℂ} {N : ℕ}, L.IsIsogeny L a N → L.IsIsogeny L ((starRingEnd.{0} ℂ) a) N
+PeriodPair.IsIsogeny.mul_conj_eq : ∀ {L : PeriodPair} {a : ℂ} {N : ℕ}, L.IsIsogeny L a N → Eq.{1} (HMul.hMul.{0, 0, 0} a ((starRingEnd.{0} ℂ) a)) ↑N
+PeriodPair.area : PeriodPair → ℝ
+PeriodPair.eq_of_eq_off_lattice : ∀ (L : PeriodPair) {f g : ℂ → ℂ} (t : ℂ),
+  Differentiable.{0, 0, 0} ℂ f →
+    Differentiable.{0, 0, 0} ℂ g →
+      (∀ (z : ℂ), HAdd.hAdd.{0, 0, 0} z t ∉ L.lattice → Eq.{1} (f z) (g z)) → ∀ (z : ℂ), Eq.{1} (f z) (g z)
+PeriodPair.exists_weierstrassP_eq_of_cubic : ∀ (L : PeriodPair) (x y : ℂ),
+  Eq.{1} (HPow.hPow.{0, 0, 0} y 2)
+      (HSub.hSub.{0, 0, 0}
+        (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} x 3)) (HMul.hMul.{0, 0, 0} L.g₂ x)) L.g₃) →
+    ∃ z ∉ L.lattice, Eq.{1} (L.weierstrassP z) x ∧ Eq.{1} (L.derivWeierstrassP z) y
+PeriodPair.hermitianForm : (L : PeriodPair) → New.ThetaTori.LatticeForm.{0} L.lattice
+PeriodPair.sigma_ne_zero : ∀ {L : PeriodPair}, Ne.{1} L.σ 0
+PeriodPair.σ : PeriodPair → ℂ → ℂ

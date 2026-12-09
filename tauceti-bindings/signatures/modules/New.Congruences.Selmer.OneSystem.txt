@@ -1,0 +1,98 @@
+New.Selmer.IsTiedPrimes.universalChar_frob.{u_1} : ∀ {R : Type u_1} [inst : CommSemiring.{u_1} R] {ℓ : ℕ} [New.ThePrime ℓ] {E ι O : Type} [inst_2 : Field.{0} E]
+  [inst_3 : New.EmbeddedNumberField.{0} E] [inst_4 : NumberField.IsCMField.{0} E] [inst_5 : CommRing.{0} O]
+  {V : ι → Gal(New.Ω/E) → Prop} {W : Set.{0} Gal(New.Ω/E)} {N : ℕ} {P₀ : New.FinPlace.{0} E}
+  {S₀ J : Finset.{0} (New.FinPlace.{0} E)}
+  {d : New.FinPlace.{0} E → Prod.{0, 0} (New.Selmer.AuxPrimeData.{0} E (HPow.hPow.{0, 0, 0} ℓ N)) (ι → O)}
+  (hJ : New.Selmer.IsTiedPrimes ℓ S₀ V W N P₀ J d),
+  Ne.{1} N 0 →
+    ∀ {v : New.FinPlace.{0} E},
+      Membership.mem.{0, 0} J v →
+        Ne.{1} v P₀ →
+          ∀ (b : Bool),
+            Eq.{u_1 + 1}
+              (New.Selmer.universalChar.{u_1} (fun j => New.Selmer.AuxPrimeData.character.{0} (d ↑j).1)
+                (New.idOrConjInv b (New.Selmer.AuxPrimeData.frob.{0} (d v).1)))
+              (HAdd.hAdd.{u_1, u_1, u_1} 1 (MvPolynomial.X.{u_1, 0} (Subtype.mk.{1} P₀ ⋯)))
+New.Selmer.IsTiedPrimes.universalChar_tame_gen.{u_1} : ∀ {R : Type u_1} [inst : CommSemiring.{u_1} R] {ℓ : ℕ} [New.ThePrime ℓ] {E ι O : Type} [inst_2 : Field.{0} E]
+  [inst_3 : New.EmbeddedNumberField.{0} E] [inst_4 : NumberField.IsCMField.{0} E] [inst_5 : CommRing.{0} O]
+  {V : ι → Gal(New.Ω/E) → Prop} {W : Set.{0} Gal(New.Ω/E)} {N : ℕ} {P₀ : New.FinPlace.{0} E}
+  {S₀ J : Finset.{0} (New.FinPlace.{0} E)}
+  {d : New.FinPlace.{0} E → Prod.{0, 0} (New.Selmer.AuxPrimeData.{0} E (HPow.hPow.{0, 0, 0} ℓ N)) (ι → O)},
+  New.Selmer.IsTiedPrimes ℓ S₀ V W N P₀ J d →
+    Ne.{1} N 0 →
+      ∀ (v : ↥J) (b : Bool),
+        Eq.{u_1 + 1}
+          (New.Selmer.universalChar.{u_1} (fun j => New.Selmer.AuxPrimeData.character.{0} (d ↑j).1)
+            (New.idOrConjInv b (New.Selmer.AuxPrimeData.tameGenerator.{0} (d ↑v).1)))
+          (HAdd.hAdd.{u_1, u_1, u_1} 1 (MvPolynomial.X.{u_1, 0} v))
+New.Selmer.aeval_sub_one_universalChar.{u_1} : ∀ {G σ : Type} {R : Type u_1} [inst : Monoid.{0} G] [inst_1 : CommSemiring.{u_1} R] [inst_2 : Fintype.{0} σ] {q : ℕ}
+  (h : σ → MonoidHom.{0, 0} G (Multiplicative.{0} (ZMod q))) [inst_3 : NeZero.{0} q] {A : Type}
+  [inst_4 : CommRing.{0} A] [inst_5 : Algebra.{u_1, 0} R A] {ζ : σ → A}
+  (hζ : ∀ (j : σ), Eq.{1} (HPow.hPow.{0, 0, 0} (ζ j) q) 1) (g : G),
+  Eq.{1} ((MvPolynomial.aeval.{u_1, 0, 0} fun j => HSub.hSub.{0, 0, 0} (ζ j) 1) (New.Selmer.universalChar.{u_1} h g))
+    ((New.Selmer.pointChar.{0, 0, 0} h ζ hζ) g)
+New.Selmer.eval_universalChar.{u_1} : ∀ {G σ : Type} {R : Type u_1} [inst : Monoid.{0} G] [inst_1 : CommSemiring.{u_1} R] [inst_2 : Fintype.{0} σ] {q : ℕ}
+  (h : σ → MonoidHom.{0, 0} G (Multiplicative.{0} (ZMod q))) (x : σ → R) (g : G),
+  Eq.{u_1 + 1} ((MvPolynomial.eval.{u_1, 0} x) (New.Selmer.universalChar.{u_1} h g))
+    (∏ j, HPow.hPow.{u_1, 0, u_1} (HAdd.hAdd.{u_1, u_1, u_1} 1 (x j)) (Multiplicative.toAdd.{0} ((h j) g)).val)
+New.Selmer.exists_sharp_polynomial : ∀ {E n σ O : Type} [inst : Field.{0} E] [inst_1 : New.EmbeddedNumberField.{0} E] [inst_2 : Fintype.{0} n]
+  [inst_3 : DecidableEq.{1} n] [inst_4 : Fintype.{0} σ] [inst_5 : CommRing.{0} O] {q : ℕ}
+  {S : Set.{0} (New.FinPlace.{0} E)} {ℓ M : ℕ} [NeZero.{0} ℓ]
+  {h : σ → MonoidHom.{0, 0} Gal(New.Ω/E) (Multiplicative.{0} (ZMod q))}
+  {ρ : MonoidHom.{0, 0} Gal(New.Ω/E) (Matrix.{0, 0, 0} n n O)},
+  (∀ (j : σ), IsLocallyConstant.{0, 0} ⇑(h j)) →
+    IsLocallyConstant.{0, 0} ⇑(New.Selmer.reduceModPow ℓ M ρ) →
+      Set.Finite.{0} S →
+        ∀ (L : Set.{0} (Finsupp.{0, 0} Gal(New.Ω/E) (Matrix.{0, 0, 0} n n O))) {O₀ : Type} [inst_7 : CommRing.{0} O₀]
+          [inst_8 : New.DVR.{0} O₀] [CharZero.{0} O₀] (e₀ : RingHom.{0, 0} O O₀) (x₀ : σ → O₀),
+          ∃ P,
+            Eq.{1} ((IsDiscreteValuationRing.addVal.{0} O₀) (MvPolynomial.eval₂.{0, 0, 0} e₀ x₀ P))
+                (Module.length.{0, 0} O₀ ↥(New.Selmer.selmerAtPoint ℓ M h (⇑ρ) S L e₀ x₀)) ∧
+              ∀ (O' : Type) [inst_10 : CommRing.{0} O'] [inst_11 : New.DVR.{0} O'] [CharZero.{0} O']
+                (e : RingHom.{0, 0} O O') (x : σ → O'),
+                LE.le.{0} (Module.length.{0, 0} O' ↥(New.Selmer.selmerAtPoint ℓ M h (⇑ρ) S L e x))
+                  ((IsDiscreteValuationRing.addVal.{0} O') (MvPolynomial.eval₂.{0, 0, 0} e x P))
+New.Selmer.map_mk_smul : ∀ {n O : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] [inst_2 : CommRing.{0} O] {a : O}
+  (A : Matrix.{0, 0, 0} n n O) (u : n → New.QuotSpan.{0} a),
+  Eq.{1}
+    (HSMul.hSMul.{0, 0, 0} (Matrix.map.{0, 0, 0, 0} A ⇑(Ideal.Quotient.mk.{0} (Ideal.span.{0} (singleton.{0, 0} a)))) u)
+    (HSMul.hSMul.{0, 0, 0} A u)
+New.Selmer.pointChar.congr_simp.{u_1, u_2, u_3} : ∀ {G : Type u_1} {O : Type u_2} {σ : Type u_3} [inst : CommMonoid.{u_2} O] [inst_1 : Fintype.{u_3} σ]
+  [inst_2 : Monoid.{u_1} G] {q : ℕ} [inst_3 : NeZero.{0} q]
+  (h h_1 : σ → MonoidHom.{u_1, 0} G (Multiplicative.{0} (ZMod q))),
+  Eq.{max (u_1 + 1) (u_3 + 1)} h h_1 →
+    ∀ (y y_1 : σ → O) (e_y : Eq.{max (u_2 + 1) (u_3 + 1)} y y_1)
+      (hy : ∀ (j : σ), Eq.{u_2 + 1} (HPow.hPow.{u_2, 0, u_2} (y j) q) 1),
+      Eq.{max (u_1 + 1) (u_2 + 1)} (New.Selmer.pointChar.{u_1, u_2, u_3} h y hy)
+        (New.Selmer.pointChar.{u_1, u_2, u_3} h_1 y_1 ⋯)
+New.Selmer.pointTwist : {G n σ O O' : Type} →
+  [inst : Monoid.{0} G] →
+    [Fintype.{0} σ] →
+      [inst_2 : CommRing.{0} O] →
+        [inst_3 : CommRing.{0} O'] →
+          {q : ℕ} →
+            (σ → MonoidHom.{0, 0} G (Multiplicative.{0} (ZMod q))) →
+              (σ → O') → RingHom.{0, 0} O O' → (G → Matrix.{0, 0, 0} n n O) → G → Matrix.{0, 0, 0} n n O'
+New.Selmer.selmerAtPoint : {E n σ O O' : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.EmbeddedNumberField.{0} E] →
+      [Fintype.{0} n] →
+        [DecidableEq.{1} n] →
+          [Fintype.{0} σ] →
+            [inst_5 : CommRing.{0} O] →
+              [inst_6 : CommRing.{0} O'] →
+                {q : ℕ} →
+                  (ℓ M : ℕ) →
+                    (σ → MonoidHom.{0, 0} Gal(New.Ω/E) (Multiplicative.{0} (ZMod q))) →
+                      (Gal(New.Ω/E) → Matrix.{0, 0, 0} n n O) →
+                        Set.{0} (New.FinPlace.{0} E) →
+                          Set.{0} (Finsupp.{0, 0} Gal(New.Ω/E) (Matrix.{0, 0, 0} n n O)) →
+                            RingHom.{0, 0} O O' →
+                              (σ → O') →
+                                Submodule.{0, 0} O' (Gal(New.Ω/E) → n → New.QuotSpan.{0} (HPow.hPow.{0, 0, 0} (↑ℓ) M))
+New.Selmer.universalChar.{u_1} : {G σ : Type} →
+  {R : Type u_1} →
+    [inst : Monoid.{0} G] →
+      [inst_1 : CommSemiring.{u_1} R] →
+        [Fintype.{0} σ] →
+          {q : ℕ} → (σ → MonoidHom.{0, 0} G (Multiplicative.{0} (ZMod q))) → G → MvPolynomial.{0, u_1} σ R

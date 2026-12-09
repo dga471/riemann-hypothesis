@@ -1,0 +1,94 @@
+New.C_mem_gaussFiltration.{u_1} : ∀ {σ : Type u_1} {R : Type} [inst : CommRing.{0} R] {F : ℝ → AddSubgroup.{0} R} {c : σ → ℝ} {t : ℝ} {x : R},
+  Membership.mem.{0, 0} (F t) x →
+    Membership.mem.{u_1, u_1} (New.gaussFiltration.{u_1} F c t) (MvPolynomial.C.{0, u_1} x)
+New.FrobeniusCycle.mem_gaussFiltration_sub_defect_div_three : ∀ {R : Type} {N k : ℕ} {W : Type} [inst : CommRing.{0} R] [inst_1 : NeZero.{0} N] [inst_2 : CommRing.{0} W]
+  [inst_3 : IsLocalRing.{0} W] (T : New.FrobeniusCycle N W R) {a a' : Fin k} (i : ZMod N)
+  {depth : Prod.{0, 0} (Fin k) (ZMod N) → ℝ},
+  (∀ (s : ZMod N), Eq.{1} (HSub.hSub.{0, 0, 0} (depth (T.rootVar a a' s)) (depth (T.rootVar a' a s))) 1) →
+    ∀ {v₀ : ℝ} {f : MvPolynomial.{0, 0} (Prod.{0, 0} (Fin k) (ZMod N)) R},
+      (∀ (g : Matrix.GeneralLinearGroup.{0, 0} (Fin k) W),
+          Membership.mem.{0, 0} (New.rootSL W a a') g →
+            Membership.mem.{0, 0} (New.gaussFiltration.{0} (New.adicFiltration T.sqrtPrime) depth v₀)
+              ((T.polyAction g) f)) →
+        Membership.mem.{0, 0}
+          (New.gaussFiltration.{0} (New.adicFiltration T.sqrtPrime)
+            (fun x => HSub.hSub.{0, 0, 0} (depth x) (HDiv.hDiv.{0, 0, 0} (T.defectWeight i a a' x) 3)) v₀)
+          f
+New.FrobeniusCycle.polyAction.congr_simp : ∀ {k N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  [inst_3 : NeZero.{0} N] (T T_1 : New.FrobeniusCycle N W R), Eq.{1} T T_1 → Eq.{1} T.polyAction T_1.polyAction
+New.FrobeniusCycle.totalDegree_polyAction_le : ∀ {R : Type} {N k : ℕ} {W : Type} [inst : CommRing.{0} R] [inst_1 : NeZero.{0} N] [inst_2 : CommRing.{0} W]
+  [inst_3 : IsLocalRing.{0} W] (T : New.FrobeniusCycle N W R) (g : Matrix.GeneralLinearGroup.{0, 0} (Fin k) W)
+  (f : MvPolynomial.{0, 0} (Prod.{0, 0} (Fin k) (ZMod N)) R),
+  LE.le.{0} (MvPolynomial.totalDegree.{0, 0} ((T.polyAction g) f)) (MvPolynomial.totalDegree.{0, 0} f)
+New.FrobeniusCycle.weight_defectWeight_nonpos_of_least : ∀ {N k : ℕ} {W : Type} [inst : NeZero.{0} N] [inst_1 : CommRing.{0} W] [inst_2 : IsLocalRing.{0} W] {a a' : Fin k}
+  {K : Type} [inst_3 : Field.{0} K] (T : New.FrobeniusCycle N W K) [CharP.{0} K T.p] (i : ZMod N)
+  {height : Prod.{0, 0} (Fin k) (ZMod N) → ℝ},
+  (∀ (s : ZMod N), Eq.{1} (HSub.hSub.{0, 0, 0} (height (T.rootVar a a' s)) (height (T.rootVar a' a s))) 1) →
+    ∀ {f : MvPolynomial.{0, 0} (Prod.{0, 0} (Fin k) (ZMod N)) K} {α : Finsupp.{0, 0} (Prod.{0, 0} (Fin k) (ZMod N)) ℕ},
+      (∀ (g : Matrix.GeneralLinearGroup.{0, 0} (Fin k) W),
+          Membership.mem.{0, 0} (New.rootSL W a a') g →
+            Membership.mem.{0, 0}
+              (New.gaussFiltration.{0} (New.adicFiltration T.sqrtPrime) height ((Finsupp.weight.{0, 0, 0} height) α))
+              ((T.polyAction g) f)) →
+        Ne.{1} ((AddMonoidAlgebra.coeff.{0, 0} f) α) 0 →
+          LE.le.{0} ((Finsupp.weight.{0, 0, 0} (T.defectWeight i a a')) α) 0
+New.FrobeniusCycle.weight_sub_defectWeight_div_three : ∀ {R : Type} {N k : ℕ} {W : Type} [inst : CommRing.{0} R] [NeZero.{0} N] [inst_2 : CommRing.{0} W]
+  [inst_3 : IsLocalRing.{0} W] (T : New.FrobeniusCycle N W R) {a a' : Fin k} (i : ZMod N)
+  (depth : Prod.{0, 0} (Fin k) (ZMod N) → ℝ) (α : Finsupp.{0, 0} (Prod.{0, 0} (Fin k) (ZMod N)) ℕ),
+  Eq.{1}
+    ((Finsupp.weight.{0, 0, 0} fun x => HSub.hSub.{0, 0, 0} (depth x) (HDiv.hDiv.{0, 0, 0} (T.defectWeight i a a' x) 3))
+      α)
+    (HSub.hSub.{0, 0, 0} ((Finsupp.weight.{0, 0, 0} depth) α)
+      (HDiv.hDiv.{0, 0, 0} ((Finsupp.weight.{0, 0, 0} (T.defectWeight i a a')) α) 3))
+New.IsRealFiltration : {R : Type} → [inst : CommRing.{0} R] → (ℝ → AddSubgroup.{0} R) → Prop
+New.IsRealFiltration.antitone : ∀ {R : Type} {inst : CommRing.{0} R} {F : ℝ → AddSubgroup.{0} R} [self : New.IsRealFiltration F], Antitone.{0, 0} F
+New.IsRealFiltration.mk : ∀ {R : Type} [inst : CommRing.{0} R] {F : ℝ → AddSubgroup.{0} R} [toGradedMonoid : SetLike.GradedMonoid.{0, 0, 0} F],
+  Antitone.{0, 0} F → New.IsRealFiltration F
+New.IsRealFiltration.rec.{u} : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {F : ℝ → AddSubgroup.{0} R} →
+      {motive : New.IsRealFiltration F → Sort u} →
+        ([toGradedMonoid : SetLike.GradedMonoid.{0, 0, 0} F] → (antitone : Antitone.{0, 0} F) → motive ⋯) →
+          (t : New.IsRealFiltration F) → motive t
+New.IsRealFiltration.toGradedMonoid : ∀ {R : Type} {inst : CommRing.{0} R} {F : ℝ → AddSubgroup.{0} R} [self : New.IsRealFiltration F],
+  SetLike.GradedMonoid.{0, 0, 0} F
+New.adicFiltration : {R : Type} → [inst : CommRing.{0} R] → R → ℝ → AddSubgroup.{0} R
+New.algHom_sub_mem_gaussFiltration_of_gain.{u_1} : ∀ {σ : Type u_1} {R A : Type} [inst : CommRing.{0} R] [inst_1 : CommRing.{0} A] [inst_2 : Algebra.{0, 0} R A]
+  {F : ℝ → AddSubgroup.{0} R} {c : σ → ℝ} {t δ : ℝ},
+  LE.le.{0} 0 δ →
+    ∀ (χ : AlgHom.{0, u_1, 0} R (MvPolynomial.{u_1, 0} σ R) A) (G : ℝ → AddSubgroup.{0} A) [New.IsRealFiltration G]
+      {f : MvPolynomial.{u_1, 0} σ R},
+      Membership.mem.{u_1, u_1} (New.gaussFiltration.{u_1} F c t) f →
+        (∀ (i : σ), Membership.mem.{0, 0} (G (c i)) (χ (MvPolynomial.X.{0, u_1} i))) →
+          ∀ (ψ : AlgHom.{0, u_1, 0} R (MvPolynomial.{u_1, 0} σ R) A),
+            (∀ (i : σ),
+                Membership.mem.{0, 0} (G (HAdd.hAdd.{0, 0, 0} (c i) δ))
+                  (HSub.hSub.{0, 0, 0} (ψ (MvPolynomial.X.{0, u_1} i)) (χ (MvPolynomial.X.{0, u_1} i)))) →
+              (∀ {s : ℝ} {x : R},
+                  Membership.mem.{0, 0} (F s) x → Membership.mem.{0, 0} (G s) ((algebraMap.{0, 0} R A) x)) →
+                Membership.mem.{0, 0} (G t) (ψ f) ∧
+                  Membership.mem.{0, 0} (G (HAdd.hAdd.{0, 0, 0} t δ)) (HSub.hSub.{0, 0, 0} (ψ f) (χ f))
+New.gaussFiltration.{u_1} : {σ : Type u_1} →
+  {R : Type} →
+    [inst : CommRing.{0} R] → (ℝ → AddSubgroup.{0} R) → (σ → ℝ) → ℝ → AddSubgroup.{u_1} (MvPolynomial.{u_1, 0} σ R)
+New.instIsRealFiltrationAdicFiltration : ∀ {R : Type} [inst : CommRing.{0} R] (w : R), New.IsRealFiltration (New.adicFiltration w)
+New.instIsRealFiltrationMvPolynomialGaussFiltration : ∀ {σ R : Type} [inst : CommRing.{0} R] {F : ℝ → AddSubgroup.{0} R} {c : σ → ℝ} [New.IsRealFiltration F],
+  New.IsRealFiltration (New.gaussFiltration.{0} F c)
+New.mem_adicFiltration_iff : ∀ {R : Type} [inst : CommRing.{0} R] {w : R} {t : ℝ} {x : R},
+  Membership.mem.{0, 0} (New.adicFiltration w t) x ↔ Dvd.dvd.{0} (HPow.hPow.{0, 0, 0} w (Nat.ceil.{0} t)) x
+New.mem_adicFiltration_of_nonpos : ∀ {R : Type} [inst : CommRing.{0} R] {w : R} {t : ℝ} {x : R},
+  (Ne.{1} x 0 → LE.le.{0} t 0) → Membership.mem.{0, 0} (New.adicFiltration w t) x
+New.mem_gaussFiltration_iff.{u_1} : ∀ {σ : Type u_1} {R : Type} [inst : CommRing.{0} R] {F : ℝ → AddSubgroup.{0} R} {c : σ → ℝ} {t : ℝ}
+  {f : MvPolynomial.{u_1, 0} σ R},
+  Membership.mem.{u_1, u_1} (New.gaussFiltration.{u_1} F c t) f ↔
+    ∀ (α : Finsupp.{u_1, 0} σ ℕ),
+      Membership.mem.{0, 0} (F (HSub.hSub.{0, 0, 0} t ((Finsupp.weight.{u_1, 0, 0} c) α)))
+        ((AddMonoidAlgebra.coeff.{0, u_1} f) α)
+New.monomial_mem_gaussFiltration.{u_1} : ∀ {σ : Type u_1} {R : Type} [inst : CommRing.{0} R] {F : ℝ → AddSubgroup.{0} R} {c : σ → ℝ} {t : ℝ}
+  {α : Finsupp.{u_1, 0} σ ℕ} {x : R},
+  Membership.mem.{0, 0} (F (HSub.hSub.{0, 0, 0} t ((Finsupp.weight.{u_1, 0, 0} c) α))) x →
+    Membership.mem.{u_1, u_1} (New.gaussFiltration.{u_1} F c t) ((MvPolynomial.monomial.{0, u_1} α) x)
+New.rootSL : {k : ℕ} →
+  (W : Type) → [inst : CommRing.{0} W] → Fin k → Fin k → Subgroup.{0} (Matrix.GeneralLinearGroup.{0, 0} (Fin k) W)
+New.rootSL_le_levi : ∀ {k : ℕ} {W : Type} [inst : CommRing.{0} W] {a a' : Fin k} {τ : Fin k → ℕ},
+  Eq.{1} (τ a) (τ a') → LE.le.{0} (New.rootSL W a a') (New.levi W τ)

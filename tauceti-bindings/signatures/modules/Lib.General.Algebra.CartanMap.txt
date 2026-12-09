@@ -1,0 +1,185 @@
+New.DiscreteModule.FiniteKilledFixedInj : {R G : Type} →
+  [inst : CommRing.{0} R] →
+    [inst_1 : Group.{0} G] →
+      [inst_2 : TopologicalSpace.{0} G] → ℕ → Subgroup.{0} G → G → ℕ → New.DiscreteModule R G → Prop
+New.DiscreteModule.FiniteKilledFixedInj.diagonalPermModule : ∀ {R G : Type} [inst : CommRing.{0} R] [inst_1 : Group.{0} G] [inst_2 : TopologicalSpace.{0} G]
+  [inst_3 : IsTopologicalGroup.{0} G] {l : ℕ} [hl : Fact (Nat.Prime l)] {U : OpenNormalSubgroup.{0} G} {z : G}
+  {A : New.DiscreteModule R G},
+  New.DiscreteModule.FiniteKilledFixedInj l (↑(OpenNormalSubgroup.toOpenSubgroup.{0} U)) z 1 A →
+    ∀ {S : Subgroup.{0} (HasQuotient.Quotient.{0, 0} G ↑(OpenNormalSubgroup.toOpenSubgroup.{0} U))}
+      [inst_4 : Subgroup.Normal.{0} S] {j : ℕ},
+      Membership.mem.{0, 0} S (HPow.hPow.{0, 0, 0} (↑z) (HPow.hPow.{0, 0, 0} l j)) →
+        ∀ (Y : Type) [inst_5 : Finite.{1} Y]
+          [inst_6 :
+            MulAction.{0, 0}
+              (HasQuotient.Quotient.{0, 0} (HasQuotient.Quotient.{0, 0} G ↑(OpenNormalSubgroup.toOpenSubgroup.{0} U)) S)
+              Y],
+          New.DiscreteModule.FiniteKilledFixedInj l (↑(OpenNormalSubgroup.toOpenSubgroup.{0} U)) z 1
+            (A.diagonalPermModule U S Y)
+New.DiscreteModule.FiniteKilledFixedInj.finite : ∀ {R G : Type} [inst : CommRing.{0} R] [inst_1 : Group.{0} G] [inst_2 : TopologicalSpace.{0} G] {n : ℕ}
+  {Q : Subgroup.{0} G} {z : G} {m : ℕ} {A : New.DiscreteModule R G},
+  New.DiscreteModule.FiniteKilledFixedInj n Q z m A → Finite.{1} A.V
+New.DiscreteModule.FiniteKilledFixedInj.injective : ∀ {R G : Type} [inst : CommRing.{0} R] [inst_1 : Group.{0} G] [inst_2 : TopologicalSpace.{0} G] {n : ℕ}
+  {Q : Subgroup.{0} G} {z : G} {m : ℕ} {A : New.DiscreteModule R G},
+  New.DiscreteModule.FiniteKilledFixedInj n Q z m A → Function.Injective.{1, 1} ⇑(HSub.hSub.{0, 0, 0} (A.ρ z) ↑m)
+New.DiscreteModule.FiniteKilledFixedInj.isHigmanProjective_of_coprime : ∀ {R G : Type} [inst : CommRing.{0} R] [inst_1 : Group.{0} G] [inst_2 : TopologicalSpace.{0} G] {n : ℕ}
+  {Q : Subgroup.{0} G} [inst_3 : Finite.{1} (HasQuotient.Quotient.{0, 0} G Q)] {z : G} {m : ℕ}
+  {A : New.DiscreteModule R G},
+  New.DiscreteModule.FiniteKilledFixedInj n Q z m A →
+    n.Coprime (Subgroup.index.{0} Q) → New.DiscreteModule.IsHigmanProjective Q A
+New.DiscreteModule.FiniteKilledFixedInj.left_of_isShortExact : ∀ {R G : Type} [inst : CommRing.{0} R] [inst_1 : Group.{0} G] [inst_2 : TopologicalSpace.{0} G] {n : ℕ}
+  {Q : Subgroup.{0} G} {z : G} {m : ℕ} {A B M : New.DiscreteModule R G} {ι : A.Hom B} {π : B.Hom M},
+  New.DiscreteModule.IsShortExact ι π →
+    New.DiscreteModule.FiniteKilledFixedInj n Q z m B → New.DiscreteModule.FiniteKilledFixedInj n Q z m A
+New.DiscreteModule.FiniteKilledFixedInj.mk : ∀ {R G : Type} [inst : CommRing.{0} R] [inst_1 : Group.{0} G] [inst_2 : TopologicalSpace.{0} G] {n : ℕ}
+  {Q : Subgroup.{0} G} {z : G} {m : ℕ} {A : New.DiscreteModule R G},
+  Finite.{1} A.V →
+    (∀ (a : A.V), Eq.{1} (HSMul.hSMul.{0, 0, 0} n a) 0) →
+      New.DiscreteModule.TrivialOn Q A →
+        Function.Injective.{1, 1} ⇑(HSub.hSub.{0, 0, 0} (A.ρ z) ↑m) → New.DiscreteModule.FiniteKilledFixedInj n Q z m A
+New.DiscreteModule.FiniteKilledFixedInj.nsmul_eq_zero : ∀ {R G : Type} [inst : CommRing.{0} R] [inst_1 : Group.{0} G] [inst_2 : TopologicalSpace.{0} G] {n : ℕ}
+  {Q : Subgroup.{0} G} {z : G} {m : ℕ} {A : New.DiscreteModule R G},
+  New.DiscreteModule.FiniteKilledFixedInj n Q z m A → ∀ (a : A.V), Eq.{1} (HSMul.hSMul.{0, 0, 0} n a) 0
+New.DiscreteModule.FiniteKilledFixedInj.rec.{u} : {R G : Type} →
+  [inst : CommRing.{0} R] →
+    [inst_1 : Group.{0} G] →
+      [inst_2 : TopologicalSpace.{0} G] →
+        {n : ℕ} →
+          {Q : Subgroup.{0} G} →
+            {z : G} →
+              {m : ℕ} →
+                {A : New.DiscreteModule R G} →
+                  {motive : New.DiscreteModule.FiniteKilledFixedInj n Q z m A → Sort u} →
+                    ((finite : Finite.{1} A.V) →
+                        (nsmul_eq_zero : ∀ (a : A.V), Eq.{1} (HSMul.hSMul.{0, 0, 0} n a) 0) →
+                          (trivialOn : New.DiscreteModule.TrivialOn Q A) →
+                            (injective : Function.Injective.{1, 1} ⇑(HSub.hSub.{0, 0, 0} (A.ρ z) ↑m)) → motive ⋯) →
+                      (t : New.DiscreteModule.FiniteKilledFixedInj n Q z m A) → motive t
+New.DiscreteModule.FiniteKilledFixedInj.right_of_isShortExact : ∀ {R G : Type} [inst : CommRing.{0} R] [inst_1 : Group.{0} G] [inst_2 : TopologicalSpace.{0} G] {n : ℕ}
+  {Q : Subgroup.{0} G} {z : G} {m : ℕ} {A B M : New.DiscreteModule R G} {ι : A.Hom B} {π : B.Hom M},
+  New.DiscreteModule.IsShortExact ι π →
+    New.DiscreteModule.FiniteKilledFixedInj n Q z m B → New.DiscreteModule.FiniteKilledFixedInj n Q z m M
+New.DiscreteModule.FiniteKilledFixedInj.trivialOn : ∀ {R G : Type} [inst : CommRing.{0} R] [inst_1 : Group.{0} G] [inst_2 : TopologicalSpace.{0} G] {n : ℕ}
+  {Q : Subgroup.{0} G} {z : G} {m : ℕ} {A : New.DiscreteModule R G},
+  New.DiscreteModule.FiniteKilledFixedInj n Q z m A → New.DiscreteModule.TrivialOn Q A
+New.DiscreteModule.IsHigmanProjective : {R G : Type} →
+  [inst : CommRing.{0} R] →
+    [inst_1 : Group.{0} G] →
+      [inst_2 : TopologicalSpace.{0} G] →
+        (Q : Subgroup.{0} G) → [Finite.{1} (HasQuotient.Quotient.{0, 0} G Q)] → New.DiscreteModule R G → Prop
+New.DiscreteModule.IsMultiplicative : {R G : Type} →
+  [inst : CommRing.{0} R] →
+    [inst_1 : Group.{0} G] →
+      [inst_2 : TopologicalSpace.{0} G] →
+        {n : ℕ} →
+          {Q : Subgroup.{0} G} →
+            {z : G} →
+              {m : ℕ} → ((A : New.DiscreteModule R G) → New.DiscreteModule.FiniteKilledFixedInj n Q z m A → ℚ≥0) → Prop
+New.DiscreteModule.IsMultiplicative.eq_one_of_eq_one_on_isHigmanProjective : ∀ (R : Type) {G : Type} [inst : CommRing.{0} R] [inst_1 : Group.{0} G] [inst_2 : TopologicalSpace.{0} G] (l : ℕ)
+  [Fact (Nat.Prime l)] (U : OpenNormalSubgroup.{0} G) {z : G} {A : New.DiscreteModule R G}
+  (φ :
+    (A : New.DiscreteModule R G) →
+      New.DiscreteModule.FiniteKilledFixedInj l (↑(OpenNormalSubgroup.toOpenSubgroup.{0} U)) z 1 A → ℚ≥0)
+  [inst_4 : IsTopologicalGroup.{0} G] [inst_5 : CompactSpace.{0} G],
+  (∀ (g : G), Membership.mem.{0, 0} U (Bracket.bracket.{0, 0} z g)) →
+    New.DiscreteModule.IsMultiplicative φ →
+      ∀ (hA : New.DiscreteModule.FiniteKilledFixedInj l (↑(OpenNormalSubgroup.toOpenSubgroup.{0} U)) z 1 A),
+        (∀ {B : New.DiscreteModule R G}
+            (hB : New.DiscreteModule.FiniteKilledFixedInj l (↑(OpenNormalSubgroup.toOpenSubgroup.{0} U)) z 1 B),
+            New.DiscreteModule.IsHigmanProjective (↑(OpenNormalSubgroup.toOpenSubgroup.{0} U)) B → Eq.{1} (φ B hB) 1) →
+          Eq.{1} (φ A hA) 1
+New.DiscreteModule.TrivialOn : {R G : Type} →
+  [inst : CommRing.{0} R] →
+    [inst_1 : Group.{0} G] → [inst_2 : TopologicalSpace.{0} G] → Subgroup.{0} G → New.DiscreteModule R G → Prop
+New.DiscreteModule.devissage_induction : ∀ {R G : Type} [inst : CommRing.{0} R] [inst_1 : Group.{0} G] [inst_2 : TopologicalSpace.{0} G] {l n : ℕ}
+  [hl : Fact (Nat.Prime l)] {z : G} {m j : ℕ},
+  Eq.{1} (HPow.hPow.{0, 0, 0} l j) n →
+    ∀ (P Q : Subgroup.{0} G) [Subgroup.Normal.{0} P]
+      {p : (A : New.DiscreteModule R G) → New.DiscreteModule.FiniteKilledFixedInj n Q z m A → Prop},
+      (∀ (g : G),
+          Membership.mem.{0, 0} P g → ∃ i, Membership.mem.{0, 0} Q (HPow.hPow.{0, 0, 0} g (HPow.hPow.{0, 0, 0} l i))) →
+        (∀ (A : New.DiscreteModule R G) (hA : New.DiscreteModule.FiniteKilledFixedInj n Q z m A),
+            New.DiscreteModule.FiniteKilledFixedInj l P z m A → p A hA) →
+          (∀ {A B C : New.DiscreteModule R G} {ι : A.Hom B} {π : B.Hom C}
+              (h_exact : New.DiscreteModule.IsShortExact ι π) (hB : New.DiscreteModule.FiniteKilledFixedInj n Q z m B),
+              p A ⋯ → p C ⋯ → p B hB) →
+            ∀ (B : New.DiscreteModule R G) (hB : New.DiscreteModule.FiniteKilledFixedInj n Q z m B), p B hB
+New.DiscreteModule.diagonalPermModule : {R G : Type} →
+  [inst : CommRing.{0} R] →
+    [inst_1 : Group.{0} G] →
+      [inst_2 : TopologicalSpace.{0} G] →
+        [IsTopologicalGroup.{0} G] →
+          New.DiscreteModule R G →
+            (U : OpenNormalSubgroup.{0} G) →
+              (S : Subgroup.{0} (HasQuotient.Quotient.{0, 0} G ↑(OpenNormalSubgroup.toOpenSubgroup.{0} U))) →
+                [inst_4 : Subgroup.Normal.{0} S] →
+                  (Y : Type) →
+                    [Finite.{1} Y] →
+                      [MulAction.{0, 0}
+                            (HasQuotient.Quotient.{0, 0}
+                              (HasQuotient.Quotient.{0, 0} G ↑(OpenNormalSubgroup.toOpenSubgroup.{0} U)) S)
+                            Y] →
+                        New.DiscreteModule R G
+New.DiscreteModule.exists_diagonalPermModule_isHigmanProjective : ∀ (R : Type) {G : Type} [inst : CommRing.{0} R] [inst_1 : Group.{0} G] [inst_2 : TopologicalSpace.{0} G] (l : ℕ)
+  [inst_3 : Fact (Nat.Prime l)] (U : OpenNormalSubgroup.{0} G) {z : G} [inst_4 : IsTopologicalGroup.{0} G]
+  [inst_5 : CompactSpace.{0} G],
+  (∀ (g : G), Membership.mem.{0, 0} U (Bracket.bracket.{0, 0} z g)) →
+    ∃ S,
+      ∃ (_hS : Subgroup.Normal.{0} S),
+        ∀ {A : New.DiscreteModule R G},
+          New.DiscreteModule.FiniteKilledFixedInj l (↑(OpenNormalSubgroup.toOpenSubgroup.{0} U)) z 1 A →
+            ∀ (Y : Type) [inst_6 : Finite.{1} Y]
+              [inst_7 :
+                MulAction.{0, 0}
+                  (HasQuotient.Quotient.{0, 0}
+                    (HasQuotient.Quotient.{0, 0} G ↑(OpenNormalSubgroup.toOpenSubgroup.{0} U)) S)
+                  Y],
+              New.DiscreteModule.FiniteKilledFixedInj l (↑(OpenNormalSubgroup.toOpenSubgroup.{0} U)) z 1
+                  (A.diagonalPermModule U S Y) ∧
+                ∀ (a : Y → ZMod l),
+                  (∀ (y : Y), Eq.{1} (∑ g, a (HSMul.hSMul.{0, 0, 0} (Inv.inv.{0} g) y)) 1) →
+                    New.DiscreteModule.IsHigmanProjective (↑(OpenNormalSubgroup.toOpenSubgroup.{0} U))
+                      (A.diagonalPermModule U S Y)
+New.DiscreteModule.exists_normal_pow_mem_not_dvd_card : ∀ {G : Type} [inst : Group.{0} G] [inst_1 : TopologicalSpace.{0} G] (l : ℕ) [hl : Fact (Nat.Prime l)]
+  (U : OpenNormalSubgroup.{0} G) {z : G} [IsTopologicalGroup.{0} G] [CompactSpace.{0} G],
+  (∀ (g : G), Membership.mem.{0, 0} U (Bracket.bracket.{0, 0} z g)) →
+    ∃ S j,
+      Subgroup.Normal.{0} S ∧
+        Membership.mem.{0, 0} S (HPow.hPow.{0, 0, 0} (↑z) (HPow.hPow.{0, 0, 0} l j)) ∧ ¬Dvd.dvd.{0} l (Nat.card.{0} ↥S)
+New.DiscreteModule.exists_open_sylow : ∀ {G : Type} [inst : Group.{0} G] [inst_1 : TopologicalSpace.{0} G] (l : ℕ) [hl : Fact (Nat.Prime l)]
+  (U : OpenNormalSubgroup.{0} G) [IsTopologicalGroup.{0} G] [CompactSpace.{0} G],
+  ∃ P,
+    LE.le.{0} ↑(OpenNormalSubgroup.toOpenSubgroup.{0} U) ↑P ∧
+      l.Coprime (Subgroup.index.{0} ↑P) ∧
+        ∀ (g : G),
+          Membership.mem.{0, 0} P g → ∃ k, Membership.mem.{0, 0} U (HPow.hPow.{0, 0, 0} g (HPow.hPow.{0, 0, 0} l k))
+New.DiscreteModule.isHigmanProjective_diagonalPermModule : ∀ {R G : Type} [inst : CommRing.{0} R] [inst_1 : Group.{0} G] [inst_2 : TopologicalSpace.{0} G]
+  [inst_3 : IsTopologicalGroup.{0} G] [inst_4 : CompactSpace.{0} G] {l : ℕ} [inst_5 : Fact (Nat.Prime l)]
+  {U : OpenNormalSubgroup.{0} G} {A : New.DiscreteModule R G},
+  (∀ (x : A.V), Eq.{1} (HSMul.hSMul.{0, 0, 0} l x) 0) →
+    ∀ {S : Subgroup.{0} (HasQuotient.Quotient.{0, 0} G ↑(OpenNormalSubgroup.toOpenSubgroup.{0} U))}
+      [inst_6 : Subgroup.Normal.{0} S],
+      ¬Dvd.dvd.{0} l (Nat.card.{0} ↥S) →
+        ∀ {Y : Type} [inst_7 : Finite.{1} Y]
+          [inst_8 :
+            MulAction.{0, 0}
+              (HasQuotient.Quotient.{0, 0} (HasQuotient.Quotient.{0, 0} G ↑(OpenNormalSubgroup.toOpenSubgroup.{0} U)) S)
+              Y]
+          (a : Y → ZMod l),
+          (∀ (y : Y), Eq.{1} (∑ g, a (HSMul.hSMul.{0, 0, 0} (Inv.inv.{0} g) y)) 1) →
+            New.DiscreteModule.IsHigmanProjective (↑(OpenNormalSubgroup.toOpenSubgroup.{0} U))
+              (A.diagonalPermModule U S Y)
+New.DiscreteModule.isHigmanProjective_of_coprime_index : ∀ {R G : Type} [inst : CommRing.{0} R] [inst_1 : Group.{0} G] [inst_2 : TopologicalSpace.{0} G] {n : ℕ}
+  {Q : Subgroup.{0} G} [inst_3 : Finite.{1} (HasQuotient.Quotient.{0, 0} G Q)] {A : New.DiscreteModule R G},
+  (∀ (a : A.V), Eq.{1} (HSMul.hSMul.{0, 0, 0} n a) 0) →
+    n.Coprime (Subgroup.index.{0} Q) → New.DiscreteModule.IsHigmanProjective Q A
+New.DiscreteModule.permModule : {R G : Type} →
+  [inst : CommRing.{0} R] →
+    [inst_1 : Group.{0} G] →
+      [inst_2 : TopologicalSpace.{0} G] →
+        New.DiscreteModule R G →
+          {Δ : Type} →
+            [inst_3 : Group.{0} Δ] →
+              [inst_4 : TopologicalSpace.{0} Δ] →
+                [DiscreteTopology.{0} Δ] →
+                  (Y : Type) → [Finite.{1} Y] → [MulAction.{0, 0} Δ Y] → New.DiscreteModule R (Prod.{0, 0} G Δ)

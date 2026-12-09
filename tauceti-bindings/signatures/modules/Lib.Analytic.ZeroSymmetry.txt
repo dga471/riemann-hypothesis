@@ -1,0 +1,4 @@
+New.exists_isPrimitive_changeLevel_eq : ∀ {N : ℕ} [NeZero.{0} N] (χ : DirichletCharacter.{0} ℂ N),
+  ∃ M,
+    ∃ (hM : Dvd.dvd.{0} M N),
+      ∃ ψ, NeZero.{0} M ∧ DirichletCharacter.IsPrimitive.{0} ψ ∧ Eq.{1} ((DirichletCharacter.changeLevel.{0} hM) ψ) χ

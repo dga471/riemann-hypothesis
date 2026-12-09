@@ -1,0 +1,95 @@
+New.IsPolar : (ℝ → ℝ) → (ℂ → ℂ) → Prop
+New.IsPolar.landau : ∀ {E : ℝ → ℝ} {r : ℂ → ℂ},
+  New.IsPolar E r →
+    ∀ {A β : ℝ},
+      LT.lt.{0} 0 β →
+        (∀ (x : ℝ), LT.lt.{0} β x → LE.le.{0} 0 (r ↑x).re) →
+          (∀ᶠ (v : ℝ) in Filter.atTop.{0},
+              LE.le.{0} (E v) (HMul.hMul.{0, 0, 0} A (Real.exp (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} β 1) v)))) →
+            ∀ {ρ : ℂ}, LT.lt.{0} β ρ.re → Eq.{1} (r ρ) 0
+New.LSeriesHasSum_mul_vonMangoldt : ∀ {N : ℕ} (χ : DirichletCharacter.{0} ℂ N) [inst : NeZero.{0} N] {s : ℂ},
+  LT.lt.{0} 1 s.re →
+    LSeriesHasSum (fun n => HMul.hMul.{0, 0, 0} (χ ↑n) ↑(ArithmeticFunction.vonMangoldt n)) s
+      (HSub.hSub.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (ite.{1} (Eq.{1} χ 1) 1 0) (HSub.hSub.{0, 0, 0} s 1))
+        (logDeriv.{0, 0} (New.entireL χ) s))
+New.abs_sub_le_of_unit_steps : ∀ {R : ℝ → ℝ} {L : ℝ},
+  (∀ (u v : ℝ),
+      LE.le.{0} 0 u →
+        LE.le.{0} u v →
+          LE.le.{0} v (HAdd.hAdd.{0, 0, 0} u 1) →
+            LE.le.{0} (abs.{0} (HSub.hSub.{0, 0, 0} (R v) (R u))) (HMul.hMul.{0, 0, 0} L (HSub.hSub.{0, 0, 0} v u))) →
+    ∀ {u v : ℝ},
+      LE.le.{0} 0 u →
+        LE.le.{0} 0 v →
+          LE.le.{0} (abs.{0} (HSub.hSub.{0, 0, 0} (R v) (R u)))
+            (HMul.hMul.{0, 0, 0} L (abs.{0} (HSub.hSub.{0, 0, 0} v u)))
+New.analyticAt_entireL : ∀ {N : ℕ} (χ : DirichletCharacter.{0} ℂ N) [inst : NeZero.{0} N] (s : ℂ), AnalyticAt.{0, 0, 0} ℂ (New.entireL χ) s
+New.analyticOrderNatAt_entireL_eq_zero_iff : ∀ {N : ℕ} (χ : DirichletCharacter.{0} ℂ N) [inst : NeZero.{0} N] (s : ℂ),
+  Eq.{1} (analyticOrderNatAt.{0, 0} (New.entireL χ) s) 0 ↔ Ne.{1} (New.entireL χ s) 0
+New.entireL.congr_simp : ∀ {N : ℕ} [inst : NeZero.{0} N] (χ χ_1 : DirichletCharacter.{0} ℂ N),
+  Eq.{1} χ χ_1 → ∀ (a a_1 : ℂ), Eq.{1} a a_1 → Eq.{1} (New.entireL χ a) (New.entireL χ_1 a_1)
+New.entireL_eq : ∀ {N : ℕ} [inst : NeZero.{0} N] (χ : DirichletCharacter.{0} ℂ N), Eq.{1} (New.entireL χ) χ.entireLFunction
+New.entireL_ne_zero : ∀ {N : ℕ} (χ : DirichletCharacter.{0} ℂ N) [inst : NeZero.{0} N] {s : ℂ}, LE.le.{0} 1 s.re → Ne.{1} (New.entireL χ s) 0
+New.entireL_ne_zero_iff : ∀ {N : ℕ} (χ : DirichletCharacter.{0} ℂ N) [inst : NeZero.{0} N] {s : ℂ},
+  Ne.{1} s 1 → (Ne.{1} (New.entireL χ s) 0 ↔ Ne.{1} (DirichletCharacter.LFunction χ s) 0)
+New.eventually_abs_le_inv_pow_of_transform : ∀ {R : ℝ → ℝ} {F : ℂ → ℂ} {L : ℝ},
+  Measurable.{0, 0} R →
+    (∀ (u v : ℝ),
+        LE.le.{0} 0 u →
+          LE.le.{0} u v →
+            LE.le.{0} v (HAdd.hAdd.{0, 0, 0} u 1) →
+              LE.le.{0} (abs.{0} (HSub.hSub.{0, 0, 0} (R v) (R u))) (HMul.hMul.{0, 0, 0} L (HSub.hSub.{0, 0, 0} v u))) →
+      (∀ (s : ℂ),
+          LT.lt.{0} 2 s.re →
+            Eq.{1} (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (F s) (F 1)) (HSub.hSub.{0, 0, 0} s 1))
+              (∫ (v : ℝ) in Set.Ioi.{0} 0,
+                HMul.hMul.{0, 0, 0} (↑(R v)) (Complex.exp (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 s) ↑v)))) →
+        ∀ {A : ℕ},
+          (∀ᶠ (l : ℝ) in Filter.atTop.{0},
+              ∀ (s : ℂ),
+                LE.le.{0} (HSub.hSub.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} l A))) s.re →
+                  LE.le.{0} (norm.{0} s) (Real.exp l) →
+                    DifferentiableAt.{0, 0, 0} ℂ F s ∧ LE.le.{0} (norm.{0} (F s)) (HPow.hPow.{0, 0, 0} l A)) →
+            ∀ (B : ℕ),
+              ∀ᶠ (u : ℝ) in Filter.atTop.{0},
+                LE.le.{0} (abs.{0} (R u)) (HDiv.hDiv.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} u B))
+New.eventually_norm_logDeriv_entireL_le : ∀ {N : ℕ} [inst : NeZero.{0} N] (χ : DirichletCharacter.{0} ℂ N),
+  ∀ᶠ (l : ℝ) in Filter.atTop.{0},
+    ∀ (s : ℂ),
+      LE.le.{0} (HSub.hSub.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} l 25))) s.re →
+        LE.le.{0} (norm.{0} s) (Real.exp l) →
+          Ne.{1} (New.entireL χ s) 0 ∧
+            LE.le.{0} (norm.{0} (logDeriv.{0, 0} (New.entireL χ) s)) (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} l 25))
+New.exists_entireL_legendreTwist_ne_zero : ∀ {N : ℕ} [inst : NeZero.{0} N] {β : ℝ} (H : ℝ) {a : ZMod N},
+  LT.lt.{0} (1 / 2) β →
+    IsUnit.{0} a →
+      (∀ (d : Nat.Primes), Eq.{1} (↑↑d) a → Eq.{1} (HMod.hMod.{0, 0, 0} (↑d) 8) 7 ∧ N.Coprime ↑d) →
+        ∃ d,
+          Eq.{1} (↑↑d) a ∧
+            ∀ (ξ : DirichletCharacter.{0} ℂ N) (s : ℂ),
+              LE.le.{0} β s.re → LE.le.{0} (abs.{0} s.im) H → Ne.{1} (New.entireL (ξ.legendreTwist ↑d) s) 0
+New.exists_prime_modEq_one_log_mem : ∀ (M A : ℕ) [NeZero.{0} M],
+  ∀ᶠ (W : ℝ) in Filter.atTop.{0},
+    ∀ (k : ℕ),
+      LT.lt.{0} 1 k →
+        LE.le.{0} (HPow.hPow.{0, 0, 0} (↑M) k) (HPow.hPow.{0, 0, 0} W A) →
+          ∀ (U : ℝ),
+            Membership.mem.{0, 0} (Set.Icc.{0} W (HPow.hPow.{0, 0, 0} W A)) U →
+              ∃ p,
+                Nat.Prime p ∧
+                  p ≡ 1 [MOD HPow.hPow.{0, 0, 0} M k] ∧
+                    Membership.mem.{0, 0} (Set.Icc.{0} U (HAdd.hAdd.{0, 0, 0} U W)) (Real.log ↑p)
+New.isPolar_of_tendsto : ∀ {E : ℝ → ℝ} {r Φ : ℂ → ℂ},
+  MeromorphicOn.{0, 0} Φ (Set.ofPred.{0} fun s => LT.lt.{0} 0 s.re) →
+    (∀ (s : ℂ), LT.lt.{0} 2 s.re → TauCeti.HasLaplace.{0} (fun v => ↑(E v)) (HSub.hSub.{0, 0, 0} s 1) (Φ s)) →
+      (∀ (ρ : ℂ),
+          LT.lt.{0} 0 ρ.re →
+            Filter.Tendsto.{0, 0} (fun z => HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} z ρ) (Φ z))
+              (nhdsWithin.{0} ρ (compl.{0} (singleton.{0, 0} ρ))) (nhds.{0} (r ρ))) →
+        New.IsPolar E r
+New.norm_sum_dirichletCharacter_sub_one_div_totient_le : ∀ {q : ℕ} [NeZero.{0} q] {f : DirichletCharacter.{0} ℂ q → ℂ} {C : ℝ},
+  (∀ (χ : DirichletCharacter.{0} ℂ q), LE.le.{0} (norm.{0} (f χ)) C) →
+    LE.le.{0} (norm.{0} (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (∑ χ, f χ) 1) ↑q.totient)) (HAdd.hAdd.{0, 0, 0} C 1)
+New.tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt : ∀ {N : ℕ} (χ : DirichletCharacter.{0} ℂ N) [inst : NeZero.{0} N] (s : ℂ),
+  Filter.Tendsto.{0, 0} (fun z => HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} z s) (logDeriv.{0, 0} (New.entireL χ) z))
+    (nhdsWithin.{0} s (compl.{0} (singleton.{0, 0} s))) (nhds.{0} ↑(analyticOrderNatAt.{0, 0} (New.entireL χ) s))

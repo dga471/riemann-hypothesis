@@ -1,0 +1,87 @@
+New.IsGramSection : {ι : Type} →
+  [Fintype.{0} ι] →
+    [DecidableEq.{1} ι] →
+      Matrix.{0, 0, 0} ι ι ℂ →
+        Set.{0} (Matrix.{0, 0, 0} ι ι ℝ) → (Matrix.{0, 0, 0} ι ι ℝ → Matrix.{0, 0, 0} ι ι ℂ) → Prop
+New.IsGramSection.differentiableAt : ∀ {ι : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] {J : Matrix.{0, 0, 0} ι ι ℂ}
+  {V : Set.{0} (Matrix.{0, 0, 0} ι ι ℝ)} {σ : Matrix.{0, 0, 0} ι ι ℝ → Matrix.{0, 0, 0} ι ι ℂ},
+  New.IsGramSection J V σ → ∀ {t : Matrix.{0, 0, 0} ι ι ℝ}, Membership.mem.{0, 0} V t → DifferentiableAt.{0, 0, 0} ℝ σ t
+New.IsGramSection.exists_mul_eq : ∀ {ι : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] {J : Matrix.{0, 0, 0} ι ι ℂ}
+  {V : Set.{0} (Matrix.{0, 0, 0} ι ι ℝ)} {σ : Matrix.{0, 0, 0} ι ι ℝ → Matrix.{0, 0, 0} ι ι ℂ}
+  [New.IsHermitianInvolution.{0} J],
+  New.IsGramSection J V σ →
+    ∀ {Y : Matrix.{0, 0, 0} ι ι ℂ},
+      Membership.mem.{0, 0} V (New.gramCoords J Y) → ∃ γ, Eq.{1} (HMul.hMul.{0, 0, 0} (↑↑γ) (σ (New.gramCoords J Y))) Y
+New.IsGramSection.gramCoords_eq : ∀ {ι : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] {J : Matrix.{0, 0, 0} ι ι ℂ}
+  {V : Set.{0} (Matrix.{0, 0, 0} ι ι ℝ)} {σ : Matrix.{0, 0, 0} ι ι ℝ → Matrix.{0, 0, 0} ι ι ℂ},
+  New.IsGramSection J V σ →
+    ∀ {t : Matrix.{0, 0, 0} ι ι ℝ}, Membership.mem.{0, 0} V t → Eq.{1} (New.gramCoords J (σ t)) t
+New.IsGramSection.isOpen : ∀ {ι : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] {J : Matrix.{0, 0, 0} ι ι ℂ}
+  {V : Set.{0} (Matrix.{0, 0, 0} ι ι ℝ)} {σ : Matrix.{0, 0, 0} ι ι ℝ → Matrix.{0, 0, 0} ι ι ℂ},
+  New.IsGramSection J V σ → IsOpen.{0} V
+New.IsGramSection.isUnit : ∀ {ι : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] {J : Matrix.{0, 0, 0} ι ι ℂ}
+  {V : Set.{0} (Matrix.{0, 0, 0} ι ι ℝ)} {σ : Matrix.{0, 0, 0} ι ι ℝ → Matrix.{0, 0, 0} ι ι ℂ},
+  New.IsGramSection J V σ → ∀ {t : Matrix.{0, 0, 0} ι ι ℝ}, Membership.mem.{0, 0} V t → IsUnit.{0} (σ t)
+New.IsGramSection.lintegral_eq : ∀ {ι : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] {J : Matrix.{0, 0, 0} ι ι ℂ}
+  {V : Set.{0} (Matrix.{0, 0, 0} ι ι ℝ)} {σ : Matrix.{0, 0, 0} ι ι ℝ → Matrix.{0, 0, 0} ι ι ℂ}
+  [inst_2 : New.IsHermitianInvolution.{0} J],
+  New.IsGramSection J V σ →
+    ∀ {K : Matrix.{0, 0, 0} ι ι ℂ → ENNReal},
+      Measurable.{0, 0} K →
+        Eq.{1} (∫⁻ (Y : Matrix.{0, 0, 0} ι ι ℂ) in Set.preimage.{0, 0} (New.gramCoords J) V, K Y)
+          (HMul.hMul.{0, 0, 0}
+            (ENNReal.ofReal
+              (HDiv.hDiv.{0, 0, 0} (New.volU (Fintype.card.{0} ι)) (HPow.hPow.{0, 0, 0} 2 (Fintype.card.{0} ι))))
+            (∫⁻ (t : Matrix.{0, 0, 0} ι ι ℝ) in V, ∫⁻ (g : ↥(New.U.{0, 0} J)), K (HMul.hMul.{0, 0, 0} (↑↑g) (σ t))))
+New.IsGramSection.measurable : ∀ {ι : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] {J : Matrix.{0, 0, 0} ι ι ℂ}
+  {V : Set.{0} (Matrix.{0, 0, 0} ι ι ℝ)} {σ : Matrix.{0, 0, 0} ι ι ℝ → Matrix.{0, 0, 0} ι ι ℂ},
+  New.IsGramSection J V σ → Measurable.{0, 0} σ
+New.IsGramSection.mk : ∀ {ι : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] {J : Matrix.{0, 0, 0} ι ι ℂ}
+  {V : Set.{0} (Matrix.{0, 0, 0} ι ι ℝ)} {σ : Matrix.{0, 0, 0} ι ι ℝ → Matrix.{0, 0, 0} ι ι ℂ},
+  IsOpen.{0} V →
+    Measurable.{0, 0} σ →
+      (∀ {t : Matrix.{0, 0, 0} ι ι ℝ}, Membership.mem.{0, 0} V t → DifferentiableAt.{0, 0, 0} ℝ σ t) →
+        (∀ {t : Matrix.{0, 0, 0} ι ι ℝ}, Membership.mem.{0, 0} V t → Eq.{1} (New.gramCoords J (σ t)) t) →
+          (∀ {t : Matrix.{0, 0, 0} ι ι ℝ}, Membership.mem.{0, 0} V t → IsUnit.{0} (σ t)) → New.IsGramSection J V σ
+New.IsGramSection.mono : ∀ {ι : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] {J : Matrix.{0, 0, 0} ι ι ℂ}
+  {V S : Set.{0} (Matrix.{0, 0, 0} ι ι ℝ)} {σ : Matrix.{0, 0, 0} ι ι ℝ → Matrix.{0, 0, 0} ι ι ℂ},
+  New.IsGramSection J V σ → IsOpen.{0} S → S ⊆ V → New.IsGramSection J S σ
+New.IsGramSection.rec.{u} : {ι : Type} →
+  [inst : Fintype.{0} ι] →
+    [inst_1 : DecidableEq.{1} ι] →
+      {J : Matrix.{0, 0, 0} ι ι ℂ} →
+        {V : Set.{0} (Matrix.{0, 0, 0} ι ι ℝ)} →
+          {σ : Matrix.{0, 0, 0} ι ι ℝ → Matrix.{0, 0, 0} ι ι ℂ} →
+            {motive : New.IsGramSection J V σ → Sort u} →
+              ((isOpen : IsOpen.{0} V) →
+                  (measurable : Measurable.{0, 0} σ) →
+                    (differentiableAt :
+                        ∀ {t : Matrix.{0, 0, 0} ι ι ℝ}, Membership.mem.{0, 0} V t → DifferentiableAt.{0, 0, 0} ℝ σ t) →
+                      (gramCoords_eq :
+                          ∀ {t : Matrix.{0, 0, 0} ι ι ℝ},
+                            Membership.mem.{0, 0} V t → Eq.{1} (New.gramCoords J (σ t)) t) →
+                        (isUnit : ∀ {t : Matrix.{0, 0, 0} ι ι ℝ}, Membership.mem.{0, 0} V t → IsUnit.{0} (σ t)) →
+                          motive ⋯) →
+                (t : New.IsGramSection J V σ) → motive t
+New.IsHermitianInvolution.norm_det : ∀ {ι : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] {J : Matrix.{0, 0, 0} ι ι ℂ}
+  [New.IsHermitianInvolution.{0} J], Eq.{1} (norm.{0} (Matrix.det.{0, 0} J)) 1
+New.exists_isGramSection : ∀ {ι : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] (J : Matrix.{0, 0, 0} ι ι ℂ)
+  [New.IsHermitianInvolution.{0} J],
+  ∃ V σ, New.IsGramSection J V σ ∧ Membership.mem.{0, 0} V (New.gramCoords J 1) ∧ Eq.{1} (σ (New.gramCoords J 1)) 1
+New.gramCoords.congr_simp : ∀ {ι n : Type} [inst : Fintype.{0} ι] {inst_1 : DecidableEq.{1} n} [inst_2 : DecidableEq.{1} n]
+  (J J_1 : Matrix.{0, 0, 0} ι ι ℂ),
+  Eq.{1} J J_1 →
+    ∀ (Y Y_1 : Matrix.{0, 0, 0} ι n ℂ),
+      Eq.{1} Y Y_1 →
+        ∀ (a a_1 : n),
+          Eq.{1} a a_1 →
+            ∀ (a_2 a_3 : n), Eq.{1} a_2 a_3 → Eq.{1} (New.gramCoords J Y a a_2) (New.gramCoords J_1 Y_1 a_1 a_3)
+New.gramCoords_U_mul : ∀ {ι n : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] [inst_2 : DecidableEq.{1} n]
+  {J : Matrix.{0, 0, 0} ι ι ℂ} (g : ↥(New.U.{0, 0} J)) (Y : Matrix.{0, 0, 0} ι n ℂ),
+  Eq.{1} (New.gramCoords J (HMul.hMul.{0, 0, 0} (↑↑g) Y)) (New.gramCoords J Y)
+New.instIsMulRightInvariantSubtypeGeneralLinearGroupComplexMemSubgroupUVolume : ∀ {ι : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] {J : Matrix.{0, 0, 0} ι ι ℂ}
+  [inst_2 : New.IsHermitianInvolution.{0} J], MeasureTheory.Measure.IsMulRightInvariant.{0} MeasureTheory.volume.{0}
+New.measurePreserving_U_mul : ∀ {ι n : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] {J : Matrix.{0, 0, 0} ι ι ℂ} [inst_2 : Fintype.{0} n]
+  [New.IsHermitianInvolution.{0} J] (g : ↥(New.U.{0, 0} J)),
+  MeasureTheory.MeasurePreserving.{0, 0} (fun y => HMul.hMul.{0, 0, 0} (↑↑g) y) MeasureTheory.volume.{0}
+    MeasureTheory.volume.{0}

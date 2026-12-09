@@ -1,0 +1,225 @@
+New.Patching.IsReductionMod.{u_1, u_2} : {R : Type u_1} →
+  {S : Type u_2} → [inst : Ring.{u_1} R] → [inst_1 : Ring.{u_2} S] → RingHom.{u_1, u_2} R S → ℕ → ℕ → Prop
+New.Patching.IsReductionMod.natCast_eq_zero.{u_1, u_2} : ∀ {R : Type u_1} {S : Type u_2} [inst : Ring.{u_1} R] [inst_1 : Ring.{u_2} S] {σ : RingHom.{u_1, u_2} R S} {m k : ℕ},
+  New.Patching.IsReductionMod.{u_1, u_2} σ m k → Eq.{u_2 + 1} (↑m) 0
+New.Patching.cosetDerivative.{u_1, u_2} : {Γ : Type u_1} →
+  {R : Type u_2} →
+    [inst : Group.{u_1} Γ] →
+      [Fintype.{u_1} Γ] →
+        [inst_2 : Ring.{u_2} R] →
+          {m : ℕ} → MonoidHom.{u_1, u_2} Γ R → Subgroup.{u_1} Γ → AddMonoidHom.{0, u_2} (ZMod m → ℤ) R → R
+New.Patching.cosetNorm.{u_1, u_2} : {Γ : Type u_1} →
+  {R : Type u_2} →
+    [inst : Group.{u_1} Γ] →
+      [Fintype.{u_1} Γ] → [inst_2 : Ring.{u_2} R] → MonoidHom.{u_1, u_2} Γ R → Subgroup.{u_1} Γ → R
+New.Patching.cosetNormInv.{u_1, u_2} : {Γ : Type u_1} →
+  {R : Type u_2} →
+    [inst : Group.{u_1} Γ] →
+      [Fintype.{u_1} Γ] → [inst_2 : Ring.{u_2} R] → MonoidHom.{u_1, u_2} Γ R → Subgroup.{u_1} Γ → R
+New.Patching.det_firstEntry_reduceGL_eq_one_of_mem_proIwahori : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : NumberField.{0} E] {w : New.FinPlace.{0} E} {N : ℕ} [inst_2 : NeZero.{0} N]
+  {g : ↥(New.localIntGL.{0, 0} (Fin N) w)},
+  Membership.mem.{0, 0} New.proIwahori.{0, 0} ↑g →
+    Eq.{1} (Matrix.GeneralLinearGroup.det.{0, 0} (New.reduceGL.{0, 0} g)) 1 ∧
+      ∀
+        (h_mem :
+          Membership.mem.{0, 0} (New.Patching.residueLineStabilizer (New.ResField.{0} w) N) (New.reduceGL.{0, 0} g)),
+        Eq.{1} (New.Patching.firstEntry (Subtype.mk.{1} (New.reduceGL.{0, 0} g) h_mem)) 1
+New.Patching.det_reduceGL : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : NumberField.{0} E] {w : New.FinPlace.{0} E} {N : ℕ}
+  (g : ↥(New.localIntGL.{0, 0} (Fin N) w)),
+  Eq.{1} (Matrix.GeneralLinearGroup.det.{0, 0} (New.reduceGL.{0, 0} g))
+    (New.Patching.residueUnit (Matrix.det.{0, 0} ↑↑g))
+New.Patching.eq_residueUnit : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : NumberField.{0} E] {w : New.FinPlace.{0} E}
+  {x : Units.{0} (New.ResField.{0} w)} {y : ↥(New.LocInt.{0} w)} {z : New.LocField.{0} w},
+  Eq.{1} (↑x) ((IsLocalRing.residue.{0} ↥(New.LocInt.{0} w)) y) → Eq.{1} (↑y) z → Eq.{1} x (New.Patching.residueUnit z)
+New.Patching.exists_empty_eq_sum_and_insert_eq_mul.{u_1, u_2, u_3} : ∀ {J : Type u_1} {R : Type u_2} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J] [inst_2 : Ring.{u_2} R]
+  {Γ : J → Type u_3} [inst_3 : (j : J) → Group.{u_3} (Γ j)] [inst_4 : (j : J) → Fintype.{u_3} (Γ j)]
+  (ρ : MonoidHom.{max u_1 u_3, u_2} ((j : J) → Γ j) R) (𝒜 : J → Subring.{u_2} R),
+  (∀ (i j : J),
+      Ne.{u_1 + 1} i j →
+        ∀ (a : R),
+          Membership.mem.{u_2, u_2} (𝒜 i) a → ∀ (b : R), Membership.mem.{u_2, u_2} (𝒜 j) b → Commute.{u_2} a b) →
+    (∀ (j : J) (g : Γ j), Membership.mem.{u_2, u_2} (𝒜 j) (ρ (Pi.mulSingle.{u_1, u_3} j g))) →
+      ∀ {der : J → R},
+        (∀ (j : J), Membership.mem.{u_2, u_2} (𝒜 j) (der j)) →
+          ∃ N,
+            (∀ (t : R),
+                (∀ (j : J) (a : R), Membership.mem.{u_2, u_2} (𝒜 j) a → Commute.{u_2} t a) →
+                  ∀ (S : Finset.{u_1} J), Commute.{u_2} t (N S)) ∧
+              Eq.{u_2 + 1} (N EmptyCollection.emptyCollection.{u_1}) (∑ g, ρ g) ∧
+                ∀ (j : J) (S : Finset.{u_1} J),
+                  j ∉ S →
+                    ∃ N',
+                      Eq.{u_2 + 1} (N S) (HMul.hMul.{u_2, u_2, u_2} N' (∑ g, ρ (Pi.mulSingle.{u_1, u_3} j g))) ∧
+                        Eq.{u_2 + 1} (N (insert.{u_1, u_1} j S)) (HMul.hMul.{u_2, u_2, u_2} N' (der j))
+New.Patching.exists_isReductionMod.{u, u_3} : ∀ {m k : ℕ} {O : Type u_3} {R : Type u} [inst : CommRing.{u_3} O] [inst_1 : Ring.{u} R] [inst_2 : Algebra.{u_3, u} O R]
+  {μ : O},
+  Eq.{u_3 + 1} (HMul.hMul.{u_3, u_3, u_3} (↑k) μ) ↑m →
+    IsSMulRegular.{0, u} R k →
+      ∃ S x σ,
+        New.Patching.IsReductionMod.{u, u} σ m k ∧
+          ∀ (a b : R), Eq.{u + 1} (σ a) (σ b) → ∃ y, Eq.{u + 1} (HSub.hSub.{u, u, u} a b) (HSMul.hSMul.{u_3, u, u} μ y)
+New.Patching.exists_map_nsmul_mul_sub_one_eq_sum_mul.{u_1, u_2, u_3} : ∀ {Γ : Type u_1} {R : Type u_2} {S : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : Fintype.{u_1} Γ] [inst_2 : Ring.{u_2} R]
+  [inst_3 : Ring.{u_3} S] {m : ℕ} (ρ : MonoidHom.{u_1, u_2} Γ R) {σ : RingHom.{u_2, u_3} R S} {H : Subgroup.{u_1} Γ}
+  [inst_4 : Fintype.{u_1} ↥H],
+  Eq.{u_3 + 1} (↑m) 0 →
+    ∀ (a : MonoidHom.{u_1, 0} (↥H) (Multiplicative.{0} (ZMod m))) (B : AddMonoidHom.{0, u_2} (ZMod m → ℤ) R),
+      (∀ (f : ZMod m → ℤ) (p : ↥H),
+          Eq.{u_2 + 1} (HMul.hMul.{u_2, u_2, u_2} (B f) (ρ ↑p))
+            (B fun x => f (HSub.hSub.{0, 0, 0} x (Multiplicative.toAdd.{0} (a p))))) →
+        (∀ (p : ↥H), Eq.{u_2 + 1} (HMul.hMul.{u_2, u_2, u_2} (ρ ↑p) (B 1)) (B 1)) →
+          ∀ {Ψ L : R} {n : ℕ},
+            Eq.{u_2 + 1} (∑ p, HMul.hMul.{u_2, u_2, u_2} (HMul.hMul.{u_2, u_2, u_2} (ρ ↑(Inv.inv.{u_1} p)) Ψ) (ρ ↑p))
+                ↑n →
+              (∀ (g : Γ), Eq.{u_2 + 1} (HMul.hMul.{u_2, u_2, u_2} L (ρ g)) L) →
+                Eq.{u_2 + 1} (HMul.hMul.{u_2, u_2, u_2} L (B 1)) 0 →
+                  IsSMulRegular.{0, u_2} R (Fintype.card.{u_1} ↥H) →
+                    ∀ (g : Γ),
+                      ∃ Z,
+                        Eq.{u_3 + 1}
+                            (σ
+                              (HSMul.hSMul.{0, u_2, u_2} n
+                                (HMul.hMul.{u_2, u_2, u_2} (New.Patching.cosetDerivative.{u_1, u_2} ρ H B)
+                                  (HSub.hSub.{u_2, u_2, u_2} (ρ g) 1))))
+                            (σ (HMul.hMul.{u_2, u_2, u_2} (∑ k, ρ k) Z)) ∧
+                          Eq.{u_2 + 1} (HMul.hMul.{u_2, u_2, u_2} L Z) 0
+New.Patching.exists_map_pow_mul_family_eq_mul_norm.{u_1, u_2, u_3, u_4} : ∀ {J : Type u_1} {R : Type u_2} {R' : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : Ring.{u_2} R] [inst_3 : Ring.{u_3} R'] {σ : RingHom.{u_2, u_3} R R'} {Γ : J → Type u_4}
+  [inst_4 : (j : J) → Group.{u_4} (Γ j)] [inst_5 : (j : J) → Fintype.{u_4} (Γ j)]
+  {ρ : MonoidHom.{max u_1 u_4, u_2} ((j : J) → Γ j) R} {N : Finset.{u_1} J → R} {der : J → R} {Ψ δ' : R} {n : ℕ},
+  Eq.{u_2 + 1} (∑ g, HMul.hMul.{u_2, u_2, u_2} (HMul.hMul.{u_2, u_2, u_2} (ρ (Inv.inv.{max u_1 u_4} g)) Ψ) (ρ g)) ↑n →
+    (∀ (g : (j : J) → Γ j), Commute.{u_2} δ' (ρ g)) →
+      (∀ (S : Finset.{u_1} J), Commute.{u_2} δ' (N S)) →
+        Eq.{u_2 + 1} (N EmptyCollection.emptyCollection.{u_1}) (∑ g, ρ g) →
+          (∀ (j : J) (S : Finset.{u_1} J),
+              j ∉ S →
+                ∃ N',
+                  Eq.{u_2 + 1} (N S) (HMul.hMul.{u_2, u_2, u_2} N' (∑ g, ρ (Pi.mulSingle.{u_1, u_4} j g))) ∧
+                    Eq.{u_2 + 1} (N (insert.{u_1, u_1} j S)) (HMul.hMul.{u_2, u_2, u_2} N' (der j))) →
+            (∀ (j : J) (g : Γ j),
+                ∃ Z,
+                  Eq.{u_3 + 1}
+                      (σ
+                        (HSMul.hSMul.{0, u_2, u_2} n
+                          (HMul.hMul.{u_2, u_2, u_2} (der j)
+                            (HSub.hSub.{u_2, u_2, u_2} (ρ (Pi.mulSingle.{u_1, u_4} j g)) 1))))
+                      (σ (HMul.hMul.{u_2, u_2, u_2} (∑ k, ρ (Pi.mulSingle.{u_1, u_4} j k)) Z)) ∧
+                    Eq.{u_2 + 1} (HMul.hMul.{u_2, u_2, u_2} (HMul.hMul.{u_2, u_2, u_2} δ' (∑ k, ρ k)) Z) 0) →
+              ∀ (S : Finset.{u_1} J) {i : ℕ},
+                LE.le.{0} (Finset.card.{u_1} S) i →
+                  ∃ Y,
+                    Eq.{u_3 + 1}
+                        (σ
+                          (HMul.hMul.{u_2, u_2, u_2}
+                            (HPow.hPow.{u_2, 0, u_2} (HSMul.hSMul.{0, u_2, u_2} (HPow.hPow.{0, 0, 0} n 2) δ') i) (N S)))
+                        (σ (HMul.hMul.{u_2, u_2, u_2} Y (∑ g, ρ g))) ∧
+                      (Eq.{u_1 + 1} S EmptyCollection.emptyCollection.{u_1} →
+                        Eq.{u_2 + 1} Y
+                          (HPow.hPow.{u_2, 0, u_2} (HSMul.hSMul.{0, u_2, u_2} (HPow.hPow.{0, 0, 0} n 2) δ') i))
+New.Patching.exists_residue_log : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : NumberField.{0} E] {w : New.FinPlace.{0} E} {m : ℕ},
+  Dvd.dvd.{0} m (HSub.hSub.{0, 0, 0} (New.FinPlace.q.{0} w) 1) →
+    ∀ {z : Units.{0} (New.ResField.{0} w)},
+      (∀ (x : Units.{0} (New.ResField.{0} w)), Membership.mem.{0, 0} (Subgroup.zpowers.{0} z) x) →
+        ∃ ind, Eq.{1} (ind z) (Multiplicative.ofAdd.{0} 1)
+New.Patching.firstEntry : {F : Type} →
+  [inst : Field.{0} F] →
+    {N : ℕ} → [NeZero.{0} N] → MonoidHom.{0, 0} (↥(New.Patching.residueLineStabilizer F N)) (Units.{0} F)
+New.Patching.firstEntry.congr_simp : ∀ {F : Type} [inst : Field.{0} F] {N : ℕ} [inst_1 : NeZero.{0} N],
+  Eq.{1} New.Patching.firstEntry New.Patching.firstEntry
+New.Patching.firstEntry_reduceGL : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : NumberField.{0} E] {w : New.FinPlace.{0} E} {N : ℕ} [inst_2 : NeZero.{0} N]
+  {g : ↥(New.localIntGL.{0, 0} (Fin N) w)}
+  (hg : Membership.mem.{0, 0} (New.Patching.residueLineStabilizer (New.ResField.{0} w) N) (New.reduceGL.{0, 0} g)),
+  Eq.{1} (New.Patching.firstEntry (Subtype.mk.{1} (New.reduceGL.{0, 0} g) hg)) (New.Patching.residueUnit (↑↑g 0 0))
+New.Patching.map_cosetNorm_mul_weightedSum_mul_cosetNormInv.{u_1, u_2, u_3} : ∀ {Γ : Type u_1} {R : Type u_2} {S : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : Fintype.{u_1} Γ] [inst_2 : Ring.{u_2} R]
+  [inst_3 : Ring.{u_3} S] {m : ℕ} (ρ : MonoidHom.{u_1, u_2} Γ R) {σ : RingHom.{u_2, u_3} R S} {H : Subgroup.{u_1} Γ}
+  [inst_4 : Fintype.{u_1} ↥H],
+  Eq.{u_3 + 1} (↑m) 0 →
+    ∀ (a : MonoidHom.{u_1, 0} (↥H) (Multiplicative.{0} (ZMod m))),
+      Eq.{u_3 + 1}
+        (σ
+          (HMul.hMul.{u_2, u_2, u_2}
+            (HMul.hMul.{u_2, u_2, u_2} (New.Patching.cosetNorm.{u_1, u_2} ρ H)
+              ((New.Patching.weightedSum.{u_1, u_2} (MonoidHom.comp.{u_1, u_1, u_2} ρ (Subgroup.subtype.{u_1} H)) a)
+                ZMod.valMinAbs))
+            (New.Patching.cosetNormInv.{u_1, u_2} ρ H)))
+        (σ ((New.Patching.weightedSum.{u_1, u_2} ρ (MonoidHom.transfer.{u_1, 0} a)) ZMod.valMinAbs))
+New.Patching.map_sub_one_mul_weightedSum_valMinAbs.{u_1, u_2, u_3} : ∀ {Γ : Type u_1} {R : Type u_2} {S : Type u_3} [inst : Group.{u_1} Γ] [inst_1 : Fintype.{u_1} Γ] [inst_2 : Ring.{u_2} R]
+  [inst_3 : Ring.{u_3} S] {m : ℕ} (ρ : MonoidHom.{u_1, u_2} Γ R) {σ : RingHom.{u_2, u_3} R S},
+  Eq.{u_3 + 1} (↑m) 0 →
+    ∀ (c : MonoidHom.{u_1, 0} Γ (Multiplicative.{0} (ZMod m))) {γ : Γ},
+      Eq.{1} (c γ) (Multiplicative.ofAdd.{0} 1) →
+        Eq.{u_3 + 1}
+          (σ
+            (HMul.hMul.{u_2, u_2, u_2} (HSub.hSub.{u_2, u_2, u_2} (ρ γ) 1)
+              ((New.Patching.weightedSum.{u_1, u_2} ρ c) ZMod.valMinAbs)))
+          (Neg.neg.{u_3} (σ (∑ g, ρ g)))
+New.Patching.map_top_coeff_mul_C_sub_X_mul_C_eq_zero.{u_1, u_2, u_3, u_4} : ∀ {J : Type u_1} {R : Type u_2} {R' : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : Ring.{u_2} R] [inst_3 : Ring.{u_3} R'] {σ : RingHom.{u_2, u_3} R R'} {N : Finset.{u_1} J → R} {der : J → R}
+  {T : Type u_4} [inst_4 : CommRing.{u_4} T] (ac : RingHom.{u_4, u_2} T R) {Nm : J → R},
+  (∀ (j : J) (S : Finset.{u_1} J),
+      j ∉ S →
+        ∃ N',
+          Eq.{u_2 + 1} (N S) (HMul.hMul.{u_2, u_2, u_2} N' (Nm j)) ∧
+            Eq.{u_2 + 1} (N (insert.{u_1, u_1} j S)) (HMul.hMul.{u_2, u_2, u_2} N' (der j))) →
+    ∀ {j : J} {t r : T},
+      Eq.{u_2 + 1} (HMul.hMul.{u_2, u_2, u_2} (Nm j) (ac t)) 0 →
+        Eq.{u_3 + 1} (σ (HMul.hMul.{u_2, u_2, u_2} (der j) (ac t))) (σ (HMul.hMul.{u_2, u_2, u_2} (Nm j) (ac r))) →
+          ∀ (G : MvPolynomial.{u_1, u_4} J T),
+            Eq.{u_3 + 1}
+              (σ
+                (∑ S,
+                  HMul.hMul.{u_2, u_2, u_2} (N (compl.{u_1} S))
+                    (ac
+                      ((AddMonoidAlgebra.coeff.{u_4, u_1}
+                          (HMul.hMul.{max u_1 u_4, max u_1 u_4, max u_1 u_4} G
+                            (HSub.hSub.{max u_4 u_1, max u_1 u_4, max u_1 u_4} (MvPolynomial.C.{u_4, u_1} t)
+                              (HMul.hMul.{max u_1 u_4, max u_4 u_1, max u_1 u_4} (MvPolynomial.X.{u_4, u_1} j)
+                                (MvPolynomial.C.{u_4, u_1} r)))))
+                        (∑ i ∈ S, Finsupp.single.{u_1, 0} i 1)))))
+              0
+New.Patching.map_valMinAbs_eq_zero_of_shift.{u_2, u_3} : ∀ {R : Type u_2} {S : Type u_3} [inst : Ring.{u_2} R] [inst_1 : Ring.{u_3} S] {m : ℕ} {σ : RingHom.{u_2, u_3} R S}
+  {k : ℕ},
+  New.Patching.IsReductionMod.{u_2, u_3} σ m (HMul.hMul.{0, 0, 0} 2 k) →
+    ∀ (C : AddMonoidHom.{0, u_2} (ZMod m → ℤ) R),
+      (∀ (f : ZMod m → ℤ), Eq.{u_2 + 1} (C (HSub.hSub.{0, 0, 0} (fun x => f (HSub.hSub.{0, 0, 0} x ↑k)) f)) 0) →
+        Eq.{u_3 + 1} (σ (C ZMod.valMinAbs)) 0
+New.Patching.mem_residueLineStabilizer : ∀ {F : Type} [inst : Field.{0} F] {N : ℕ} [inst_1 : NeZero.{0} N] {g : Matrix.GeneralLinearGroup.{0, 0} (Fin N) F},
+  Membership.mem.{0, 0} (New.Patching.residueLineStabilizer F N) g ↔ ∀ (i : Fin N), Ne.{1} i 0 → Eq.{1} (↑g i 0) 0
+New.Patching.mul_apply_zero_of_mem_residueLineStabilizer : ∀ {F : Type} [inst : Field.{0} F] {N : ℕ} [inst_1 : NeZero.{0} N] (h : Matrix.GeneralLinearGroup.{0, 0} (Fin N) F)
+  {p : Matrix.GeneralLinearGroup.{0, 0} (Fin N) F},
+  Membership.mem.{0, 0} (New.Patching.residueLineStabilizer F N) p →
+    ∀ (i : Fin N), Eq.{1} (↑(HMul.hMul.{0, 0, 0} h p) i 0) (HMul.hMul.{0, 0, 0} (↑h i 0) (↑p 0 0))
+New.Patching.mul_sum_monoidHom.{u_1, u_2} : ∀ {Γ : Type u_1} {R : Type u_2} [inst : Group.{u_1} Γ] [inst_1 : Fintype.{u_1} Γ] [inst_2 : Ring.{u_2} R]
+  (ρ : MonoidHom.{u_1, u_2} Γ R) (g : Γ), Eq.{u_2 + 1} (HMul.hMul.{u_2, u_2, u_2} (ρ g) (∑ h, ρ h)) (∑ h, ρ h)
+New.Patching.mul_weightedSum.{u_1, u_2} : ∀ {Γ : Type u_1} {R : Type u_2} [inst : Group.{u_1} Γ] [inst_1 : Fintype.{u_1} Γ] [inst_2 : Ring.{u_2} R] {m : ℕ}
+  (ρ : MonoidHom.{u_1, u_2} Γ R) (c : MonoidHom.{u_1, 0} Γ (Multiplicative.{0} (ZMod m))) (f : ZMod m → ℤ) (g : Γ),
+  Eq.{u_2 + 1} (HMul.hMul.{u_2, u_2, u_2} (ρ g) ((New.Patching.weightedSum.{u_1, u_2} ρ c) f))
+    ((New.Patching.weightedSum.{u_1, u_2} ρ c) fun x => f (HSub.hSub.{0, 0, 0} x (Multiplicative.toAdd.{0} (c g))))
+New.Patching.reduceGL_mem_residueLineStabilizer_iff : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : NumberField.{0} E] {w : New.FinPlace.{0} E} {N : ℕ}
+  {g : ↥(New.localIntGL.{0, 0} (Fin N) w)},
+  Membership.mem.{0, 0} (New.Patching.residueLineStabilizer (New.ResField.{0} w) N) (New.reduceGL.{0, 0} g) ↔
+    Membership.mem.{0, 0} (New.blockParahoric.{0} (min.{0} 1)) ↑g
+New.Patching.residueLineStabilizer : (F : Type) → [inst : Field.{0} F] → (N : ℕ) → Subgroup.{0} (Matrix.GeneralLinearGroup.{0, 0} (Fin N) F)
+New.Patching.residueUnit : {E : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : NumberField.{0} E] → {w : New.FinPlace.{0} E} → New.LocField.{0} w → Units.{0} (New.ResField.{0} w)
+New.Patching.sum_monoidHom_mul.{u_1, u_2} : ∀ {Γ : Type u_1} {R : Type u_2} [inst : Group.{u_1} Γ] [inst_1 : Fintype.{u_1} Γ] [inst_2 : Ring.{u_2} R]
+  (ρ : MonoidHom.{u_1, u_2} Γ R) (g : Γ), Eq.{u_2 + 1} (HMul.hMul.{u_2, u_2, u_2} (∑ h, ρ h) (ρ g)) (∑ h, ρ h)
+New.Patching.transfer_comp_firstEntry.{u_1} : ∀ {F : Type} [inst : Field.{0} F] {N : ℕ} [inst_1 : NeZero.{0} N] [inst_2 : Finite.{1} F] {A : Type u_1}
+  [inst_3 : CommGroup.{u_1} A] (l : MonoidHom.{0, u_1} (Units.{0} F) A),
+  Eq.{u_1 + 1} (MonoidHom.transfer.{0, u_1} (MonoidHom.comp.{0, 0, u_1} l New.Patching.firstEntry))
+    (MonoidHom.comp.{0, 0, u_1} l Matrix.GeneralLinearGroup.det.{0, 0})
+New.Patching.weightedSum.{u_1, u_2} : {Γ : Type u_1} →
+  {R : Type u_2} →
+    [inst : Group.{u_1} Γ] →
+      [Fintype.{u_1} Γ] →
+        [inst_2 : Ring.{u_2} R] →
+          {m : ℕ} →
+            MonoidHom.{u_1, u_2} Γ R →
+              MonoidHom.{u_1, 0} Γ (Multiplicative.{0} (ZMod m)) → AddMonoidHom.{0, u_2} (ZMod m → ℤ) R
+New.Patching.weightedSum_mul.{u_1, u_2} : ∀ {Γ : Type u_1} {R : Type u_2} [inst : Group.{u_1} Γ] [inst_1 : Fintype.{u_1} Γ] [inst_2 : Ring.{u_2} R] {m : ℕ}
+  (ρ : MonoidHom.{u_1, u_2} Γ R) (c : MonoidHom.{u_1, 0} Γ (Multiplicative.{0} (ZMod m))) (f : ZMod m → ℤ) (g : Γ),
+  Eq.{u_2 + 1} (HMul.hMul.{u_2, u_2, u_2} ((New.Patching.weightedSum.{u_1, u_2} ρ c) f) (ρ g))
+    ((New.Patching.weightedSum.{u_1, u_2} ρ c) fun x => f (HSub.hSub.{0, 0, 0} x (Multiplicative.toAdd.{0} (c g))))
+New.Patching.weightedSum_one.{u_1, u_2} : ∀ {Γ : Type u_1} {R : Type u_2} [inst : Group.{u_1} Γ] [inst_1 : Fintype.{u_1} Γ] [inst_2 : Ring.{u_2} R] {m : ℕ}
+  (ρ : MonoidHom.{u_1, u_2} Γ R) (c : MonoidHom.{u_1, 0} Γ (Multiplicative.{0} (ZMod m))),
+  Eq.{u_2 + 1} ((New.Patching.weightedSum.{u_1, u_2} ρ c) 1) (∑ g, ρ g)

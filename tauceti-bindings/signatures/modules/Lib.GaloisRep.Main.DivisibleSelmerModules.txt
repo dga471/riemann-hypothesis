@@ -1,0 +1,89 @@
+New.Selmer.comp_mem_selmerModule_iff : ∀ {O : Type} [inst : CommRing.{0} O] {E n : Type} [inst_1 : Field.{0} E] [inst_2 : New.EmbeddedNumberField.{0} E]
+  [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] (ρ : Gal(New.Ω/E) → Matrix.{0, 0, 0} n n O)
+  (S : Set.{0} (New.FinPlace.{0} E)) (L : Set.{0} (Finsupp.{0, 0} Gal(New.Ω/E) (Matrix.{0, 0, 0} n n O))) {B B' : Type}
+  [inst_5 : AddCommGroup.{0} B] [inst_6 : _root_.Module.{0, 0} O B] [inst_7 : AddCommGroup.{0} B']
+  [inst_8 : _root_.Module.{0, 0} O B'] {f : LinearMap.{0, 0, 0, 0} (RingHom.id.{0} O) B B'},
+  Function.Injective.{1, 1} ⇑f →
+    ∀ {z : Gal(New.Ω/E) → n → B},
+      (Membership.mem.{0, 0} (New.selmerModule.{0, 0, 0} ρ S L B') fun g i => f (z g i)) ↔
+        Membership.mem.{0, 0} (New.selmerModule.{0, 0, 0} ρ S L B) z
+New.Selmer.divisibleSelmerLength : {E O n : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.EmbeddedNumberField.{0} E] →
+      [inst_2 : CommRing.{0} O] →
+        [Fintype.{0} n] →
+          [DecidableEq.{1} n] →
+            (Gal(New.Ω/E) → Matrix.{0, 0, 0} n n O) →
+              Set.{0} (New.FinPlace.{0} E) → Set.{0} (Finsupp.{0, 0} Gal(New.Ω/E) (Matrix.{0, 0, 0} n n O)) → ℕ∞
+New.Selmer.length_le_divisibleSelmerLength : ∀ {E O n : Type} [inst : Field.{0} E] [inst_1 : New.EmbeddedNumberField.{0} E] [inst_2 : CommRing.{0} O]
+  [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] {ρ : Gal(New.Ω/E) → Matrix.{0, 0, 0} n n O}
+  {S : Set.{0} (New.FinPlace.{0} E)} {L : Set.{0} (Finsupp.{0, 0} Gal(New.Ω/E) (Matrix.{0, 0, 0} n n O))}
+  [New.DVR.{0} O] {a : O},
+  Ne.{1} a 0 →
+    LE.le.{0} (Module.length.{0, 0} O ↥(New.selmerModule.{0, 0, 0} ρ S L (New.QuotSpan.{0} a)))
+      (New.Selmer.divisibleSelmerLength ρ S L)
+New.Selmer.length_selmerModule_le_divisibleQuot : ∀ {O : Type} [inst : CommRing.{0} O] {E n : Type} [inst_1 : Field.{0} E] [inst_2 : New.EmbeddedNumberField.{0} E]
+  [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] (ρ : Gal(New.Ω/E) → Matrix.{0, 0, 0} n n O)
+  (S : Set.{0} (New.FinPlace.{0} E)) (L : Set.{0} (Finsupp.{0, 0} Gal(New.Ω/E) (Matrix.{0, 0, 0} n n O)))
+  [New.DVR.{0} O] {a : O},
+  Ne.{1} a 0 →
+    LE.le.{0} (Module.length.{0, 0} O ↥(New.selmerModule.{0, 0, 0} ρ S L (New.QuotSpan.{0} a)))
+      (Module.length.{0, 0} O ↥(New.selmerModule.{0, 0, 0} ρ S L (New.Selmer.DivisibleQuot O)))
+New.Selmer.length_torsionBy_selmerModule : ∀ {O : Type} [inst : CommRing.{0} O] {E n : Type} [inst_1 : Field.{0} E] [inst_2 : New.EmbeddedNumberField.{0} E]
+  [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] (ρ : Gal(New.Ω/E) → Matrix.{0, 0, 0} n n O)
+  (S : Set.{0} (New.FinPlace.{0} E)) (L : Set.{0} (Finsupp.{0, 0} Gal(New.Ω/E) (Matrix.{0, 0, 0} n n O))) {B : Type}
+  [inst_5 : AddCommGroup.{0} B] [inst_6 : _root_.Module.{0, 0} O B] {a : O}
+  {f : LinearMap.{0, 0, 0, 0} (RingHom.id.{0} O) (New.QuotSpan.{0} a) B},
+  Function.Injective.{1, 1} ⇑f →
+    (∀ (y : B), Eq.{1} (HSMul.hSMul.{0, 0, 0} a y) 0 → ∃ x, Eq.{1} (f x) y) →
+      Eq.{1} (Module.length.{0, 0} O ↥(Submodule.torsionBy.{0, 0} O (↥(New.selmerModule.{0, 0, 0} ρ S L B)) a))
+        (Module.length.{0, 0} O ↥(New.selmerModule.{0, 0, 0} ρ S L (New.QuotSpan.{0} a)))
+New.Selmer.length_torsionBy_selmerModule_divisibleQuot : ∀ {O : Type} [inst : CommRing.{0} O] {E n : Type} [inst_1 : Field.{0} E] [inst_2 : New.EmbeddedNumberField.{0} E]
+  [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] (ρ : Gal(New.Ω/E) → Matrix.{0, 0, 0} n n O)
+  (S : Set.{0} (New.FinPlace.{0} E)) (L : Set.{0} (Finsupp.{0, 0} Gal(New.Ω/E) (Matrix.{0, 0, 0} n n O)))
+  [New.DVR.{0} O] {a : O},
+  Ne.{1} a 0 →
+    Eq.{1}
+      (Module.length.{0, 0} O
+        ↥(Submodule.torsionBy.{0, 0} O (↥(New.selmerModule.{0, 0, 0} ρ S L (New.Selmer.DivisibleQuot O))) a))
+      (Module.length.{0, 0} O ↥(New.selmerModule.{0, 0, 0} ρ S L (New.QuotSpan.{0} a)))
+New.Selmer.range_selmerModuleMapOfInjective : ∀ {O : Type} [inst : CommRing.{0} O] {E n : Type} [inst_1 : Field.{0} E] [inst_2 : New.EmbeddedNumberField.{0} E]
+  [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] (ρ : Gal(New.Ω/E) → Matrix.{0, 0, 0} n n O)
+  (S : Set.{0} (New.FinPlace.{0} E)) (L : Set.{0} (Finsupp.{0, 0} Gal(New.Ω/E) (Matrix.{0, 0, 0} n n O))) {B : Type}
+  [inst_5 : AddCommGroup.{0} B] [inst_6 : _root_.Module.{0, 0} O B] {a : O}
+  {f : LinearMap.{0, 0, 0, 0} (RingHom.id.{0} O) (New.QuotSpan.{0} a) B} (hf : Function.Injective.{1, 1} ⇑f),
+  (∀ (y : B), Eq.{1} (HSMul.hSMul.{0, 0, 0} a y) 0 → ∃ x, Eq.{1} (f x) y) →
+    Eq.{1} (LinearMap.range.{0, 0, 0, 0} (New.Selmer.selmerModuleMapOfInjective ρ S L hf))
+      (Submodule.torsionBy.{0, 0} O (↥(New.selmerModule.{0, 0, 0} ρ S L B)) a)
+New.Selmer.selmerModuleMapOfInjective : {O : Type} →
+  [inst : CommRing.{0} O] →
+    {E n : Type} →
+      [inst_1 : Field.{0} E] →
+        [inst_2 : New.EmbeddedNumberField.{0} E] →
+          [inst_3 : Fintype.{0} n] →
+            [inst_4 : DecidableEq.{1} n] →
+              (ρ : Gal(New.Ω/E) → Matrix.{0, 0, 0} n n O) →
+                (S : Set.{0} (New.FinPlace.{0} E)) →
+                  (L : Set.{0} (Finsupp.{0, 0} Gal(New.Ω/E) (Matrix.{0, 0, 0} n n O))) →
+                    {B B' : Type} →
+                      [inst_5 : AddCommGroup.{0} B] →
+                        [inst_6 : _root_.Module.{0, 0} O B] →
+                          [inst_7 : AddCommGroup.{0} B'] →
+                            [inst_8 : _root_.Module.{0, 0} O B'] →
+                              {f : LinearMap.{0, 0, 0, 0} (RingHom.id.{0} O) B B'} →
+                                Function.Injective.{1, 1} ⇑f →
+                                  LinearMap.{0, 0, 0, 0} (RingHom.id.{0} O) ↥(New.selmerModule.{0, 0, 0} ρ S L B)
+                                    ↥(New.selmerModule.{0, 0, 0} ρ S L B')
+New.Selmer.selmerModuleMapOfInjective.congr_simp : ∀ {O : Type} [inst : CommRing.{0} O] {E n : Type} [inst_1 : Field.{0} E] [inst_2 : New.EmbeddedNumberField.{0} E]
+  [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] (ρ : Gal(New.Ω/E) → Matrix.{0, 0, 0} n n O)
+  (S : Set.{0} (New.FinPlace.{0} E)) (L : Set.{0} (Finsupp.{0, 0} Gal(New.Ω/E) (Matrix.{0, 0, 0} n n O))) {B B' : Type}
+  [inst_5 : AddCommGroup.{0} B] [inst_6 : _root_.Module.{0, 0} O B] [inst_7 : AddCommGroup.{0} B']
+  [inst_8 : _root_.Module.{0, 0} O B'] {f f_1 : LinearMap.{0, 0, 0, 0} (RingHom.id.{0} O) B B'} (e_f : Eq.{1} f f_1)
+  (hf : Function.Injective.{1, 1} ⇑f),
+  Eq.{1} (New.Selmer.selmerModuleMapOfInjective ρ S L hf) (New.Selmer.selmerModuleMapOfInjective ρ S L ⋯)
+New.Selmer.selmerModuleMapOfInjective_injective : ∀ {O : Type} [inst : CommRing.{0} O] {E n : Type} [inst_1 : Field.{0} E] [inst_2 : New.EmbeddedNumberField.{0} E]
+  [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] (ρ : Gal(New.Ω/E) → Matrix.{0, 0, 0} n n O)
+  (S : Set.{0} (New.FinPlace.{0} E)) (L : Set.{0} (Finsupp.{0, 0} Gal(New.Ω/E) (Matrix.{0, 0, 0} n n O))) {B B' : Type}
+  [inst_5 : AddCommGroup.{0} B] [inst_6 : _root_.Module.{0, 0} O B] [inst_7 : AddCommGroup.{0} B']
+  [inst_8 : _root_.Module.{0, 0} O B'] {f : LinearMap.{0, 0, 0, 0} (RingHom.id.{0} O) B B'}
+  (hf : Function.Injective.{1, 1} ⇑f), Function.Injective.{1, 1} ⇑(New.Selmer.selmerModuleMapOfInjective ρ S L hf)

@@ -21,4 +21,13 @@ for f in tauceti-bindings/*.lean; do
     fail=1
   fi
 done
+echo "== per-module signatures (tauceti-bindings/check-module-signatures.py)"
+PY=python
+command -v python >/dev/null 2>&1 || PY=python3
+if "$PY" tauceti-bindings/check-module-signatures.py; then
+  echo "PASS module-signatures"
+else
+  echo "FAIL module-signatures"
+  fail=1
+fi
 exit $fail

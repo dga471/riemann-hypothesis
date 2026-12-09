@@ -1,0 +1,51 @@
+New.Fock.denseRange_polyVector.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] {ε : ι → Units.{0} ℤ},
+  DenseRange.{u_1, u_1} ⇑(New.Fock.polyVector.{u_1} ε)
+New.Fock.fockInner_X_mul.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] {ε : ι → Units.{0} ℤ}
+  (P Q : MvPolynomial.{u_1, 0} ι ℂ) (i : ι),
+  Eq.{1}
+    ((New.Fock.fockInner.{u_1}
+        ((New.Fock.polyVector.{u_1} ε) (HMul.hMul.{u_1, u_1, u_1} (MvPolynomial.X.{0, u_1} i) P)))
+      ((New.Fock.polyVector.{u_1} ε) Q))
+    ((New.Fock.fockInner.{u_1} ((New.Fock.polyVector.{u_1} ε) P))
+      ((New.Fock.polyVector.{u_1} ε) ((MvPolynomial.pderiv.{0, u_1} i) Q)))
+New.Fock.fockInner_polyVector : ∀ {ι : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] {ε : ι → Units.{0} ℤ} (P Q : MvPolynomial.{0, 0} ι ℂ),
+  Eq.{1} ((New.Fock.fockInner.{0} ((New.Fock.polyVector.{0} ε) P)) ((New.Fock.polyVector.{0} ε) Q))
+    (((New.fockPairing ℂ) ((MvPolynomial.map.{0, 0, 0} (starRingEnd.{0} ℂ)) P)) Q)
+New.Fock.fockMatrixCoeff.{u_1} : {ι : Type u_1} →
+  [inst : Fintype.{u_1} ι] →
+    [inst_1 : DecidableEq.{u_1 + 1} ι] →
+      {ε : ι → Units.{0} ℤ} → ↥(New.USign.{u_1} ε) → MvPolynomial.{u_1, 0} ι ℂ → MvPolynomial.{u_1, 0} ι ℂ → ℂ
+New.Fock.fockMatrixCoeff_lowerOp.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] {ε : ι → Units.{0} ℤ}
+  (u : ↥(New.USign.{u_1} ε)) (P Q : MvPolynomial.{u_1, 0} ι ℂ) (j : ι),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (↑↑(ε j)) (New.Fock.fockMatrixCoeff.{u_1} u Q ((New.Fock.lowerOp.{u_1} ε j) P)))
+    (∑ i,
+      HMul.hMul.{0, 0, 0} ((starRingEnd.{0} ℂ) (↑↑u i j))
+        (New.Fock.fockMatrixCoeff.{u_1} u ((New.Fock.raiseOp.{u_1} ε i) Q) P))
+New.Fock.fockMatrixCoeff_raiseOp.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] {ε : ι → Units.{0} ℤ}
+  (u : ↥(New.USign.{u_1} ε)) (P Q : MvPolynomial.{u_1, 0} ι ℂ) (j : ι),
+  Eq.{1} (New.Fock.fockMatrixCoeff.{u_1} u Q ((New.Fock.raiseOp.{u_1} ε j) P))
+    (∑ i,
+      HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑↑u i j) ↑↑(ε i))
+        (New.Fock.fockMatrixCoeff.{u_1} u ((New.Fock.lowerOp.{u_1} ε i) Q) P))
+New.Fock.hasDerivAt_realWeil : ∀ {ι : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] {ε : ι → Units.{0} ℤ} {γ : ℝ → ↥(New.USign.{0} ε)}
+  {Y : Matrix.{0, 0, 0} ι ι ℂ},
+  Eq.{1} (γ 0) 1 →
+    HasDerivAt.{0, 0} (fun t => ↑↑(γ t)) Y 0 →
+      ∀ (P : MvPolynomial.{0, 0} ι ℂ),
+        HasDerivAt.{0, 0} (fun t => (New.Fock.realWeil.{0} (γ t)) ((New.Fock.polyVector.{0} ε) P))
+          ((New.Fock.polyVector.{0} ε) (((New.Fock.weilDeriv.{0} ε) Y) P)) 0
+New.Fock.realWeil_vacVector_apply_zero.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] [inst_1 : DecidableEq.{u_1 + 1} ι] {ε : ι → Units.{0} ℤ}
+  (u : ↥(New.USign.{u_1} ε)),
+  Eq.{1} (↑((New.Fock.realWeil.{u_1} u) New.Fock.vacVector.{u_1}) 0)
+    (Inv.inv.{0} (New.principalMinor.{u_1} ↑↑u fun x => Eq.{1} (ε x) (-1)))
+TauCeti.ReproducingModel.mk.congr_simp.{u_1} : ∀ {W : Type u_1} [inst : AddCommGroup.{u_1} W] [inst_1 : TopologicalSpace.{u_1} W] [inst_2 : MeasurableSpace.{u_1} W]
+  {β : @TauCeti.HeisenbergDatum.{u_1} W inst inst_1} {μ : MeasureTheory.Measure.{u_1} W} {e : W → ℂ}
+  [inst_3 : IsTopologicalAddGroup.{u_1} W] [inst_4 : BorelSpace.{u_1} W]
+  [he : @TauCeti.HeisenbergDatum.IsVacuum.{u_1} W inst inst_1 β inst_2 μ e] (f f_1 : W → ℂ) (e_f : Eq.{u_1 + 1} f f_1)
+  (hf : MeasureTheory.Integrable.{0, u_1} f μ)
+  (h :
+    ∀ (x : W),
+      Eq.{1} (∫ (y : W), HMul.hMul.{0, 0, 0} (f y) (HMul.hMul.{0, 0, 0} (β y x) (e (HSub.hSub.{u_1, u_1, u_1} x y))) ∂μ)
+        (f x)),
+  Eq.{u_1 + 1} (@TauCeti.ReproducingModel.mk.{u_1} W inst inst_1 inst_2 β μ e inst_3 inst_4 he f hf h)
+    (@TauCeti.ReproducingModel.mk.{u_1} W inst inst_1 inst_2 β μ e inst_3 inst_4 he f_1 ⋯ ⋯)

@@ -1,0 +1,203 @@
+New.SieveSystem : {C U : Type} →
+  [CommRing.{0} C] →
+    [MeasureTheory.MeasureSpace.{0} C] →
+      [TopologicalSpace.{0} U] →
+        (C → U) → (U → C) → ℕ → (ℕ → (ℕ → U) → (ℕ → U) → ℂ) → (C → ℂ) → ℝ → (ℕ → (ℕ → U) → ℝ) → (C → ℝ) → Prop
+New.SieveSystem.continuous : ∀ {C U : Type} [inst : CommRing.{0} C] [inst_1 : MeasureTheory.MeasureSpace.{0} C] [inst_2 : TopologicalSpace.{0} U]
+  {u : C → U} {ι : U → C} {n : ℕ} {J : ℕ → (ℕ → U) → (ℕ → U) → ℂ} {ψ : C → ℂ} {En : ℝ} {Λ : ℕ → (ℕ → U) → ℝ}
+  {β : C → ℝ},
+  New.SieveSystem u ι n J ψ En Λ β → Continuous.{0, 0} (Function.uncurry.{0, 0, 1} (J (HAdd.hAdd.{0, 0, 0} n 1)))
+New.SieveSystem.integrable_and_integral_update : ∀ {C U : Type} [inst : CommRing.{0} C] [inst_1 : MeasureTheory.MeasureSpace.{0} C] [inst_2 : TopologicalSpace.{0} U]
+  {u : C → U} {ι : U → C} {n : ℕ} {J : ℕ → (ℕ → U) → (ℕ → U) → ℂ} {ψ : C → ℂ} {En : ℝ} {Λ : ℕ → (ℕ → U) → ℝ}
+  {β : C → ℝ},
+  New.SieveSystem u ι n J ψ En Λ β →
+    ∀ (i : ℕ) (p q : ℕ → U) (ξ : C),
+      LE.le.{0} i n →
+        let f := fun c =>
+          HMul.hMul.{0, 0, 0} (ψ (HMul.hMul.{0, 0, 0} ξ c))
+            (J (HAdd.hAdd.{0, 0, 0} i 1) (Function.update.{1, 1} p i (u c)) (Function.update.{1, 1} q i (u c)));
+        MeasureTheory.Integrable.{0, 0} f MeasureTheory.volume.{0} ∧
+          (Eq.{1} ξ 0 → Eq.{1} (∫ (c : C), f c) (J i p q)) ∧
+            (IsUnit.{0} ξ →
+              LE.le.{0} (norm.{0} (∫ (c : C), f c)) (HMul.hMul.{0, 0, 0} (β ξ) (HMul.hMul.{0, 0, 0} (Λ i p) (Λ i q))))
+New.SieveSystem.integrable_sum_update : ∀ {C U τ : Type} [inst : CommRing.{0} C] [inst_1 : MeasureTheory.MeasureSpace.{0} C] [inst_2 : TopologicalSpace.{0} U]
+  [inst_3 : Fintype.{0} τ] {u : C → U} {ι : U → C} {n : ℕ} {J : ℕ → (ℕ → U) → (ℕ → U) → ℂ} {ψ : C → ℂ} {B₀ : ℝ}
+  {Λ : ℕ → (ℕ → U) → ℝ} {β : C → ℝ},
+  New.SieveSystem u ι n J ψ B₀ Λ β →
+    ∀ {i : ℕ},
+      LE.le.{0} i n →
+        ∀ (a : τ → ℕ → U),
+          MeasureTheory.Integrable.{0, 0}
+            (fun c =>
+              ∑ p,
+                ∑ q,
+                  J (HAdd.hAdd.{0, 0, 0} i 1) (Function.update.{1, 1} (a p) i (u c))
+                    (Function.update.{1, 1} (a q) i (u c)))
+            MeasureTheory.volume.{0}
+New.SieveSystem.integral_sum_update : ∀ {C U τ : Type} [inst : CommRing.{0} C] [inst_1 : MeasureTheory.MeasureSpace.{0} C] [inst_2 : TopologicalSpace.{0} U]
+  [inst_3 : Fintype.{0} τ] {u : C → U} {ι : U → C} {n : ℕ} {J : ℕ → (ℕ → U) → (ℕ → U) → ℂ} {ψ : C → ℂ} {B₀ : ℝ}
+  {Λ : ℕ → (ℕ → U) → ℝ} {β : C → ℝ},
+  New.SieveSystem u ι n J ψ B₀ Λ β →
+    ∀ {i : ℕ},
+      LE.le.{0} i n →
+        ∀ (a : τ → ℕ → U),
+          Eq.{1}
+            (∫ (c : C),
+              ∑ p,
+                ∑ q,
+                  J (HAdd.hAdd.{0, 0, 0} i 1) (Function.update.{1, 1} (a p) i (u c))
+                    (Function.update.{1, 1} (a q) i (u c)))
+            (∑ p, ∑ q, J i (a p) (a q))
+New.SieveSystem.lowerSemicontinuousAt_sum : ∀ {C U τ : Type} [inst : CommRing.{0} C] [inst_1 : MeasureTheory.MeasureSpace.{0} C] [inst_2 : TopologicalSpace.{0} U]
+  [inst_3 : Fintype.{0} τ] {u : C → U} {ι : U → C} {n : ℕ} {J : ℕ → (ℕ → U) → (ℕ → U) → ℂ} {ψ : C → ℂ} {B₀ : ℝ}
+  {Λ : ℕ → (ℕ → U) → ℝ} {β : C → ℝ},
+  New.SieveSystem u ι n J ψ B₀ Λ β →
+    ∀ {i : ℕ} [inst : TopologicalSpace.{0} C] [FirstCountableTopology.{0} C],
+      LE.le.{0} i n →
+        ∀ (b : C → τ → ℕ → U) {c : C → U},
+          (∀ (y : C) (p : τ), Eq.{1} (b y p i) (c y)) →
+            ∀ {x : C},
+              (∀ (p : τ), ContinuousAt.{0, 0} (fun y => b y p) x) →
+                LowerSemicontinuousAt.{0, 0}
+                  (fun y => ENNReal.ofReal (RCLike.re.{0} (∑ p, ∑ q, J (HAdd.hAdd.{0, 0, 0} i 1) (b y p) (b y q)))) x
+New.SieveSystem.mk : ∀ {C U : Type} [inst : CommRing.{0} C] [inst_1 : MeasureTheory.MeasureSpace.{0} C] [inst_2 : TopologicalSpace.{0} U]
+  {u : C → U} {ι : U → C} {n : ℕ} {J : ℕ → (ℕ → U) → (ℕ → U) → ℂ} {ψ : C → ℂ} {En : ℝ} {Λ : ℕ → (ℕ → U) → ℝ}
+  {β : C → ℝ},
+  Eq.{1} (ψ 0) 1 →
+    (∀ (i : ℕ) (p q : ℕ → U) (ξ : C),
+        LE.le.{0} i n →
+          let f := fun c =>
+            HMul.hMul.{0, 0, 0} (ψ (HMul.hMul.{0, 0, 0} ξ c))
+              (J (HAdd.hAdd.{0, 0, 0} i 1) (Function.update.{1, 1} p i (u c)) (Function.update.{1, 1} q i (u c)));
+          MeasureTheory.Integrable.{0, 0} f MeasureTheory.volume.{0} ∧
+            (Eq.{1} ξ 0 → Eq.{1} (∫ (c : C), f c) (J i p q)) ∧
+              (IsUnit.{0} ξ →
+                LE.le.{0} (norm.{0} (∫ (c : C), f c))
+                  (HMul.hMul.{0, 0, 0} (β ξ) (HMul.hMul.{0, 0, 0} (Λ i p) (Λ i q))))) →
+      (∀ {κ : Type} [Fintype.{0} κ] (a : κ → ℕ → U) (t : U),
+          (∀ (i : κ), Eq.{1} (a i n) t) →
+            Matrix.PosSemidef.{0, 0} (Matrix.of.{0, 0, 0} fun i j => J (HAdd.hAdd.{0, 0, 0} n 1) (a i) (a j))) →
+        Continuous.{0, 0} (Function.uncurry.{0, 0, 1} (J (HAdd.hAdd.{0, 0, 0} n 1))) →
+          (∀ (p q : ℕ → U), LE.le.{0} (norm.{0} (J 0 p q)) En) →
+            (∀ (i : ℕ) (p q : ℕ → U),
+                LT.lt.{0} i n →
+                  let ξ := HSub.hSub.{0, 0, 0} (ι (p i)) (ι (q i));
+                  IsUnit.{0} ξ →
+                    LE.le.{0} (norm.{0} (J (HAdd.hAdd.{0, 0, 0} i 1) p q))
+                      (HMul.hMul.{0, 0, 0} (β ξ)
+                        (HMul.hMul.{0, 0, 0} (Λ (HAdd.hAdd.{0, 0, 0} i 1) p) (Λ (HAdd.hAdd.{0, 0, 0} i 1) q)))) →
+              New.SieveSystem u ι n J ψ En Λ β
+New.SieveSystem.norm_bot_le : ∀ {C U : Type} [inst : CommRing.{0} C] [inst_1 : MeasureTheory.MeasureSpace.{0} C] [inst_2 : TopologicalSpace.{0} U]
+  {u : C → U} {ι : U → C} {n : ℕ} {J : ℕ → (ℕ → U) → (ℕ → U) → ℂ} {ψ : C → ℂ} {En : ℝ} {Λ : ℕ → (ℕ → U) → ℝ}
+  {β : C → ℝ}, New.SieveSystem u ι n J ψ En Λ β → ∀ (p q : ℕ → U), LE.le.{0} (norm.{0} (J 0 p q)) En
+New.SieveSystem.norm_integral_mul_sum_update_le : ∀ {C U τ : Type} [inst : CommRing.{0} C] [inst_1 : MeasureTheory.MeasureSpace.{0} C] [inst_2 : TopologicalSpace.{0} U]
+  [inst_3 : Fintype.{0} τ] {u : C → U} {ι : U → C} {n : ℕ} {J : ℕ → (ℕ → U) → (ℕ → U) → ℂ} {ψ : C → ℂ} {B₀ : ℝ}
+  {Λ : ℕ → (ℕ → U) → ℝ} {β : C → ℝ},
+  New.SieveSystem u ι n J ψ B₀ Λ β →
+    ∀ {i : ℕ},
+      LE.le.{0} i n →
+        ∀ (a : τ → ℕ → U) {ξ : C},
+          IsUnit.{0} ξ →
+            LE.le.{0}
+              (norm.{0}
+                (∫ (c : C),
+                  HMul.hMul.{0, 0, 0} (ψ (HMul.hMul.{0, 0, 0} ξ c))
+                    (∑ p,
+                      ∑ q,
+                        J (HAdd.hAdd.{0, 0, 0} i 1) (Function.update.{1, 1} (a p) i (u c))
+                          (Function.update.{1, 1} (a q) i (u c)))))
+              (HMul.hMul.{0, 0, 0} (β ξ) (HPow.hPow.{0, 0, 0} (∑ p, Λ i (a p)) 2))
+New.SieveSystem.norm_le_of_isUnit_sub : ∀ {C U : Type} [inst : CommRing.{0} C] [inst_1 : MeasureTheory.MeasureSpace.{0} C] [inst_2 : TopologicalSpace.{0} U]
+  {u : C → U} {ι : U → C} {n : ℕ} {J : ℕ → (ℕ → U) → (ℕ → U) → ℂ} {ψ : C → ℂ} {En : ℝ} {Λ : ℕ → (ℕ → U) → ℝ}
+  {β : C → ℝ},
+  New.SieveSystem u ι n J ψ En Λ β →
+    ∀ (i : ℕ) (p q : ℕ → U),
+      LT.lt.{0} i n →
+        let ξ := HSub.hSub.{0, 0, 0} (ι (p i)) (ι (q i));
+        IsUnit.{0} ξ →
+          LE.le.{0} (norm.{0} (J (HAdd.hAdd.{0, 0, 0} i 1) p q))
+            (HMul.hMul.{0, 0, 0} (β ξ)
+              (HMul.hMul.{0, 0, 0} (Λ (HAdd.hAdd.{0, 0, 0} i 1) p) (Λ (HAdd.hAdd.{0, 0, 0} i 1) q)))
+New.SieveSystem.pi : ∀ {C U τ : Type} [inst : CommRing.{0} C] [inst_1 : MeasureTheory.MeasureSpace.{0} C] [inst_2 : TopologicalSpace.{0} U]
+  [inst_3 : Fintype.{0} τ] {u : C → U} {ι : U → C} {n : ℕ} {J : ℕ → (ℕ → U) → (ℕ → U) → ℂ} {ψ : C → ℂ} {B₀ : ℝ}
+  {Λ : ℕ → (ℕ → U) → ℝ} {β : C → ℝ},
+  New.SieveSystem u ι n J ψ B₀ Λ β →
+    ∀ [MeasureTheory.SFinite.{0} MeasureTheory.volume.{0}] {ι' : Units.{0} ℂ → ℂ} {Λ' : ℕ → (ℕ → Units.{0} ℂ) → ℝ}
+      {J' : τ → ℕ → (ℕ → Units.{0} ℂ) → (ℕ → Units.{0} ℂ) → ℂ} {B₀' : τ → ℝ} {γ : τ → ℂ → ℝ},
+      (∀ (v : τ), New.SieveSystem Units.unitOrOne.{0} ι' n (J' v) New.wave (B₀' v) Λ' (γ v)) →
+        New.SieveSystem (Prod.map.{0, 0, 0, 0} (fun x => Function.comp.{1, 1, 1} Units.unitOrOne.{0} x) u)
+          (Prod.map.{0, 0, 0, 0} (fun y => Function.comp.{1, 1, 1} ι' y) ι) n
+          (fun i p q =>
+            HMul.hMul.{0, 0, 0} (∏ v, J' v i (New.headAt v p) (New.headAt v q))
+              (J i (Function.comp.{1, 1, 1} Prod.snd.{0, 0} p) (Function.comp.{1, 1, 1} Prod.snd.{0, 0} q)))
+          (fun x => HMul.hMul.{0, 0, 0} (∏ v, New.wave (x.1 v)) (ψ x.2)) (HMul.hMul.{0, 0, 0} (∏ v, B₀' v) B₀)
+          (fun i p =>
+            HMul.hMul.{0, 0, 0} (∏ v, Λ' i (New.headAt v p)) (Λ i (Function.comp.{1, 1, 1} Prod.snd.{0, 0} p)))
+          fun x => HMul.hMul.{0, 0, 0} (∏ v, γ v (x.1 v)) (β x.2)
+New.SieveSystem.posSemidef : ∀ {C U : Type} [inst : CommRing.{0} C] [inst_1 : MeasureTheory.MeasureSpace.{0} C] [inst_2 : TopologicalSpace.{0} U]
+  {u : C → U} {ι : U → C} {n : ℕ} {J : ℕ → (ℕ → U) → (ℕ → U) → ℂ} {ψ : C → ℂ} {En : ℝ} {Λ : ℕ → (ℕ → U) → ℝ}
+  {β : C → ℝ},
+  New.SieveSystem u ι n J ψ En Λ β →
+    ∀ {κ : Type} [Fintype.{0} κ] (a : κ → ℕ → U) (t : U),
+      (∀ (i : κ), Eq.{1} (a i n) t) →
+        Matrix.PosSemidef.{0, 0} (Matrix.of.{0, 0, 0} fun i j => J (HAdd.hAdd.{0, 0, 0} n 1) (a i) (a j))
+New.SieveSystem.psi_zero : ∀ {C U : Type} [inst : CommRing.{0} C] [inst_1 : MeasureTheory.MeasureSpace.{0} C] [inst_2 : TopologicalSpace.{0} U]
+  {u : C → U} {ι : U → C} {n : ℕ} {J : ℕ → (ℕ → U) → (ℕ → U) → ℂ} {ψ : C → ℂ} {En : ℝ} {Λ : ℕ → (ℕ → U) → ℝ}
+  {β : C → ℝ}, New.SieveSystem u ι n J ψ En Λ β → Eq.{1} (ψ 0) 1
+New.SieveSystem.rec.{u} : {C U : Type} →
+  [inst : CommRing.{0} C] →
+    [inst_1 : MeasureTheory.MeasureSpace.{0} C] →
+      [inst_2 : TopologicalSpace.{0} U] →
+        {u : C → U} →
+          {ι : U → C} →
+            {n : ℕ} →
+              {J : ℕ → (ℕ → U) → (ℕ → U) → ℂ} →
+                {ψ : C → ℂ} →
+                  {En : ℝ} →
+                    {Λ : ℕ → (ℕ → U) → ℝ} →
+                      {β : C → ℝ} →
+                        {motive : New.SieveSystem u ι n J ψ En Λ β → Sort u} →
+                          ((psi_zero : Eq.{1} (ψ 0) 1) →
+                              (integrable_and_integral_update :
+                                  ∀ (i : ℕ) (p q : ℕ → U) (ξ : C),
+                                    LE.le.{0} i n →
+                                      let f := fun c =>
+                                        HMul.hMul.{0, 0, 0} (ψ (HMul.hMul.{0, 0, 0} ξ c))
+                                          (J (HAdd.hAdd.{0, 0, 0} i 1) (Function.update.{1, 1} p i (u c))
+                                            (Function.update.{1, 1} q i (u c)));
+                                      MeasureTheory.Integrable.{0, 0} f MeasureTheory.volume.{0} ∧
+                                        (Eq.{1} ξ 0 → Eq.{1} (∫ (c : C), f c) (J i p q)) ∧
+                                          (IsUnit.{0} ξ →
+                                            LE.le.{0} (norm.{0} (∫ (c : C), f c))
+                                              (HMul.hMul.{0, 0, 0} (β ξ) (HMul.hMul.{0, 0, 0} (Λ i p) (Λ i q))))) →
+                                (posSemidef :
+                                    ∀ {κ : Type} [Fintype.{0} κ] (a : κ → ℕ → U) (t : U),
+                                      (∀ (i : κ), Eq.{1} (a i n) t) →
+                                        Matrix.PosSemidef.{0, 0}
+                                          (Matrix.of.{0, 0, 0} fun i j => J (HAdd.hAdd.{0, 0, 0} n 1) (a i) (a j))) →
+                                  (continuous :
+                                      Continuous.{0, 0} (Function.uncurry.{0, 0, 1} (J (HAdd.hAdd.{0, 0, 0} n 1)))) →
+                                    (norm_bot_le : ∀ (p q : ℕ → U), LE.le.{0} (norm.{0} (J 0 p q)) En) →
+                                      (norm_le_of_isUnit_sub :
+                                          ∀ (i : ℕ) (p q : ℕ → U),
+                                            LT.lt.{0} i n →
+                                              let ξ := HSub.hSub.{0, 0, 0} (ι (p i)) (ι (q i));
+                                              IsUnit.{0} ξ →
+                                                LE.le.{0} (norm.{0} (J (HAdd.hAdd.{0, 0, 0} i 1) p q))
+                                                  (HMul.hMul.{0, 0, 0} (β ξ)
+                                                    (HMul.hMul.{0, 0, 0} (Λ (HAdd.hAdd.{0, 0, 0} i 1) p)
+                                                      (Λ (HAdd.hAdd.{0, 0, 0} i 1) q)))) →
+                                        motive ⋯) →
+                            (t : New.SieveSystem u ι n J ψ En Λ β) → motive t
+New.SieveSystem.sum_nonneg : ∀ {C U τ : Type} [inst : CommRing.{0} C] [inst_1 : MeasureTheory.MeasureSpace.{0} C] [inst_2 : TopologicalSpace.{0} U]
+  [inst_3 : Fintype.{0} τ] {u : C → U} {ι : U → C} {n : ℕ} {J : ℕ → (ℕ → U) → (ℕ → U) → ℂ} {ψ : C → ℂ} {B₀ : ℝ}
+  {Λ : ℕ → (ℕ → U) → ℝ} {β : C → ℝ},
+  New.SieveSystem u ι n J ψ B₀ Λ β →
+    ∀ {i : ℕ},
+      LE.le.{0} i n →
+        ∀ (a : τ → ℕ → U) {t : U},
+          (∀ (p : τ), Eq.{1} (a p i) t) → LE.le.{0} 0 (∑ p, ∑ q, J (HAdd.hAdd.{0, 0, 0} i 1) (a p) (a q))
+New.dampedPower : ℕ → ℝ → ℝ
+New.headAt : {U τ : Type} → τ → (ℕ → Prod.{0, 0} (τ → Units.{0} ℂ) U) → ℕ → Units.{0} ℂ
+New.headWeight : ℝ → ℕ → ℕ → (ℕ → Units.{0} ℂ) → ℝ
+New.headWeight_nonneg : ∀ (R : ℝ) (K i : ℕ) (p : ℕ → Units.{0} ℂ), LE.le.{0} 0 (New.headWeight R K i p)

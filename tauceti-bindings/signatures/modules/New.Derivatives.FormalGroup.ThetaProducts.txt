@@ -1,0 +1,74 @@
+New.CMLattice.rescale_mem_range_of_mem_multiSeriesRing : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {d : ℕ} (C : New.CMLattice d) [inst_1 : New.PadicPlace p] {I X : Type}
+  [inst_2 : Fintype.{0} I] [inst_3 : Fintype.{0} X] {μ : I → X → ↥(New.valRingCp p)} {ϖ : ℂ_[p]}
+  [inst_4 : New.PrimeSevenModEight d],
+  LE.le.{0} (norm.{0} ϖ) (HPow.hPow.{0, 0, 0} (↑p) (Neg.neg.{0} (New.varpiValuation d p))) →
+    ∀ {H : MvPowerSeries.{0, 0} X ℂ_[p]},
+      Membership.mem.{0, 0} (C.multiSeriesRing fun i x => ↑(μ i x)) H →
+        Membership.mem.{0, 0} (RingHom.range.{0, 0} New.seriesToCp) ((MvPowerSeries.rescale.{0, 0} fun x => ϖ) H)
+New.Parameters.exists_hasNormalForm : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (P : New.Parameters) (s : ℕ) [inst_1 : New.PadicPlace p],
+  Ne.{1} ((New.chiK P.d) ↑p) 1 →
+    ∃ ϖ l,
+      Eq.{1} (norm.{0} ϖ) (HPow.hPow.{0, 0, 0} (↑p) (Neg.neg.{0} (New.varpiValuation P.d p))) ∧
+        (Eq.{1} ((New.chiK P.d) ↑p) (-1) → ∀ (e : ℕ), Odd.{0} e → IsUnit.{0} (l e 0)) ∧
+          ∀ {n J : Type} [inst_2 : Fintype.{0} n] [inst_3 : DecidableEq.{1} n] [inst_4 : Fintype.{0} J]
+            (u : J → n → P.E s) (m : J → ℕ),
+            New.IsResolution u m →
+              (∀ (j : J) (i : n), New.IsIntegralAbove p (u j i)) →
+                ∀ (H : MvPowerSeries.{0, 0} (Prod.{0, 0} (NumberField.InfinitePlace.{0} (P.E s)) n) ℂ_[p]),
+                  Membership.mem.{0, 0} (P.cmCurve.multiSeriesRing (New.daggerForms u)) H →
+                    New.HasNormalForm (New.partnerExponents P.d p) (P.partner s p) ϖ l
+                      (HMul.hMul.{0, 0, 0} (P.cmCurve.thetaProd (New.daggerForms u) m) H)
+New.Parameters.norm_conj_pow_sub_partner_le : ∀ {P : New.Parameters} {s p : ℕ} [inst : Fact (Nat.Prime p)] [inst_1 : New.PadicPlace p] {e : ℕ},
+  Membership.mem.{0, 0} (New.partnerExponents P.d p) e →
+    ∀ (τ : P.Φ s) {y : P.E s},
+      New.IsIntegralAbove p y →
+        LE.le.{0}
+          (norm.{0}
+            (HSub.hSub.{0, 0, 0}
+              (HPow.hPow.{0, 0, 0} (New.ιₚ ((starRingEnd.{0} ℂ) ((New.Φ.{0} τ) y))) (HPow.hPow.{0, 0, 0} p e))
+              (New.ιₚ ((New.Φ.{0} (P.partner s p e τ)) y))))
+          (norm.{0} (New.ιₚ (New.piPrime P.d p)))
+New.Parameters.norm_pow_sub_conj_partner_le : ∀ {P : New.Parameters} {s p : ℕ} [inst : Fact (Nat.Prime p)] [inst_1 : New.PadicPlace p] {e : ℕ},
+  Membership.mem.{0, 0} (New.partnerExponents P.d p) e →
+    ∀ (τ : P.Φ s) (α : NumberField.RingOfIntegers.{0} (P.E s)),
+      LE.le.{0}
+        (norm.{0}
+          (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (New.ιₚ ((New.Φ.{0} τ) ↑α)) (HPow.hPow.{0, 0, 0} p e))
+            (New.ιₚ ((starRingEnd.{0} ℂ) ((New.Φ.{0} (P.partner s p e τ)) ↑α)))))
+        (norm.{0} (New.ιₚ (New.piPrime P.d p)))
+New.Parameters.norm_pow_succ_div_mul_piPrimeInt : ∀ (P : New.Parameters) {p : ℕ} [inst : Fact (Nat.Prime p)] [inst_1 : New.PadicPlace p],
+  Ne.{1} ((New.chiK P.d) ↑p) 1 →
+    ∀ {ϖ : ℂ_[p]},
+      Eq.{1} (norm.{0} ϖ) (HPow.hPow.{0, 0, 0} (↑p) (Neg.neg.{0} (New.varpiValuation P.d p))) →
+        Eq.{1}
+          (norm.{0}
+            (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} ϖ (HAdd.hAdd.{0, 0, 0} p 1)) ↑p)
+              ↑(New.piPrimeInt P.d)))
+          (HPow.hPow.{0, 0, 0} (↑p) (Neg.neg.{0} (HDiv.hDiv.{0, 0, 0} 1 (HSub.hSub.{0, 0, 0} (↑p) 1))))
+New.Parameters.partner : (P : New.Parameters) → (s : ℕ) → ℕ → ℕ → P.Φ s → P.Φ s
+New.coeff_subst_linearSeries : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {X : Type} [inst_1 : Fintype.{0} X] {D : Finsupp.{0, 0} X ℕ} (c : X → ℂ_[p])
+  (g : PowerSeries.{0} ℂ_[p]),
+  Eq.{1} ((MvPowerSeries.coeff.{0, 0} D) (PowerSeries.subst.{0, 0, 0} (New.linearSeries.{0, 0} c) g))
+    (HDiv.hDiv.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} (∏ x, HPow.hPow.{0, 0, 0} (c x) (D x))
+        (HMul.hMul.{0, 0, 0} (↑(Finsupp.degree.{0, 0} D).factorial)
+          ((PowerSeries.coeff.{0} (Finsupp.degree.{0, 0} D)) g)))
+      (∏ x, ↑(D x).factorial))
+New.piPrimeInt_dvd_iff : ∀ {d p : ℕ} [inst : New.PrimeSevenModEight d] [inst_1 : Fact (Nat.Prime p)] [inst_2 : New.PadicPlace p]
+  {x : ↥(New.valRingCp p)},
+  Dvd.dvd.{0} (New.piPrimeInt d) x ↔ LE.le.{0} (norm.{0} ↑x) (norm.{0} (New.ιₚ (New.piPrime d p)))
+New.rescale_subst_linearSeries : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {X : Type} [inst_1 : Fintype.{0} X] {a : ℂ_[p]} (c : X → ℂ_[p])
+  (g : PowerSeries.{0} ℂ_[p]),
+  Eq.{1} ((MvPowerSeries.rescale.{0, 0} fun x => a) (PowerSeries.subst.{0, 0, 0} (New.linearSeries.{0, 0} c) g))
+    (PowerSeries.subst.{0, 0, 0} (New.linearSeries.{0, 0} c) ((PowerSeries.rescale.{0} a) g))
+New.rescale_subst_linearSeries_coe : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {X : Type} [inst_1 : Fintype.{0} X] (ϖ : ℂ_[p]) (g : PowerSeries.{0} ℂ_[p])
+  (ν : X → ↥(New.valRingCp p)),
+  Eq.{1}
+    ((MvPowerSeries.rescale.{0, 0} fun x => ϖ)
+      (PowerSeries.subst.{0, 0, 0} (New.linearSeries.{0, 0} fun x => ↑(ν x)) g))
+    (PowerSeries.subst.{0, 0, 0} (New.seriesToCp (New.linearSeries.{0, 0} ν)) ((PowerSeries.rescale.{0} ϖ) g))
+New.seriesToCp_subst : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {X : Type} {L : MvPowerSeries.{0, 0} X ↥(New.valRingCp p)},
+  Eq.{1} (MvPowerSeries.constantCoeff.{0, 0} L) 0 →
+    ∀ (G : PowerSeries.{0} ↥(New.valRingCp p)),
+      Eq.{1} (New.seriesToCp (PowerSeries.subst.{0, 0, 0} L G))
+        (PowerSeries.subst.{0, 0, 0} (New.seriesToCp L) (New.seriesToCp G))

@@ -1,0 +1,86 @@
+New.Selmer.ellAddVal : {ℓ : ℕ} → [inst : New.ThePrime ℓ] → AddValuation.{0, 0} (↥(New.intQpBar ℓ)) ENNReal
+New.Selmer.ellAddVal_apply : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] (x : ↥(New.intQpBar ℓ)), Eq.{1} (New.Selmer.ellAddVal x) (New.ellVal ↑x)
+New.Selmer.ellVal_congr_norm : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {x y : PadicAlgCl ℓ},
+  Eq.{1} (norm.{0} x) (norm.{0} y) → Eq.{1} (New.ellVal x) (New.ellVal y)
+New.Selmer.ellVal_eq_top_iff : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {x : PadicAlgCl ℓ}, Eq.{1} (New.ellVal x) Top.top.{0} ↔ Eq.{1} x 0
+New.Selmer.ellVal_eq_zero_iff_isUnit : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {x : ↥(New.intQpBar ℓ)}, Eq.{1} (New.ellVal ↑x) 0 ↔ IsUnit.{0} x
+New.Selmer.ellVal_multiset_prod : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] (s : Multiset.{0} ↥(New.intQpBar ℓ)),
+  Eq.{1} (New.ellVal ↑(Multiset.prod.{0} s)) (Multiset.sum.{0} (Multiset.map.{0, 0} (fun x => New.ellVal ↑x) s))
+New.Selmer.ellVal_neg : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] (x : ↥(New.intQpBar ℓ)), Eq.{1} (New.ellVal ↑(Neg.neg.{0} x)) (New.ellVal ↑x)
+New.Selmer.ellVal_pow_sub_one_le : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {ρ : ℚ≥0},
+  LT.lt.{0} ρ 1 →
+    ∀ {m j h : ℕ},
+      Membership.mem.{0, 0} (Set.Icc.{0} 1 m) j →
+        ∀ {ζ : ↥(New.intQpBar ℓ)},
+          Eq.{1} (HPow.hPow.{0, 0, 0} ζ (HPow.hPow.{0, 0, 0} ℓ h)) 1 →
+            LE.le.{0} (New.ellVal ↑(HSub.hSub.{0, 0, 0} ζ 1)) ↑↑(HDiv.hDiv.{0, 0, 0} ρ ↑m) →
+              LE.le.{0} (New.ellVal ↑(HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} ζ j) 1)) ↑↑ρ
+New.Selmer.ellVal_pow_sub_one_of_isPrimitiveRoot : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {h j : ℕ} {ζ : ↥(New.intQpBar ℓ)},
+  IsPrimitiveRoot.{0} ζ (HPow.hPow.{0, 0, 0} ℓ (HAdd.hAdd.{0, 0, 0} h 1)) →
+    Ne.{1} j 0 →
+      LE.le.{0} (padicValNat ℓ j) h →
+        Eq.{1} (New.ellVal ↑(HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} ζ j) 1))
+          (HMul.hMul.{0, 0, 0} (↑(HPow.hPow.{0, 0, 0} ℓ (padicValNat ℓ j)))
+            (Inv.inv.{0} ↑(HPow.hPow.{0, 0, 0} ℓ (HAdd.hAdd.{0, 0, 0} h 1)).totient))
+New.Selmer.ellVal_sub_one_of_isPrimitiveRoot : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {h : ℕ} {ζ : ↥(New.intQpBar ℓ)},
+  IsPrimitiveRoot.{0} ζ (HPow.hPow.{0, 0, 0} ℓ (HAdd.hAdd.{0, 0, 0} h 1)) →
+    Eq.{1} (New.ellVal ↑(HSub.hSub.{0, 0, 0} ζ 1))
+      (Inv.inv.{0} ↑(HPow.hPow.{0, 0, 0} ℓ (HAdd.hAdd.{0, 0, 0} h 1)).totient)
+New.Selmer.ellVal_val_mul : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] (x y : ↥(New.intQpBar ℓ)),
+  Eq.{1} (New.ellVal ↑(HMul.hMul.{0, 0, 0} x y)) (HAdd.hAdd.{0, 0, 0} (New.ellVal ↑x) (New.ellVal ↑y))
+New.Selmer.ellVal_zero : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ], Eq.{1} (New.ellVal 0) Top.top.{0}
+New.Selmer.exists_ellVal_eq : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] (ρ : ℚ≥0), ∃ π, Eq.{1} (New.ellVal ↑π) ↑↑ρ
+New.Selmer.exists_ellVal_eval_eq_gaussVal : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] (ρ : ℚ≥0) (f : Polynomial.{0} ↥(New.intQpBar ℓ)),
+  ∃ y, LE.le.{0} (↑↑ρ) (New.ellVal ↑y) ∧ Eq.{1} (New.ellVal ↑(Polynomial.eval.{0} y f)) (New.Selmer.gaussVal ρ f)
+New.Selmer.exists_eval_eq_zero_of_monic : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {g : Polynomial.{0} ↥(New.intQpBar ℓ)},
+  Polynomial.Monic.{0} g → Ne.{1} (Polynomial.degree.{0} g) 0 → ∃ α, Eq.{1} (Polynomial.eval.{0} α g) 0
+New.Selmer.exists_forall_ellVal_eval_eq_gaussVal.{u_1} : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {ι : Type u_1} [Finite.{u_1 + 1} ι] (ρ : ℚ≥0)
+  (g : ι → Polynomial.{0} ↥(New.intQpBar ℓ)),
+  ∃ y,
+    LE.le.{0} (↑↑ρ) (New.ellVal ↑y) ∧
+      ∀ (i : ι), Eq.{1} (New.ellVal ↑(Polynomial.eval.{0} y (g i))) (New.Selmer.gaussVal ρ (g i))
+New.Selmer.exists_one_add_pow_eq : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {ρ : ℚ≥0} {m j : ℕ},
+  Membership.mem.{0, 0} (Set.Icc.{0} 1 m) j →
+    ∀ {x : ↥(New.intQpBar ℓ)},
+      LE.le.{0} (↑↑ρ) (New.ellVal ↑x) →
+        ∃ x',
+          Eq.{1} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 x') j) 1) x ∧
+            LE.le.{0} (↑↑(HDiv.hDiv.{0, 0, 0} ρ ↑m)) (New.ellVal ↑x')
+New.Selmer.gaussVal : {ℓ : ℕ} → [inst : New.ThePrime ℓ] → ℚ≥0 → Polynomial.{0} ↥(New.intQpBar ℓ) → ENNReal
+New.Selmer.gaussVal_eq_add_sum_roots : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {ρ : ℚ≥0} (g : Polynomial.{0} ↥(New.intQpBar ℓ)),
+  Eq.{1} (New.Selmer.gaussVal ρ g)
+    (HAdd.hAdd.{0, 0, 0} (New.Selmer.gaussVal 0 g)
+      (Multiset.sum.{0} (Multiset.map.{0, 0} (fun α => min.{0} (New.ellVal ↑α) ↑↑ρ) (Polynomial.roots.{0} g))))
+New.Selmer.gaussVal_le_coeff : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {ρ : ℚ≥0} (g : Polynomial.{0} ↥(New.intQpBar ℓ)) (i : ℕ),
+  LE.le.{0} (New.Selmer.gaussVal ρ g)
+    (HAdd.hAdd.{0, 0, 0} (New.ellVal ↑((AddMonoidAlgebra.coeff.{0, 0} g) i)) (HMul.hMul.{0, 0, 0} ↑↑ρ ↑i))
+New.Selmer.gaussVal_le_eval : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {ρ : ℚ≥0} (g : Polynomial.{0} ↥(New.intQpBar ℓ)) {y : ↥(New.intQpBar ℓ)},
+  LE.le.{0} (↑↑ρ) (New.ellVal ↑y) → LE.le.{0} (New.Selmer.gaussVal ρ g) (New.ellVal ↑(Polynomial.eval.{0} y g))
+New.Selmer.gaussVal_le_eval_zero : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {ρ : ℚ≥0} (g : Polynomial.{0} ↥(New.intQpBar ℓ)),
+  LE.le.{0} (New.Selmer.gaussVal ρ g) (New.ellVal ↑(Polynomial.eval.{0} 0 g))
+New.Selmer.gaussVal_le_of_isUnit_coeff : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {ρ : ℚ≥0} {g : Polynomial.{0} ↥(New.intQpBar ℓ)} {d : ℕ},
+  IsUnit.{0} ((AddMonoidAlgebra.coeff.{0, 0} g) d) → LE.le.{0} (New.Selmer.gaussVal ρ g) (HMul.hMul.{0, 0, 0} ↑↑ρ ↑d)
+New.Selmer.gaussVal_mul : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {ρ : ℚ≥0} (f g : Polynomial.{0} ↥(New.intQpBar ℓ)),
+  Eq.{1} (New.Selmer.gaussVal ρ (HMul.hMul.{0, 0, 0} f g))
+    (HAdd.hAdd.{0, 0, 0} (New.Selmer.gaussVal ρ f) (New.Selmer.gaussVal ρ g))
+New.Selmer.gaussVal_one : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {ρ : ℚ≥0}, Eq.{1} (New.Selmer.gaussVal ρ 1) 0
+New.Selmer.gaussVal_prod.{u_1} : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {ι : Type u_1} {ρ : ℚ≥0} (s : Finset.{u_1} ι)
+  (g : ι → Polynomial.{0} ↥(New.intQpBar ℓ)),
+  Eq.{1} (New.Selmer.gaussVal ρ (∏ i ∈ s, g i)) (∑ i ∈ s, New.Selmer.gaussVal ρ (g i))
+New.Selmer.le_ellVal_add : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {a b : PadicAlgCl ℓ} {M : ENNReal},
+  LE.le.{0} M (New.ellVal a) → LE.le.{0} M (New.ellVal b) → LE.le.{0} M (New.ellVal (HAdd.hAdd.{0, 0, 0} a b))
+New.Selmer.le_ellVal_geom_sum : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {ρ : ℚ≥0},
+  LE.le.{0} ρ 1 →
+    ∀ {α : ↥(New.intQpBar ℓ)},
+      LE.le.{0} (↑↑ρ) (New.ellVal ↑(HSub.hSub.{0, 0, 0} α 1)) →
+        ∀ (n : ℕ),
+          LE.le.{0} (HMul.hMul.{0, 0, 0} ↑n ↑↑ρ)
+            (New.ellVal ↑(∑ i ∈ Finset.range (HPow.hPow.{0, 0, 0} ℓ n), HPow.hPow.{0, 0, 0} α i))
+New.Selmer.le_ellVal_sum.{u_1} : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] {ι : Type u_1} {s : Finset.{u_1} ι} {f : ι → ↥(New.intQpBar ℓ)} {c : ENNReal},
+  (∀ (i : ι), Membership.mem.{u_1, u_1} s i → LE.le.{0} c (New.ellVal ↑(f i))) →
+    LE.le.{0} c (New.ellVal ↑(∑ i ∈ s, f i))
+New.Selmer.min_ellVal_le_ellVal_add : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] (x y : ↥(New.intQpBar ℓ)),
+  LE.le.{0} (min.{0} (New.ellVal ↑x) (New.ellVal ↑y)) (New.ellVal ↑(HAdd.hAdd.{0, 0, 0} x y))
+New.Selmer.min_ellVal_le_ellVal_sub : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] (x y : ↥(New.intQpBar ℓ)),
+  LE.le.{0} (min.{0} (New.ellVal ↑x) (New.ellVal ↑y)) (New.ellVal ↑(HSub.hSub.{0, 0, 0} x y))
+New.Selmer.norm_coe_le_one : ∀ {ℓ : ℕ} [inst : New.ThePrime ℓ] (x : ↥(New.intQpBar ℓ)), LE.le.{0} (norm.{0} ↑x) 1

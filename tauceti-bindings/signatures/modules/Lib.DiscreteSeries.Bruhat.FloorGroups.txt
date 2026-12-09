@@ -1,0 +1,531 @@
+New.Filling.leadingMinor_frameGram_besselU_mul : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A}
+  {γ u u' : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} New.besselU.{0} u →
+    Membership.mem.{0, 0} New.besselU.{0} u' →
+      ∀ (j : Fin (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1) 1)),
+        Eq.{1}
+          (New.leadingMinor.{0} (New.frameGram.{0} T ↑↑(HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} u) γ) u'))
+            j)
+          (New.leadingMinor.{0} (New.frameGram.{0} T ↑↑γ) j)
+New.Filling.mem_besselS_iff_frameImage : ∀ {R : Type} [inst : CommRing.{0} R] [inst_1 : StarRing.{0} R] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 R}
+  {s : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} New.besselS s ↔
+    ∀ (i : New.SplitIndex 𝔰.ϱ 𝔰.MiddleIndex) (a : Fin (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1)),
+      LE.le.{0} (↑a) (New.BesselIndex.level i) → Eq.{1} (New.frameImage.{0} (↑↑s) i a) (New.frameImage.{0} 1 i a)
+New.Floors.FloorGroups.apply_eq_one_apply_of_mem_floorGroup : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {g : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} (New.Shape.Form.floorGroup l) g →
+    ∀ (i j : 𝔰.BesselIndex),
+      LT.lt.{0} (New.Floors.FloorGroups.floorOf i) l ∧ LT.lt.{0} (New.Floors.FloorGroups.floorOf i) 𝔰.ϱ ∨
+          LT.lt.{0} (New.Floors.FloorGroups.floorOf j) l →
+        Eq.{1} (↑↑g i j) (1 i j)
+New.Floors.FloorGroups.commute_weylElem : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {s : ↥(New.Shape.Form.G.{0} T)} {p : ℕ → Units.{0} A},
+  Membership.mem.{0, 0} (New.Shape.Form.floorGroup l) s → Commute.{0} (New.Floors.FloorGroups.weylElem l p) s
+New.Floors.FloorGroups.commute_weylOn : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {s : ↥(New.Shape.Form.G.{0} T)} {P : ℕ → Prop} {p : ℕ → A},
+  (∀ (a : ℕ), P a → LT.lt.{0} a l) →
+    Membership.mem.{0, 0} (New.Shape.Form.floorGroup l) s → Commute.{0} (New.Floors.FloorGroups.weylOn P p) s
+New.Floors.FloorGroups.conj_mem_floorUnipotent : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {g : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} (New.Floors.FloorGroups.floorUnipotent l) g →
+    ∀ (σ : ↥(New.Shape.Form.G.{0} T)),
+      Membership.mem.{0, 0} (New.Shape.Form.floorGroup (HAdd.hAdd.{0, 0, 0} l 1)) σ →
+        Membership.mem.{0, 0} (New.Floors.FloorGroups.floorUnipotent l)
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} σ g) (Inv.inv.{0} σ))
+New.Floors.FloorGroups.conj_mem_unipotentBelow : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {g σ : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} (New.Shape.Form.floorGroup l) σ →
+    Membership.mem.{0, 0} (New.Shape.Form.unipotentBelow l) g →
+      Membership.mem.{0, 0} (New.Shape.Form.unipotentBelow l)
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} σ g) (Inv.inv.{0} σ))
+New.Floors.FloorGroups.det_frameColumns_mul_of_mem_partialUnitriangularGroup : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {s : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} (New.Shape.Form.partialUnitriangularGroup l) s →
+    ∀ {j : Fin (HAdd.hAdd.{0, 0, 0} 𝔰.n 1)},
+      LE.le.{0} (↑j) l →
+        ∀ (M : Matrix.{0, 0, 0} 𝔰.BesselIndex 𝔰.BesselIndex A) (R : Fin ↑j → 𝔰.BesselIndex),
+          Eq.{1}
+            (Matrix.det.{0, 0}
+              (Matrix.submatrix.{0, 0, 0, 0, 0} (HMul.hMul.{0, 0, 0} M ↑↑s) R fun b => 𝔰.besselFrame (Fin.castLE ⋯ b)))
+            (Matrix.det.{0, 0} (Matrix.submatrix.{0, 0, 0, 0, 0} M R fun b => 𝔰.besselFrame (Fin.castLE ⋯ b)))
+New.Floors.FloorGroups.eq_besselFrame_of_floorOf_eq : ∀ {𝔰 : New.Shape} {b : Fin 𝔰.n} {i : 𝔰.BesselIndex},
+  Eq.{1} (New.Floors.FloorGroups.floorOf i) ↑b → LE.le.{0} (New.BesselIndex.level i) ↑b → Eq.{1} i (𝔰.besselFrame b)
+New.Floors.FloorGroups.eq_one_of_mem_floorGroup_inf : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {g : ↥(New.Shape.Form.G.{0} T)} {j : ℕ},
+  Membership.mem.{0, 0} (New.Shape.Form.floorGroup l ⊓ New.Shape.Form.unipotentBelow j) g →
+    LE.le.{0} j l ∨ LE.le.{0} 𝔰.ϱ l → Eq.{1} g 1
+New.Floors.FloorGroups.floorGroup_anti : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A},
+  Antitone.{0, 0} New.Shape.Form.floorGroup
+New.Floors.FloorGroups.floorGroup_apply_besselFrame : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A}
+  {s σ : ↥(New.Shape.Form.G.{0} T)} {b : Fin 𝔰.n},
+  Membership.mem.{0, 0} (New.Shape.Form.floorGroup ↑b) σ →
+    Membership.mem.{0, 0} (New.Shape.Form.partialUnitriangularGroup (HAdd.hAdd.{0, 0, 0} (↑b) 1)) s →
+      ∀ (i : 𝔰.BesselIndex),
+        Eq.{1} (↑↑σ i (𝔰.besselFrame b))
+          (ite.{1} (LT.lt.{0} (New.Floors.FloorGroups.floorOf i) ↑b) 0
+            (↑↑(HMul.hMul.{0, 0, 0} σ s) i (𝔰.besselFrame b)))
+New.Floors.FloorGroups.floorGroup_apply_row : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {g : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} (New.Shape.Form.floorGroup l) g →
+    ∀ (i j : 𝔰.BesselIndex),
+      LT.lt.{0} (New.Floors.FloorGroups.floorOf i) l →
+        LT.lt.{0} (New.Floors.FloorGroups.floorOf i) 𝔰.ϱ → Eq.{1} (↑↑g i j) (1 i j)
+New.Floors.FloorGroups.floorGroup_eq_bot : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ},
+  LE.le.{0} (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 2) l → Eq.{1} (New.Shape.Form.floorGroup l) Bot.bot.{0}
+New.Floors.FloorGroups.floorGroup_zero : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A},
+  Eq.{1} (New.Shape.Form.floorGroup 0) Top.top.{0}
+New.Floors.FloorGroups.floorOf : {𝔰 : New.Shape} → 𝔰.BesselIndex → ℕ
+New.Floors.FloorGroups.floorOf.eq_def : ∀ {𝔰 : New.Shape} (x : 𝔰.BesselIndex),
+  Eq.{1} (New.Floors.FloorGroups.floorOf x)
+    (match x with
+    | Sum.inl.{0, 0} a => ↑a
+    | Sum.inr.{0, 0} (Sum.inr.{0, 0} a) => ↑a
+    | Sum.inr.{0, 0} (Sum.inl.{0, 0} (Sum.inl.{0, 0} val)) => 𝔰.n
+    | x => 𝔰.ϱ)
+New.Floors.FloorGroups.floorOf.match_1.congr_eq_1.{u_1} : ∀ {𝔰 : New.Shape} (motive : 𝔰.BesselIndex → Sort u_1) (x : 𝔰.BesselIndex)
+  (h_1 : (a : Fin 𝔰.ϱ) → motive (Sum.inl.{0, 0} a)) (h_2 : (a : Fin 𝔰.ϱ) → motive (Sum.inr.{0, 0} (Sum.inr.{0, 0} a)))
+  (h_3 : (val : 𝔰.κ) → motive (Sum.inr.{0, 0} (Sum.inl.{0, 0} (Sum.inl.{0, 0} val))))
+  (h_4 : (x : 𝔰.BesselIndex) → motive x) (a : Fin 𝔰.ϱ),
+  Eq.{1} x (Sum.inl.{0, 0} a) →
+    HEq.{u_1}
+      (match x with
+      | Sum.inl.{0, 0} a => h_1 a
+      | Sum.inr.{0, 0} (Sum.inr.{0, 0} a) => h_2 a
+      | Sum.inr.{0, 0} (Sum.inl.{0, 0} (Sum.inl.{0, 0} val)) => h_3 val
+      | x => h_4 x)
+      (h_1 a)
+New.Floors.FloorGroups.floorOf.match_1.congr_eq_2.{u_1} : ∀ {𝔰 : New.Shape} (motive : 𝔰.BesselIndex → Sort u_1) (x : 𝔰.BesselIndex)
+  (h_1 : (a : Fin 𝔰.ϱ) → motive (Sum.inl.{0, 0} a)) (h_2 : (a : Fin 𝔰.ϱ) → motive (Sum.inr.{0, 0} (Sum.inr.{0, 0} a)))
+  (h_3 : (val : 𝔰.κ) → motive (Sum.inr.{0, 0} (Sum.inl.{0, 0} (Sum.inl.{0, 0} val))))
+  (h_4 : (x : 𝔰.BesselIndex) → motive x) (a : Fin 𝔰.ϱ),
+  Eq.{1} x (Sum.inr.{0, 0} (Sum.inr.{0, 0} a)) →
+    HEq.{u_1}
+      (match x with
+      | Sum.inl.{0, 0} a => h_1 a
+      | Sum.inr.{0, 0} (Sum.inr.{0, 0} a) => h_2 a
+      | Sum.inr.{0, 0} (Sum.inl.{0, 0} (Sum.inl.{0, 0} val)) => h_3 val
+      | x => h_4 x)
+      (h_2 a)
+New.Floors.FloorGroups.floorOf.match_1.congr_eq_3.{u_1} : ∀ {𝔰 : New.Shape} (motive : 𝔰.BesselIndex → Sort u_1) (x : 𝔰.BesselIndex)
+  (h_1 : (a : Fin 𝔰.ϱ) → motive (Sum.inl.{0, 0} a)) (h_2 : (a : Fin 𝔰.ϱ) → motive (Sum.inr.{0, 0} (Sum.inr.{0, 0} a)))
+  (h_3 : (val : 𝔰.κ) → motive (Sum.inr.{0, 0} (Sum.inl.{0, 0} (Sum.inl.{0, 0} val))))
+  (h_4 : (x : 𝔰.BesselIndex) → motive x) (val : 𝔰.κ),
+  Eq.{1} x (Sum.inr.{0, 0} (Sum.inl.{0, 0} (Sum.inl.{0, 0} val))) →
+    HEq.{u_1}
+      (match x with
+      | Sum.inl.{0, 0} a => h_1 a
+      | Sum.inr.{0, 0} (Sum.inr.{0, 0} a) => h_2 a
+      | Sum.inr.{0, 0} (Sum.inl.{0, 0} (Sum.inl.{0, 0} val)) => h_3 val
+      | x => h_4 x)
+      (h_3 val)
+New.Floors.FloorGroups.floorOf.match_1.congr_eq_4.{u_1} : ∀ {𝔰 : New.Shape} (motive : 𝔰.BesselIndex → Sort u_1) (x : 𝔰.BesselIndex)
+  (h_1 : (a : Fin 𝔰.ϱ) → motive (Sum.inl.{0, 0} a)) (h_2 : (a : Fin 𝔰.ϱ) → motive (Sum.inr.{0, 0} (Sum.inr.{0, 0} a)))
+  (h_3 : (val : 𝔰.κ) → motive (Sum.inr.{0, 0} (Sum.inl.{0, 0} (Sum.inl.{0, 0} val))))
+  (h_4 : (x : 𝔰.BesselIndex) → motive x) (x_1 : 𝔰.BesselIndex),
+  Eq.{1} x x_1 →
+    (∀ (a : Fin 𝔰.ϱ), Eq.{1} x_1 (Sum.inl.{0, 0} a) → False) →
+      (∀ (a : Fin 𝔰.ϱ), Eq.{1} x_1 (Sum.inr.{0, 0} (Sum.inr.{0, 0} a)) → False) →
+        (∀ (val : 𝔰.κ), Eq.{1} x_1 (Sum.inr.{0, 0} (Sum.inl.{0, 0} (Sum.inl.{0, 0} val))) → False) →
+          HEq.{u_1}
+            (match x with
+            | Sum.inl.{0, 0} a => h_1 a
+            | Sum.inr.{0, 0} (Sum.inr.{0, 0} a) => h_2 a
+            | Sum.inr.{0, 0} (Sum.inl.{0, 0} (Sum.inl.{0, 0} val)) => h_3 val
+            | x => h_4 x)
+            (h_4 x_1)
+New.Floors.FloorGroups.floorOf_besselFrame : ∀ {𝔰 : New.Shape} {b : Fin 𝔰.n}, Eq.{1} (New.Floors.FloorGroups.floorOf (𝔰.besselFrame b)) ↑b
+New.Floors.FloorGroups.floorOf_level_cases : ∀ {𝔰 : New.Shape} (i : 𝔰.BesselIndex),
+  (Eq.{1} (New.Floors.FloorGroups.floorOf i) (New.BesselIndex.level i) ∨
+        Eq.{1} (HAdd.hAdd.{0, 0, 0} (New.BesselIndex.level i) (New.Floors.FloorGroups.floorOf i))
+          (HMul.hMul.{0, 0, 0} 2 𝔰.ϱ)) ∧
+      LT.lt.{0} (New.Floors.FloorGroups.floorOf i) 𝔰.ϱ ∨
+    Eq.{1} (New.BesselIndex.level i) 𝔰.ϱ ∧
+      LE.le.{0} 𝔰.ϱ (New.Floors.FloorGroups.floorOf i) ∧ LE.le.{0} (New.Floors.FloorGroups.floorOf i) 𝔰.n
+New.Floors.FloorGroups.floorOf_oppositeIndex : ∀ {𝔰 : New.Shape} (i : 𝔰.BesselIndex),
+  Eq.{1} (New.Floors.FloorGroups.floorOf (New.Floors.FloorGroups.oppositeIndex i)) (New.Floors.FloorGroups.floorOf i)
+New.Floors.FloorGroups.floorUnipotent : {A : Type} →
+  [inst : CommRing.{0} A] →
+    [inst_1 : StarRing.{0} A] →
+      {𝔰 : New.Shape} → {T : New.Shape.Form.{0} 𝔰 A} → ℕ → Subgroup.{0} ↥(New.Shape.Form.G.{0} T)
+New.Floors.FloorGroups.floorUnipotent_superdiag_eq_zero : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {s : ↥(New.Shape.Form.G.{0} T)} (a : Fin 𝔰.ϱ),
+  Membership.mem.{0, 0} (New.Floors.FloorGroups.floorUnipotent l) s →
+    Ne.{1} l ↑a → Eq.{1} (↑↑s (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ)) 0
+New.Floors.FloorGroups.floorWeyl : {A : Type} →
+  [inst : CommRing.{0} A] →
+    [inst_1 : StarRing.{0} A] → {𝔰 : New.Shape} → {T : New.Shape.Form.{0} 𝔰 A} → ℕ → A → ↥(New.Shape.Form.G.{0} T)
+New.Floors.FloorGroups.floorWeyl_mem_floorGroup : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {c : A}, Membership.mem.{0, 0} (New.Shape.Form.floorGroup l) (New.Floors.FloorGroups.floorWeyl l c)
+New.Floors.FloorGroups.frameGram_eq_form_orbitPoint : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A}
+  {σ τ : ↥(New.Shape.Form.G.{0} T)} {b : Fin 𝔰.n},
+  Eq.{1} (New.frameGram.{0} T (↑↑(HMul.hMul.{0, 0, 0} σ (Inv.inv.{0} τ))) b b)
+    (dotProduct.{0, 0} (star.{0} (New.Floors.FloorGroups.orbitPoint b σ))
+      (Matrix.mulVec.{0, 0, 0} (New.splitGram.{0} T) (New.Floors.FloorGroups.orbitPoint b τ)))
+New.Floors.FloorGroups.frameGram_floorWeyl : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A}
+  {a : Fin 𝔰.ϱ} (c : Units.{0} A),
+  Eq.{1} (New.frameGram.{0} T (↑↑(New.Floors.FloorGroups.floorWeyl ↑a ↑c)) a.castSucc a.castSucc) ↑c
+New.Floors.FloorGroups.inclMatrix_mulVec_floor_block : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {s : ↥(New.Shape.Form.G.{0} T)},
+  LE.le.{0} l 𝔰.ϱ →
+    Membership.mem.{0, 0} (New.Shape.Form.floorGroup l) s →
+      ∀ (u : (Subtype.{1} fun i => LE.le.{0} l (New.Floors.FloorGroups.floorOf i)) → A),
+        Eq.{1}
+          (Matrix.mulVec.{0, 0, 0} (New.inclMatrix.{0, 0, 0} A Subtype.val.{1})
+            (Matrix.mulVec.{0, 0, 0}
+              (Matrix.toSquareBlockProp.{0, 0} ↑↑s fun i => LE.le.{0} l (New.Floors.FloorGroups.floorOf i)) u))
+          (Matrix.mulVec.{0, 0, 0} (↑↑s) (Matrix.mulVec.{0, 0, 0} (New.inclMatrix.{0, 0, 0} A Subtype.val.{1}) u))
+New.Floors.FloorGroups.inclMatrix_val_mulVec : ∀ {A : Type} [inst : CommRing.{0} A] {𝔰 : New.Shape} {l : ℕ}
+  (u : (Subtype.{1} fun i => LE.le.{0} l (New.Floors.FloorGroups.floorOf i)) → A) (i : 𝔰.BesselIndex),
+  Eq.{1} (Matrix.mulVec.{0, 0, 0} (New.inclMatrix.{0, 0, 0} A Subtype.val.{1}) u i)
+    (if h : LE.le.{0} l (New.Floors.FloorGroups.floorOf i) then u (Subtype.mk.{1} i h) else 0)
+New.Floors.FloorGroups.inv_mul_mem_of_orbitPoint_eq : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A}
+  {σ τ : ↥(New.Shape.Form.G.{0} T)} {b : Fin 𝔰.n},
+  Membership.mem.{0, 0} (New.Shape.Form.floorGroup ↑b) σ →
+    Membership.mem.{0, 0} (New.Shape.Form.floorGroup ↑b) τ →
+      Eq.{1} (New.Floors.FloorGroups.orbitPoint b (Inv.inv.{0} σ))
+          (New.Floors.FloorGroups.orbitPoint b (Inv.inv.{0} τ)) →
+        Membership.mem.{0, 0}
+          (New.Shape.Form.partialUnitriangularGroup (HAdd.hAdd.{0, 0, 0} (↑b) 1) ⊓ New.Shape.Form.floorGroup ↑b)
+          (HMul.hMul.{0, 0, 0} (Inv.inv.{0} σ) τ)
+New.Floors.FloorGroups.inverse_star_unit : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] (u : Units.{0} A),
+  Eq.{1} (Ring.inverse.{0} (star.{0} ↑u)) (star.{0} ↑(Inv.inv.{0} u))
+New.Floors.FloorGroups.leadingMinor_frameGram_partialUnitriangularGroup_mul : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {s s' : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} (New.Shape.Form.partialUnitriangularGroup l) s →
+    Membership.mem.{0, 0} (New.Shape.Form.partialUnitriangularGroup l) s' →
+      ∀ (γ : ↥(New.Shape.Form.G.{0} T)) {j : Fin (HAdd.hAdd.{0, 0, 0} 𝔰.n 1)},
+        LE.le.{0} (↑j) l →
+          Eq.{1}
+            (New.leadingMinor.{0}
+              (New.frameGram.{0} T ↑↑(HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} s) γ) s')) j)
+            (New.leadingMinor.{0} (New.frameGram.{0} T ↑↑γ) j)
+New.Floors.FloorGroups.leadingMinor_frameGram_weylElem : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ},
+  LE.le.{0} l 𝔰.ϱ →
+    ∀ (p : ℕ → Units.{0} A) {j : Fin (HAdd.hAdd.{0, 0, 0} 𝔰.n 1)},
+      LE.le.{0} (↑j) l →
+        Eq.{1} (New.leadingMinor.{0} (New.frameGram.{0} T ↑↑(New.Floors.FloorGroups.weylElem l p)) j)
+          ↑(∏ a ∈ Finset.range ↑j, p a)
+New.Floors.FloorGroups.leadingMinor_submatrix_mul_of_mem_partialUnitriangularGroup : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {s : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} (New.Shape.Form.partialUnitriangularGroup l) s →
+    ∀ {j : Fin (HAdd.hAdd.{0, 0, 0} 𝔰.n 1)},
+      LE.le.{0} (↑j) l →
+        ∀ (M : Matrix.{0, 0, 0} 𝔰.BesselIndex 𝔰.BesselIndex A),
+          Eq.{1}
+            (New.leadingMinor.{0}
+              (Matrix.submatrix.{0, 0, 0, 0, 0} (HMul.hMul.{0, 0, 0} M ↑↑s) 𝔰.besselFrame 𝔰.besselFrame) j)
+            (New.leadingMinor.{0} (Matrix.submatrix.{0, 0, 0, 0, 0} M 𝔰.besselFrame 𝔰.besselFrame) j)
+New.Floors.FloorGroups.level_le_or_exists_eq_eStar : ∀ {𝔰 : New.Shape} (k : 𝔰.BesselIndex),
+  LE.le.{0} (New.BesselIndex.level k) 𝔰.ϱ ∨ ∃ b, Eq.{1} k (New.eStar b) ∧ Eq.{1} (New.Floors.FloorGroups.floorOf k) ↑b
+New.Floors.FloorGroups.level_oppositeIndex_add_level : ∀ {𝔰 : New.Shape} (i : 𝔰.BesselIndex),
+  Eq.{1}
+    (HAdd.hAdd.{0, 0, 0} (New.BesselIndex.level (New.Floors.FloorGroups.oppositeIndex i)) (New.BesselIndex.level i))
+    (HMul.hMul.{0, 0, 0} 2 𝔰.ϱ)
+New.Floors.FloorGroups.mem_floorGroup : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {g : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} (New.Shape.Form.floorGroup l) g ↔
+    ∀ (i j : 𝔰.BesselIndex), LT.lt.{0} (New.Floors.FloorGroups.floorOf j) l → Eq.{1} (↑↑g i j) (1 i j)
+New.Floors.FloorGroups.mem_partialUnitriangularGroup : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {g : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} (New.Shape.Form.partialUnitriangularGroup l) g ↔
+    ∀ (i j : 𝔰.BesselIndex),
+      LE.le.{0} (New.BesselIndex.level j) (New.BesselIndex.level i) →
+        LT.lt.{0} (New.Floors.FloorGroups.floorOf j) l ∧ LT.lt.{0} (New.BesselIndex.level j) l ∨ LT.lt.{0} 𝔰.n l →
+          Eq.{1} (↑↑g i j) (1 i j)
+New.Floors.FloorGroups.mem_partialUnitriangularGroup_succ_iff : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A}
+  {s : ↥(New.Shape.Form.G.{0} T)} {b : Fin 𝔰.n},
+  Membership.mem.{0, 0} (New.Shape.Form.floorGroup ↑b) s →
+    (Membership.mem.{0, 0} (New.Shape.Form.partialUnitriangularGroup (HAdd.hAdd.{0, 0, 0} (↑b) 1)) s ↔
+      Eq.{1} (New.Floors.FloorGroups.orbitPoint b s) (Pi.single.{0, 0} (𝔰.besselFrame b) 1))
+New.Floors.FloorGroups.mem_unipotentBelow : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {g : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} (New.Shape.Form.unipotentBelow l) g ↔
+    ∀ (i j : 𝔰.BesselIndex),
+      LE.le.{0} (ite.{1} (LT.lt.{0} (New.Floors.FloorGroups.floorOf j) l) (New.BesselIndex.level j) 𝔰.ϱ)
+          (ite.{1} (LT.lt.{0} (New.Floors.FloorGroups.floorOf i) l) (New.BesselIndex.level i) 𝔰.ϱ) →
+        Eq.{1} (↑↑g i j) (1 i j)
+New.Floors.FloorGroups.mul_weylOn_apply.{u_1} : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A}
+  {ι : Type u_1} (M : Matrix.{u_1, 0, 0} ι 𝔰.BesselIndex A) (P : ℕ → Prop) (p : ℕ → A) (i : ι) (k : 𝔰.BesselIndex),
+  Eq.{1} (HMul.hMul.{u_1, 0, u_1} M (↑↑(New.Floors.FloorGroups.weylOn P p)) i k)
+    (ite.{1}
+      (P (New.Floors.FloorGroups.floorOf k) ∧
+        LT.lt.{0} (New.Floors.FloorGroups.floorOf k) 𝔰.ϱ ∧ IsUnit.{0} (p (New.Floors.FloorGroups.floorOf k)))
+      (HMul.hMul.{0, 0, 0} (M i (New.Floors.FloorGroups.oppositeIndex k))
+        (ite.{1} (LT.lt.{0} (New.BesselIndex.level k) 𝔰.ϱ) (p (New.Floors.FloorGroups.floorOf k))
+          (Ring.inverse.{0} (star.{0} (p (New.Floors.FloorGroups.floorOf k))))))
+      (M i k))
+New.Floors.FloorGroups.oppositeIndex : {𝔰 : New.Shape} → 𝔰.BesselIndex → 𝔰.BesselIndex
+New.Floors.FloorGroups.oppositeIndex.eq_def : ∀ {𝔰 : New.Shape} (x : 𝔰.BesselIndex),
+  Eq.{1} (New.Floors.FloorGroups.oppositeIndex x)
+    (match x with
+    | Sum.inl.{0, 0} a => New.eStar a
+    | Sum.inr.{0, 0} (Sum.inr.{0, 0} a) => Sum.inl.{0, 0} a
+    | i => i)
+New.Floors.FloorGroups.oppositeIndex.match_1.congr_eq_1.{u_1} : ∀ {𝔰 : New.Shape} (motive : 𝔰.BesselIndex → Sort u_1) (x : 𝔰.BesselIndex)
+  (h_1 : (a : Fin 𝔰.ϱ) → motive (Sum.inl.{0, 0} a)) (h_2 : (a : Fin 𝔰.ϱ) → motive (Sum.inr.{0, 0} (Sum.inr.{0, 0} a)))
+  (h_3 : (i : 𝔰.BesselIndex) → motive i) (a : Fin 𝔰.ϱ),
+  Eq.{1} x (Sum.inl.{0, 0} a) →
+    HEq.{u_1}
+      (match x with
+      | Sum.inl.{0, 0} a => h_1 a
+      | Sum.inr.{0, 0} (Sum.inr.{0, 0} a) => h_2 a
+      | i => h_3 i)
+      (h_1 a)
+New.Floors.FloorGroups.oppositeIndex.match_1.congr_eq_2.{u_1} : ∀ {𝔰 : New.Shape} (motive : 𝔰.BesselIndex → Sort u_1) (x : 𝔰.BesselIndex)
+  (h_1 : (a : Fin 𝔰.ϱ) → motive (Sum.inl.{0, 0} a)) (h_2 : (a : Fin 𝔰.ϱ) → motive (Sum.inr.{0, 0} (Sum.inr.{0, 0} a)))
+  (h_3 : (i : 𝔰.BesselIndex) → motive i) (a : Fin 𝔰.ϱ),
+  Eq.{1} x (Sum.inr.{0, 0} (Sum.inr.{0, 0} a)) →
+    HEq.{u_1}
+      (match x with
+      | Sum.inl.{0, 0} a => h_1 a
+      | Sum.inr.{0, 0} (Sum.inr.{0, 0} a) => h_2 a
+      | i => h_3 i)
+      (h_2 a)
+New.Floors.FloorGroups.oppositeIndex.match_1.congr_eq_3.{u_1} : ∀ {𝔰 : New.Shape} (motive : 𝔰.BesselIndex → Sort u_1) (x : 𝔰.BesselIndex)
+  (h_1 : (a : Fin 𝔰.ϱ) → motive (Sum.inl.{0, 0} a)) (h_2 : (a : Fin 𝔰.ϱ) → motive (Sum.inr.{0, 0} (Sum.inr.{0, 0} a)))
+  (h_3 : (i : 𝔰.BesselIndex) → motive i) (i : 𝔰.BesselIndex),
+  Eq.{1} x i →
+    (∀ (a : Fin 𝔰.ϱ), Eq.{1} i (Sum.inl.{0, 0} a) → False) →
+      (∀ (a : Fin 𝔰.ϱ), Eq.{1} i (Sum.inr.{0, 0} (Sum.inr.{0, 0} a)) → False) →
+        HEq.{u_1}
+          (match x with
+          | Sum.inl.{0, 0} a => h_1 a
+          | Sum.inr.{0, 0} (Sum.inr.{0, 0} a) => h_2 a
+          | i => h_3 i)
+          (h_3 i)
+New.Floors.FloorGroups.oppositeIndex_involutive_and_floorOf_level : ∀ {𝔰 : New.Shape} (i : 𝔰.BesselIndex),
+  Eq.{1} (New.Floors.FloorGroups.oppositeIndex (New.Floors.FloorGroups.oppositeIndex i)) i ∧
+    Eq.{1} (New.Floors.FloorGroups.floorOf (New.Floors.FloorGroups.oppositeIndex i))
+        (New.Floors.FloorGroups.floorOf i) ∧
+      Eq.{1}
+        (HAdd.hAdd.{0, 0, 0} (New.BesselIndex.level (New.Floors.FloorGroups.oppositeIndex i)) (New.BesselIndex.level i))
+        (HMul.hMul.{0, 0, 0} 2 𝔰.ϱ)
+New.Floors.FloorGroups.oppositeIndex_oppositeIndex : ∀ {𝔰 : New.Shape} (i : 𝔰.BesselIndex),
+  Eq.{1} (New.Floors.FloorGroups.oppositeIndex (New.Floors.FloorGroups.oppositeIndex i)) i
+New.Floors.FloorGroups.orbitPoint : {A : Type} →
+  [inst : CommRing.{0} A] →
+    [inst_1 : StarRing.{0} A] →
+      {𝔰 : New.Shape} →
+        {T : New.Shape.Form.{0} 𝔰 A} → Fin (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1) → ↥(New.Shape.Form.G.{0} T) → 𝔰.BesselIndex → A
+New.Floors.FloorGroups.orbitPoint_eq_iff : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A}
+  {g : ↥(New.Shape.Form.G.{0} T)} {b : Fin 𝔰.n} {e : 𝔰.BesselIndex → A},
+  Eq.{1} (New.Floors.FloorGroups.orbitPoint b g) e ↔
+    Eq.{1} (Matrix.mulVec.{0, 0, 0} (↑↑g) e) (Pi.single.{0, 0} (𝔰.besselFrame b) 1)
+New.Floors.FloorGroups.orbitPoint_mul : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A}
+  (b : Fin (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1)) (g h : ↥(New.Shape.Form.G.{0} T)),
+  Eq.{1} (New.Floors.FloorGroups.orbitPoint b (HMul.hMul.{0, 0, 0} g h))
+    (Matrix.mulVec.{0, 0, 0} (↑↑(Inv.inv.{0} h)) (New.Floors.FloorGroups.orbitPoint b g))
+New.Floors.FloorGroups.orbitPoint_one : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A}
+  {b : Fin 𝔰.n}, Eq.{1} (New.Floors.FloorGroups.orbitPoint b 1) (Pi.single.{0, 0} (𝔰.besselFrame b) 1)
+New.Floors.FloorGroups.partialUnitriangularGroup_add_two_eq_besselU : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A},
+  Eq.{1} (New.Shape.Form.partialUnitriangularGroup (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 2)) New.besselU.{0}
+New.Floors.FloorGroups.partialUnitriangularGroup_anti : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A},
+  Antitone.{0, 0} New.Shape.Form.partialUnitriangularGroup
+New.Floors.FloorGroups.partialUnitriangularGroup_apply_eStar : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A}
+  {a : Fin 𝔰.ϱ} {s : ↥(New.Shape.Form.G.{0} T)} {j : ℕ},
+  Membership.mem.{0, 0} (New.Shape.Form.partialUnitriangularGroup j) s →
+    LT.lt.{0} (↑a) j →
+      ∀ (k : 𝔰.BesselIndex),
+        (∀ (b : Fin 𝔰.ϱ), LT.lt.{0} b a → Ne.{1} k (New.eStar b)) → Eq.{1} (↑↑s (New.eStar a) k) (1 (New.eStar a) k)
+New.Floors.FloorGroups.partialUnitriangularGroup_inf_floorGroup_last : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A},
+  Eq.{1} (New.Shape.Form.partialUnitriangularGroup (HAdd.hAdd.{0, 0, 0} (↑𝔰.top) 1) ⊓ New.Shape.Form.floorGroup ↑𝔰.top)
+    (New.Shape.Form.floorGroup 𝔰.n)
+New.Floors.FloorGroups.partialUnitriangularGroup_mulVec_eStar : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A}
+  {a : Fin 𝔰.ϱ} {s : ↥(New.Shape.Form.G.{0} T)} {v : 𝔰.BesselIndex → A} {j : ℕ},
+  Membership.mem.{0, 0} (New.Shape.Form.partialUnitriangularGroup j) s →
+    LT.lt.{0} (↑a) j →
+      (∀ (b : Fin 𝔰.ϱ), LT.lt.{0} b a → Eq.{1} (v (New.eStar b)) 0) →
+        Eq.{1} (Matrix.mulVec.{0, 0, 0} (↑↑s) v (New.eStar a)) (v (New.eStar a))
+New.Floors.FloorGroups.splitGram_col : ∀ {A : Type} [inst : CommRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} (i : 𝔰.BesselIndex),
+  LT.lt.{0} (New.Floors.FloorGroups.floorOf i) 𝔰.ϱ →
+    Eq.{1} (Matrix.col.{0, 0, 0} (New.splitGram.{0} T) i) (Pi.single.{0, 0} (New.Floors.FloorGroups.oppositeIndex i) 1)
+New.Floors.FloorGroups.splitGram_eq_ite_oppositeIndex : ∀ {A : Type} [inst : CommRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} (i j : 𝔰.BesselIndex),
+  LT.lt.{0} (New.Floors.FloorGroups.floorOf i) 𝔰.ϱ ∨ LT.lt.{0} (New.Floors.FloorGroups.floorOf j) 𝔰.ϱ →
+    Eq.{1} (New.splitGram.{0} T i j) (ite.{1} (Eq.{1} (New.Floors.FloorGroups.oppositeIndex i) j) 1 0)
+New.Floors.FloorGroups.splitGram_mulVec_and_vecMul_apply : ∀ {A : Type} [inst : CommRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {e : 𝔰.BesselIndex → A}
+  (i : 𝔰.BesselIndex),
+  LT.lt.{0} (New.Floors.FloorGroups.floorOf i) 𝔰.ϱ →
+    Eq.{1} (Matrix.mulVec.{0, 0, 0} (New.splitGram.{0} T) e i) (e (New.Floors.FloorGroups.oppositeIndex i)) ∧
+      Eq.{1} (Matrix.vecMul.{0, 0, 0} e (New.splitGram.{0} T) i) (e (New.Floors.FloorGroups.oppositeIndex i))
+New.Floors.FloorGroups.splitGram_mulVec_apply : ∀ {A : Type} [inst : CommRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {e : 𝔰.BesselIndex → A}
+  (i : 𝔰.BesselIndex),
+  LT.lt.{0} (New.Floors.FloorGroups.floorOf i) 𝔰.ϱ →
+    Eq.{1} (Matrix.mulVec.{0, 0, 0} (New.splitGram.{0} T) e i) (e (New.Floors.FloorGroups.oppositeIndex i))
+New.Floors.FloorGroups.splitGram_mul_apply_inl : ∀ {A : Type} [inst : CommRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A}
+  (M : Matrix.{0, 0, 0} 𝔰.BesselIndex 𝔰.BesselIndex A) (a : Fin 𝔰.ϱ) (j : 𝔰.BesselIndex),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (New.splitGram.{0} T) M (Sum.inl.{0, 0} a) j) (M (New.eStar a) j)
+New.Floors.FloorGroups.superdiag_conj_eq : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {a : Fin 𝔰.ϱ} {g s : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} (New.Shape.Form.unipotentBelow l) g →
+    Membership.mem.{0, 0} (New.Shape.Form.floorGroup (HAdd.hAdd.{0, 0, 0} l 1)) s →
+      Eq.{1}
+        (↑↑(HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} s g) (Inv.inv.{0} s)) (𝔰.besselFrame a.castSucc)
+          (𝔰.besselFrame a.succ))
+        (↑↑g (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ))
+New.Floors.FloorGroups.unipotentBelow_eq_besselU : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ},
+  LE.le.{0} 𝔰.ϱ l → Eq.{1} (New.Shape.Form.unipotentBelow l) New.besselU.{0}
+New.Floors.FloorGroups.unipotentBelow_le_besselU : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ},
+  LE.le.{0} (New.Shape.Form.unipotentBelow l) New.besselU.{0}
+New.Floors.FloorGroups.unipotentBelow_le_partialUnitriangularGroup : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l j : ℕ},
+  LE.le.{0} (New.Shape.Form.unipotentBelow j) (New.Shape.Form.partialUnitriangularGroup l)
+New.Floors.FloorGroups.unipotentBelow_le_succ : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {j : ℕ},
+  LE.le.{0} (New.Shape.Form.unipotentBelow j) (New.Shape.Form.unipotentBelow (HAdd.hAdd.{0, 0, 0} j 1))
+New.Floors.FloorGroups.unipotentBelow_mulVec_apply : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A}
+  {g : ↥(New.Shape.Form.G.{0} T)} {v : 𝔰.BesselIndex → A} {j : ℕ},
+  Membership.mem.{0, 0} (New.Shape.Form.unipotentBelow j) g →
+    (∀ (b : Fin 𝔰.ϱ), LT.lt.{0} (↑b) j → Eq.{1} (v (New.eStar b)) 0) →
+      ∀ (i : 𝔰.BesselIndex),
+        LE.le.{0} j (New.Floors.FloorGroups.floorOf i) ∨ LT.lt.{0} 𝔰.ϱ (New.BesselIndex.level i) →
+          Eq.{1} (Matrix.mulVec.{0, 0, 0} (↑↑g) v i) (v i)
+New.Floors.FloorGroups.vecMul_splitGram_apply : ∀ {A : Type} [inst : CommRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {e : 𝔰.BesselIndex → A}
+  (i : 𝔰.BesselIndex),
+  LT.lt.{0} (New.Floors.FloorGroups.floorOf i) 𝔰.ϱ →
+    Eq.{1} (Matrix.vecMul.{0, 0, 0} e (New.splitGram.{0} T) i) (e (New.Floors.FloorGroups.oppositeIndex i))
+New.Floors.FloorGroups.weylElem : {A : Type} →
+  [inst : CommRing.{0} A] →
+    [inst_1 : StarRing.{0} A] →
+      {𝔰 : New.Shape} → {T : New.Shape.Form.{0} 𝔰 A} → ℕ → (ℕ → Units.{0} A) → ↥(New.Shape.Form.G.{0} T)
+New.Floors.FloorGroups.weylElem_eq_of_agree : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {p q : ℕ → Units.{0} A},
+  (∀ (a : ℕ), LT.lt.{0} a l → Eq.{1} (p a) (q a)) →
+    Eq.{1} (New.Floors.FloorGroups.weylElem l p) (New.Floors.FloorGroups.weylElem l q)
+New.Floors.FloorGroups.weylElem_inv_left_comm : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {g s : ↥(New.Shape.Form.G.{0} T)} {p : ℕ → Units.{0} A},
+  Membership.mem.{0, 0} (New.Shape.Form.floorGroup l) s →
+    Eq.{1} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (New.Floors.FloorGroups.weylElem l p)) (HMul.hMul.{0, 0, 0} s g))
+      (HMul.hMul.{0, 0, 0} s (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (New.Floors.FloorGroups.weylElem l p)) g))
+New.Floors.FloorGroups.weylElem_left_comm : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {g s : ↥(New.Shape.Form.G.{0} T)} {p : ℕ → Units.{0} A},
+  Membership.mem.{0, 0} (New.Shape.Form.floorGroup l) s →
+    Eq.{1} (HMul.hMul.{0, 0, 0} (New.Floors.FloorGroups.weylElem l p) (HMul.hMul.{0, 0, 0} s g))
+      (HMul.hMul.{0, 0, 0} s (HMul.hMul.{0, 0, 0} (New.Floors.FloorGroups.weylElem l p) g))
+New.Floors.FloorGroups.weylElem_mul_left_comm : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {g s : ↥(New.Shape.Form.G.{0} T)} {p : ℕ → Units.{0} A},
+  Membership.mem.{0, 0} (New.Shape.Form.floorGroup l) s →
+    Eq.{1} (HMul.hMul.{0, 0, 0} (New.Floors.FloorGroups.weylElem l p) (HMul.hMul.{0, 0, 0} s g))
+        (HMul.hMul.{0, 0, 0} s (HMul.hMul.{0, 0, 0} (New.Floors.FloorGroups.weylElem l p) g)) ∧
+      Eq.{1} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (New.Floors.FloorGroups.weylElem l p)) (HMul.hMul.{0, 0, 0} s g))
+        (HMul.hMul.{0, 0, 0} s (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (New.Floors.FloorGroups.weylElem l p)) g))
+New.Floors.FloorGroups.weylElem_star : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {p : ℕ → Units.{0} A},
+  Eq.{1} (New.Floors.FloorGroups.weylElem l (star.{0} p)) (Inv.inv.{0} (New.Floors.FloorGroups.weylElem l p))
+New.Floors.FloorGroups.weylElem_succ : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {p : ℕ → Units.{0} A},
+  Eq.{1} (New.Floors.FloorGroups.weylElem (HAdd.hAdd.{0, 0, 0} l 1) p)
+    (HMul.hMul.{0, 0, 0} (New.Floors.FloorGroups.floorWeyl l ↑(p l)) (New.Floors.FloorGroups.weylElem l p))
+New.Floors.FloorGroups.weylElem_update : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {p : ℕ → Units.{0} A} (c : Units.{0} A),
+  Eq.{1} (New.Floors.FloorGroups.weylElem l (Function.update.{1, 1} p l c)) (New.Floors.FloorGroups.weylElem l p)
+New.Floors.FloorGroups.weylElem_zero : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A}
+  {p : ℕ → Units.{0} A}, Eq.{1} (New.Floors.FloorGroups.weylElem 0 p) 1
+New.Floors.FloorGroups.weylOn : {A : Type} →
+  [inst : CommRing.{0} A] →
+    [inst_1 : StarRing.{0} A] →
+      {𝔰 : New.Shape} → {T : New.Shape.Form.{0} 𝔰 A} → (ℕ → Prop) → (ℕ → A) → ↥(New.Shape.Form.G.{0} T)
+New.Floors.FloorGroups.weylOn_apply_of_not_swapped : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A}
+  {P : ℕ → Prop} {p : ℕ → A} (i : 𝔰.BesselIndex) {k : 𝔰.BesselIndex},
+  ¬(P (New.Floors.FloorGroups.floorOf k) ∧
+        LT.lt.{0} (New.Floors.FloorGroups.floorOf k) 𝔰.ϱ ∧ IsUnit.{0} (p (New.Floors.FloorGroups.floorOf k))) →
+    Eq.{1} (↑↑(New.Floors.FloorGroups.weylOn P p) i k) (1 i k)
+New.Floors.FloorGroups.weylOn_apply_of_swapped : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A}
+  {P : ℕ → Prop} {p : ℕ → A} (i : 𝔰.BesselIndex) {k : 𝔰.BesselIndex},
+  P (New.Floors.FloorGroups.floorOf k) ∧
+      LT.lt.{0} (New.Floors.FloorGroups.floorOf k) 𝔰.ϱ ∧ IsUnit.{0} (p (New.Floors.FloorGroups.floorOf k)) →
+    Eq.{1} (↑↑(New.Floors.FloorGroups.weylOn P p) i k)
+      (ite.{1} (Eq.{1} i (New.Floors.FloorGroups.oppositeIndex k))
+        (ite.{1} (LT.lt.{0} (New.BesselIndex.level k) 𝔰.ϱ) (p (New.Floors.FloorGroups.floorOf k))
+          (Ring.inverse.{0} (star.{0} (p (New.Floors.FloorGroups.floorOf k)))))
+        0)
+New.Floors.FloorGroups.weylOn_mulVec_apply : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A}
+  (P : ℕ → Prop) (p : ℕ → A) (v : 𝔰.BesselIndex → A) (i : 𝔰.BesselIndex),
+  Eq.{1} (Matrix.mulVec.{0, 0, 0} (↑↑(New.Floors.FloorGroups.weylOn P p)) v i)
+    (ite.{1}
+      (P (New.Floors.FloorGroups.floorOf i) ∧
+        LT.lt.{0} (New.Floors.FloorGroups.floorOf i) 𝔰.ϱ ∧ IsUnit.{0} (p (New.Floors.FloorGroups.floorOf i)))
+      (HMul.hMul.{0, 0, 0}
+        (ite.{1} (LT.lt.{0} (New.BesselIndex.level (New.Floors.FloorGroups.oppositeIndex i)) 𝔰.ϱ)
+          (p (New.Floors.FloorGroups.floorOf i)) (Ring.inverse.{0} (star.{0} (p (New.Floors.FloorGroups.floorOf i)))))
+        (v (New.Floors.FloorGroups.oppositeIndex i)))
+      (v i))
+New.Shape.Form.besselH : {R : Type} →
+  [inst : CommRing.{0} R] →
+    [inst_1 : StarRing.{0} R] → {𝔰 : New.Shape} → {T : New.Shape.Form.{0} 𝔰 R} → Subgroup.{0} ↥(New.Shape.Form.G.{0} T)
+New.Shape.Form.besselS : {R : Type} →
+  [inst : CommRing.{0} R] →
+    [inst_1 : StarRing.{0} R] → {𝔰 : New.Shape} → {T : New.Shape.Form.{0} 𝔰 R} → Subgroup.{0} ↥(New.Shape.Form.G.{0} T)
+New.Shape.Form.floorGroup : {A : Type} →
+  [inst : CommRing.{0} A] →
+    [inst_1 : StarRing.{0} A] →
+      {𝔰 : New.Shape} → {T : New.Shape.Form.{0} 𝔰 A} → ℕ → Subgroup.{0} ↥(New.Shape.Form.G.{0} T)
+New.Shape.Form.partialUnitriangularGroup : {A : Type} →
+  [inst : CommRing.{0} A] →
+    [inst_1 : StarRing.{0} A] →
+      {𝔰 : New.Shape} → {T : New.Shape.Form.{0} 𝔰 A} → ℕ → Subgroup.{0} ↥(New.Shape.Form.G.{0} T)
+New.Shape.Form.unipotentBelow : {A : Type} →
+  [inst : CommRing.{0} A] →
+    [inst_1 : StarRing.{0} A] →
+      {𝔰 : New.Shape} → {T : New.Shape.Form.{0} 𝔰 A} → ℕ → Subgroup.{0} ↥(New.Shape.Form.G.{0} T)
+New.besselH_apply_eq_or : ∀ {R : Type} [inst : CommRing.{0} R] [inst_1 : StarRing.{0} R] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 R}
+  {h u : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} New.besselU.{0} u →
+    Membership.mem.{0, 0} New.besselH h →
+      ∀ (i j : 𝔰.BesselIndex), Eq.{1} (↑↑h i j) (↑↑(HMul.hMul.{0, 0, 0} u h) i j) ∨ Eq.{1} (↑↑h i j) (1 i j)
+New.besselS_le_normalizer_besselU : ∀ {R : Type} [inst : CommRing.{0} R] [inst_1 : StarRing.{0} R] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 R},
+  LE.le.{0} New.besselS (Subgroup.normalizer.{0} ↑New.besselU.{0})
+New.div_mem_unitaryLevel_of_besselU_mul : ∀ {R : Type} [inst : CommRing.{0} R] [inst_1 : StarRing.{0} R] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 R}
+  {Q : Subring.{0} R} {g : Units.{0} R} {h h' u u' y : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} New.besselH h →
+    Membership.mem.{0, 0} New.besselH h' →
+      Membership.mem.{0, 0} New.besselU.{0} u →
+        Membership.mem.{0, 0} New.besselU.{0} u' →
+          Membership.mem.{0, 0} (New.unitaryLevel.{0, 0} Q g (New.splitGram.{0} T))
+              (HMul.hMul.{0, 0, 0} u (HMul.hMul.{0, 0, 0} h y)) →
+            Membership.mem.{0, 0} (New.unitaryLevel.{0, 0} Q g (New.splitGram.{0} T))
+                (HMul.hMul.{0, 0, 0} u' (HMul.hMul.{0, 0, 0} h' y)) →
+              Membership.mem.{0, 0} (New.unitaryLevel.{0, 0} Q g (New.splitGram.{0} T)) (HDiv.hDiv.{0, 0, 0} h' h)
+New.frameImage_mul_of_mem_agreeWithOneOn : ∀ {R : Type} [inst : CommRing.{0} R] {𝔰 : New.Shape} {g : Matrix.GeneralLinearGroup.{0, 0} 𝔰.BesselIndex R},
+  Membership.mem.{0, 0} (New.agreeWithOneOn.{0, 0} (fun x j => LT.lt.{0} (New.Floors.FloorGroups.floorOf j) 𝔰.n) R ⋯)
+      g →
+    ∀ (x : Matrix.{0, 0, 0} 𝔰.BesselIndex 𝔰.BesselIndex R),
+      Eq.{1} (New.frameImage.{0} (HMul.hMul.{0, 0, 0} x ↑g)) (New.frameImage.{0} x)
+New.frameMatrix_mul_besselH : ∀ {R : Type} [inst : CommRing.{0} R] [inst_1 : StarRing.{0} R] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 R}
+  {h : ↥(New.Shape.Form.G.{0} T)} (s : ↥(New.Shape.Form.G.{0} T)),
+  Membership.mem.{0, 0} New.besselH h → Eq.{1} (New.frameMatrix.{0} (HMul.hMul.{0, 0, 0} s h)) (New.frameMatrix.{0} s)
+New.instIsHermitianUnitBesselIndexSplitGramOfMiddleIndex : ∀ {R : Type} [inst : CommRing.{0} R] [inst_1 : StarRing.{0} R] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 R}
+  [h : New.Floors.IsHermitianUnit.{0, 0} T], New.Floors.IsHermitianUnit.{0, 0} (New.splitGram.{0} T)
+New.inv_mul_simpleRootSum_mem : ∀ {R : Type} [inst : CommRing.{0} R] [inst_1 : StarRing.{0} R] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 R}
+  {Q : Subring.{0} R} {g : Units.{0} R} {u : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} (New.unitaryLevel.{0, 0} Q g (New.splitGram.{0} T)) u →
+    Membership.mem.{0, 0} Q (HMul.hMul.{0, 0, 0} (↑(Inv.inv.{0} g)) (New.simpleRootSum u))
+New.mem_besselFixer_of_mem_besselH : ∀ {R : Type} [inst : CommRing.{0} R] [inst_1 : StarRing.{0} R] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 R}
+  {h : ↥(New.Shape.Form.G.{0} T)}, Membership.mem.{0, 0} New.besselH h → Membership.mem.{0, 0} New.besselFixer.{0} h
+New.mem_besselFixer_of_mem_besselU0 : ∀ {R : Type} [inst : CommRing.{0} R] [inst_1 : StarRing.{0} R] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 R}
+  {u : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} New.besselU0.{0} u → Membership.mem.{0, 0} New.besselFixer.{0} u
+New.mem_besselS_of_mem_besselFixer : ∀ {R : Type} [inst : CommRing.{0} R] [inst_1 : StarRing.{0} R] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 R}
+  {s : ↥(New.Shape.Form.G.{0} T)}, Membership.mem.{0, 0} New.besselFixer.{0} s → Membership.mem.{0, 0} New.besselS s
+New.mem_partialUnitriangularGroup_of_mem_besselU : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {g : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} New.besselU.{0} g → Membership.mem.{0, 0} (New.Shape.Form.partialUnitriangularGroup l) g
+New.mem_partialUnitriangularGroup_of_mem_floorGroup : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 A} {l : ℕ}
+  {g : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} (New.Shape.Form.floorGroup l) g →
+    Membership.mem.{0, 0} (New.Shape.Form.partialUnitriangularGroup l) g
+New.mem_unitaryLevel_of_besselU_mul : ∀ {R : Type} [inst : CommRing.{0} R] [inst_1 : StarRing.{0} R] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 R}
+  {Q : Subring.{0} R} {g : Units.{0} R} {h u : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} New.besselU.{0} u →
+    Membership.mem.{0, 0} New.besselH h →
+      Membership.mem.{0, 0} (New.unitaryLevel.{0, 0} Q g (New.splitGram.{0} T)) (HMul.hMul.{0, 0, 0} u h) →
+        Membership.mem.{0, 0} (New.unitaryLevel.{0, 0} Q g (New.splitGram.{0} T)) h
+New.simpleRootSum : {R : Type} →
+  [inst : CommRing.{0} R] →
+    [inst_1 : StarRing.{0} R] → {𝔰 : New.Shape} → {T : New.Shape.Form.{0} 𝔰 R} → ↥(New.Shape.Form.G.{0} T) → R
+New.simpleRootSum_eq_zero_of_mem_besselH : ∀ {R : Type} [inst : CommRing.{0} R] [inst_1 : StarRing.{0} R] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 R}
+  {h : ↥(New.Shape.Form.G.{0} T)}, Membership.mem.{0, 0} New.besselH h → Eq.{1} (New.simpleRootSum h) 0
+New.simpleRootSum_mul : ∀ {R : Type} [inst : CommRing.{0} R] [inst_1 : StarRing.{0} R] {𝔰 : New.Shape} {T : New.Shape.Form.{0} 𝔰 R}
+  {h u : ↥(New.Shape.Form.G.{0} T)},
+  Membership.mem.{0, 0} New.besselS h →
+    Membership.mem.{0, 0} New.besselS u →
+      Eq.{1} (New.simpleRootSum (HMul.hMul.{0, 0, 0} h u))
+        (HAdd.hAdd.{0, 0, 0} (New.simpleRootSum h) (New.simpleRootSum u))

@@ -1,0 +1,160 @@
+New.Variety.Cocycle.{u_1} : {C : Type 1} →
+  [inst : CategoryTheory.Category.{u_1, 1} C] →
+    New.Variety.AbFunctor.{u_1, 1} C → New.Variety.AbFunctor.{u_1, 1} C → Type (max 1 u_1)
+New.Variety.Cocycle.cohomClass : {C : Type 1} →
+  [inst : CategoryTheory.Category.{0, 1} C] →
+    {F G : New.Variety.AbFunctor.{0, 1} C} → New.Variety.Cocycle.{0} F G → New.Variety.TotalH F G
+New.Variety.Cocycle.cohomClass_comp_eq_extClass : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {F G : New.Variety.AbFunctor.{0, 1} C}
+  (D : New.Variety.Cocycle.{0} F G) {S : CategoryTheory.ShortComplex.{1, 2} (New.Variety.AbFunctor.{0, 1} C)}
+  (hS : CategoryTheory.ShortComplex.ShortExact.{1, 2} S)
+  (α : Quiver.Hom.{1, 2} F (CategoryTheory.ShortComplex.X₃.{1, 2} S))
+  (β : Quiver.Hom.{1, 2} G (CategoryTheory.ShortComplex.X₁.{1, 2} S))
+  (σ :
+    (c : C) →
+      Quiver.Hom.{1, 2} (CategoryTheory.Functor.obj.{0, 1, 1, 2} F c)
+        (CategoryTheory.Functor.obj.{0, 1, 1, 2} (CategoryTheory.ShortComplex.X₂.{1, 2} S) c)),
+  (∀ (c : C),
+      Eq.{2}
+        (CategoryTheory.CategoryStruct.comp.{1, 2} (σ c)
+          (CategoryTheory.NatTrans.app.{0, 1, 1, 2} (CategoryTheory.ShortComplex.g.{1, 2} S) c))
+        (CategoryTheory.NatTrans.app.{0, 1, 1, 2} α c)) →
+    (∀ (c d : C) (f : Quiver.Hom.{0, 1} c d),
+        Eq.{2}
+          (CategoryTheory.CategoryStruct.comp.{1, 2} (σ c)
+            (CategoryTheory.Functor.map.{0, 1, 1, 2} (CategoryTheory.ShortComplex.X₂.{1, 2} S) f))
+          (HAdd.hAdd.{1, 1, 1}
+            (CategoryTheory.CategoryStruct.comp.{1, 2} (TauCeti.FunctorCocycle.component.{0, 1, 1, 2} D f)
+              (CategoryTheory.CategoryStruct.comp.{1, 2} (CategoryTheory.NatTrans.app.{0, 1, 1, 2} β d)
+                (CategoryTheory.NatTrans.app.{0, 1, 1, 2} (CategoryTheory.ShortComplex.f.{1, 2} S) d)))
+            (CategoryTheory.CategoryStruct.comp.{1, 2} (CategoryTheory.Functor.map.{0, 1, 1, 2} F f) (σ d)))) →
+      Eq.{3} ((New.Variety.TotalH.comp D.cohomClass) (New.Variety.TotalH.homClass β))
+        ((New.Variety.TotalH.pullbackAlong α) (CategoryTheory.ShortComplex.ShortExact.extClass.{2, 1, 2} hS).toTotalH)
+New.Variety.Cocycle.cohomClass_naturality : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {F G F' G' : New.Variety.AbFunctor.{0, 1} C}
+  (D : New.Variety.Cocycle.{0} F G) (D' : New.Variety.Cocycle.{0} F' G') (α : Quiver.Hom.{1, 2} F F')
+  (β : Quiver.Hom.{1, 2} G G'),
+  (∀ (c d : C) (f : Quiver.Hom.{0, 1} c d),
+      Eq.{2}
+        (CategoryTheory.CategoryStruct.comp.{1, 2} (CategoryTheory.NatTrans.app.{0, 1, 1, 2} α c)
+          (TauCeti.FunctorCocycle.component.{0, 1, 1, 2} D' f))
+        (CategoryTheory.CategoryStruct.comp.{1, 2} (TauCeti.FunctorCocycle.component.{0, 1, 1, 2} D f)
+          (CategoryTheory.NatTrans.app.{0, 1, 1, 2} β d))) →
+    Eq.{3} ((New.Variety.TotalH.comp D.cohomClass) (New.Variety.TotalH.homClass β))
+      ((New.Variety.TotalH.pullbackAlong α) D'.cohomClass)
+New.Variety.Cocycle.extension.{u_1} : {C : Type 1} →
+  [inst : CategoryTheory.Category.{u_1, 1} C] →
+    {F G : New.Variety.AbFunctor.{u_1, 1} C} →
+      New.Variety.Cocycle.{u_1} F G → CategoryTheory.ShortComplex.{1, max 2 u_1} (New.Variety.AbFunctor.{u_1, 1} C)
+New.Variety.Cocycle.map_cohomClass_restrict : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {F G : New.Variety.AbFunctor.{0, 1} C}
+  (D : New.Variety.Cocycle.{0} F G) {φ : CategoryTheory.Functor.{0, 0, 1, 1} C C},
+  Eq.{3} ((New.Variety.TotalH.map (New.Variety.restrictAlong.{1, 2} φ)) D.cohomClass)
+    (New.Variety.Cocycle.cohomClass
+      (TauCeti.FunctorCocycle.mk.{0, 1, 1, 2}
+        (fun {c d} f => TauCeti.FunctorCocycle.component.{0, 1, 1, 2} D (CategoryTheory.Functor.map.{0, 0, 1, 1} φ f))
+        ⋯))
+New.Variety.Cocycle.shortExact_extension.{u_1} : ∀ {C : Type 1} [inst : CategoryTheory.Category.{u_1, 1} C] {F G : New.Variety.AbFunctor.{u_1, 1} C}
+  (D : New.Variety.Cocycle.{u_1} F G),
+  CategoryTheory.ShortComplex.ShortExact.{1, max 2 u_1} (New.Variety.Cocycle.extension.{u_1} D)
+New.Variety.Gm : New.Variety.AbFunctor.{0, 1} CommRingCat.{0}
+New.Variety.Gm.ext : ∀ {A : CommRingCat.{0}} {u v : ↑(CategoryTheory.Functor.obj.{0, 1, 1, 2} New.Variety.Gm A)},
+  Eq.{2} u v ↔ Eq.{1} ↑(ULift.down.{1, 0} u) ↑(ULift.down.{1, 0} v)
+New.Variety.TotalH.extClass_sign_comm : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {F G : New.Variety.AbFunctor.{0, 1} C}
+  {Ψ Ξ Φ :
+    CategoryTheory.Functor.{1, 1, 2, 2} (CategoryTheory.Functor.{0, 1, 1, 2} C Ab.{1}) (New.Variety.AbFunctor.{0, 1} C)}
+  [inst_1 : New.Variety.IsExactFunctor.{1, 0, 1} Φ] [inst_2 : New.Variety.IsExactFunctor.{1, 0, 1} Ψ]
+  {i : Quiver.Hom.{2, 2} Ψ Ξ} {p : Quiver.Hom.{2, 2} Ξ Φ}
+  {hw_zero :
+    ∀ (K : CategoryTheory.Functor.{0, 1, 1, 2} C Ab.{1}),
+      Eq.{2}
+        (CategoryTheory.CategoryStruct.comp.{1, 2} (CategoryTheory.NatTrans.app.{1, 1, 2, 2} i K)
+          (CategoryTheory.NatTrans.app.{1, 1, 2, 2} p K))
+        0}
+  (h_row :
+    ∀ (K : CategoryTheory.Functor.{0, 1, 1, 2} C Ab.{1}),
+      CategoryTheory.ShortComplex.ShortExact.{1, 2}
+        (CategoryTheory.ShortComplex.mk.{1, 2} (CategoryTheory.NatTrans.app.{1, 1, 2, 2} i K)
+          (CategoryTheory.NatTrans.app.{1, 1, 2, 2} p K) ⋯))
+  {a : ℕ} (x : New.Variety.H F G a),
+  Eq.{3}
+    ((New.Variety.TotalH.comp ((New.Variety.TotalH.map Φ) ((DirectSum.of.{0, 2} (New.Variety.H F G) a) x)))
+      (CategoryTheory.ShortComplex.ShortExact.extClass.{2, 1, 2} ⋯).toTotalH)
+    (HSMul.hSMul.{0, 2, 2} (HPow.hPow.{0, 0, 0} (-1) a)
+      ((New.Variety.TotalH.comp (CategoryTheory.ShortComplex.ShortExact.extClass.{2, 1, 2} ⋯).toTotalH)
+        ((New.Variety.TotalH.map Ψ) (CategoryTheory.Abelian.Ext.toTotalH x))))
+New.Variety.abTensor_flip_map_app_comp_eq_zero : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {G G' E : New.Variety.AbFunctor.{0, 1} C}
+  {f : Quiver.Hom.{1, 2} G' E} {g : Quiver.Hom.{1, 2} E G},
+  Eq.{2} (CategoryTheory.CategoryStruct.comp.{1, 2} f g) 0 →
+    ∀ (K : New.Variety.AbFunctor.{0, 1} C),
+      Eq.{2}
+        (CategoryTheory.CategoryStruct.comp.{1, 2}
+          (CategoryTheory.NatTrans.app.{1, 1, 2, 2}
+            (CategoryTheory.Functor.map.{1, 2, 2, 2}
+              (CategoryTheory.Functor.flip.{1, 1, 1, 2, 2, 2} New.Variety.abTensor) f)
+            K)
+          (CategoryTheory.NatTrans.app.{1, 1, 2, 2}
+            (CategoryTheory.Functor.map.{1, 2, 2, 2}
+              (CategoryTheory.Functor.flip.{1, 1, 1, 2, 2, 2} New.Variety.abTensor) g)
+            K))
+        0
+New.Variety.abTensor_shortExact : ∀ {C : Type 1} [inst : CategoryTheory.Category.{0, 1} C] {G G' E : New.Variety.AbFunctor.{0, 1} C}
+  {f : Quiver.Hom.{1, 2} G' E} {g : Quiver.Hom.{1, 2} E G} [New.Variety.HasFlatValues G]
+  {hfg : Eq.{2} (CategoryTheory.CategoryStruct.comp.{1, 2} f g) 0},
+  CategoryTheory.ShortComplex.ShortExact.{1, 2} (CategoryTheory.ShortComplex.mk.{1, 2} f g hfg) →
+    ∀ (K : New.Variety.AbFunctor.{0, 1} C),
+      CategoryTheory.ShortComplex.ShortExact.{1, 2}
+        (CategoryTheory.ShortComplex.mk.{1, 2}
+          (CategoryTheory.NatTrans.app.{1, 1, 2, 2}
+            (CategoryTheory.Functor.map.{1, 2, 2, 2}
+              (CategoryTheory.Functor.flip.{1, 1, 1, 2, 2, 2} New.Variety.abTensor) f)
+            K)
+          (CategoryTheory.NatTrans.app.{1, 1, 2, 2}
+            (CategoryTheory.Functor.map.{1, 2, 2, 2}
+              (CategoryTheory.Functor.flip.{1, 1, 1, 2, 2, 2} New.Variety.abTensor) g)
+            K)
+          ⋯)
+New.Variety.algebraMapInv_exteriorMap : ∀ {T T' M M' : Type} [inst : CommRing.{0} T] [inst_1 : CommRing.{0} T'] [inst_2 : AddCommGroup.{0} M]
+  [inst_3 : AddCommGroup.{0} M'] [inst_4 : _root_.Module.{0, 0} T M] [inst_5 : _root_.Module.{0, 0} T' M']
+  {a : RingHom.{0, 0} T T'} (m : LinearMap.{0, 0, 0, 0} a M M') (x : ExteriorAlgebra.{0, 0} T M),
+  Eq.{1} (ExteriorAlgebra.algebraMapInv.{0, 0} ((New.Variety.exteriorMap m) x))
+    (a (ExteriorAlgebra.algebraMapInv.{0, 0} x))
+New.Variety.contraction : {T T' M M' : Type} →
+  [inst : CommRing.{0} T] →
+    [inst_1 : CommRing.{0} T'] →
+      [inst_2 : AddCommGroup.{0} M] →
+        [inst_3 : AddCommGroup.{0} M'] →
+          [inst_4 : _root_.Module.{0, 0} T M] →
+            [inst_5 : _root_.Module.{0, 0} T' M'] →
+              {a : RingHom.{0, 0} T T'} →
+                LinearMap.{0, 0, 0, 0} a M (Prod.{0, 0} T' M') →
+                  LinearMap.{0, 0, 0, 0} a (ExteriorAlgebra.{0, 0} T M) (ExteriorAlgebra.{0, 0} T' M')
+New.Variety.contraction_mul : ∀ {T T' M M' : Type} [inst : CommRing.{0} T] [inst_1 : CommRing.{0} T'] [inst_2 : AddCommGroup.{0} M]
+  [inst_3 : AddCommGroup.{0} M'] [inst_4 : _root_.Module.{0, 0} T M] [inst_5 : _root_.Module.{0, 0} T' M']
+  {a : RingHom.{0, 0} T T'} (φ : LinearMap.{0, 0, 0, 0} a M (Prod.{0, 0} T' M'))
+  {s : LinearMap.{0, 0, 0, 0} (RingHom.id.{0} T') M' M'},
+  (∀ (m : M'), Eq.{1} (s m) (Neg.neg.{0} m)) →
+    ∀ (x y : ExteriorAlgebra.{0, 0} T M),
+      Eq.{1} ((New.Variety.contraction φ) (HMul.hMul.{0, 0, 0} x y))
+        (HAdd.hAdd.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} ((New.Variety.exteriorMap s) ((New.Variety.exteriorMapSnd φ) x))
+            ((New.Variety.contraction φ) y))
+          (HMul.hMul.{0, 0, 0} ((New.Variety.contraction φ) x) ((New.Variety.exteriorMapSnd φ) y)))
+New.Variety.contraction_one : ∀ {T T' M M' : Type} [inst : CommRing.{0} T] [inst_1 : CommRing.{0} T'] [inst_2 : AddCommGroup.{0} M]
+  [inst_3 : AddCommGroup.{0} M'] [inst_4 : _root_.Module.{0, 0} T M] [inst_5 : _root_.Module.{0, 0} T' M']
+  {a : RingHom.{0, 0} T T'} (φ : LinearMap.{0, 0, 0, 0} a M (Prod.{0, 0} T' M')),
+  Eq.{1} ((New.Variety.contraction φ) 1) 0
+New.Variety.contraction_ι_mul : ∀ {T T' M M' : Type} [inst : CommRing.{0} T] [inst_1 : CommRing.{0} T'] [inst_2 : AddCommGroup.{0} M]
+  [inst_3 : AddCommGroup.{0} M'] [inst_4 : _root_.Module.{0, 0} T M] [inst_5 : _root_.Module.{0, 0} T' M']
+  {a : RingHom.{0, 0} T T'} (φ : LinearMap.{0, 0, 0, 0} a M (Prod.{0, 0} T' M')) (m : M)
+  (x : ExteriorAlgebra.{0, 0} T M),
+  Eq.{1} ((New.Variety.contraction φ) (HMul.hMul.{0, 0, 0} ((ExteriorAlgebra.ι.{0, 0} T) m) x))
+    (HSub.hSub.{0, 0, 0} (HSMul.hSMul.{0, 0, 0} (φ m).1 ((New.Variety.exteriorMapSnd φ) x))
+      (HMul.hMul.{0, 0, 0} ((ExteriorAlgebra.ι.{0, 0} T') (φ m).2) ((New.Variety.contraction φ) x)))
+New.Variety.exteriorMapSnd : {T T' M M' : Type} →
+  [inst : CommRing.{0} T] →
+    [inst_1 : CommRing.{0} T'] →
+      [inst_2 : AddCommGroup.{0} M] →
+        [inst_3 : AddCommGroup.{0} M'] →
+          [inst_4 : _root_.Module.{0, 0} T M] →
+            [inst_5 : _root_.Module.{0, 0} T' M'] →
+              {a : RingHom.{0, 0} T T'} →
+                LinearMap.{0, 0, 0, 0} a M (Prod.{0, 0} T' M') →
+                  RingHom.{0, 0} (ExteriorAlgebra.{0, 0} T M) (ExteriorAlgebra.{0, 0} T' M')

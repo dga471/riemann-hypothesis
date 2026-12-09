@@ -1,0 +1,74 @@
+New.IsProfiniteRing.eqLocus.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {σ : RingHom.{u_1, u_1} R R} {p : ℕ},
+  New.IsProfiniteRing.{u_1} R →
+    New.IsTameAtLevel.{u_1} σ p 0 → New.IsProfiniteRing.{u_1} ↥(RingHom.eqLocus.{u_1, u_1} σ 1)
+New.IsProfiniteRing.of_addEquiv_pi.{u_1, u_2, u_3} : ∀ {R : Type u_1} {n : Type u_2} {B : Type u_3} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_3} B] [Fintype.{u_2} n],
+  New.IsProfiniteRing.{u_1} R → ∀ (coords : AddEquiv.{u_3, max u_1 u_2} B (n → R)), New.IsProfiniteRing.{u_3} B
+New.IsTameAtLevel.apply_eq_self.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {σ : RingHom.{u_1, u_1} R R} {p : ℕ} {m : R},
+  New.IsTameAtLevel.{u_1} σ p m → Eq.{u_1 + 1} (σ m) m
+New.IsTameAtLevel.exists_dvd_sum_sub_one.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {σ : RingHom.{u_1, u_1} R R} {p : ℕ} {m : R},
+  New.IsTameAtLevel.{u_1} σ p m →
+    ∃ e, Dvd.dvd.{u_1} m (HSub.hSub.{u_1, u_1, u_1} (∑ i ∈ Finset.range p, (HPow.hPow.{u_1, 0, u_1} σ i) e) 1)
+New.IsTameAtLevel.exists_prod_range_pow_apply_eq.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {σ : RingHom.{u_1, u_1} R R} {p : ℕ} {m x : R},
+  New.IsTameAtLevel.{u_1} σ p m →
+    Finite.{u_1 + 1} R ∨ New.IsProfiniteRing.{u_1} R →
+      IsUnit.{u_1} x →
+        Eq.{u_1 + 1} (σ x) x →
+          Dvd.dvd.{u_1} m (HSub.hSub.{u_1, u_1, u_1} x 1) →
+            ∃ z,
+              Dvd.dvd.{u_1} m (HSub.hSub.{u_1, u_1, u_1} (↑z) 1) ∧
+                Dvd.dvd.{u_1} m (HSub.hSub.{u_1, u_1, u_1} (↑(Inv.inv.{u_1} z)) 1) ∧
+                  Eq.{u_1 + 1} (∏ i ∈ Finset.range p, (HPow.hPow.{u_1, 0, u_1} σ i) ↑z) x
+New.IsTameAtLevel.hilbert90_gl.{u_1, u_2} : ∀ {R : Type u_1} {n : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : Fintype.{u_2} n] {σ : RingHom.{u_1, u_1} R R}
+  {p : ℕ} {m : R} [inst_2 : DecidableEq.{u_2 + 1} n],
+  New.IsTameAtLevel.{u_1} σ p m →
+    IsArtinianRing.{u_1} R ∨ New.IsProfiniteRing.{u_1} R →
+      ∀ (c : Matrix.GeneralLinearGroup.{u_2, u_1} n R) {Y : Matrix.{u_2, u_2, u_1} n n R},
+        Eq.{max (u_1 + 1) (u_2 + 1)} (↑c)
+            (HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2} 1 (HSMul.hSMul.{u_1, max u_1 u_2, max u_1 u_2} m Y)) →
+          Eq.{max (u_1 + 1) (u_2 + 1)}
+              (New.twistedNorm.{max u_1 u_2} (⇑(Matrix.GeneralLinearGroup.map.{u_2, u_1, u_1} σ)) p c) 1 →
+            ∃ k W,
+              Eq.{max (u_1 + 1) (u_2 + 1)}
+                  (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2} (↑c) (Matrix.map.{u_1, u_1, u_2, u_2} ↑k ⇑σ)) ↑k ∧
+                Eq.{max (u_1 + 1) (u_2 + 1)} (↑k)
+                  (HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2} 1
+                    (HSMul.hSMul.{u_1, max u_1 u_2, max u_1 u_2} m W))
+New.IsTameAtLevel.hilbert90_unit.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {σ : RingHom.{u_1, u_1} R R} {p : ℕ} {m x : R},
+  New.IsTameAtLevel.{u_1} σ p m →
+    IsArtinianRing.{u_1} R ∨ New.IsProfiniteRing.{u_1} R →
+      IsUnit.{u_1} x →
+        Dvd.dvd.{u_1} m (HSub.hSub.{u_1, u_1, u_1} x 1) →
+          Eq.{u_1 + 1} (∏ i ∈ Finset.range p, (HPow.hPow.{u_1, 0, u_1} σ i) x) 1 →
+            ∃ g,
+              Dvd.dvd.{u_1} m (HSub.hSub.{u_1, u_1, u_1} (↑g) 1) ∧ Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} x (σ ↑g)) ↑g
+New.IsTameAtLevel.mem_of_forall_sub_mem.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {σ : RingHom.{u_1, u_1} R R} {p : ℕ} {m : R},
+  New.IsTameAtLevel.{u_1} σ p m →
+    ∀ {i : ℕ},
+      Membership.mem.{0, 0} (Set.Ioo.{0} 0 p) i →
+        ∀ (P : Ideal.{u_1} R) [Ideal.IsPrime.{u_1} P],
+          (∀ (y : R), Membership.mem.{u_1, u_1} P (HSub.hSub.{u_1, u_1, u_1} ((HPow.hPow.{u_1, 0, u_1} σ i) y) y)) →
+            Membership.mem.{u_1, u_1} P m
+New.IsTameAtLevel.of_semiconj.{u_1, u_3} : ∀ {R : Type u_1} {B : Type u_3} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_3} B] {σ : RingHom.{u_1, u_1} R R}
+  {p : ℕ} {m : R} {θ : RingHom.{u_3, u_3} B B},
+  New.IsTameAtLevel.{u_1} σ p m →
+    ∀ (f : RingHom.{u_1, u_3} R B),
+      Function.Semiconj.{u_1, u_3} ⇑f ⇑σ ⇑θ →
+        Eq.{u_3 + 1} (HPow.hPow.{u_3, 0, u_3} θ p) 1 → New.IsTameAtLevel.{u_3} θ p (f m)
+New.IsTameAtLevel.of_sq_eq_one_of_isUnit_sub.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {σ : RingHom.{u_1, u_1} R R} {m x : R},
+  Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} σ 2) 1 →
+    IsUnit.{u_1} (HSub.hSub.{u_1, u_1, u_1} x (σ x)) → Eq.{u_1 + 1} (σ m) m → New.IsTameAtLevel.{u_1} σ 2 m
+New.IsTameAtLevel.pos.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {σ : RingHom.{u_1, u_1} R R} {p : ℕ} {m : R},
+  New.IsTameAtLevel.{u_1} σ p m → LT.lt.{0} 0 p
+New.IsTameAtLevel.pow_eq_one.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {σ : RingHom.{u_1, u_1} R R} {p : ℕ} {m : R},
+  New.IsTameAtLevel.{u_1} σ p m → Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} σ p) 1
+New.isFixedPt_prod_range_pow_apply.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {σ : RingHom.{u_1, u_1} R R} {p : ℕ} {x : R},
+  Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} σ p) 1 →
+    Function.IsFixedPt.{u_1} (⇑σ) (∏ i ∈ Finset.range p, (HPow.hPow.{u_1, 0, u_1} σ i) x)
+New.isProfiniteRing_intAdeles.{u_4} : ∀ {E : Type u_4} [inst : Field.{u_4} E] [inst_1 : NumberField.{u_4} E], New.IsProfiniteRing.{u_4} ↥(New.Ô.{u_4} E)
+New.isTameAtLevel_gal.{u_4, u_5} : ∀ {K : Type u_4} {L : Type u_5} [inst : Field.{u_4} K] [inst_1 : Field.{u_5} L] [inst_2 : Algebra.{u_4, u_5} K L]
+  (σ : Gal(L/K)) [Finite.{u_5 + 1} Gal(L/K)], New.IsTameAtLevel.{u_5} (↑σ) (orderOf.{u_5} σ) 1
+New.isTameAtLevel_one.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {m : R}, New.IsTameAtLevel.{u_1} 1 1 m
+New.iterate_mul_apply.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {σ : RingHom.{u_1, u_1} R R} {p : ℕ} {m : R} (x : R),
+  Eq.{u_1 + 1} (Nat.iterate.{u_1 + 1} (fun y => HMul.hMul.{u_1, u_1, u_1} m (σ y)) p x)
+    (HMul.hMul.{u_1, u_1, u_1} (∏ i ∈ Finset.range p, (HPow.hPow.{u_1, 0, u_1} σ i) m)
+      ((HPow.hPow.{u_1, 0, u_1} σ p) x))

@@ -1,0 +1,114 @@
+New.CharUnramifiedAt.{u_1} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    [inst_1 : NumberField.{u_1} K] →
+      MonoidHom.{u_1, 0} (Units.{u_1} (New.𝔸f.{u_1} K)) (Units.{0} ℂ) → New.FinPlace.{u_1} K → Prop
+New.HasPrimeDensity.{u_1} : {K : Type u_1} → [inst : Field.{u_1} K] → [NumberField.{u_1} K] → (New.FinPlace.{u_1} K → ℂ) → ℂ → Prop
+New.HasPrimeDensity.congr_simp.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : NumberField.{u_1} K] (a a_1 : New.FinPlace.{u_1} K → ℂ),
+  Eq.{u_1 + 1} a a_1 →
+    ∀ (l l_1 : ℂ), Eq.{1} l l_1 → Eq.{1} (New.HasPrimeDensity.{u_1} a l) (New.HasPrimeDensity.{u_1} a_1 l_1)
+New.HasPrimeDensity.re_le_re.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : NumberField.{u_1} K] {a b : New.FinPlace.{u_1} K → ℂ} {l l' : ℂ},
+  New.HasPrimeDensity.{u_1} a l →
+    New.HasPrimeDensity.{u_1} b l' →
+      (∀ᶠ (v : New.FinPlace.{u_1} K) in Filter.cofinite.{u_1},
+          Nat.Prime (New.FinPlace.q.{u_1} v) → LE.le.{0} (a v).re (b v).re) →
+        LE.le.{0} l.re l'.re
+New.HasPrimeDensity.sum.{u_1, u_2} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : NumberField.{u_1} K] {ι : Type u_2} [inst_2 : Fintype.{u_2} ι]
+  {a : ι → New.FinPlace.{u_1} K → ℂ} (w : ι → ℂ) {l : ι → ℂ},
+  (∀ (i : ι), New.HasPrimeDensity.{u_1} (a i) (l i)) →
+    New.HasPrimeDensity.{u_1} (fun v => ∑ i, HMul.hMul.{0, 0, 0} (w i) (a i v)) (∑ i, HMul.hMul.{0, 0, 0} (w i) (l i))
+New.IsHeckeOfType.{u_1} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    [inst_1 : NumberField.{u_1} K] →
+      MonoidHom.{u_1, 0} (Units.{u_1} (New.𝔸f.{u_1} K)) (Units.{0} ℂ) →
+        (NumberField.InfinitePlace.{u_1} K → ℤ) → [New.PlaceEmbedding.{u_1} K] → Prop
+New.eulerProd.{u_1} : {K : Type u_1} → [inst : Field.{u_1} K] → [NumberField.{u_1} K] → (New.FinPlace.{u_1} K → ℂ) → ℝ → ℂ
+New.eulerProd.congr_simp.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : NumberField.{u_1} K] (a a_1 : New.FinPlace.{u_1} K → ℂ),
+  Eq.{u_1 + 1} a a_1 →
+    ∀ (a_2 a_3 : ℝ), Eq.{1} a_2 a_3 → Eq.{1} (New.eulerProd.{u_1} a a_2) (New.eulerProd.{u_1} a_1 a_3)
+New.eulerProd_eq_exp.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : NumberField.{u_1} K] {a : New.FinPlace.{u_1} K → ℂ} {s : ℝ},
+  (∀ (v : New.FinPlace.{u_1} K), LE.le.{0} (norm.{0} (a v)) 1) →
+    LT.lt.{0} 1 s →
+      have logFactor := fun s v =>
+        Complex.log
+          (HAdd.hAdd.{0, 0, 0} 1
+            (Neg.neg.{0}
+              (HMul.hMul.{0, 0, 0} (a v) (HPow.hPow.{0, 0, 0} (↑(New.FinPlace.q.{u_1} v)) (Neg.neg.{0} ↑s)))));
+      Eq.{1} (New.eulerProd.{u_1} a s) (Complex.exp (Neg.neg.{0} (∑' (v : New.FinPlace.{u_1} K), logFactor s v))) ∧
+        Summable.{0, u_1} (logFactor s) ∧
+          ContinuousAt.{0, 0} (fun t => Neg.neg.{0} (∑' (v : New.FinPlace.{u_1} K), logFactor t v)) s
+New.eulerProd_eq_exp_neg_tsum_log_of_norm_le_one.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : NumberField.{u_1} K] {a : New.FinPlace.{u_1} K → ℂ} {s : ℝ},
+  (∀ (v : New.FinPlace.{u_1} K), LE.le.{0} (norm.{0} (a v)) 1) →
+    LT.lt.{0} 1 s →
+      Eq.{1} (New.eulerProd.{u_1} a s)
+        (Complex.exp
+          (Neg.neg.{0}
+            (∑' (v : New.FinPlace.{u_1} K),
+              Complex.log
+                (HAdd.hAdd.{0, 0, 0} 1
+                  (Neg.neg.{0}
+                    (HMul.hMul.{0, 0, 0} (a v) (HPow.hPow.{0, 0, 0} (↑(New.FinPlace.q.{u_1} v)) (Neg.neg.{0} ↑s))))))))
+New.eulerProd_erase.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : NumberField.{u_1} K] {a : New.FinPlace.{u_1} K → ℂ},
+  (∀ (v : New.FinPlace.{u_1} K), LE.le.{0} (norm.{0} (a v)) 1) →
+    ∀ (Q : Finset.{u_1} (New.FinPlace.{u_1} K)),
+      have P := fun s =>
+        ∏ w ∈ Q,
+          HSub.hSub.{0, 0, 0} 1
+            (HMul.hMul.{0, 0, 0} (a w) (HPow.hPow.{0, 0, 0} (↑(New.FinPlace.q.{u_1} w)) (Neg.neg.{0} s)));
+      AnalyticAt.{0, 0, 0} ℝ (Function.comp.{1, 1, 1} P Complex.ofReal) 1 ∧
+        Ne.{1} (P 1) 0 ∧
+          ∀ (s : ℝ),
+            GT.gt.{0} s 1 →
+              Eq.{1} (New.eulerProd.{u_1} (Set.indicator.{u_1, 0} (compl.{u_1} ↑Q) a) s)
+                (HMul.hMul.{0, 0, 0} (New.eulerProd.{u_1} a s) (P ↑s))
+New.eulerProd_ne_zero_and_abs_log_norm_le.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : NumberField.{u_1} K] {a : New.FinPlace.{u_1} K → ℂ} {s : ℝ},
+  (∀ (v : New.FinPlace.{u_1} K), LE.le.{0} (norm.{0} (a v)) 1) →
+    ∀ {σ : ℝ},
+      LE.le.{0} 2 σ →
+        LE.le.{0} σ s →
+          Ne.{1} (New.eulerProd.{u_1} a s) 0 ∧
+            LE.le.{0} (abs.{0} (Real.log (norm.{0} (New.eulerProd.{u_1} a s))))
+              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ↑(Module.finrank.{0, u_1} ℚ K))
+                (HPow.hPow.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} 2 σ)))
+New.frequently_prime_q.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : NumberField.{u_1} K],
+  ∃ᶠ (w : New.FinPlace.{u_1} K) in Filter.cofinite.{u_1}, Nat.Prime (New.FinPlace.q.{u_1} w)
+New.hasPrimeDensity_card_degree_one.{u_1, u_2} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : NumberField.{u_1} K] (L : Type u_2) [inst_2 : Field.{u_2} L]
+  [inst_3 : NumberField.{u_2} L] [inst_4 : Algebra.{u_1, u_2} K L] (c : ℂ),
+  New.HasPrimeDensity.{u_1}
+    (fun v =>
+      HMul.hMul.{0, 0, 0} c
+        ↑(Set.ncard.{u_2}
+            (Set.ofPred.{u_2} fun w =>
+              Eq.{u_1 + 1} (New.FinPlace.below.{u_2, u_1} K w) v ∧
+                Eq.{1} (New.FinPlace.q.{u_2} w) (New.FinPlace.q.{u_1} v))))
+    c
+New.hasPrimeDensity_const.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : NumberField.{u_1} K] (c : ℂ), New.HasPrimeDensity.{u_1} (fun x => c) c
+New.hasPrimeDensity_of_tendsto.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : NumberField.{u_1} K] {a : New.FinPlace.{u_1} K → ℂ},
+  (∀ (v : New.FinPlace.{u_1} K), LE.le.{0} (norm.{0} (a v)) 1) →
+    ∀ {l c : ℂ},
+      Ne.{1} c 0 →
+        Filter.Tendsto.{0, 0}
+            (fun s =>
+              HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑s) 1) l) (New.eulerProd.{u_1} a s))
+            (nhdsWithin.{0} 1 (Set.Ioi.{0} 1)) (nhds.{0} c) →
+          New.HasPrimeDensity.{u_1} a l
+New.hasProd_eulerProd.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : NumberField.{u_1} K] {a : New.FinPlace.{u_1} K → ℂ} {s : ℝ},
+  (∀ (v : New.FinPlace.{u_1} K), LE.le.{0} (norm.{0} (a v)) 1) →
+    LT.lt.{0} 1 s →
+      HasProd.{0, u_1}
+        (fun v =>
+          Inv.inv.{0}
+            (HSub.hSub.{0, 0, 0} 1
+              (HMul.hMul.{0, 0, 0} (a v) (HPow.hPow.{0, 0, 0} (↑(New.FinPlace.q.{u_1} v)) (Neg.neg.{0} ↑s)))))
+        (New.eulerProd.{u_1} a s)
+New.hasSum_eulerProd.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] [inst_1 : NumberField.{u_1} K] {s : ℝ}
+  (χ : MonoidHom.{u_1, 0} (Ideal.{u_1} (NumberField.RingOfIntegers.{u_1} K)) ℂ),
+  (∀ (I : Ideal.{u_1} (NumberField.RingOfIntegers.{u_1} K)), LE.le.{0} (norm.{0} (χ I)) 1) →
+    LT.lt.{0} 1 s →
+      HasSum.{0, u_1}
+        (fun I => HMul.hMul.{0, 0, 0} (χ I) (HPow.hPow.{0, 0, 0} (↑(Ideal.absNorm.{u_1} I)) (Neg.neg.{0} ↑s)))
+        (New.eulerProd.{u_1} (fun v => χ (IsDedekindDomain.HeightOneSpectrum.asIdeal.{u_1} v)) s)
+New.heckeCoeff.{u_1} : {K : Type u_1} →
+  [inst : Field.{u_1} K] →
+    [inst_1 : NumberField.{u_1} K] →
+      MonoidHom.{u_1, 0} (Units.{u_1} (New.𝔸f.{u_1} K)) (Units.{0} ℂ) →
+        Set.{u_1} (New.FinPlace.{u_1} K) → New.FinPlace.{u_1} K → ℂ

@@ -1,0 +1,305 @@
+New.DiscreteSeries.besselValueRep.{u_1} : {𝔰 : New.Shape} →
+  {I : Type u_1} →
+    [inst : Fintype.{u_1} I] →
+      [inst_1 : DecidableEq.{u_1 + 1} I] →
+        MonoidHom.{0, u_1} ↥(New.U.{0, 0} 1) ↥(Matrix.unitaryGroup.{u_1, 0} I ℂ) →
+          MonoidHom.{0, u_1} ↥(New.U.{0, 0} 1)
+            ↥(unitary.{u_1}
+                (ContinuousLinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ) (EuclideanSpace.{0, u_1} ℂ I)
+                  (EuclideanSpace.{0, u_1} ℂ I)))
+New.IsBesselFunction.{u_1} : {𝔰 : New.Shape} →
+  {I : Type u_1} →
+    [inst : Fintype.{u_1} I] →
+      [inst_1 : DecidableEq.{u_1 + 1} I] →
+        MonoidHom.{0, u_1} ↥(New.U.{0, 0} 1) ↥(Matrix.unitaryGroup.{u_1, 0} I ℂ) →
+          (↥𝔰.G₁ → EuclideanSpace.{0, u_1} ℂ I) → Prop
+New.IsBesselFunction.map_unipotent_mul.{u_1} : ∀ {𝔰 : New.Shape} {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  {rep : MonoidHom.{0, u_1} ↥(New.U.{0, 0} 1) ↥(Matrix.unitaryGroup.{u_1, 0} I ℂ)}
+  {F : ↥𝔰.G₁ → EuclideanSpace.{0, u_1} ℂ I},
+  New.IsBesselFunction.{u_1} rep F →
+    ∀ (n : ↥(New.Shape.Form.G.{0} (New.middleGram.{0} 𝔰 1))),
+      Membership.mem.{0, 0} New.besselU.{0} n →
+        ∀ (y : ↥𝔰.G₁),
+          Eq.{u_1 + 1} (F (HMul.hMul.{0, 0, 0} n y)) (HSMul.hSMul.{0, u_1, u_1} (New.wave (New.simpleRootSum n)) (F y))
+New.IsBesselFunction.map_unitary_mul.{u_1} : ∀ {𝔰 : New.Shape} {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  {rep : MonoidHom.{0, u_1} ↥(New.U.{0, 0} 1) ↥(Matrix.unitaryGroup.{u_1, 0} I ℂ)}
+  {F : ↥𝔰.G₁ → EuclideanSpace.{0, u_1} ℂ I},
+  New.IsBesselFunction.{u_1} rep F →
+    ∀ (h : ↥(New.U.{0, 0} 1)) (y : ↥𝔰.G₁),
+      Eq.{u_1 + 1} (F (HMul.hMul.{0, 0, 0} (New.RealPlace.embedH h) y))
+        ((Matrix.toEuclideanCLM.{0, u_1} ↑(rep h)) (F y))
+New.IsBesselFunction.mk.{u_1} : ∀ {𝔰 : New.Shape} {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  {rep : MonoidHom.{0, u_1} ↥(New.U.{0, 0} 1) ↥(Matrix.unitaryGroup.{u_1, 0} I ℂ)}
+  {F : ↥𝔰.G₁ → EuclideanSpace.{0, u_1} ℂ I},
+  New.IsBoundedMeasurable.{0, u_1} F →
+    (∀ (n : ↥(New.Shape.Form.G.{0} (New.middleGram.{0} 𝔰 1))),
+        Membership.mem.{0, 0} New.besselU.{0} n →
+          ∀ (y : ↥𝔰.G₁),
+            Eq.{u_1 + 1} (F (HMul.hMul.{0, 0, 0} n y))
+              (HSMul.hSMul.{0, u_1, u_1} (New.wave (New.simpleRootSum n)) (F y))) →
+      (∀ (h : ↥(New.U.{0, 0} 1)) (y : ↥𝔰.G₁),
+          Eq.{u_1 + 1} (F (HMul.hMul.{0, 0, 0} (New.RealPlace.embedH h) y))
+            ((Matrix.toEuclideanCLM.{0, u_1} ↑(rep h)) (F y))) →
+        New.IsBesselFunction.{u_1} rep F
+New.IsBesselFunction.rec.{u, u_1} : {𝔰 : New.Shape} →
+  {I : Type u_1} →
+    [inst : Fintype.{u_1} I] →
+      [inst_1 : DecidableEq.{u_1 + 1} I] →
+        {rep : MonoidHom.{0, u_1} ↥(New.U.{0, 0} 1) ↥(Matrix.unitaryGroup.{u_1, 0} I ℂ)} →
+          {F : ↥𝔰.G₁ → EuclideanSpace.{0, u_1} ℂ I} →
+            {motive : New.IsBesselFunction.{u_1} rep F → Sort u} →
+              ((toIsBoundedMeasurable : New.IsBoundedMeasurable.{0, u_1} F) →
+                  (map_unipotent_mul :
+                      ∀ (n : ↥(New.Shape.Form.G.{0} (New.middleGram.{0} 𝔰 1))),
+                        Membership.mem.{0, 0} New.besselU.{0} n →
+                          ∀ (y : ↥𝔰.G₁),
+                            Eq.{u_1 + 1} (F (HMul.hMul.{0, 0, 0} n y))
+                              (HSMul.hSMul.{0, u_1, u_1} (New.wave (New.simpleRootSum n)) (F y))) →
+                    (map_unitary_mul :
+                        ∀ (h : ↥(New.U.{0, 0} 1)) (y : ↥𝔰.G₁),
+                          Eq.{u_1 + 1} (F (HMul.hMul.{0, 0, 0} (New.RealPlace.embedH h) y))
+                            ((Matrix.toEuclideanCLM.{0, u_1} ↑(rep h)) (F y))) →
+                      motive ⋯) →
+                (t : New.IsBesselFunction.{u_1} rep F) → motive t
+New.IsBesselFunction.toIsBoundedMeasurable.{u_1} : ∀ {𝔰 : New.Shape} {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  {rep : MonoidHom.{0, u_1} ↥(New.U.{0, 0} 1) ↥(Matrix.unitaryGroup.{u_1, 0} I ℂ)}
+  {F : ↥𝔰.G₁ → EuclideanSpace.{0, u_1} ℂ I}, New.IsBesselFunction.{u_1} rep F → New.IsBoundedMeasurable.{0, u_1} F
+New.RealPlace.IsFreeEntry : {𝔰 : New.Shape} → Prod.{0, 0} (Fin 𝔰.ϱ) 𝔰.BesselIndex → Prop
+New.RealPlace.IsFreeEntry.match_1.congr_eq_1.{u_1} : ∀ {𝔰 : New.Shape} (motive : Prod.{0, 0} (Fin 𝔰.ϱ) 𝔰.BesselIndex → Sort u_1) (x : Prod.{0, 0} (Fin 𝔰.ϱ) 𝔰.BesselIndex)
+  (h_1 : (a b : Fin 𝔰.ϱ) → motive (Prod.mk.{0, 0} a (Sum.inl.{0, 0} b)))
+  (h_2 : (a b : Fin 𝔰.ϱ) → motive (Prod.mk.{0, 0} a (Sum.inr.{0, 0} (Sum.inr.{0, 0} b))))
+  (h_3 : (fst : Fin 𝔰.ϱ) → (val : 𝔰.MiddleIndex) → motive (Prod.mk.{0, 0} fst (Sum.inr.{0, 0} (Sum.inl.{0, 0} val))))
+  (a b : Fin 𝔰.ϱ),
+  Eq.{1} x (Prod.mk.{0, 0} a (Sum.inl.{0, 0} b)) →
+    HEq.{u_1}
+      (match x with
+      | Prod.mk.{0, 0} a (Sum.inl.{0, 0} b) => h_1 a b
+      | Prod.mk.{0, 0} a (Sum.inr.{0, 0} (Sum.inr.{0, 0} b)) => h_2 a b
+      | Prod.mk.{0, 0} fst (Sum.inr.{0, 0} (Sum.inl.{0, 0} val)) => h_3 fst val)
+      (h_1 a b)
+New.RealPlace.IsFreeEntry.match_1.congr_eq_2.{u_1} : ∀ {𝔰 : New.Shape} (motive : Prod.{0, 0} (Fin 𝔰.ϱ) 𝔰.BesselIndex → Sort u_1) (x : Prod.{0, 0} (Fin 𝔰.ϱ) 𝔰.BesselIndex)
+  (h_1 : (a b : Fin 𝔰.ϱ) → motive (Prod.mk.{0, 0} a (Sum.inl.{0, 0} b)))
+  (h_2 : (a b : Fin 𝔰.ϱ) → motive (Prod.mk.{0, 0} a (Sum.inr.{0, 0} (Sum.inr.{0, 0} b))))
+  (h_3 : (fst : Fin 𝔰.ϱ) → (val : 𝔰.MiddleIndex) → motive (Prod.mk.{0, 0} fst (Sum.inr.{0, 0} (Sum.inl.{0, 0} val))))
+  (a b : Fin 𝔰.ϱ),
+  Eq.{1} x (Prod.mk.{0, 0} a (Sum.inr.{0, 0} (Sum.inr.{0, 0} b))) →
+    HEq.{u_1}
+      (match x with
+      | Prod.mk.{0, 0} a (Sum.inl.{0, 0} b) => h_1 a b
+      | Prod.mk.{0, 0} a (Sum.inr.{0, 0} (Sum.inr.{0, 0} b)) => h_2 a b
+      | Prod.mk.{0, 0} fst (Sum.inr.{0, 0} (Sum.inl.{0, 0} val)) => h_3 fst val)
+      (h_2 a b)
+New.RealPlace.IsFreeEntry.match_1.congr_eq_3.{u_1} : ∀ {𝔰 : New.Shape} (motive : Prod.{0, 0} (Fin 𝔰.ϱ) 𝔰.BesselIndex → Sort u_1) (x : Prod.{0, 0} (Fin 𝔰.ϱ) 𝔰.BesselIndex)
+  (h_1 : (a b : Fin 𝔰.ϱ) → motive (Prod.mk.{0, 0} a (Sum.inl.{0, 0} b)))
+  (h_2 : (a b : Fin 𝔰.ϱ) → motive (Prod.mk.{0, 0} a (Sum.inr.{0, 0} (Sum.inr.{0, 0} b))))
+  (h_3 : (fst : Fin 𝔰.ϱ) → (val : 𝔰.MiddleIndex) → motive (Prod.mk.{0, 0} fst (Sum.inr.{0, 0} (Sum.inl.{0, 0} val))))
+  (fst : Fin 𝔰.ϱ) (val : 𝔰.MiddleIndex),
+  Eq.{1} x (Prod.mk.{0, 0} fst (Sum.inr.{0, 0} (Sum.inl.{0, 0} val))) →
+    HEq.{u_1}
+      (match x with
+      | Prod.mk.{0, 0} a (Sum.inl.{0, 0} b) => h_1 a b
+      | Prod.mk.{0, 0} a (Sum.inr.{0, 0} (Sum.inr.{0, 0} b)) => h_2 a b
+      | Prod.mk.{0, 0} fst (Sum.inr.{0, 0} (Sum.inl.{0, 0} val)) => h_3 fst val)
+      (h_3 fst val)
+New.RealPlace.IsFreeEntry₀ : {𝔰 : New.Shape} → Prod.{0, 0} (Fin 𝔰.ϱ) 𝔰.BesselIndex → Prop
+New.RealPlace.J₁_eq : ∀ {𝔰 : New.Shape},
+  Eq.{1} 𝔰.J₁
+    (HSub.hSub.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0}
+        (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 𝔰.isotropicCols (Matrix.conjTranspose.{0, 0, 0} 𝔰.dualCols))
+          (HMul.hMul.{0, 0, 0} 𝔰.dualCols (Matrix.conjTranspose.{0, 0, 0} 𝔰.isotropicCols)))
+        (HMul.hMul.{0, 0, 0} 𝔰.definiteCols (Matrix.conjTranspose.{0, 0, 0} 𝔰.definiteCols)))
+      (HMul.hMul.{0, 0, 0} 𝔰.zCol (Matrix.conjTranspose.{0, 0, 0} 𝔰.zCol)))
+New.RealPlace.UpperEntries : ℕ → Type
+New.RealPlace.actOnCols.{u_1} : {𝔰 : New.Shape} →
+  {m : Type u_1} →
+    [Fintype.{u_1} m] →
+      Matrix.{0, u_1, 0} 𝔰.BesselIndex m ℂ → Matrix.{u_1, u_1, 0} m m ℂ → Matrix.{0, 0, 0} 𝔰.BesselIndex 𝔰.BesselIndex ℂ
+New.RealPlace.coe_embedH : ∀ {𝔰 : New.Shape} (h : ↥(New.U.{0, 0} 1)),
+  Eq.{1} (↑↑(New.RealPlace.embedH h)) (New.RealPlace.actOnCols.{0} 𝔰.definiteCols ↑↑h)
+New.RealPlace.conjTranspose_definiteCols_mul_self : ∀ {𝔰 : New.Shape}, Eq.{1} (HMul.hMul.{0, 0, 0} (Matrix.conjTranspose.{0, 0, 0} 𝔰.definiteCols) 𝔰.definiteCols) 1
+New.RealPlace.continuous_unitriangularMatrix : ∀ {j : ℕ}, Continuous.{0, 0} New.RealPlace.unitriangularMatrix
+New.RealPlace.embedH : {𝔰 : New.Shape} → ↥(New.U.{0, 0} 1) → ↥(New.Shape.Form.G.{0} (New.middleGram.{0} 𝔰 1))
+New.RealPlace.embedH_eq_one_of_mem_besselU0 : ∀ {𝔰 : New.Shape} {h : ↥(New.U.{0, 0} 1)},
+  Membership.mem.{0, 0} New.besselU0.{0} (New.RealPlace.embedH h) → Eq.{1} (New.RealPlace.embedH h) 1
+New.RealPlace.embedH_mul_definiteCols : ∀ {𝔰 : New.Shape} (h : ↥(New.U.{0, 0} 1)),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (↑↑(New.RealPlace.embedH h)) 𝔰.definiteCols) (HMul.hMul.{0, 0, 0} 𝔰.definiteCols ↑↑h)
+New.RealPlace.exists_embedH_eq_of_fix_frameCols : ∀ {𝔰 : New.Shape} {s : ↥𝔰.G₁},
+  Eq.{1} (HMul.hMul.{0, 0, 0} (↑↑s) 𝔰.frameCols) 𝔰.frameCols →
+    ∃ q h, Eq.{1} (HMul.hMul.{0, 0, 0} s (New.RealPlace.unipotentOf q)) (New.RealPlace.embedH h)
+New.RealPlace.exists_mul_unipotentOf_dualCols_eq : ∀ {𝔰 : New.Shape} {s : ↥𝔰.G₁} {B : Matrix.{0, 0, 0} 𝔰.BesselIndex (Fin 𝔰.ϱ) ℂ},
+  Eq.{1}
+      (HMul.hMul.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0} (Matrix.conjTranspose.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑↑s) 𝔰.frameCols)) 𝔰.J₁) B)
+      (New.inclMatrix.{0, 0, 0} ℂ Fin.castSucc) →
+    Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Matrix.conjTranspose.{0, 0, 0} B) 𝔰.J₁) B) 0 →
+      ∃ q, Eq.{1} (HMul.hMul.{0, 0, 0} (↑↑(HMul.hMul.{0, 0, 0} s (New.RealPlace.unipotentOf q))) 𝔰.dualCols) B
+New.RealPlace.frameMatrix_liftUnitriangular : ∀ {𝔰 : New.Shape} (x : New.RealPlace.UpperEntries 𝔰.n),
+  Eq.{1} (New.frameMatrix.{0} (New.RealPlace.liftUnitriangular x)) (New.RealPlace.unitriangularMatrix x)
+New.RealPlace.freeEntries : {𝔰 : New.Shape} →
+  (p : Prod.{0, 0} (Fin 𝔰.ϱ) 𝔰.BesselIndex → Prop) →
+    ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℝ) (Matrix.{0, 0, 0} 𝔰.BesselIndex 𝔰.BesselIndex ℂ)
+      (Prod.{0, 0} (Subtype.{1} p → ℂ) (Fin 𝔰.ϱ → ℝ))
+New.RealPlace.freeEntries_apply_fst : ∀ {𝔰 : New.Shape} (p : Prod.{0, 0} (Fin 𝔰.ϱ) 𝔰.BesselIndex → Prop) (M : Matrix.{0, 0, 0} 𝔰.BesselIndex 𝔰.BesselIndex ℂ)
+  (x : Subtype.{1} p), Eq.{1} (((New.RealPlace.freeEntries p) M).1 x) (M (Sum.inl.{0, 0} (↑x).1) (↑x).2)
+New.RealPlace.freeEntries_apply_snd : ∀ {𝔰 : New.Shape} (p : Prod.{0, 0} (Fin 𝔰.ϱ) 𝔰.BesselIndex → Prop) (M : Matrix.{0, 0, 0} 𝔰.BesselIndex 𝔰.BesselIndex ℂ)
+  (a : Fin 𝔰.ϱ), Eq.{1} (((New.RealPlace.freeEntries p) M).2 a) (M (Sum.inl.{0, 0} a) (New.eStar a)).im
+New.RealPlace.inclMatrix_gram_eq_zero : ∀ {l m n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] {e : m → n} {e' : l → n},
+  (∀ (i : l) (j : m), Ne.{1} (e' i) (e j)) →
+    Eq.{1}
+      (HMul.hMul.{0, 0, 0} (Matrix.conjTranspose.{0, 0, 0} (New.inclMatrix.{0, 0, 0} ℂ e'))
+        (New.inclMatrix.{0, 0, 0} ℂ e))
+      0
+New.RealPlace.inclMatrix_gram_mul_eq_self : ∀ {m n o : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] {e : m → n} {M : Matrix.{0, 0, 0} m o ℂ}
+  [inst_2 : Fintype.{0} m],
+  (∀ (i j : m), Eq.{1} (e i) (e j) → Eq.{1} i j) →
+    Eq.{1}
+      (HMul.hMul.{0, 0, 0} (Matrix.conjTranspose.{0, 0, 0} (New.inclMatrix.{0, 0, 0} ℂ e))
+        (HMul.hMul.{0, 0, 0} (New.inclMatrix.{0, 0, 0} ℂ e) M))
+      M
+New.RealPlace.inclMatrix_gram_mul_eq_zero : ∀ {l m n o : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] {e : m → n} {e' : l → n}
+  {M : Matrix.{0, 0, 0} m o ℂ} [inst_2 : Fintype.{0} m],
+  (∀ (i : l) (j : m), Ne.{1} (e' i) (e j)) →
+    Eq.{1}
+      (HMul.hMul.{0, 0, 0} (Matrix.conjTranspose.{0, 0, 0} (New.inclMatrix.{0, 0, 0} ℂ e'))
+        (HMul.hMul.{0, 0, 0} (New.inclMatrix.{0, 0, 0} ℂ e) M))
+      0
+New.RealPlace.instIsHermitianUnitComplexBesselIndexJ₁ : ∀ {𝔰 : New.Shape}, New.Floors.IsHermitianUnit.{0, 0} 𝔰.J₁
+New.RealPlace.isHermitianInvolution_J₁ : ∀ {𝔰 : New.Shape}, New.IsHermitianInvolution.{0} 𝔰.J₁
+New.RealPlace.liftUnitriangular : {𝔰 : New.Shape} → New.RealPlace.UpperEntries 𝔰.n → ↥𝔰.G₁
+New.RealPlace.liftUnitriangular_mem_besselU : ∀ {𝔰 : New.Shape} (x : New.RealPlace.UpperEntries 𝔰.n),
+  Membership.mem.{0, 0} New.besselU.{0} (New.RealPlace.liftUnitriangular x)
+New.RealPlace.mem_besselU0_iff_unipotentOf : ∀ {𝔰 : New.Shape} {u : ↥𝔰.G₁}, Membership.mem.{0, 0} New.besselU0.{0} u ↔ ∃ q, Eq.{1} u (New.RealPlace.unipotentOf q)
+New.RealPlace.mul_embedH_mem_besselFixer : ∀ {𝔰 : New.Shape} {u : ↥𝔰.G₁},
+  Membership.mem.{0, 0} New.besselU0.{0} u →
+    ∀ (h : ↥(New.U.{0, 0} 1)),
+      Membership.mem.{0, 0} New.besselFixer.{0} (HMul.hMul.{0, 0, 0} u (New.RealPlace.embedH h))
+New.RealPlace.mul_frameCols_of_mem_besselU0 : ∀ {𝔰 : New.Shape} {u : ↥𝔰.G₁},
+  Membership.mem.{0, 0} New.besselU0.{0} u → Eq.{1} (HMul.hMul.{0, 0, 0} (↑↑u) 𝔰.frameCols) 𝔰.frameCols
+New.RealPlace.mul_mul_eq_of_mul_eq : ∀ {l m n o : Type} [inst : Fintype.{0} n] {M : Matrix.{0, 0, 0} m o ℂ} [inst_1 : Fintype.{0} m]
+  {A : Matrix.{0, 0, 0} l n ℂ} {B : Matrix.{0, 0, 0} n m ℂ} {C : Matrix.{0, 0, 0} l m ℂ},
+  Eq.{1} (HMul.hMul.{0, 0, 0} A B) C →
+    Eq.{1} (HMul.hMul.{0, 0, 0} A (HMul.hMul.{0, 0, 0} B M)) (HMul.hMul.{0, 0, 0} C M)
+New.RealPlace.norm_embedH_mul : ∀ {𝔰 : New.Shape} {u : ↥𝔰.G₁} (h : ↥(New.U.{0, 0} 1)),
+  Eq.{1} (norm.{0} ↑↑(HMul.hMul.{0, 0, 0} (New.RealPlace.embedH h) u)) (norm.{0} ↑↑u)
+New.RealPlace.norm_inclMatrix_le_one : ∀ {m n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] [inst_2 : Fintype.{0} m] [inst_3 : DecidableEq.{1} m]
+  {e : n → m}, Function.Injective.{1, 1} e → LE.le.{0} (norm.{0} (New.inclMatrix.{0, 0, 0} ℂ e)) 1
+New.RealPlace.realFrameGram_eq_conjTranspose_mul : ∀ {𝔰 : New.Shape} (γ : ↥𝔰.G₁),
+  Eq.{1} (New.realFrameGram γ)
+    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Matrix.conjTranspose.{0, 0, 0} 𝔰.frameCols) 𝔰.J₁)
+      (HMul.hMul.{0, 0, 0} (↑↑γ) 𝔰.frameCols))
+New.RealPlace.unipotentOf : {𝔰 : New.Shape} → 𝔰.UnipotentParams → ↥𝔰.G₁
+New.RealPlace.unipotentOf_mem_besselU0 : ∀ {𝔰 : New.Shape} (q : 𝔰.UnipotentParams), Membership.mem.{0, 0} New.besselU0.{0} (New.RealPlace.unipotentOf q)
+New.RealPlace.unipotentOf_mul_dualCols_add : ∀ {𝔰 : New.Shape} (q : 𝔰.UnipotentParams) (a : Matrix.{0, 0, 0} (Fin 𝔰.ϱ) (Fin 𝔰.ϱ) ℂ),
+  Eq.{1}
+    (HMul.hMul.{0, 0, 0} (↑↑(New.RealPlace.unipotentOf q))
+      (HAdd.hAdd.{0, 0, 0} 𝔰.dualCols (HMul.hMul.{0, 0, 0} 𝔰.isotropicCols a)))
+    (HAdd.hAdd.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0} 𝔰.dualCols
+        (HMul.hMul.{0, 0, 0} 𝔰.isotropicCols
+          (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (New.skewOfReal.{0} q.2) a)
+            (HSMul.hSMul.{0, 0, 0} (Inv.inv.{0} 2) (HMul.hMul.{0, 0, 0} q.1 (Matrix.conjTranspose.{0, 0, 0} q.1))))))
+      (HMul.hMul.{0, 0, 0} 𝔰.definiteCols (Neg.neg.{0} (Matrix.conjTranspose.{0, 0, 0} q.1))))
+New.RealPlace.unitriangularMatrix : {j : ℕ} → New.RealPlace.UpperEntries j → Matrix.{0, 0, 0} (Fin j) (Fin j) ℂ
+New.RealPlace.val_liftUnitriangular_coe : ∀ {𝔰 : New.Shape} (x : New.RealPlace.UpperEntries 𝔰.n),
+  Eq.{1} (↑↑(New.RealPlace.liftUnitriangular x))
+    (HAdd.hAdd.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0}
+        (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 𝔰.definiteCols (Matrix.conjTranspose.{0, 0, 0} 𝔰.definiteCols))
+          (HMul.hMul.{0, 0, 0} 𝔰.zCol (Matrix.conjTranspose.{0, 0, 0} 𝔰.zCol)))
+        (HMul.hMul.{0, 0, 0} 𝔰.isotropicCols
+          (HAdd.hAdd.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0}
+              (Matrix.submatrix.{0, 0, 0, 0, 0} (New.RealPlace.unitriangularMatrix x) Fin.castSucc Fin.castSucc)
+              (Matrix.conjTranspose.{0, 0, 0} 𝔰.isotropicCols))
+            (HMul.hMul.{0, 0, 0}
+              (Matrix.submatrix.{0, 0, 0, 0, 0} (New.RealPlace.unitriangularMatrix x) Fin.castSucc fun x => 𝔰.top)
+              (Matrix.conjTranspose.{0, 0, 0} 𝔰.zCol)))))
+      (HMul.hMul.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0}
+            (HAdd.hAdd.{0, 0, 0} 𝔰.dualCols
+              (HMul.hMul.{0, 0, 0} 𝔰.zCol
+                (Matrix.conjTranspose.{0, 0, 0}
+                  (Matrix.submatrix.{0, 0, 0, 0, 0} (New.RealPlace.unitriangularMatrix x) Fin.castSucc fun x =>
+                    𝔰.top))))
+            (HSMul.hSMul.{0, 0, 0} (Inv.inv.{0} 2)
+              (HMul.hMul.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0} 𝔰.isotropicCols
+                  (Matrix.submatrix.{0, 0, 0, 0, 0} (New.RealPlace.unitriangularMatrix x) Fin.castSucc fun x => 𝔰.top))
+                (Matrix.conjTranspose.{0, 0, 0}
+                  (Matrix.submatrix.{0, 0, 0, 0, 0} (New.RealPlace.unitriangularMatrix x) Fin.castSucc fun x =>
+                    𝔰.top)))))
+          (Matrix.conjTranspose.{0, 0, 0}
+            (Matrix.adjugate.{0, 0}
+              (Matrix.submatrix.{0, 0, 0, 0, 0} (New.RealPlace.unitriangularMatrix x) Fin.castSucc Fin.castSucc))))
+        (Matrix.conjTranspose.{0, 0, 0} 𝔰.dualCols)))
+New.RealPlace.val_unipotentOf_coe : ∀ {𝔰 : New.Shape} (q : 𝔰.UnipotentParams),
+  Eq.{1} (↑↑(New.RealPlace.unipotentOf q))
+    (HAdd.hAdd.{0, 0, 0}
+      (HSub.hSub.{0, 0, 0}
+        (HAdd.hAdd.{0, 0, 0} 1
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 𝔰.isotropicCols q.1)
+            (Matrix.conjTranspose.{0, 0, 0} 𝔰.definiteCols)))
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 𝔰.definiteCols (Matrix.conjTranspose.{0, 0, 0} q.1))
+          (Matrix.conjTranspose.{0, 0, 0} 𝔰.dualCols)))
+      (HMul.hMul.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0} 𝔰.isotropicCols
+          (HSub.hSub.{0, 0, 0} (New.skewOfReal.{0} q.2)
+            (HSMul.hSMul.{0, 0, 0} (Inv.inv.{0} 2) (HMul.hMul.{0, 0, 0} q.1 (Matrix.conjTranspose.{0, 0, 0} q.1)))))
+        (Matrix.conjTranspose.{0, 0, 0} 𝔰.dualCols)))
+New.Shape.FrameMatrix : New.Shape → Type
+New.Shape.G₁ : (𝔰 : New.Shape) → Subgroup.{0} (Matrix.GeneralLinearGroup.{0, 0} 𝔰.BesselIndex ℂ)
+New.Shape.J₁ : (𝔰 : New.Shape) → Matrix.{0, 0, 0} 𝔰.BesselIndex 𝔰.BesselIndex ℂ
+New.Shape.UnipotentParams : New.Shape → Type
+New.Shape.besselHaar : {𝔰 : New.Shape} → MeasureTheory.Measure.{0} ↥New.besselU.{0}
+New.Shape.besselHaar₀ : {𝔰 : New.Shape} → MeasureTheory.Measure.{0} ↥New.besselU0.{0}
+New.Shape.definiteCols : (𝔰 : New.Shape) → Matrix.{0, 0, 0} 𝔰.BesselIndex 𝔰.κ ℂ
+New.Shape.dualCols : (𝔰 : New.Shape) → Matrix.{0, 0, 0} (New.SplitIndex 𝔰.ϱ 𝔰.MiddleIndex) (Fin 𝔰.ϱ) ℂ
+New.Shape.dualFrameCols : (𝔰 : New.Shape) → Matrix.{0, 0, 0} (New.SplitIndex 𝔰.ϱ 𝔰.MiddleIndex) (Fin (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1)) ℂ
+New.Shape.embedH_mem_besselS : ∀ (𝔰 : New.Shape) (h : ↥(New.U.{0, 0} 1)), Membership.mem.{0, 0} New.besselS (New.RealPlace.embedH h)
+New.Shape.frameCols : (𝔰 : New.Shape) → Matrix.{0, 0, 0} 𝔰.BesselIndex (Fin (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1)) ℂ
+New.Shape.isotropicCols : (𝔰 : New.Shape) → Matrix.{0, 0, 0} (Sum.{0, 0} (Fin 𝔰.ϱ) (Sum.{0, 0} 𝔰.MiddleIndex (Fin 𝔰.ϱ))) (Fin 𝔰.ϱ) ℂ
+New.Shape.zCol : (𝔰 : New.Shape) → Matrix.{0, 0, 0} 𝔰.BesselIndex Unit ℂ
+New.besselQuotMeasure : {𝔰 : New.Shape} → MeasureTheory.Measure.{0} ↥𝔰.G₁
+New.convolve.{u_1, u_2} : {G : Type u_1} →
+  {E : Type u_2} →
+    [Group.{u_1} G] →
+      [MeasureTheory.MeasureSpace.{u_1} G] →
+        [inst : NormedAddCommGroup.{u_2} E] → [NormedSpace.{0, u_2} ℂ E] → (G → E) → (G → ℂ) → G → E
+New.exists_besselU_mul_toBesselH : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {N : A} [New.Floors.TraceOne.{0} A]
+  [hJ : New.Floors.IsHermitianUnit.{0, 0} (New.splitGram.{0} (New.middleGram.{0} 𝔰 N))]
+  {s : ↥(New.Shape.Form.G.{0} (New.middleGram.{0} 𝔰 N))},
+  Membership.mem.{0, 0} New.besselS s →
+    ∃ u, Membership.mem.{0, 0} New.besselU.{0} u ∧ ∃ g, Eq.{1} s (HMul.hMul.{0, 0, 0} u ((New.toBesselH.{0} 𝔰 N) g))
+New.exists_eq_toBesselH : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {N : A}
+  {h : ↥(New.Shape.Form.G.{0} (New.middleGram.{0} 𝔰 N))},
+  Membership.mem.{0, 0} New.besselH h → IsUnit.{0} N → ∃ u, Eq.{1} h ((New.toBesselH.{0} 𝔰 N) u)
+New.exists_mem_besselU_frameMatrix_eq : ∀ {𝔰 : New.Shape} {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] [New.Floors.TraceOne.{0} A] {N : A}
+  [New.Floors.IsHermitianUnit.{0, 0} (New.splitGram.{0} (New.middleGram.{0} 𝔰 N))]
+  {M : Matrix.{0, 0, 0} (Fin (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1)) (Fin (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1)) A},
+  (∀ (a b : Fin (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1)), LE.le.{0} b a → Eq.{1} (M a b) (1 a b)) →
+    ∃ u, Membership.mem.{0, 0} New.besselU.{0} u ∧ Eq.{1} (New.frameMatrix.{0} u) M
+New.frameVector : {𝔰 : New.Shape} → ↥𝔰.G₁ → Fin (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1) → EuclideanSpace.{0, 0} ℂ 𝔰.BesselIndex
+New.lastColumn_norm_of_mem_floorGroup : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {N : A}
+  {σ : ↥(New.Shape.Form.G.{0} (New.middleGram.{0} 𝔰 N))},
+  Membership.mem.{0, 0} (New.Shape.Form.floorGroup 𝔰.ϱ) σ →
+    have v := fun j => ↑↑σ (𝔰.indexX₀ j) 𝔰.z;
+    have a := ↑↑σ 𝔰.z 𝔰.z;
+    Eq.{1}
+      (HSub.hSub.{0, 0, 0} (dotProduct.{0, 0} (star.{0} v) v)
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (star.{0} a) N) a))
+      (Neg.neg.{0} N)
+New.realFrameGram : {𝔰 : New.Shape} → ↥𝔰.G₁ → Matrix.{0, 0, 0} (Fin (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1)) (Fin (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1)) ℂ
+New.toBesselH.{u_1} : {A : Type u_1} →
+  [inst : CommRing.{u_1} A] →
+    [inst_1 : StarRing.{u_1} A] →
+      (𝔰 : New.Shape) →
+        (N : A) → MonoidHom.{u_1, u_1} ↥(New.U.{0, u_1} 1) ↥(New.Shape.Form.G.{u_1} (New.middleGram.{u_1} 𝔰 N))
+New.toBesselH_mem : ∀ {A : Type} [inst : CommRing.{0} A] [inst_1 : StarRing.{0} A] {𝔰 : New.Shape} {N : A} (u : ↥(New.U.{0, 0} 1)),
+  Membership.mem.{0, 0} New.besselH ((New.toBesselH.{0} 𝔰 N) u)
+New.val_toBesselH_apply_coe.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] [inst_1 : StarRing.{u_1} A] (𝔰 : New.Shape) (N : A)
+  (n : ↥(New.U.{0, u_1} 1)),
+  Eq.{u_1 + 1} (↑↑((New.toBesselH.{u_1} 𝔰 N) n))
+    (Matrix.fromBlocks.{0, 0, 0, 0, u_1} 1 0 0
+      (Matrix.fromBlocks.{0, 0, 0, 0, u_1} (Matrix.fromBlocks.{0, 0, 0, 0, u_1} (↑↑n) 0 0 1) 0 0 1))

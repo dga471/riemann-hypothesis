@@ -1,0 +1,715 @@
+New.IsSplitLevel : {E : Type} → [inst : Field.{0} E] → [New.CMType.{0} E] → Finset.{0} (New.FinPlace.{0} E) → outParam.{1} ℕ → Prop
+New.IsSplitLevel.LiftLaw.{u_1, u_2} : {E n n' : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [Fact (Nat.Prime N)] →
+            [inst_3 : Fintype.{0} n] →
+              [inst_4 : DecidableEq.{1} n] →
+                [inst_5 : Fintype.{0} n'] →
+                  [inst_6 : DecidableEq.{1} n'] →
+                    [Λ : New.IsSplitLevel P N] →
+                      (π : Rep.{u_1, 0, 0} ℂ (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P))) →
+                        (π' :
+                            Rep.{u_2, 0, 0} ℂ (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n' Unit) (New.LocProd P))) →
+                          LinearMap.{0, 0, 0, max u_2 u_1} (RingHom.id.{0} ℂ)
+                              (Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) (Sum.{0, 0} n Unit) (New.LocProd P) → ℂ)
+                              (LinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) ↑π ↑π') →
+                            ℂ → Prop
+New.IsSplitLevel.LiftLaw.diagNInv_lastRowDatum.{u_1, u_2} : ∀ {E n n' : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [inst_5 : Fintype.{0} n']
+  [inst_6 : DecidableEq.{1} n'] [Λ : New.IsSplitLevel P N]
+  {π : Rep.{u_1, 0, 0} ℂ (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P))}
+  {π' : Rep.{u_2, 0, 0} ℂ (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n' Unit) (New.LocProd P))}
+  {L :
+    LinearMap.{0, 0, 0, max u_2 u_1} (RingHom.id.{0} ℂ)
+      (Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) (Sum.{0, 0} n Unit) (New.LocProd P) → ℂ)
+      (LinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) ↑π ↑π')}
+  {γ : ℂ},
+  New.IsSplitLevel.LiftLaw.{u_1, u_2} π π' L γ →
+    ∀ (φ : ↑π),
+      Eq.{u_2 + 1} (((Rep.ρ.{u_2, 0, 0} π') New.IsSplitLevel.diagNInv) ((L New.IsSplitLevel.lastRowDatum) φ))
+        (HSMul.hSMul.{0, u_2, u_2} γ
+          ((L New.IsSplitLevel.directDatum) (((Rep.ρ.{u_1, 0, 0} π) New.IsSplitLevel.diagNInv) φ)))
+New.IsSplitLevel.LiftLaw.integral_equivariant.{u_1, u_2} : ∀ {E n n' : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [inst_5 : Fintype.{0} n']
+  [inst_6 : DecidableEq.{1} n'] [Λ : New.IsSplitLevel P N]
+  {π : Rep.{u_1, 0, 0} ℂ (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P))}
+  {π' : Rep.{u_2, 0, 0} ℂ (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n' Unit) (New.LocProd P))}
+  {L :
+    LinearMap.{0, 0, 0, max u_2 u_1} (RingHom.id.{0} ℂ)
+      (Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) (Sum.{0, 0} n Unit) (New.LocProd P) → ℂ)
+      (LinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) ↑π ↑π')}
+  {γ : ℂ},
+  New.IsSplitLevel.LiftLaw.{u_1, u_2} π π' L γ →
+    ∀ (a : Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) ↥New.SemilocalField.O.{0})
+      (b : Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n' Unit) ↥New.SemilocalField.O.{0})
+      (f : Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) (Sum.{0, 0} n Unit) (↥P → ZMod N) → ℂ) (φ : ↑π),
+      Eq.{u_2 + 1}
+        (((Rep.ρ.{u_2, 0, 0} π') (New.IsSplitLevel.inclGL b))
+          ((L
+              (New.IsSplitLevel.liftFn fun T =>
+                f
+                  (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑(New.IsSplitLevel.reductionGL b)) T)
+                    ↑(New.IsSplitLevel.reductionGL a))))
+            (((Rep.ρ.{u_1, 0, 0} π) (New.IsSplitLevel.inclGL a)) φ)))
+        ((L (New.IsSplitLevel.liftFn f)) φ)
+New.IsSplitLevel.LiftLaw.mk.{u_1, u_2} : ∀ {E n n' : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [inst_5 : Fintype.{0} n']
+  [inst_6 : DecidableEq.{1} n'] [Λ : New.IsSplitLevel P N]
+  {π : Rep.{u_1, 0, 0} ℂ (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P))}
+  {π' : Rep.{u_2, 0, 0} ℂ (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n' Unit) (New.LocProd P))}
+  {L :
+    LinearMap.{0, 0, 0, max u_2 u_1} (RingHom.id.{0} ℂ)
+      (Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) (Sum.{0, 0} n Unit) (New.LocProd P) → ℂ)
+      (LinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) ↑π ↑π')}
+  {γ : ℂ},
+  (∀ (a : Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) ↥New.SemilocalField.O.{0})
+      (b : Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n' Unit) ↥New.SemilocalField.O.{0})
+      (f : Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) (Sum.{0, 0} n Unit) (↥P → ZMod N) → ℂ) (φ : ↑π),
+      Eq.{u_2 + 1}
+        (((Rep.ρ.{u_2, 0, 0} π') (New.IsSplitLevel.inclGL b))
+          ((L
+              (New.IsSplitLevel.liftFn fun T =>
+                f
+                  (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑(New.IsSplitLevel.reductionGL b)) T)
+                    ↑(New.IsSplitLevel.reductionGL a))))
+            (((Rep.ρ.{u_1, 0, 0} π) (New.IsSplitLevel.inclGL a)) φ)))
+        ((L (New.IsSplitLevel.liftFn f)) φ)) →
+    (∀ (φ : ↑π),
+        Eq.{u_2 + 1} (((Rep.ρ.{u_2, 0, 0} π') New.IsSplitLevel.diagNInv) ((L New.IsSplitLevel.lastRowDatum) φ))
+          (HSMul.hSMul.{0, u_2, u_2} γ
+            ((L New.IsSplitLevel.directDatum) (((Rep.ρ.{u_1, 0, 0} π) New.IsSplitLevel.diagNInv) φ)))) →
+      New.IsSplitLevel.LiftLaw.{u_1, u_2} π π' L γ
+New.IsSplitLevel.LiftLaw.rec.{u, u_1, u_2} : {E n n' : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [inst_2 : Fact (Nat.Prime N)] →
+            [inst_3 : Fintype.{0} n] →
+              [inst_4 : DecidableEq.{1} n] →
+                [inst_5 : Fintype.{0} n'] →
+                  [inst_6 : DecidableEq.{1} n'] →
+                    [Λ : New.IsSplitLevel P N] →
+                      {π : Rep.{u_1, 0, 0} ℂ (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P))} →
+                        {π' :
+                            Rep.{u_2, 0, 0} ℂ (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n' Unit) (New.LocProd P))} →
+                          {L :
+                              LinearMap.{0, 0, 0, max u_2 u_1} (RingHom.id.{0} ℂ)
+                                (Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) (Sum.{0, 0} n Unit) (New.LocProd P) → ℂ)
+                                (LinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) ↑π ↑π')} →
+                            {γ : ℂ} →
+                              {motive : New.IsSplitLevel.LiftLaw.{u_1, u_2} π π' L γ → Sort u} →
+                                ((integral_equivariant :
+                                      ∀
+                                        (a :
+                                          Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit)
+                                            ↥New.SemilocalField.O.{0})
+                                        (b :
+                                          Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n' Unit)
+                                            ↥New.SemilocalField.O.{0})
+                                        (f :
+                                          Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) (Sum.{0, 0} n Unit) (↥P → ZMod N) → ℂ)
+                                        (φ : ↑π),
+                                        Eq.{u_2 + 1}
+                                          (((Rep.ρ.{u_2, 0, 0} π') (New.IsSplitLevel.inclGL b))
+                                            ((L
+                                                (New.IsSplitLevel.liftFn fun T =>
+                                                  f
+                                                    (HMul.hMul.{0, 0, 0}
+                                                      (HMul.hMul.{0, 0, 0} (↑(New.IsSplitLevel.reductionGL b)) T)
+                                                      ↑(New.IsSplitLevel.reductionGL a))))
+                                              (((Rep.ρ.{u_1, 0, 0} π) (New.IsSplitLevel.inclGL a)) φ)))
+                                          ((L (New.IsSplitLevel.liftFn f)) φ)) →
+                                    (diagNInv_lastRowDatum :
+                                        ∀ (φ : ↑π),
+                                          Eq.{u_2 + 1}
+                                            (((Rep.ρ.{u_2, 0, 0} π') New.IsSplitLevel.diagNInv)
+                                              ((L New.IsSplitLevel.lastRowDatum) φ))
+                                            (HSMul.hSMul.{0, u_2, u_2} γ
+                                              ((L New.IsSplitLevel.directDatum)
+                                                (((Rep.ρ.{u_1, 0, 0} π) New.IsSplitLevel.diagNInv) φ)))) →
+                                      motive ⋯) →
+                                  (t : New.IsSplitLevel.LiftLaw.{u_1, u_2} π π' L γ) → motive t
+New.IsSplitLevel.charDatum : {E n n' : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [Fact (Nat.Prime N)] →
+            [Fintype.{0} n] →
+              [Fintype.{0} n'] →
+                [Λ : New.IsSplitLevel P N] →
+                  [New.WeilData.{0} E] → (n → ↥P → ZMod N) → Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) n (New.LocProd P) → ℂ
+New.IsSplitLevel.charDatum.congr_simp : ∀ {E n n' : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : Fintype.{0} n'] [Λ : New.IsSplitLevel P N]
+  [inst_5 : New.WeilData.{0} E] (y y_1 : n → ↥P → ZMod N),
+  Eq.{1} y y_1 →
+    ∀ (a a_1 : Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) n (New.LocProd P)),
+      Eq.{1} a a_1 → Eq.{1} (New.IsSplitLevel.charDatum y a) (New.IsSplitLevel.charDatum y_1 a_1)
+New.IsSplitLevel.commute_upOperator.{u_1} : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [Λ : New.IsSplitLevel P N]
+  {π : Rep.{u_1, 0, 0} ℂ (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P))}
+  [inst_5 : New.WeilData.{0} E] {T : Module.End.{0, u_1} ℂ ↑π},
+  (∀ (g : Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P)),
+      Commute.{u_1} T ((Rep.ρ.{u_1, 0, 0} π) g)) →
+    Commute.{u_1} T (New.IsSplitLevel.upOperator.{u_1} π)
+New.IsSplitLevel.compUpTo_gluedLift_eq_smul.{u_1} : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [Λ : New.IsSplitLevel P N] {X : ℕ → Type} [inst_3 : (j : ℕ) → Fintype.{0} (X j)]
+  [inst_4 : (j : ℕ) → DecidableEq.{1} (X j)]
+  (π : (j : ℕ) → Rep.{u_1, 0, 0} ℂ (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} (X j) Unit) (New.LocProd P)))
+  {L :
+    (j : ℕ) →
+      LinearMap.{0, 0, 0, u_1} (RingHom.id.{0} ℂ)
+        (Matrix.{0, 0, 0} (Sum.{0, 0} (X (HAdd.hAdd.{0, 0, 0} j 1)) Unit) (Sum.{0, 0} (X j) Unit) (New.LocProd P) → ℂ)
+        (LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ) ↑(π j) ↑(π (HAdd.hAdd.{0, 0, 0} j 1)))}
+  {γ : ℕ → ℂ} [inst_5 : New.WeilData.{0} E],
+  (∀ (j : ℕ), New.IsSplitLevel.LiftLaw.{u_1, u_1} (π j) (π (HAdd.hAdd.{0, 0, 0} j 1)) (L j) (γ j)) →
+    ∀ {φ : ↑(π 0)} {d : ℕ → ℂ},
+      Membership.mem.{u_1, u_1} (New.IsSplitLevel.ramified.{u_1} (π 0)) φ →
+        ∀ (p : ℕ),
+          Eq.{u_1 + 1} ((New.compUpTo.{0, u_1} (New.IsSplitLevel.gluedLift.{u_1} π L d) p) φ)
+            (HSMul.hSMul.{0, u_1, u_1}
+              (∏ i ∈ Finset.range p,
+                HMul.hMul.{0, 0, 0} (d i)
+                  (HSMul.hSMul.{0, 0, 0}
+                    (Finset.card.{0}
+                      (New.IsSplitLevel.primitiveVectors
+                        (Sum.{0, 0} (X (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 i) 1)) Unit)))
+                    (∏ l ∈ Finset.range (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 i) 2), γ l)))
+              ((New.compUpTo.{0, u_1} (fun l => (L l) New.IsSplitLevel.directDatum) (HMul.hMul.{0, 0, 0} 2 p))
+                ((HPow.hPow.{u_1, 0, u_1} (New.IsSplitLevel.upOperator.{u_1} (π 0)) p) φ)))
+New.IsSplitLevel.diagN : {E : Type} →
+  (n : Type) →
+    [inst : Field.{0} E] →
+      [inst_1 : New.CMType.{0} E] →
+        {P : Finset.{0} (New.FinPlace.{0} E)} →
+          Finset.{0} (New.FinPlace.{0} E) →
+            {N : ℕ} →
+              [Fact (Nat.Prime N)] →
+                [inst_3 : Fintype.{0} n] →
+                  [inst_4 : DecidableEq.{1} n] → Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P)
+New.IsSplitLevel.diagNInv : {E n : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [Fact (Nat.Prime N)] →
+            [inst_3 : Fintype.{0} n] →
+              [inst_4 : DecidableEq.{1} n] → Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P)
+New.IsSplitLevel.diagNInv.congr_simp : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N N_1 : ℕ}
+  (e_N : Eq.{1} N N_1) [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n],
+  Eq.{1} New.IsSplitLevel.diagNInv New.IsSplitLevel.diagNInv
+New.IsSplitLevel.directDatum : {E n n' : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [Fact (Nat.Prime N)] →
+            [Fintype.{0} n] →
+              [Fintype.{0} n'] →
+                [DecidableEq.{1} n'] →
+                  [Λ : New.IsSplitLevel P N] →
+                    Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) (Sum.{0, 0} n Unit) (New.LocProd P) → ℂ
+New.IsSplitLevel.directDatum.congr_simp : ∀ {E n n' : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N N_1 : ℕ}
+  (e_N : Eq.{1} N N_1) [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : Fintype.{0} n']
+  {inst_5 : DecidableEq.{1} n'} [inst_6 : DecidableEq.{1} n'] [Λ : New.IsSplitLevel P N]
+  (a a_1 : Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) (Sum.{0, 0} n Unit) (New.LocProd P)),
+  Eq.{1} a a_1 → Eq.{1} (New.IsSplitLevel.directDatum a) (New.IsSplitLevel.directDatum a_1)
+New.IsSplitLevel.directDatum_apply : ∀ {E n n' : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : Fintype.{0} n'] [inst_5 : DecidableEq.{1} n']
+  [Λ : New.IsSplitLevel P N] (T : Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) (Sum.{0, 0} n Unit) (New.LocProd P)),
+  Eq.{1} (New.IsSplitLevel.directDatum T)
+    (ite.{1}
+      ((∀ (i : Sum.{0, 0} n' Unit) (j : Sum.{0, 0} n Unit) (w : ↥P), LE.le.{0} (Valued.v.{0, 0} (T i j w)) 1) ∧
+        (∀ (i : n') (w : ↥P),
+            LE.le.{0} (Valued.v.{0, 0} (T (Sum.inl.{0, 0} i) (Sum.inr.{0, 0} ()) w)) (WithZero.exp.{0} (-1))) ∧
+          ∀ (w : ↥P),
+            LE.le.{0} (Valued.v.{0, 0} (HSub.hSub.{0, 0, 0} (T (Sum.inr.{0, 0} ()) (Sum.inr.{0, 0} ()) w) 1))
+              (WithZero.exp.{0} (-1)))
+      1 0)
+New.IsSplitLevel.directDatum_mul_mul_of_mem_mirabolic : ∀ {E n n' : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [inst_5 : Fintype.{0} n']
+  [inst_6 : DecidableEq.{1} n'] [Λ : New.IsSplitLevel P N]
+  {g : Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P)}
+  {h : Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n' Unit) (New.LocProd P)},
+  Membership.mem.{0, 0} New.IsSplitLevel.mirabolic g →
+    Membership.mem.{0, 0} New.IsSplitLevel.mirabolic h →
+      ∀ (T : Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) (Sum.{0, 0} n Unit) (New.LocProd P)),
+        Eq.{1} (New.IsSplitLevel.directDatum (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑(Inv.inv.{0} h)) T) ↑g))
+          (New.IsSplitLevel.directDatum T)
+New.IsSplitLevel.directDatum_ne_zero_of_mem_mirabolic : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [Λ : New.IsSplitLevel P N]
+  {g : Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P)},
+  Membership.mem.{0, 0} New.IsSplitLevel.mirabolic g → Ne.{1} (New.IsSplitLevel.directDatum ↑g) 0
+New.IsSplitLevel.exists_GL_last_col_and_row.{u_1} : ∀ {n : Type} [inst : Fintype.{0} n] [inst_1 : DecidableEq.{1} n] {R : Type u_1} [inst_2 : CommRing.{u_1} R],
+  ∃ k,
+    ∀ (y : Sum.{0, 0} n Unit → R),
+      IsUnit.{u_1} (y (Sum.inr.{0, 0} ())) →
+        Eq.{u_1 + 1} (Matrix.col.{u_1, 0, 0} (↑(k y)) (Sum.inr.{0, 0} ())) y ∧
+          Eq.{u_1 + 1} (Matrix.row.{u_1, 0, 0} (↑(k y)) (Sum.inr.{0, 0} ())) y
+New.IsSplitLevel.exists_inclGL_eq : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [Λ : New.IsSplitLevel P N]
+  {f : Matrix.{0, 0, 0} n n (↥P → ZMod N) → ℂ} {g : Matrix.GeneralLinearGroup.{0, 0} n (New.LocProd P)},
+  Ne.{1} (New.IsSplitLevel.liftFn f ↑g) 0 →
+    Ne.{1} (New.IsSplitLevel.liftFn f ↑(Inv.inv.{0} g)) 0 →
+      ∃ k, Ne.{1} (f ↑(New.IsSplitLevel.reductionGL k)) 0 ∧ Eq.{1} (New.IsSplitLevel.inclGL k) g
+New.IsSplitLevel.exists_inclGL_eq_conj_diagNInv : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [Λ : New.IsSplitLevel P N]
+  {g : Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P)},
+  Membership.mem.{0, 0} New.IsSplitLevel.mirabolic g →
+    ∃ k,
+      Eq.{1} (↑(New.IsSplitLevel.reductionGL k) (Sum.inr.{0, 0} ())) New.IsSplitLevel.lastBasisVector ∧
+        Eq.{1} (New.IsSplitLevel.inclGL k)
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} New.IsSplitLevel.diagNInv) g)
+            New.IsSplitLevel.diagNInv)
+New.IsSplitLevel.gluedDatum : {E n n' n'' : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [Fact (Nat.Prime N)] →
+            [Fintype.{0} n] →
+              [Fintype.{0} n'] →
+                [Fintype.{0} n''] →
+                  [Λ : New.IsSplitLevel P N] →
+                    [New.WeilData.{0} E] →
+                      Matrix.{0, 0, 0} n' (Sum.{0, 0} n Unit) (New.LocProd P) →
+                        Matrix.{0, 0, 0} (Sum.{0, 0} n'' Unit) n' (New.LocProd P) → ℂ
+New.IsSplitLevel.gluedDatum_eq_sum : ∀ {E n n' n'' : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : Fintype.{0} n'] [inst_5 : DecidableEq.{1} n']
+  [inst_6 : Fintype.{0} n''] [Λ : New.IsSplitLevel P N] [inst_7 : New.WeilData.{0} E]
+  (T : Matrix.{0, 0, 0} n' (Sum.{0, 0} n Unit) (New.LocProd P))
+  (R : Matrix.{0, 0, 0} (Sum.{0, 0} n'' Unit) n' (New.LocProd P)),
+  Eq.{1} (New.IsSplitLevel.gluedDatum T R)
+    (∑ y, HMul.hMul.{0, 0, 0} (New.IsSplitLevel.lastColDatum y T) (New.IsSplitLevel.charDatum y R))
+New.IsSplitLevel.gluedLift.{u_1} : {E : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [Fact (Nat.Prime N)] →
+            [Λ : New.IsSplitLevel P N] →
+              {X : ℕ → Type} →
+                [inst_3 : (j : ℕ) → Fintype.{0} (X j)] →
+                  [inst_4 : (j : ℕ) → DecidableEq.{1} (X j)] →
+                    (π :
+                        (j : ℕ) →
+                          Rep.{u_1, 0, 0} ℂ
+                            (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} (X j) Unit) (New.LocProd P))) →
+                      [New.WeilData.{0} E] →
+                        ((j : ℕ) →
+                            LinearMap.{0, 0, 0, u_1} (RingHom.id.{0} ℂ)
+                              (Matrix.{0, 0, 0} (Sum.{0, 0} (X (HAdd.hAdd.{0, 0, 0} j 1)) Unit) (Sum.{0, 0} (X j) Unit)
+                                  (New.LocProd P) →
+                                ℂ)
+                              (LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ) ↑(π j) ↑(π (HAdd.hAdd.{0, 0, 0} j 1)))) →
+                          (ℕ → ℂ) →
+                            (i : ℕ) →
+                              LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ) ↑(π (HMul.hMul.{0, 0, 0} 2 i))
+                                ↑(π (HMul.hMul.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} i 1)))
+New.IsSplitLevel.gluedLift.congr_simp.{u_1} : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N N_1 : ℕ}
+  (e_N : Eq.{1} N N_1) [inst_2 : Fact (Nat.Prime N)] [Λ : New.IsSplitLevel P N] {X : ℕ → Type}
+  [inst_3 : (j : ℕ) → Fintype.{0} (X j)] [inst_4 : (j : ℕ) → DecidableEq.{1} (X j)]
+  (π : (j : ℕ) → Rep.{u_1, 0, 0} ℂ (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} (X j) Unit) (New.LocProd P)))
+  [inst_5 : New.WeilData.{0} E]
+  (L L_1 :
+    (j : ℕ) →
+      LinearMap.{0, 0, 0, u_1} (RingHom.id.{0} ℂ)
+        (Matrix.{0, 0, 0} (Sum.{0, 0} (X (HAdd.hAdd.{0, 0, 0} j 1)) Unit) (Sum.{0, 0} (X j) Unit) (New.LocProd P) → ℂ)
+        (LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℂ) ↑(π j) ↑(π (HAdd.hAdd.{0, 0, 0} j 1)))),
+  Eq.{u_1 + 1} L L_1 →
+    ∀ (d d_1 : ℕ → ℂ),
+      Eq.{1} d d_1 →
+        ∀ (i : ℕ),
+          Eq.{u_1 + 1} (New.IsSplitLevel.gluedLift.{u_1} π L d i) (New.IsSplitLevel.gluedLift.{u_1} π L_1 d_1 i)
+New.IsSplitLevel.inclGL : {n : Type} →
+  [inst : Fintype.{0} n] →
+    [inst_1 : DecidableEq.{1} n] →
+      {E : Type} →
+        [inst_2 : Field.{0} E] →
+          [inst_3 : NumberField.{0} E] →
+            {P : Finset.{0} (New.FinPlace.{0} E)} →
+              MonoidHom.{0, 0} (Matrix.GeneralLinearGroup.{0, 0} n ↥New.SemilocalField.O.{0})
+                (Matrix.GeneralLinearGroup.{0, 0} n (New.LocProd P))
+New.IsSplitLevel.instIsLocalHomSubtypeLocProdMemSubringOForallFinPlaceFinsetZModRingHomReduction : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [Λ : New.IsSplitLevel P N], IsLocalHom.{0, 0, 0} New.IsSplitLevel.reduction
+New.IsSplitLevel.lastBasisVector : {E n : Type} →
+  [inst : Field.{0} E] →
+    {P : Finset.{0} (New.FinPlace.{0} E)} →
+      {N : ℕ} → [Fact (Nat.Prime N)] → [DecidableEq.{1} n] → Sum.{0, 0} n Unit → ↥P → ZMod N
+New.IsSplitLevel.lastBasisVector.congr_simp : ∀ {E n : Type} [inst : Field.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ} [inst_1 : Fact (Nat.Prime N)]
+  {inst_2 : DecidableEq.{1} n} [inst_3 : DecidableEq.{1} n] (a a_1 : Sum.{0, 0} n Unit),
+  Eq.{1} a a_1 →
+    ∀ (a_2 a_3 : ↥P),
+      Eq.{1} a_2 a_3 → Eq.{1} (New.IsSplitLevel.lastBasisVector a a_2) (New.IsSplitLevel.lastBasisVector a_1 a_3)
+New.IsSplitLevel.lastBasisVector_vecMul_lastRowColGL : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [Λ : New.IsSplitLevel P N]
+  {y : Sum.{0, 0} n Unit → ↥P → ZMod N},
+  IsUnit.{0} (y (Sum.inr.{0, 0} ())) →
+    Eq.{1}
+      (Matrix.vecMul.{0, 0, 0} New.IsSplitLevel.lastBasisVector
+        ↑(New.IsSplitLevel.reductionGL (New.IsSplitLevel.lastRowColGL y)))
+      y
+New.IsSplitLevel.lastColDatum : {E n n' : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [Fact (Nat.Prime N)] →
+            [Fintype.{0} n] →
+              [Fintype.{0} n'] →
+                [Λ : New.IsSplitLevel P N] →
+                  (n' → ↥P → ZMod N) → Matrix.{0, 0, 0} n' (Sum.{0, 0} n Unit) (New.LocProd P) → ℂ
+New.IsSplitLevel.lastColDatum.congr_simp : ∀ {E n n' : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : Fintype.{0} n'] [Λ : New.IsSplitLevel P N]
+  (y y_1 : n' → ↥P → ZMod N),
+  Eq.{1} y y_1 →
+    ∀ (a a_1 : Matrix.{0, 0, 0} n' (Sum.{0, 0} n Unit) (New.LocProd P)),
+      Eq.{1} a a_1 → Eq.{1} (New.IsSplitLevel.lastColDatum y a) (New.IsSplitLevel.lastColDatum y_1 a_1)
+New.IsSplitLevel.lastRowColGL : {E n : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [Fact (Nat.Prime N)] →
+            [inst_3 : Fintype.{0} n] →
+              [inst_4 : DecidableEq.{1} n] →
+                [Λ : New.IsSplitLevel P N] →
+                  (Sum.{0, 0} n Unit → ↥P → ZMod N) →
+                    Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) ↥New.SemilocalField.O.{0}
+New.IsSplitLevel.lastRowColGL.congr_simp : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [Λ : New.IsSplitLevel P N]
+  (y y_1 : Sum.{0, 0} n Unit → ↥P → ZMod N),
+  Eq.{1} y y_1 → Eq.{1} (New.IsSplitLevel.lastRowColGL y) (New.IsSplitLevel.lastRowColGL y_1)
+New.IsSplitLevel.lastRowColGL_col_and_row : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [Λ : New.IsSplitLevel P N]
+  {y : Sum.{0, 0} n Unit → ↥P → ZMod N},
+  IsUnit.{0} (y (Sum.inr.{0, 0} ())) →
+    Eq.{1}
+        (Matrix.col.{0, 0, 0} (↑(New.IsSplitLevel.reductionGL (New.IsSplitLevel.lastRowColGL y))) (Sum.inr.{0, 0} ()))
+        y ∧
+      Eq.{1}
+        (Matrix.row.{0, 0, 0} (↑(New.IsSplitLevel.reductionGL (New.IsSplitLevel.lastRowColGL y))) (Sum.inr.{0, 0} ())) y
+New.IsSplitLevel.lastRowColGL_smul_lastBasisVector : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [Λ : New.IsSplitLevel P N]
+  {y : Sum.{0, 0} n Unit → ↥P → ZMod N},
+  IsUnit.{0} (y (Sum.inr.{0, 0} ())) →
+    Eq.{1}
+      (HSMul.hSMul.{0, 0, 0} (New.IsSplitLevel.reductionGL (New.IsSplitLevel.lastRowColGL y))
+        New.IsSplitLevel.lastBasisVector)
+      y
+New.IsSplitLevel.lastRowDatum : {E n n' : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [Fact (Nat.Prime N)] →
+            [Fintype.{0} n] →
+              [DecidableEq.{1} n] →
+                [Fintype.{0} n'] →
+                  [Λ : New.IsSplitLevel P N] →
+                    Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) (Sum.{0, 0} n Unit) (New.LocProd P) → ℂ
+New.IsSplitLevel.lastRowDatum.congr_simp : ∀ {E n n' : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N N_1 : ℕ}
+  (e_N : Eq.{1} N N_1) [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] {inst_4 : DecidableEq.{1} n}
+  [inst_5 : DecidableEq.{1} n] [inst_6 : Fintype.{0} n'] [Λ : New.IsSplitLevel P N]
+  (a a_1 : Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) (Sum.{0, 0} n Unit) (New.LocProd P)),
+  Eq.{1} a a_1 → Eq.{1} (New.IsSplitLevel.lastRowDatum a) (New.IsSplitLevel.lastRowDatum a_1)
+New.IsSplitLevel.lastRowDatum_apply : ∀ {E n n' : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [inst_5 : Fintype.{0} n']
+  [Λ : New.IsSplitLevel P N] (T : Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) (Sum.{0, 0} n Unit) (New.LocProd P)),
+  Eq.{1} (New.IsSplitLevel.lastRowDatum T)
+    (ite.{1}
+      ((∀ (i : Sum.{0, 0} n' Unit) (j : Sum.{0, 0} n Unit) (w : ↥P), LE.le.{0} (Valued.v.{0, 0} (T i j w)) 1) ∧
+        (∀ (j : n) (w : ↥P),
+            LE.le.{0} (Valued.v.{0, 0} (T (Sum.inr.{0, 0} ()) (Sum.inl.{0, 0} j) w)) (WithZero.exp.{0} (-1))) ∧
+          ∀ (w : ↥P),
+            LE.le.{0} (Valued.v.{0, 0} (HSub.hSub.{0, 0, 0} (T (Sum.inr.{0, 0} ()) (Sum.inr.{0, 0} ()) w) 1))
+              (WithZero.exp.{0} (-1)))
+      1 0)
+New.IsSplitLevel.lastRowDatum_conj_diagNInv : ∀ {E n n' : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [inst_5 : Fintype.{0} n']
+  [inst_6 : DecidableEq.{1} n'] [Λ : New.IsSplitLevel P N]
+  (T : Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) (Sum.{0, 0} n Unit) (New.LocProd P)),
+  Eq.{1}
+    (New.IsSplitLevel.lastRowDatum
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑(Inv.inv.{0} New.IsSplitLevel.diagNInv)) T)
+        ↑New.IsSplitLevel.diagNInv))
+    (New.IsSplitLevel.directDatum T)
+New.IsSplitLevel.liftFn : {E n n' : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [Fact (Nat.Prime N)] →
+            [Fintype.{0} n] →
+              [Fintype.{0} n'] →
+                [Λ : New.IsSplitLevel P N] →
+                  LinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) (Matrix.{0, 0, 0} n' n (↥P → ZMod N) → ℂ)
+                    (Matrix.{0, 0, 0} n' n (New.LocProd P) → ℂ)
+New.IsSplitLevel.liftFn.congr_simp : ∀ {E n n' : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : Fintype.{0} n'] [Λ : New.IsSplitLevel P N],
+  Eq.{1} New.IsSplitLevel.liftFn New.IsSplitLevel.liftFn
+New.IsSplitLevel.liftFn_apply : ∀ {E n n' : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : Fintype.{0} n'] [Λ : New.IsSplitLevel P N]
+  (f : Matrix.{0, 0, 0} n' n (↥P → ZMod N) → ℂ) (S : Matrix.{0, 0, 0} n' n (New.LocProd P)),
+  Eq.{1} (New.IsSplitLevel.liftFn f S)
+    (if h : ∀ (i : n') (j : n), Membership.mem.{0, 0} New.SemilocalField.O.{0} (S i j) then
+      f (Matrix.of.{0, 0, 0} fun i j => New.IsSplitLevel.reduction (Subtype.mk.{1} (S i j) ⋯))
+    else 0)
+New.IsSplitLevel.liftFn_comp_mul : ∀ {E n n' : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [inst_5 : Fintype.{0} n']
+  [inst_6 : DecidableEq.{1} n'] [Λ : New.IsSplitLevel P N] (f : Matrix.{0, 0, 0} n' n (↥P → ZMod N) → ℂ)
+  (a : Matrix.GeneralLinearGroup.{0, 0} n ↥New.SemilocalField.O.{0})
+  (b : Matrix.GeneralLinearGroup.{0, 0} n' ↥New.SemilocalField.O.{0}),
+  Eq.{1}
+    (New.IsSplitLevel.liftFn fun T =>
+      f
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑(New.IsSplitLevel.reductionGL b)) T)
+          ↑(New.IsSplitLevel.reductionGL a)))
+    fun T =>
+    New.IsSplitLevel.liftFn f
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑(New.IsSplitLevel.inclGL b)) T) ↑(New.IsSplitLevel.inclGL a))
+New.IsSplitLevel.liftFn_inclGL : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [Λ : New.IsSplitLevel P N]
+  (f : Matrix.{0, 0, 0} n n (↥P → ZMod N) → ℂ) (k : Matrix.GeneralLinearGroup.{0, 0} n ↥New.SemilocalField.O.{0}),
+  Eq.{1} (New.IsSplitLevel.liftFn f ↑(New.IsSplitLevel.inclGL k)) (f ↑(New.IsSplitLevel.reductionGL k))
+New.IsSplitLevel.liftFn_indicator_apply : ∀ {E n n' : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : Fintype.{0} n'] [Λ : New.IsSplitLevel P N]
+  {p : Matrix.{0, 0, 0} n' n (↥P → ZMod N) → Prop} [inst_5 : DecidablePred.{1} p] {Q : Prop} [inst_6 : Decidable Q]
+  (T : Matrix.{0, 0, 0} n' n (New.LocProd P)),
+  (∀ (hT : ∀ (i : n') (j : n), Membership.mem.{0, 0} New.SemilocalField.O.{0} (T i j)),
+      p (Matrix.of.{0, 0, 0} fun i j => New.IsSplitLevel.reduction (Subtype.mk.{1} (T i j) ⋯)) ↔ Q) →
+    Eq.{1} (New.IsSplitLevel.liftFn (fun T' => ite.{1} (p T') 1 0) T)
+      (ite.{1} ((∀ (i : n') (j : n) (w : ↥P), LE.le.{0} (Valued.v.{0, 0} (T i j w)) 1) ∧ Q) 1 0)
+New.IsSplitLevel.liftGL : {E n : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [inst_2 : Fact (Nat.Prime N)] →
+            [inst_3 : Fintype.{0} n] →
+              [inst_4 : DecidableEq.{1} n] →
+                [Λ : New.IsSplitLevel P N] →
+                  Matrix.GeneralLinearGroup.{0, 0} n (↥P → ZMod N) →
+                    Matrix.GeneralLinearGroup.{0, 0} n ↥New.SemilocalField.O.{0}
+New.IsSplitLevel.liftGL.congr_simp : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [Λ : New.IsSplitLevel P N]
+  (a a_1 : Matrix.GeneralLinearGroup.{0, 0} n (↥P → ZMod N)),
+  Eq.{1} a a_1 → Eq.{1} (New.IsSplitLevel.liftGL a) (New.IsSplitLevel.liftGL a_1)
+New.IsSplitLevel.map_mem_ramified.{u_1, u_2} : ∀ {E n n' : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [inst_5 : Fintype.{0} n']
+  [inst_6 : DecidableEq.{1} n'] [Λ : New.IsSplitLevel P N]
+  {π : Rep.{u_1, 0, 0} ℂ (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P))}
+  {π' : Rep.{u_2, 0, 0} ℂ (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n' Unit) (New.LocProd P))} {φ : ↑π}
+  (T : LinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℂ) ↑π ↑π'),
+  (∀ (x : Units.{0} ↥New.SemilocalField.O.{0}) (ψ : ↑π),
+      Eq.{u_2 + 1}
+        (((Rep.ρ.{u_2, 0, 0} π')
+            (New.IsSplitLevel.inclGL ((Matrix.GeneralLinearGroup.scalar.{0, 0} (Sum.{0, 0} n' Unit)) x)))
+          (T ψ))
+        (T
+          (((Rep.ρ.{u_1, 0, 0} π)
+              (New.IsSplitLevel.inclGL ((Matrix.GeneralLinearGroup.scalar.{0, 0} (Sum.{0, 0} n Unit)) x)))
+            ψ))) →
+    Membership.mem.{u_1, u_1} (New.IsSplitLevel.ramified.{u_1} π) φ →
+      Membership.mem.{u_2, u_2} (New.IsSplitLevel.ramified.{u_2} π') (T φ)
+New.IsSplitLevel.mem_mirabolic : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [Λ : New.IsSplitLevel P N]
+  {g : Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P)},
+  Membership.mem.{0, 0} New.IsSplitLevel.mirabolic g ↔
+    ∃ k,
+      Eq.{1} (HSMul.hSMul.{0, 0, 0} (New.IsSplitLevel.reductionGL k) New.IsSplitLevel.lastBasisVector)
+          New.IsSplitLevel.lastBasisVector ∧
+        Eq.{1} (New.IsSplitLevel.inclGL k) g
+New.IsSplitLevel.mirabolic : {E n : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [Fact (Nat.Prime N)] →
+            [inst_3 : Fintype.{0} n] →
+              [inst_4 : DecidableEq.{1} n] →
+                [Λ : New.IsSplitLevel P N] →
+                  Subgroup.{0} (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P))
+New.IsSplitLevel.mirabolic_fix_upOperator.{u_1} : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [Λ : New.IsSplitLevel P N]
+  {π : Rep.{u_1, 0, 0} ℂ (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P))} {φ : ↑π}
+  [inst_5 : New.WeilData.{0} E],
+  (∀ (a : Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P)),
+      Membership.mem.{0, 0} New.IsSplitLevel.mirabolic a → Eq.{u_1 + 1} (((Rep.ρ.{u_1, 0, 0} π) a) φ) φ) →
+    ∀ {g : Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P)},
+      Membership.mem.{0, 0} New.IsSplitLevel.mirabolic g →
+        Eq.{u_1 + 1} (((Rep.ρ.{u_1, 0, 0} π) g) ((New.IsSplitLevel.upOperator.{u_1} π) φ))
+          ((New.IsSplitLevel.upOperator.{u_1} π) φ)
+New.IsSplitLevel.mirrorDatum : {E n n' : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [Fact (Nat.Prime N)] →
+            [Fintype.{0} n] →
+              [DecidableEq.{1} n] →
+                [Fintype.{0} n'] →
+                  [Λ : New.IsSplitLevel P N] →
+                    [New.WeilData.{0} E] → Matrix.{0, 0, 0} (Sum.{0, 0} n' Unit) (Sum.{0, 0} n Unit) (New.LocProd P) → ℂ
+New.IsSplitLevel.mk : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)}
+  {N : outParam.{1} ℕ},
+  (∀ (w : New.FinPlace.{0} E), Membership.mem.{0, 0} P w → star.{0} w ∉ P) →
+    (∀ (w : New.FinPlace.{0} E), Membership.mem.{0, 0} P w → Eq.{1} (New.FinPlace.q.{0} w) N) →
+      (∀ (w : New.FinPlace.{0} E), Membership.mem.{0, 0} P w → Eq.{1} (Valued.v.{0, 0} ↑N) (WithZero.exp.{0} (-1))) →
+        (∀ (w : New.FinPlace.{0} E),
+            Membership.mem.{0, 0} (IsDedekindDomain.HeightOneSpectrum.asIdeal.{0} w) ↑N ↔
+              Membership.mem.{0, 0} P w ∨ Membership.mem.{0, 0} P (star.{0} w)) →
+          New.IsSplitLevel P N
+New.IsSplitLevel.natCast_mem_iff : ∀ {E : Type} {inst : Field.{0} E} {inst_1 : New.CMType.{0} E} {P : Finset.{0} (New.FinPlace.{0} E)} {N : outParam.{1} ℕ}
+  [self : New.IsSplitLevel P N] (w : New.FinPlace.{0} E),
+  Membership.mem.{0, 0} (IsDedekindDomain.HeightOneSpectrum.asIdeal.{0} w) ↑N ↔
+    Membership.mem.{0, 0} P w ∨ Membership.mem.{0, 0} P (star.{0} w)
+New.IsSplitLevel.primitiveVectors : {E : Type} →
+  [inst : Field.{0} E] →
+    {P : Finset.{0} (New.FinPlace.{0} E)} →
+      {N : ℕ} → [Fact (Nat.Prime N)] → (n : Type) → [Fintype.{0} n] → [DecidableEq.{1} n] → Finset.{0} (n → ↥P → ZMod N)
+New.IsSplitLevel.primitiveVectors.congr_simp : ∀ {E : Type} [inst : Field.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ} [inst_1 : Fact (Nat.Prime N)] (n : Type)
+  [inst_2 : Fintype.{0} n] [inst_3 : DecidableEq.{1} n],
+  Eq.{1} (New.IsSplitLevel.primitiveVectors n) (New.IsSplitLevel.primitiveVectors n)
+New.IsSplitLevel.psiN : {E : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} → {N : ℕ} → [New.WeilData.{0} E] → (↥P → ZMod N) → ℂ
+New.IsSplitLevel.q_eq : ∀ {E : Type} {inst : Field.{0} E} {inst_1 : New.CMType.{0} E} {P : Finset.{0} (New.FinPlace.{0} E)} {N : outParam.{1} ℕ}
+  [self : New.IsSplitLevel P N] (w : New.FinPlace.{0} E), Membership.mem.{0, 0} P w → Eq.{1} (New.FinPlace.q.{0} w) N
+New.IsSplitLevel.ramified.{u_1} : {E n : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [Fact (Nat.Prime N)] →
+            [inst_3 : Fintype.{0} n] →
+              [inst_4 : DecidableEq.{1} n] →
+                [Λ : New.IsSplitLevel P N] →
+                  (π : Rep.{u_1, 0, 0} ℂ (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P))) →
+                    Set.{u_1} ↑π
+New.IsSplitLevel.rec.{u} : {E : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          {motive : New.IsSplitLevel P N → Sort u} →
+            ((star_notMem : ∀ (w : New.FinPlace.{0} E), Membership.mem.{0, 0} P w → star.{0} w ∉ P) →
+                (q_eq : ∀ (w : New.FinPlace.{0} E), Membership.mem.{0, 0} P w → Eq.{1} (New.FinPlace.q.{0} w) N) →
+                  (v_natCast :
+                      ∀ (w : New.FinPlace.{0} E),
+                        Membership.mem.{0, 0} P w → Eq.{1} (Valued.v.{0, 0} ↑N) (WithZero.exp.{0} (-1))) →
+                    (natCast_mem_iff :
+                        ∀ (w : New.FinPlace.{0} E),
+                          Membership.mem.{0, 0} (IsDedekindDomain.HeightOneSpectrum.asIdeal.{0} w) ↑N ↔
+                            Membership.mem.{0, 0} P w ∨ Membership.mem.{0, 0} P (star.{0} w)) →
+                      motive ⋯) →
+              (t : New.IsSplitLevel P N) → motive t
+New.IsSplitLevel.reduction : {E : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [inst_2 : Fact (Nat.Prime N)] →
+            [Λ : New.IsSplitLevel P N] → RingHom.{0, 0} (↥New.SemilocalField.O.{0}) (↥P → ZMod N)
+New.IsSplitLevel.reduction.congr_simp : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [Λ : New.IsSplitLevel P N], Eq.{1} New.IsSplitLevel.reduction New.IsSplitLevel.reduction
+New.IsSplitLevel.reductionGL : {E n : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [inst_2 : Fact (Nat.Prime N)] →
+            [inst_3 : Fintype.{0} n] →
+              [inst_4 : DecidableEq.{1} n] →
+                [Λ : New.IsSplitLevel P N] →
+                  MonoidHom.{0, 0} (Matrix.GeneralLinearGroup.{0, 0} n ↥New.SemilocalField.O.{0})
+                    (Matrix.GeneralLinearGroup.{0, 0} n (↥P → ZMod N))
+New.IsSplitLevel.reductionGL.congr_simp : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [Λ : New.IsSplitLevel P N],
+  Eq.{1} New.IsSplitLevel.reductionGL New.IsSplitLevel.reductionGL
+New.IsSplitLevel.reductionGL_liftGL : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : Fintype.{0} n] [inst_4 : DecidableEq.{1} n] [Λ : New.IsSplitLevel P N]
+  (k : Matrix.GeneralLinearGroup.{0, 0} n (↥P → ZMod N)),
+  Eq.{1} (New.IsSplitLevel.reductionGL (New.IsSplitLevel.liftGL k)) k
+New.IsSplitLevel.reduction_comp_eq_lastBasisVector_iff : ∀ {E n : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [inst_3 : DecidableEq.{1} n] [Λ : New.IsSplitLevel P N]
+  {x : Sum.{0, 0} n Unit → ↥New.SemilocalField.O.{0}},
+  Eq.{1} (fun j => New.IsSplitLevel.reduction (x j)) New.IsSplitLevel.lastBasisVector ↔
+    (∀ (j : n) (w : ↥P), LE.le.{0} (Valued.v.{0, 0} (↑(x (Sum.inl.{0, 0} j)) w)) (WithZero.exp.{0} (-1))) ∧
+      ∀ (w : ↥P),
+        LE.le.{0} (Valued.v.{0, 0} (HSub.hSub.{0, 0, 0} (↑(x (Sum.inr.{0, 0} ())) w) 1)) (WithZero.exp.{0} (-1))
+New.IsSplitLevel.reduction_eq_iff : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [Λ : New.IsSplitLevel P N] {x : ↥New.SemilocalField.O.{0}} {c : ↥P → ZMod N},
+  Eq.{1} (New.IsSplitLevel.reduction x) c ↔
+    ∀ (w : ↥P), LE.le.{0} (Valued.v.{0, 0} (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑x w) ↑(c w).val) ↑N)) 1
+New.IsSplitLevel.reduction_eq_one_iff : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [Λ : New.IsSplitLevel P N] {x : ↥New.SemilocalField.O.{0}},
+  Eq.{1} (New.IsSplitLevel.reduction x) 1 ↔
+    ∀ (w : ↥P), LE.le.{0} (Valued.v.{0, 0} (HSub.hSub.{0, 0, 0} (↑x w) 1)) (WithZero.exp.{0} (-1))
+New.IsSplitLevel.reduction_eq_zero_iff : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [Λ : New.IsSplitLevel P N] {x : ↥New.SemilocalField.O.{0}},
+  Eq.{1} (New.IsSplitLevel.reduction x) 0 ↔ ∀ (w : ↥P), LE.le.{0} (Valued.v.{0, 0} (↑x w)) (WithZero.exp.{0} (-1))
+New.IsSplitLevel.reduction_surjective : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [Λ : New.IsSplitLevel P N], Function.Surjective.{1, 1} ⇑New.IsSplitLevel.reduction
+New.IsSplitLevel.residueEquiv : {E : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [inst_2 : Fact (Nat.Prime N)] →
+            [Λ : New.IsSplitLevel P N] → (w : ↥P) → RingEquiv.{0, 0} (New.ResField.{0} ↑w) (ZMod N)
+New.IsSplitLevel.residueEquiv.congr_simp : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  [inst_2 : Fact (Nat.Prime N)] [Λ : New.IsSplitLevel P N] (w : ↥P),
+  Eq.{1} (New.IsSplitLevel.residueEquiv w) (New.IsSplitLevel.residueEquiv w)
+New.IsSplitLevel.star_notMem : ∀ {E : Type} {inst : Field.{0} E} {inst_1 : New.CMType.{0} E} {P : Finset.{0} (New.FinPlace.{0} E)} {N : outParam.{1} ℕ}
+  [self : New.IsSplitLevel P N] (w : New.FinPlace.{0} E), Membership.mem.{0, 0} P w → star.{0} w ∉ P
+New.IsSplitLevel.upOperator.{u_1} : {E n : Type} →
+  [inst : Field.{0} E] →
+    [inst_1 : New.CMType.{0} E] →
+      {P : Finset.{0} (New.FinPlace.{0} E)} →
+        {N : ℕ} →
+          [Fact (Nat.Prime N)] →
+            [inst_3 : Fintype.{0} n] →
+              [inst_4 : DecidableEq.{1} n] →
+                [Λ : New.IsSplitLevel P N] →
+                  (π : Rep.{u_1, 0, 0} ℂ (Matrix.GeneralLinearGroup.{0, 0} (Sum.{0, 0} n Unit) (New.LocProd P))) →
+                    [New.WeilData.{0} E] → Module.End.{0, u_1} ℂ ↑π
+New.IsSplitLevel.v_natCast : ∀ {E : Type} {inst : Field.{0} E} {inst_1 : New.CMType.{0} E} {P : Finset.{0} (New.FinPlace.{0} E)} {N : outParam.{1} ℕ}
+  [self : New.IsSplitLevel P N] (w : New.FinPlace.{0} E),
+  Membership.mem.{0, 0} P w → Eq.{1} (Valued.v.{0, 0} ↑N) (WithZero.exp.{0} (-1))
+New.compUpTo.eq_def.{u_1, u_2} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {M : ℕ → Type u_2} [inst_1 : (j : ℕ) → AddCommGroup.{u_2} (M j)]
+  [inst_2 : (j : ℕ) → _root_.Module.{u_1, u_2} R (M j)]
+  (L : (j : ℕ) → LinearMap.{u_1, u_1, u_2, u_2} (RingHom.id.{u_1} R) (M j) (M (HAdd.hAdd.{0, 0, 0} j 1))) (x : ℕ),
+  Eq.{u_2 + 1} (New.compUpTo.{u_1, u_2} L x)
+    (match x with
+    | 0 => LinearMap.id.{u_1, u_2}
+    | j.succ => L j ∘ₗ New.compUpTo.{u_1, u_2} L j)
+New.compUpTo.match_1.congr_eq_1.{u_1} : ∀ (motive : ℕ → Sort u_1) (x : ℕ) (h_1 : Unit → motive 0) (h_2 : (j : ℕ) → motive j.succ),
+  Eq.{1} x 0 →
+    HEq.{u_1}
+      (match x with
+      | 0 => h_1 ()
+      | j.succ => h_2 j)
+      (h_1 ())
+New.compUpTo.match_1.congr_eq_2.{u_1} : ∀ (motive : ℕ → Sort u_1) (x : ℕ) (h_1 : Unit → motive 0) (h_2 : (j : ℕ) → motive j.succ) (j : ℕ),
+  Eq.{1} x j.succ →
+    HEq.{u_1}
+      (match x with
+      | 0 => h_1 ()
+      | j.succ => h_2 j)
+      (h_2 j)
+New.idem_mul_residueOverN : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  (y : ↥P → ZMod N), Eq.{1} (HMul.hMul.{0, 0, 0} (New.idem.{0} ↑P) (New.residueOverN y)) (New.residueOverN y)
+New.residueOverN : {N : ℕ} →
+  {E : Type} →
+    [inst : Field.{0} E] →
+      [inst_1 : NumberField.{0} E] → {P : Finset.{0} (New.FinPlace.{0} E)} → (↥P → ZMod N) → New.𝔸f.{0} E
+New.residueOverN_apply : ∀ {E : Type} [inst : Field.{0} E] [inst_1 : New.CMType.{0} E] {P : Finset.{0} (New.FinPlace.{0} E)} {N : ℕ}
+  (y : ↥P → ZMod N) (w : New.FinPlace.{0} E),
+  Eq.{1} ((New.residueOverN y) w)
+    (if h : Membership.mem.{0, 0} P w then HDiv.hDiv.{0, 0, 0} ↑(y (Subtype.mk.{1} w h)).val ↑N else 0)

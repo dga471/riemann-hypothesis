@@ -1,0 +1,454 @@
+Nat.Coprime.norm_natCast_eq_one.{u_5} : ∀ {p n : ℕ} [inst : Fact (Nat.Prime p)],
+  p.Coprime n → ∀ (F : Type u_5) [inst_1 : NormedField.{u_5} F] [New.PadicField.{u_5} F p], Eq.{1} (norm.{u_5} ↑n) 1
+New.Adic.eq_zero_of_forall_pow_dvd.{u_2} : ∀ {R : Type u_2} [inst : CommRing.{u_2} R] {π : R} {x : New.PrincipalCompletion.{u_2} R π},
+  (∀ (n : ℕ), Dvd.dvd.{u_2} (HPow.hPow.{u_2, 0, u_2} (↑π) n) x) → Eq.{u_2 + 1} x 0
+New.Adic.exists_approx.{u_2} : ∀ {R : Type u_2} [inst : CommRing.{u_2} R] {π : R} (x : New.PrincipalCompletion.{u_2} R π) (n : ℕ),
+  ∃ y, Dvd.dvd.{u_2} (HPow.hPow.{u_2, 0, u_2} (↑π) n) (HSub.hSub.{u_2, u_2, u_2} x ↑y)
+New.Adic.isAdicComplete.{u_2} : ∀ {R : Type u_2} [inst : CommRing.{u_2} R] {π : R},
+  IsAdicComplete.{u_2, u_2} (Ideal.span.{u_2} (singleton.{u_2, u_2} ↑π)) (New.PrincipalCompletion.{u_2} R π)
+New.Adic.isSMulRegular_completion.{u_2, u_6} : ∀ {R : Type u_2} [inst : CommRing.{u_2} R] {X : Type u_6} [inst_1 : AddCommGroup.{u_6} X]
+  [inst_2 : _root_.Module.{u_2, u_6} R X] {n : ℕ},
+  IsSMulRegular.{0, u_6} X n →
+    IsSMulRegular.{0, u_6} (AdicCompletion.{u_2, u_6} (Ideal.span.{u_2} (singleton.{u_2, u_2} ↑n)) X) n
+New.Adic.pow_dvd_iff.{u_2} : ∀ {R : Type u_2} [inst : CommRing.{u_2} R] {π : R} {n : ℕ} {y : R},
+  Dvd.dvd.{u_2} (HPow.hPow.{u_2, 0, u_2} (↑π) n) ↑y ↔ Dvd.dvd.{u_2} (HPow.hPow.{u_2, 0, u_2} π n) y
+New.Adic.pow_dvd_iff_evalₐ_eq_zero.{u_2} : ∀ {R : Type u_2} [inst : CommRing.{u_2} R] {π : R} (x : New.PrincipalCompletion.{u_2} R π) (n : ℕ),
+  Dvd.dvd.{u_2} (HPow.hPow.{u_2, 0, u_2} (↑π) n) x ↔
+    Eq.{u_2 + 1} ((AdicCompletion.evalₐ.{u_2} (Ideal.span.{u_2} (singleton.{u_2, u_2} π)) n) x) 0
+New.Adic.ringHom_ext_of_approx.{u_1, u_2} : ∀ {p : ℕ} {A : Type u_1} {R : Type u_2} [inst : CommRing.{u_1} A] [inst_1 : CommRing.{u_2} R]
+  [IsHausdorff.{u_2, u_2} (Ideal.span.{u_2} (singleton.{u_2, u_2} ↑p)) R] {F G : RingHom.{u_1, u_2} A R},
+  (∀ (a : A) (n : ℕ),
+      ∃ b, Eq.{u_2 + 1} (F b) (G b) ∧ Dvd.dvd.{u_1} (HPow.hPow.{u_1, 0, u_1} (↑p) n) (HSub.hSub.{u_1, u_1, u_1} a b)) →
+    Eq.{max (u_1 + 1) (u_2 + 1)} F G
+New.Lift.AdicBasis.{u_1, u} : {S : Type u_1} →
+  [inst : CommRing.{u_1} S] →
+    Ideal.{u_1} S → (M : Type u) → [inst_1 : AddCommGroup.{u} M] → [_root_.Module.{u_1, u} S M] → Type (max (u + 1) u_1)
+New.Lift.AdicBasis.Index.{u_1, u} : {S : Type u_1} →
+  [inst : CommRing.{u_1} S] →
+    {I : Ideal.{u_1} S} →
+      {M : Type u} →
+        [inst_1 : AddCommGroup.{u} M] → [inst_2 : _root_.Module.{u_1, u} S M] → New.Lift.AdicBasis.{u_1, u} I M → Type u
+New.Lift.AdicBasis.b.{u_1, u} : {S : Type u_1} →
+  [inst : CommRing.{u_1} S] →
+    {I : Ideal.{u_1} S} →
+      {M : Type u} →
+        [inst_1 : AddCommGroup.{u} M] →
+          [inst_2 : _root_.Module.{u_1, u} S M] →
+            (self : New.Lift.AdicBasis.{u_1, u} I M) → New.Lift.AdicBasis.Index.{u_1, u} self → M
+New.Lift.AdicBasis.coord.{u_1, u} : {S : Type u_1} →
+  [inst : CommRing.{u_1} S] →
+    {I : Ideal.{u_1} S} →
+      {M : Type u} →
+        [inst_1 : AddCommGroup.{u} M] →
+          [inst_2 : _root_.Module.{u_1, u} S M] →
+            (self : New.Lift.AdicBasis.{u_1, u} I M) →
+              New.Lift.AdicBasis.Index.{u_1, u} self → LinearMap.{u_1, u_1, u, u_1} (RingHom.id.{u_1} S) M S
+New.Lift.AdicBasis.coord_sub_mem_pow.{u_1, u_2} : ∀ {S : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} S] [inst_1 : AddCommGroup.{u_2} A]
+  [inst_2 : _root_.Module.{u_1, u_2} S A] {I : Ideal.{u_1} S} (c : New.Lift.AdicBasis.{u_1, u_2} I A) {n : ℕ} {y : A}
+  {f : Finsupp.{u_2, u_1} (New.Lift.AdicBasis.Index.{u_1, u_2} c) S},
+  Membership.mem.{u_2, u_2} (HSMul.hSMul.{u_1, u_2, u_2} (HPow.hPow.{u_1, 0, u_1} I n) Top.top.{u_2})
+      (HSub.hSub.{u_2, u_2, u_2} y
+        ((Finsupp.linearCombination.{u_2, u_2, u_1} S (New.Lift.AdicBasis.b.{u_1, u_2} c)) f)) →
+    ∀ (i : New.Lift.AdicBasis.Index.{u_1, u_2} c),
+      Membership.mem.{u_1, u_1} (HPow.hPow.{u_1, 0, u_1} I n)
+        (HSub.hSub.{u_1, u_1, u_1} ((New.Lift.AdicBasis.coord.{u_1, u_2} c i) y) (f i))
+New.Lift.AdicBasis.ctorIdx.{u_1, u} : {S : Type u_1} →
+  {inst : CommRing.{u_1} S} →
+    {I : Ideal.{u_1} S} →
+      {M : Type u} →
+        {inst_1 : AddCommGroup.{u} M} → {inst_2 : _root_.Module.{u_1, u} S M} → New.Lift.AdicBasis.{u_1, u} I M → ℕ
+New.Lift.AdicBasis.dense.{u_1, u} : ∀ {S : Type u_1} [inst : CommRing.{u_1} S] {I : Ideal.{u_1} S} {M : Type u} [inst_1 : AddCommGroup.{u} M]
+  [inst_2 : _root_.Module.{u_1, u} S M] (self : New.Lift.AdicBasis.{u_1, u} I M),
+  Function.Surjective.{max (u + 1) (u_1 + 1), u + 1}
+    ⇑(Submodule.mkQ.{u_1, u} (HSMul.hSMul.{u_1, u, u} I Top.top.{u}) ∘ₗ
+        Finsupp.linearCombination.{u, u, u_1} S (New.Lift.AdicBasis.b.{u_1, u} self))
+New.Lift.AdicBasis.dual.{u_1, u} : ∀ {S : Type u_1} [inst : CommRing.{u_1} S] {I : Ideal.{u_1} S} {M : Type u} [inst_1 : AddCommGroup.{u} M]
+  [inst_2 : _root_.Module.{u_1, u} S M] (self : New.Lift.AdicBasis.{u_1, u} I M)
+  (i : New.Lift.AdicBasis.Index.{u_1, u} self) (f : Finsupp.{u, u_1} (New.Lift.AdicBasis.Index.{u_1, u} self) S),
+  Eq.{u_1 + 1}
+    ((New.Lift.AdicBasis.coord.{u_1, u} self i)
+      ((Finsupp.linearCombination.{u, u, u_1} S (New.Lift.AdicBasis.b.{u_1, u} self)) f))
+    (f i)
+New.Lift.AdicBasis.eq_zero_of_coord.{u_1, u_2} : ∀ {S : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} S] [inst_1 : AddCommGroup.{u_2} A]
+  [inst_2 : _root_.Module.{u_1, u_2} S A] {I : Ideal.{u_1} S} (c : New.Lift.AdicBasis.{u_1, u_2} I A)
+  [H : IsHausdorff.{u_1, u_2} I A] {y : A},
+  (∀ (i : New.Lift.AdicBasis.Index.{u_1, u_2} c), Eq.{u_1 + 1} ((New.Lift.AdicBasis.coord.{u_1, u_2} c i) y) 0) →
+    Eq.{u_2 + 1} y 0
+New.Lift.AdicBasis.eventually_sub_sum_mem.{u_1, u_2} : ∀ {S : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} S] [inst_1 : AddCommGroup.{u_2} A]
+  [inst_2 : _root_.Module.{u_1, u_2} S A] {I : Ideal.{u_1} S} (c : New.Lift.AdicBasis.{u_1, u_2} I A) (y : A) (n : ℕ),
+  ∀ᶠ (F : Finset.{u_2} (New.Lift.AdicBasis.Index.{u_1, u_2} c)) in Filter.atTop.{u_2},
+    Membership.mem.{u_2, u_2} (HSMul.hSMul.{u_1, u_2, u_2} (HPow.hPow.{u_1, 0, u_1} I n) Top.top.{u_2})
+      (HSub.hSub.{u_2, u_2, u_2} y
+        (∑ i ∈ F,
+          HSMul.hSMul.{u_1, u_2, u_2} ((New.Lift.AdicBasis.coord.{u_1, u_2} c i) y)
+            (New.Lift.AdicBasis.b.{u_1, u_2} c i)))
+New.Lift.AdicBasis.mem_of_coord.{u_1, u_2} : ∀ {S : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} S] [inst_1 : AddCommGroup.{u_2} A]
+  [inst_2 : _root_.Module.{u_1, u_2} S A] {I : Ideal.{u_1} S} (c : New.Lift.AdicBasis.{u_1, u_2} I A)
+  {P : Submodule.{u_1, u_2} S A} {n : ℕ} {y : A},
+  LE.le.{u_2} (HSMul.hSMul.{u_1, u_2, u_2} (HPow.hPow.{u_1, 0, u_1} I n) Top.top.{u_2}) P →
+    (∀ (i : New.Lift.AdicBasis.Index.{u_1, u_2} c),
+        Membership.mem.{u_2, u_2} P
+          (HSMul.hSMul.{u_1, u_2, u_2} ((New.Lift.AdicBasis.coord.{u_1, u_2} c i) y)
+            (New.Lift.AdicBasis.b.{u_1, u_2} c i))) →
+      Membership.mem.{u_2, u_2} P y
+New.Lift.AdicBasis.mk.{u_1, u} : {S : Type u_1} →
+  [inst : CommRing.{u_1} S] →
+    {I : Ideal.{u_1} S} →
+      {M : Type u} →
+        [inst_1 : AddCommGroup.{u} M] →
+          [inst_2 : _root_.Module.{u_1, u} S M] →
+            (Index : Type u) →
+              (b : Index → M) →
+                (coord : Index → LinearMap.{u_1, u_1, u, u_1} (RingHom.id.{u_1} S) M S) →
+                  Function.Surjective.{max (u + 1) (u_1 + 1), u + 1}
+                      ⇑(Submodule.mkQ.{u_1, u} (HSMul.hSMul.{u_1, u, u} I Top.top.{u}) ∘ₗ
+                          Finsupp.linearCombination.{u, u, u_1} S b) →
+                    (∀ (i : Index) (f : Finsupp.{u, u_1} Index S),
+                        Eq.{u_1 + 1} ((coord i) ((Finsupp.linearCombination.{u, u, u_1} S b) f)) (f i)) →
+                      New.Lift.AdicBasis.{u_1, u} I M
+New.Lift.AdicBasis.mk.inj.{u_1, u} : ∀ {S : Type u_1} {inst : CommRing.{u_1} S} {I : Ideal.{u_1} S} {M : Type u} {inst_1 : AddCommGroup.{u} M}
+  {inst_2 : _root_.Module.{u_1, u} S M} {Index : Type u} {b : Index → M}
+  {coord : Index → LinearMap.{u_1, u_1, u, u_1} (RingHom.id.{u_1} S) M S}
+  {dense :
+    Function.Surjective.{max (u + 1) (u_1 + 1), u + 1}
+      ⇑(Submodule.mkQ.{u_1, u} (HSMul.hSMul.{u_1, u, u} I Top.top.{u}) ∘ₗ Finsupp.linearCombination.{u, u, u_1} S b)}
+  {dual :
+    ∀ (i : Index) (f : Finsupp.{u, u_1} Index S),
+      Eq.{u_1 + 1} ((coord i) ((Finsupp.linearCombination.{u, u, u_1} S b) f)) (f i)}
+  {Index_1 : Type u} {b_1 : Index_1 → M} {coord_1 : Index_1 → LinearMap.{u_1, u_1, u, u_1} (RingHom.id.{u_1} S) M S}
+  {dense_1 :
+    Function.Surjective.{max (u + 1) (u_1 + 1), u + 1}
+      ⇑(Submodule.mkQ.{u_1, u} (HSMul.hSMul.{u_1, u, u} I Top.top.{u}) ∘ₗ Finsupp.linearCombination.{u, u, u_1} S b_1)}
+  {dual_1 :
+    ∀ (i : Index_1) (f : Finsupp.{u, u_1} Index_1 S),
+      Eq.{u_1 + 1} ((coord_1 i) ((Finsupp.linearCombination.{u, u, u_1} S b_1) f)) (f i)},
+  Eq.{max (u + 2) (u_1 + 1)} (New.Lift.AdicBasis.mk.{u_1, u} Index b coord dense dual)
+      (New.Lift.AdicBasis.mk.{u_1, u} Index_1 b_1 coord_1 dense_1 dual_1) →
+    Eq.{u + 2} Index Index_1 ∧ HEq.{u + 1} b b_1 ∧ HEq.{max (u + 1) (u_1 + 1)} coord coord_1
+New.Lift.AdicBasis.mk.injEq.{u_1, u} : ∀ {S : Type u_1} [inst : CommRing.{u_1} S] {I : Ideal.{u_1} S} {M : Type u} [inst_1 : AddCommGroup.{u} M]
+  [inst_2 : _root_.Module.{u_1, u} S M] (Index : Type u) (b : Index → M)
+  (coord : Index → LinearMap.{u_1, u_1, u, u_1} (RingHom.id.{u_1} S) M S)
+  (dense :
+    Function.Surjective.{max (u + 1) (u_1 + 1), u + 1}
+      ⇑(Submodule.mkQ.{u_1, u} (HSMul.hSMul.{u_1, u, u} I Top.top.{u}) ∘ₗ Finsupp.linearCombination.{u, u, u_1} S b))
+  (dual :
+    ∀ (i : Index) (f : Finsupp.{u, u_1} Index S),
+      Eq.{u_1 + 1} ((coord i) ((Finsupp.linearCombination.{u, u, u_1} S b) f)) (f i))
+  (Index_1 : Type u) (b_1 : Index_1 → M) (coord_1 : Index_1 → LinearMap.{u_1, u_1, u, u_1} (RingHom.id.{u_1} S) M S)
+  (dense_1 :
+    Function.Surjective.{max (u + 1) (u_1 + 1), u + 1}
+      ⇑(Submodule.mkQ.{u_1, u} (HSMul.hSMul.{u_1, u, u} I Top.top.{u}) ∘ₗ Finsupp.linearCombination.{u, u, u_1} S b_1))
+  (dual_1 :
+    ∀ (i : Index_1) (f : Finsupp.{u, u_1} Index_1 S),
+      Eq.{u_1 + 1} ((coord_1 i) ((Finsupp.linearCombination.{u, u, u_1} S b_1) f)) (f i)),
+  Eq.{1}
+    (Eq.{max (u + 2) (u_1 + 1)} (New.Lift.AdicBasis.mk.{u_1, u} Index b coord dense dual)
+      (New.Lift.AdicBasis.mk.{u_1, u} Index_1 b_1 coord_1 dense_1 dual_1))
+    (Eq.{u + 2} Index Index_1 ∧ HEq.{u + 1} b b_1 ∧ HEq.{max (u + 1) (u_1 + 1)} coord coord_1)
+New.Lift.AdicBasis.mk.sizeOf_spec.{u_1, u} : ∀ {S : Type u_1} [inst : CommRing.{u_1} S] {I : Ideal.{u_1} S} {M : Type u} [inst_1 : AddCommGroup.{u} M]
+  [inst_2 : _root_.Module.{u_1, u} S M] [inst_3 : SizeOf.{u_1 + 1} S] [inst_4 : SizeOf.{u + 1} M] (Index : Type u)
+  (b : Index → M) (coord : Index → LinearMap.{u_1, u_1, u, u_1} (RingHom.id.{u_1} S) M S)
+  (dense :
+    Function.Surjective.{max (u + 1) (u_1 + 1), u + 1}
+      ⇑(Submodule.mkQ.{u_1, u} (HSMul.hSMul.{u_1, u, u} I Top.top.{u}) ∘ₗ Finsupp.linearCombination.{u, u, u_1} S b))
+  (dual :
+    ∀ (i : Index) (f : Finsupp.{u, u_1} Index S),
+      Eq.{u_1 + 1} ((coord i) ((Finsupp.linearCombination.{u, u, u_1} S b) f)) (f i)),
+  Eq.{1} (sizeOf.{max (u + 2) (u_1 + 1)} (New.Lift.AdicBasis.mk.{u_1, u} Index b coord dense dual))
+    (HAdd.hAdd.{0, 0, 0} 1 (sizeOf.{u + 2} Index))
+New.Lift.AdicBasis.noConfusionType.{u_2, u_1, u} : Sort u_2 →
+  {S : Type u_1} →
+    [inst : CommRing.{u_1} S] →
+      {I : Ideal.{u_1} S} →
+        {M : Type u} →
+          [inst_1 : AddCommGroup.{u} M] →
+            [inst_2 : _root_.Module.{u_1, u} S M] →
+              New.Lift.AdicBasis.{u_1, u} I M →
+                {S' : Type u_1} →
+                  [inst' : CommRing.{u_1} S'] →
+                    {I' : Ideal.{u_1} S'} →
+                      {M' : Type u} →
+                        [inst'_1 : AddCommGroup.{u} M'] →
+                          [inst'_2 : _root_.Module.{u_1, u} S' M'] → New.Lift.AdicBasis.{u_1, u} I' M' → Sort u_2
+New.Lift.AdicBasis.rec.{u_2, u_1, u} : {S : Type u_1} →
+  [inst : CommRing.{u_1} S] →
+    {I : Ideal.{u_1} S} →
+      {M : Type u} →
+        [inst_1 : AddCommGroup.{u} M] →
+          [inst_2 : _root_.Module.{u_1, u} S M] →
+            {motive : New.Lift.AdicBasis.{u_1, u} I M → Sort u_2} →
+              ((Index : Type u) →
+                  (b : Index → M) →
+                    (coord : Index → LinearMap.{u_1, u_1, u, u_1} (RingHom.id.{u_1} S) M S) →
+                      (dense :
+                          Function.Surjective.{max (u + 1) (u_1 + 1), u + 1}
+                            ⇑(Submodule.mkQ.{u_1, u} (HSMul.hSMul.{u_1, u, u} I Top.top.{u}) ∘ₗ
+                                Finsupp.linearCombination.{u, u, u_1} S b)) →
+                        (dual :
+                            ∀ (i : Index) (f : Finsupp.{u, u_1} Index S),
+                              Eq.{u_1 + 1} ((coord i) ((Finsupp.linearCombination.{u, u, u_1} S b) f)) (f i)) →
+                          motive (New.Lift.AdicBasis.mk.{u_1, u} Index b coord dense dual)) →
+                (t : New.Lift.AdicBasis.{u_1, u} I M) → motive t
+New.Lift.exists_adicBasis.{u_1, u_3} : ∀ {S : Type u_1} {M : Type u_3} [inst : CommRing.{u_1} S] [inst_1 : AddCommGroup.{u_3} M]
+  [inst_2 : _root_.Module.{u_1, u_3} S M] {I : Ideal.{u_1} S} {p z : S},
+  Eq.{u_1 + 1} I (Ideal.span.{u_1} (insert.{u_1, u_1} p (singleton.{u_1, u_1} z))) →
+    ∀ [Ideal.IsMaximal.{u_1} I] [IsAdicComplete.{u_1, u_1} I S],
+      (∀ (a b : M),
+          Eq.{u_3 + 1} (HSMul.hSMul.{u_1, u_3, u_3} z a) (HSMul.hSMul.{u_1, u_3, u_3} p b) →
+            ∃ c, Eq.{u_3 + 1} a (HSMul.hSMul.{u_1, u_3, u_3} p c)) →
+        ∀ (t : Set.{u_3} M),
+          LinearIndepOn.{u_3, u_1, u_3} (HasQuotient.Quotient.{u_1, u_1} S I)
+              (⇑(Submodule.mkQ.{u_1, u_3} (HSMul.hSMul.{u_1, u_3, u_3} I Top.top.{u_3}))) t →
+            (∀ (a : M), Eq.{u_3 + 1} (HSMul.hSMul.{u_1, u_3, u_3} p a) 0 → Eq.{u_1 + 1} p 0 ∨ Eq.{u_3 + 1} a 0) →
+              ∃ c, t ⊆ Set.range.{u_3, u_3 + 1} (New.Lift.AdicBasis.b.{u_1, u_3} c)
+New.PadicField.{u_1} : (F : Type u_1) → (p : outParam.{1} ℕ) → [Fact (Nat.Prime p)] → [NormedField.{u_1} F] → Type u_1
+New.PadicField.ctorIdx.{u_1} : {F : Type u_1} →
+  {p : outParam.{1} ℕ} → {inst : Fact (Nat.Prime p)} → {inst_1 : NormedField.{u_1} F} → New.PadicField.{u_1} F p → ℕ
+New.PadicField.mk.{u_1} : {F : Type u_1} →
+  {p : outParam.{1} ℕ} →
+    [inst : Fact (Nat.Prime p)] →
+      [inst_1 : NormedField.{u_1} F] → [toNormedAlgebra : NormedAlgebra.{0, u_1} ℚ_[p] F] → New.PadicField.{u_1} F p
+New.PadicField.noConfusionType.{u, u_1} : Sort u →
+  {F : Type u_1} →
+    {p : ℕ} →
+      [inst : Fact (Nat.Prime p)] →
+        [inst_1 : NormedField.{u_1} F] →
+          New.PadicField.{u_1} F p →
+            {F' : Type u_1} →
+              {p' : ℕ} →
+                [inst' : Fact (Nat.Prime p')] → [inst'_1 : NormedField.{u_1} F'] → New.PadicField.{u_1} F' p' → Sort u
+New.PadicField.rec.{u, u_1} : {F : Type u_1} →
+  {p : ℕ} →
+    [inst : Fact (Nat.Prime p)] →
+      [inst_1 : NormedField.{u_1} F] →
+        {motive : New.PadicField.{u_1} F p → Sort u} →
+          ([toNormedAlgebra : NormedAlgebra.{0, u_1} ℚ_[p] F] → motive New.PadicField.mk.{u_1}) →
+            (t : New.PadicField.{u_1} F p) → motive t
+New.PadicField.toNormedAlgebra.{u_1} : {F : Type u_1} →
+  {p : outParam.{1} ℕ} →
+    {inst : Fact (Nat.Prime p)} →
+      {inst_1 : NormedField.{u_1} F} → [self : New.PadicField.{u_1} F p] → NormedAlgebra.{0, u_1} ℚ_[p] F
+New.PadicIso : (ℓ : outParam.{1} ℕ) → [Fact (Nat.Prime ℓ)] → Type
+New.PadicIso.ctorIdx : {ℓ : outParam.{1} ℕ} → {inst : Fact (Nat.Prime ℓ)} → New.PadicIso ℓ → ℕ
+New.PadicIso.mk : {ℓ : outParam.{1} ℕ} → [inst : Fact (Nat.Prime ℓ)] → RingEquiv.{0, 0} ℂ (PadicAlgCl ℓ) → New.PadicIso ℓ
+New.PadicIso.noConfusionType.{u} : Sort u →
+  {ℓ : ℕ} →
+    [inst : Fact (Nat.Prime ℓ)] → New.PadicIso ℓ → {ℓ' : ℕ} → [inst' : Fact (Nat.Prime ℓ')] → New.PadicIso ℓ' → Sort u
+New.PadicIso.rec.{u} : {ℓ : ℕ} →
+  [inst : Fact (Nat.Prime ℓ)] →
+    {motive : New.PadicIso ℓ → Sort u} →
+      ((ιℓ : RingEquiv.{0, 0} ℂ (PadicAlgCl ℓ)) → motive { ιℓ := ιℓ }) → (t : New.PadicIso ℓ) → motive t
+New.PadicIso.ιℓ : {ℓ : outParam.{1} ℕ} → {inst : Fact (Nat.Prime ℓ)} → [self : New.PadicIso ℓ] → RingEquiv.{0, 0} ℂ (PadicAlgCl ℓ)
+New.PadicPlace : (p : outParam.{1} ℕ) → [Fact (Nat.Prime p)] → Type
+New.PadicPlace.conj : {l : ℕ} → [inst : Fact (Nat.Prime l)] → New.PadicPlace l → New.PadicPlace l
+New.PadicPlace.ctorIdx : {p : outParam.{1} ℕ} → {inst : Fact (Nat.Prime p)} → New.PadicPlace p → ℕ
+New.PadicPlace.mk : {p : outParam.{1} ℕ} → [inst : Fact (Nat.Prime p)] → RingHom.{0, 0} ℂ ℂ_[p] → New.PadicPlace p
+New.PadicPlace.noConfusionType.{u} : Sort u →
+  {p : ℕ} →
+    [inst : Fact (Nat.Prime p)] →
+      New.PadicPlace p → {p' : ℕ} → [inst' : Fact (Nat.Prime p')] → New.PadicPlace p' → Sort u
+New.PadicPlace.rec.{u} : {p : ℕ} →
+  [inst : Fact (Nat.Prime p)] →
+    {motive : New.PadicPlace p → Sort u} →
+      ((ιₚ : RingHom.{0, 0} ℂ ℂ_[p]) → motive { ιₚ := ιₚ }) → (t : New.PadicPlace p) → motive t
+New.PadicPlace.ιₚ : {p : outParam.{1} ℕ} → {inst : Fact (Nat.Prime p)} → [self : New.PadicPlace p] → RingHom.{0, 0} ℂ ℂ_[p]
+New.Period.nsmulRange.{u_1} : ℕ → (X : Type u_1) → [inst : AddCommGroup.{u_1} X] → AddSubgroup.{u_1} X
+New.Period.nsmulRange.map_mem.{u_1, u_2, u_3} : ∀ {X : Type u_1} {Y : Type u_2} {S : Type u_3} [inst : AddCommGroup.{u_1} X] [inst_1 : AddCommGroup.{u_2} Y]
+  [inst_2 : CommSemiring.{u_3} S] [inst_3 : _root_.Module.{u_3, u_1} S X] [inst_4 : _root_.Module.{u_3, u_2} S Y]
+  (f : LinearMap.{u_3, u_3, u_1, u_2} (RingHom.id.{u_3} S) X Y) {n : ℕ} {x : X},
+  Membership.mem.{u_1, u_1} (New.Period.nsmulRange.{u_1} n X) x →
+    Membership.mem.{u_2, u_2} (New.Period.nsmulRange.{u_2} n Y) (f x)
+New.Period.nsmulRange.mem_span_pow_smul_top_iff.{u_1, u_3} : ∀ {X : Type u_1} {S : Type u_3} [inst : AddCommGroup.{u_1} X] [inst_1 : CommSemiring.{u_3} S]
+  [inst_2 : _root_.Module.{u_3, u_1} S X] {p k : ℕ} {x : X},
+  Membership.mem.{u_1, u_1}
+      (HSMul.hSMul.{u_3, u_1, u_1} (HPow.hPow.{u_3, 0, u_3} (Ideal.span.{u_3} (singleton.{u_3, u_3} ↑p)) k)
+        Top.top.{u_1})
+      x ↔
+    Membership.mem.{u_1, u_1} (New.Period.nsmulRange.{u_1} (HPow.hPow.{0, 0, 0} p k) X) x
+New.PrincipalCompletion.{u} : (R : Type u) → [CommRing.{u} R] → R → Type u
+New.ThePrime : outParam.{1} ℕ → Prop
+New.ThePrime.mk : ∀ {p : outParam.{1} ℕ} [toFact : Fact (Nat.Prime p)], New.ThePrime p
+New.ThePrime.rec.{u} : {p : ℕ} →
+  {motive : New.ThePrime p → Sort u} → ([toFact : Fact (Nat.Prime p)] → motive ⋯) → (t : New.ThePrime p) → motive t
+New.ThePrime.toFact : ∀ {p : outParam.{1} ℕ} [self : New.ThePrime p], Fact (Nat.Prime p)
+New.actionOfHoms.{u_1, u_5} : (M : Type u_1) →
+  [inst : Monoid.{u_1} M] →
+    {B : Type u_5} →
+      [inst_1 : CommRing.{u_5} B] →
+        (f : M → RingHom.{u_5, u_5} B B) →
+          Eq.{u_5 + 1} (f 1) 1 →
+            (∀ (a b : M), Eq.{u_5 + 1} (f (HMul.hMul.{u_1, u_1, u_1} a b)) (HMul.hMul.{u_5, u_5, u_5} (f a) (f b))) →
+              MulSemiringAction.{u_1, u_5} M B
+New.adicMap.{u_2, u_3} : {R : Type u_2} →
+  {S : Type u_3} →
+    [inst : CommRing.{u_2} R] →
+      [inst_1 : CommRing.{u_3} S] →
+        {I : Ideal.{u_2} R} →
+          {J : Ideal.{u_3} S} →
+            (f : RingHom.{u_2, u_3} R S) →
+              LE.le.{u_2} I (Ideal.comap.{u_2, u_3, max u_2 u_3} f J) →
+                RingHom.{u_2, u_3} (AdicCompletion.{u_2, u_2} I R) (AdicCompletion.{u_3, u_3} J S)
+New.adicMap.congr_simp.{u_2, u_3} : ∀ {R : Type u_2} {S : Type u_3} [inst : CommRing.{u_2} R] [inst_1 : CommRing.{u_3} S] {I : Ideal.{u_2} R}
+  {J : Ideal.{u_3} S} (f f_1 : RingHom.{u_2, u_3} R S) (e_f : Eq.{max (u_2 + 1) (u_3 + 1)} f f_1)
+  (h : LE.le.{u_2} I (Ideal.comap.{u_2, u_3, max u_2 u_3} f J)),
+  Eq.{max (u_2 + 1) (u_3 + 1)} (New.adicMap.{u_2, u_3} f h) (New.adicMap.{u_2, u_3} f_1 ⋯)
+New.adicMap.eq_def.{u_2, u_3} : ∀ {R : Type u_2} {S : Type u_3} [inst : CommRing.{u_2} R] [inst_1 : CommRing.{u_3} S] {I : Ideal.{u_2} R}
+  {J : Ideal.{u_3} S} (f : RingHom.{u_2, u_3} R S) (h : LE.le.{u_2} I (Ideal.comap.{u_2, u_3, max u_2 u_3} f J)),
+  Eq.{max (u_2 + 1) (u_3 + 1)} (New.adicMap.{u_2, u_3} f h)
+    (AdicCompletion.liftRingHom.{u_2, u_3} J
+      (fun n =>
+        RingHom.comp.{u_2, u_2, u_3} (Ideal.quotientMap.{u_2, u_3} (HPow.hPow.{u_3, 0, u_3} J n) f ⋯)
+          (AlgHom.toRingHom.{u_2, u_2, u_2} (AdicCompletion.evalₐ.{u_2} I n)))
+      ⋯)
+New.adicMap_algebraMap.{u_2, u_3} : ∀ {R : Type u_2} {S : Type u_3} [inst : CommRing.{u_2} R] [inst_1 : CommRing.{u_3} S] {I : Ideal.{u_2} R}
+  {J : Ideal.{u_3} S} (f : RingHom.{u_2, u_3} R S) (h : LE.le.{u_2} I (Ideal.comap.{u_2, u_3, max u_2 u_3} f J))
+  (x : R), Eq.{u_3 + 1} ((New.adicMap.{u_2, u_3} f h) ↑x) ↑(f x)
+New.ellVal : {ℓ : ℕ} → [inst : Fact (Nat.Prime ℓ)] → PadicAlgCl ℓ → ENNReal
+New.embValRing : {p : ℕ} → [inst : Fact (Nat.Prime p)] → [ι : New.PadicPlace p] → ValuationSubring.{0} ℂ
+New.eq_of_forall_pow_dvd_sub.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {x y : R} (π : R)
+  [IsHausdorff.{u_1, u_1} (Ideal.span.{u_1} (singleton.{u_1, u_1} π)) R],
+  (∀ (n : ℕ), Dvd.dvd.{u_1} (HPow.hPow.{u_1, 0, u_1} π n) (HSub.hSub.{u_1, u_1, u_1} x y)) → Eq.{u_1 + 1} x y
+New.evalₐ_adicMap.{u_2, u_3} : ∀ {R : Type u_2} {S : Type u_3} [inst : CommRing.{u_2} R] [inst_1 : CommRing.{u_3} S] {I : Ideal.{u_2} R}
+  {J : Ideal.{u_3} S} (f : RingHom.{u_2, u_3} R S) (h : LE.le.{u_2} I (Ideal.comap.{u_2, u_3, max u_2 u_3} f J)) (n : ℕ)
+  (x : AdicCompletion.{u_2, u_2} I R),
+  Eq.{u_3 + 1} ((AdicCompletion.evalₐ.{u_3} J n) ((New.adicMap.{u_2, u_3} f h) x))
+    ((Ideal.quotientMap.{u_2, u_3} (HPow.hPow.{u_3, 0, u_3} J n) f ⋯) ((AdicCompletion.evalₐ.{u_2} I n) x))
+New.exists_adic_extension.{u_1, u_2, u_3, u_4} : ∀ {S : Type u_1} {F : Type u_2} {M : Type u_3} [inst : CommRing.{u_1} S] [inst_1 : AddCommGroup.{u_2} F]
+  [inst_2 : _root_.Module.{u_1, u_2} S F] [inst_3 : AddCommGroup.{u_3} M] [inst_4 : _root_.Module.{u_1, u_3} S M]
+  {C : Type u_4} [inst_5 : AddCommGroup.{u_4} C] [inst_6 : _root_.Module.{u_1, u_4} S C] (I : Ideal.{u_1} S)
+  [IsAdicComplete.{u_1, u_4} I C] (β : LinearMap.{u_1, u_1, u_2, u_3} (RingHom.id.{u_1} S) F M)
+  (g : LinearMap.{u_1, u_1, u_2, u_4} (RingHom.id.{u_1} S) F C),
+  Function.Surjective.{u_2 + 1, u_3 + 1}
+      ⇑(Submodule.mkQ.{u_1, u_3} (HSMul.hSMul.{u_1, u_3, u_3} I Top.top.{u_3}) ∘ₗ β) →
+    (∀ (n : ℕ),
+        LE.le.{u_2}
+          (Submodule.comap.{u_1, u_1, u_2, u_3} β
+            (HSMul.hSMul.{u_1, u_3, u_3} (HPow.hPow.{u_1, 0, u_1} I (HAdd.hAdd.{0, 0, 0} n n)) Top.top.{u_3}))
+          (Submodule.comap.{u_1, u_1, u_2, u_4} g
+            (HSMul.hSMul.{u_1, u_4, u_4} (HPow.hPow.{u_1, 0, u_1} I n) Top.top.{u_4}))) →
+      ∃ G, ∀ (f : F), Eq.{u_4 + 1} (G (β f)) (g f)
+New.exists_eq_pow_mul_of_not_forall_dvd.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] (π x : R),
+  (¬∀ (n : ℕ), Dvd.dvd.{u_1} (HPow.hPow.{u_1, 0, u_1} π n) x) →
+    ∃ n c, Eq.{u_1 + 1} x (HMul.hMul.{u_1, u_1, u_1} (HPow.hPow.{u_1, 0, u_1} π n) c) ∧ ¬Dvd.dvd.{u_1} π c
+New.extendAction.{u_1, u_2, u_5} : (M : Type u_1) →
+  {R : Type u_2} →
+    [inst : Monoid.{u_1} M] →
+      [inst_1 : CommRing.{u_2} R] →
+        [inst_2 : MulSemiringAction.{u_1, u_2} M R] →
+          {B : Type u_5} →
+            [inst_3 : CommRing.{u_5} B] →
+              (i : RingHom.{u_2, u_5} R B) →
+                (f : M → RingHom.{u_5, u_5} B B) →
+                  (∀ (m : M) (a : R), Eq.{u_5 + 1} ((f m) (i a)) (i (HSMul.hSMul.{u_1, u_2, u_2} m a))) →
+                    (∀ {F G : RingHom.{u_5, u_5} B B},
+                        (∀ (a : R), Eq.{u_5 + 1} (F (i a)) (G (i a))) → Eq.{u_5 + 1} F G) →
+                      MulSemiringAction.{u_1, u_5} M B
+New.free_finite_of_rank_le : ∀ {S M : Type} [inst : CommRing.{0} S] [Nontrivial.{0} S] [inst_2 : AddCommGroup.{0} M]
+  [inst_3 : _root_.Module.{0, 0} S M] {I : Ideal.{0} S} {p z : S},
+  Eq.{1} I (Ideal.span.{0} (insert.{0, 0} p (singleton.{0, 0} z))) →
+    ∀ [Ideal.IsMaximal.{0} I] [IsAdicComplete.{0, 0} I S],
+      IsHausdorff.{0, 0} I M →
+        (∀ (x y : M),
+            Eq.{1} (HSMul.hSMul.{0, 0, 0} z x) (HSMul.hSMul.{0, 0, 0} p y) →
+              ∃ w, Eq.{1} x (HSMul.hSMul.{0, 0, 0} p w)) →
+          ∀ (d : ℕ),
+            LE.le.{1} (Module.rank.{0, 0} S M) ↑d →
+              (∀ (x : M), Eq.{1} (HSMul.hSMul.{0, 0, 0} p x) 0 → Eq.{1} p 0 ∨ Eq.{1} x 0) →
+                Module.Free.{0, 0} S M ∧ Module.Finite.{0, 0} S M
+New.instCharPResidueFieldSubtypePadicComplexMemSubringValRingCp : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)], CharP.{0} (IsLocalRing.ResidueField.{0} ↥(New.valRingCp p)) p
+New.instFactInjectiveForallNatShiftDiffOfIsHausdorffSpanSingletonSet.{u_1, u_3} : ∀ {R : Type u_1} {N : Type u_3} [inst : CommRing.{u_1} R] [inst_1 : AddCommGroup.{u_3} N]
+  [inst_2 : _root_.Module.{u_1, u_3} R N] {π : R}
+  [IsHausdorff.{u_1, u_3} (Ideal.span.{u_1} (singleton.{u_1, u_1} π)) N],
+  Fact (Function.Injective.{u_3 + 1, u_3 + 1} (New.shiftDiff.{u_1, u_3} N π))
+New.instFactSurjectiveForallNatShiftDiffOfIsAdicCompleteSpanSingletonSet.{u_1, u_3} : ∀ {R : Type u_1} {N : Type u_3} [inst : CommRing.{u_1} R] [inst_1 : AddCommGroup.{u_3} N]
+  [inst_2 : _root_.Module.{u_1, u_3} R N] {π : R}
+  [IsAdicComplete.{u_1, u_3} (Ideal.span.{u_1} (singleton.{u_1, u_1} π)) N],
+  Fact (Function.Surjective.{u_3 + 1, u_3 + 1} (New.shiftDiff.{u_1, u_3} N π))
+New.instFlatSubtypePadicComplexMemSubringValRingCp : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)], Module.Flat.{0, 0} ↥(New.valRingCp p) ℂ_[p]
+New.instIsFractionRingSubtypePadicComplexMemSubringValRingCp : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)], IsFractionRing.{0, 0} ↥(New.valRingCp p) ℂ_[p]
+New.instIsIntegrallyClosedSubtypePadicComplexMemSubringValRingCp : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)], IsIntegrallyClosed.{0} ↥(New.valRingCp p)
+New.instIsLocalRingSubtypePadicComplexMemSubringValRingCp : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)], IsLocalRing.{0} ↥(New.valRingCp p)
+New.instIsPrecompleteOfFinite_lib.{u_1, u_3} : ∀ {S : Type u_1} {M : Type u_3} [inst : CommRing.{u_1} S] [inst_1 : AddCommGroup.{u_3} M]
+  [inst_2 : _root_.Module.{u_1, u_3} S M] (I : Ideal.{u_1} S) [IsPrecomplete.{u_1, u_1} I S]
+  [Module.Finite.{u_1, u_3} S M], IsPrecomplete.{u_1, u_3} I M
+New.instPadicFieldPadicAlgCl : {p : ℕ} → [inst : Fact (Nat.Prime p)] → New.PadicField.{0} (PadicAlgCl p) p
+New.instPadicFieldPadicComplex : {p : ℕ} → [inst : Fact (Nat.Prime p)] → New.PadicField.{0} ℂ_[p] p
+New.instSMulDistribClass_lib.{u_1, u_2} : ∀ {M : Type u_1} {R : Type u_2} [inst : Monoid.{u_1} M] [inst_1 : CommRing.{u_2} R]
+  [inst_2 : MulSemiringAction.{u_1, u_2} M R], SMulDistribClass.{u_1, u_2, u_2} M R R
+New.instValuationRingSubtypePadicComplexMemSubringValRingCp : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)], ValuationRing.{0} ↥(New.valRingCp p)
+New.isAdicComplete_over_base.{u_1, u_4} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {p : ℕ} {S : Type u_4} [inst_1 : CommRing.{u_4} S]
+  [inst_2 : Algebra.{u_4, u_1} S R],
+  IsAdicComplete.{u_1, u_1} (Ideal.span.{u_1} (singleton.{u_1, u_1} ↑p)) R →
+    IsAdicComplete.{u_4, u_1} (Ideal.span.{u_4} (singleton.{u_4, u_4} ↑p)) R
+New.isPrecomplete_of_shiftDiff_surjective.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {x y : R},
+  Function.Surjective.{u_1 + 1, u_1 + 1} (New.shiftDiff.{u_1, u_1} R x) →
+    Function.Surjective.{u_1 + 1, u_1 + 1} (New.shiftDiff.{u_1, u_1} R y) →
+      IsPrecomplete.{u_1, u_1} (Ideal.span.{u_1} (insert.{u_1, u_1} x (singleton.{u_1, u_1} y))) R
+New.isUnit_of_dvd_sub.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {π x y : R}
+  [IsAdicComplete.{u_1, u_1} (Ideal.span.{u_1} (singleton.{u_1, u_1} π)) R],
+  IsUnit.{u_1} y → Dvd.dvd.{u_1} π (HSub.hSub.{u_1, u_1, u_1} x y) → IsUnit.{u_1} x
+New.locAction.{u_1, u_2, u_5} : (M : Type u_1) →
+  {R : Type u_2} →
+    [inst : Monoid.{u_1} M] →
+      [inst_1 : CommRing.{u_2} R] →
+        [inst_2 : MulSemiringAction.{u_1, u_2} M R] →
+          {B : Type u_5} →
+            [inst_3 : CommRing.{u_5} B] →
+              (x : R) →
+                [inst_4 : Algebra.{u_2, u_5} R B] →
+                  [IsLocalization.Away.{u_2, u_5} x B] →
+                    (∀ (m : M),
+                        IsUnit.{u_5}
+                          ((RingHom.comp.{u_2, u_2, u_5} (algebraMap.{u_2, u_5} R B)
+                              (MulSemiringAction.toRingHom.{u_2, u_1} M R m))
+                            x)) →
+                      MulSemiringAction.{u_1, u_5} M B
+New.mem_range_of_approx.{u_1, u_2, u_3, u_4, u_5} : ∀ {R : Type u_1} {R' : Type u_2} {N : Type u_3} {M : Type u_4} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} R']
+  [inst_2 : AddCommGroup.{u_3} N] [inst_3 : _root_.Module.{u_1, u_3} R N] [inst_4 : AddCommGroup.{u_4} M]
+  [inst_5 : _root_.Module.{u_2, u_4} R' M] {π : R} {π' : R'}
+  [s : Fact (Function.Surjective.{u_3 + 1, u_3 + 1} (New.shiftDiff.{u_1, u_3} N π))]
+  [i : Fact (Function.Injective.{u_4 + 1, u_4 + 1} (New.shiftDiff.{u_2, u_4} M π'))] (f : AddMonoidHom.{u_3, u_4} N M),
+  (∀ (n : N), Eq.{u_4 + 1} (f (HSMul.hSMul.{u_1, u_3, u_3} π n)) (HSMul.hSMul.{u_2, u_4, u_4} π' (f n))) →
+    ∀ {X : Type u_5} (g : X → M),
+      (∀ (x : X), ∃ n y, Eq.{u_4 + 1} (g x) (HAdd.hAdd.{u_4, u_4, u_4} (f n) (HSMul.hSMul.{u_2, u_4, u_4} π' (g y)))) →
+        ∀ (x : X), ∃ n, Eq.{u_4 + 1} (f n) (g x)
+New.mem_valRingCp : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {x : ℂ_[p]}, Membership.mem.{0, 0} (New.valRingCp p) x ↔ LE.le.{0} (norm.{0} x) 1
+New.norm_p_eq_inv.{u_3} : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {F : Type u_3} [inst_1 : NormedField.{u_3} F] [New.PadicField.{u_3} F p],
+  Eq.{1} (norm.{u_3} ↑p) (Inv.inv.{0} ↑p)
+New.pow_dvd_of_map.{u_1, u_4} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {π x : R} {n : ℕ} {S : Type u_4} [inst_1 : CommRing.{u_4} S] {ϖ : S}
+  {T : R → S},
+  (∀ (a : R), Eq.{u_4 + 1} (T (HMul.hMul.{u_1, u_1, u_1} π a)) (HMul.hMul.{u_4, u_4, u_4} ϖ (T a))) →
+    Membership.mem.{u_4, u_4} (nonZeroDivisors.{u_4} S) ϖ →
+      (∀ (a : R), Dvd.dvd.{u_4} ϖ (T a) → Dvd.dvd.{u_1} π a) →
+        Dvd.dvd.{u_4} (HPow.hPow.{u_4, 0, u_4} ϖ n) (T x) → Dvd.dvd.{u_1} (HPow.hPow.{u_1, 0, u_1} π n) x
+New.shiftDiff.{u_1, u_2} : {R : Type u_1} →
+  (N : Type u_2) →
+    [inst : CommRing.{u_1} R] → [inst_1 : AddCommGroup.{u_2} N] → [_root_.Module.{u_1, u_2} R N] → R → (ℕ → N) → ℕ → N
+New.shiftDiff_apply.{u_1, u_2} : ∀ {R : Type u_1} (N : Type u_2) [inst : CommRing.{u_1} R] [inst_1 : AddCommGroup.{u_2} N]
+  [inst_2 : _root_.Module.{u_1, u_2} R N] (π : R) (u : ℕ → N) (j : ℕ),
+  Eq.{u_2 + 1} (New.shiftDiff.{u_1, u_2} N π u j)
+    (HSub.hSub.{u_2, u_2, u_2} (u j) (HSMul.hSMul.{u_1, u_2, u_2} π (u (HAdd.hAdd.{0, 0, 0} j 1))))
+New.smulDistribClass_of_tower.{u_1, u_2, u_4, u_5} : ∀ {M : Type u_1} {R : Type u_2} [inst : Monoid.{u_1} M] [inst_1 : CommRing.{u_2} R]
+  [inst_2 : MulSemiringAction.{u_1, u_2} M R] {A : Type u_4} {B : Type u_5} [inst_3 : CommRing.{u_4} A]
+  [inst_4 : CommRing.{u_5} B] [inst_5 : Algebra.{u_4, u_2} A R] [inst_6 : SMul.{u_1, u_4} M A]
+  [inst_7 : Algebra.{u_4, u_5} A B] [inst_8 : Algebra.{u_5, u_2} B R] [IsScalarTower.{u_4, u_5, u_2} A B R]
+  [inst_10 : MulSemiringAction.{u_1, u_5} M B] [SMulDistribClass.{u_1, u_4, u_5} M A B],
+  (∀ {m : M} (b : B), Eq.{u_2 + 1} (HSMul.hSMul.{u_1, u_2, u_2} m ↑b) ↑(HSMul.hSMul.{u_1, u_5, u_5} m b)) →
+    SMulDistribClass.{u_1, u_4, u_2} M A R
+New.smul_algebraMap_eq_algebraMap_smul.{u_1, u_2, u_4} : ∀ {M : Type u_1} {R : Type u_2} [inst : Monoid.{u_1} M] [inst_1 : CommRing.{u_2} R]
+  [inst_2 : MulSemiringAction.{u_1, u_2} M R] {A : Type u_4} [inst_3 : CommRing.{u_4} A]
+  [inst_4 : Algebra.{u_4, u_2} A R] (m : M) [inst_5 : SMul.{u_1, u_4} M A] [SMulDistribClass.{u_1, u_4, u_2} M A R]
+  (a : A), Eq.{u_2 + 1} (HSMul.hSMul.{u_1, u_2, u_2} m ↑a) ↑(HSMul.hSMul.{u_1, u_4, u_4} m a)
+New.smul_natCast'.{u_1, u_2} : ∀ (M : Type u_1) {R : Type u_2} [inst : Monoid.{u_1} M] [inst_1 : CommRing.{u_2} R]
+  [inst_2 : MulSemiringAction.{u_1, u_2} M R] (m : M) (n : ℕ), Eq.{u_2 + 1} (HSMul.hSMul.{u_1, u_2, u_2} m ↑n) ↑n
+New.valRingCp : (p : ℕ) → [inst : Fact (Nat.Prime p)] → Subring.{0} ℂ_[p]
+New.valRingCp.algebraMap_apply : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (x : ↥(New.valRingCp p)),
+  Eq.{1} ((algebraMap.{0, 0} ↥(New.valRingCp p) ℂ_[p]) x) ↑x
+New.valRingCp.dvd_iff_norm_le : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {x y : ↥(New.valRingCp p)},
+  Dvd.dvd.{0} x y ↔ LE.le.{0} (norm.{0} ↑y) (norm.{0} ↑x)
+New.wittAction.{u_1, u_2} : (M : Type u_1) →
+  {R : Type u_2} →
+    [inst : Monoid.{u_1} M] →
+      [inst_1 : CommRing.{u_2} R] →
+        [MulSemiringAction.{u_1, u_2} M R] →
+          (p : ℕ) → [inst_3 : Fact (Nat.Prime p)] → MulSemiringAction.{u_1, u_2} M (WittVector.{u_2} p R)
