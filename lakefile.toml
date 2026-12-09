@@ -27,7 +27,7 @@ rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "1fb0789b2d6f20cffded6f99a9f4739c45dbb791"
+rev = "177c994bb76a9acb0ab6690b6ff2fda8dae911bf"
 
 # The rest of this file, up to the next "Added" comment, is unchanged from grh-lean commit 72fead1.
 

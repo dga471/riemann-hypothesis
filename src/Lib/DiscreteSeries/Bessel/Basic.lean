@@ -104,7 +104,7 @@ private lemma floorOf_eq_besselFloor (𝔰 : Shape) :
   rcases i with a | (k | ⟨⟩) | a
   · simp [floorOf]
   · simp [floorOf]
-  · exact TauCeti.besselFloor_z.symm
+  · exact (TauCeti.besselFloor_z ()).symm
   · simp [floorOf]
 
 private lemma level_eq_splitLevel (𝔰 : Shape) :
