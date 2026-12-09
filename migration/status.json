@@ -21833,9 +21833,17 @@
       "verified_pin": null
     }
   },
-  "rh_rev": "d065fa7cf44",
+  "rh_rev": "f8a77e947d9",
   "schema_version": 1,
   "session_log": [
+    {
+      "build_results": "Full Main green (30,769 jobs, 29m02s, 0 Mathlib/TauCeti source compiles, 0 new warnings); bindings regression PASS (tauceti-bindings/Analytic.lean); PrintAxioms PASS (all 5 main theorems strictly [propext, Classical.choice, Quot.sound]); 0 theorem-statement changes.",
+      "date": "2026-12-09",
+      "gaps": "Pin bump unlocks 13 pre-staged TauCeti 177c994 blueprints (BPs 42-54, +58 external surface) and 22 previously closed post-pin blocking declarations.",
+      "migrated": "TauCeti pin bump 1fb0789b2d6f -> 177c994bb76a (Daniel-approved; same Mathlib 31ce06eaadf4, Lean v4.37.0-rc1). Applied the 6 mechanical fallout fixes from analysis/TRIAL-177c994.md (0 statement changes): 3 moved imports (TauCeti.RingTheory.MvPolynomial.Homogeneous -> .Basic in NoetherNormalization, SerreTheorem, RiemannRelation); FieldsAndPlaces.lean (1680 | 18480 transitivity + eleven_le_of_legendreSym_ne_one); Ainf.lean (WittVector.prime_p_iff_isDomain.mpr inferInstance); Bessel/Basic.lean ((TauCeti.besselFloor_z ()).symm).",
+      "pin": "177c994bb76a",
+      "rh_rev": "f8a77e947d9"
+    },
     {
       "build_results": "Full Main green (30,733 jobs, 0 new warnings); bindings regression PASS (tauceti-bindings/Analytic.lean); PrintAxioms PASS (all 5 main theorems strictly [propext, Classical.choice, Quot.sound]).",
       "date": "2026-12-09",
@@ -22089,6 +22097,6 @@
     "total_modules": 810,
     "total_pillars": 29
   },
-  "tauceti_pin": "1fb0789b2d6f20cffded6f99a9f4739c45dbb791",
+  "tauceti_pin": "177c994bb76a9acb0ab6690b6ff2fda8dae911bf",
   "updated_at": "2026-12-09"
 }
