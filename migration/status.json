@@ -9606,8 +9606,8 @@
           "what_is_missing": "K-type multiplicity Laurent-polynomial expansion of c_λ, elliptic orbital integrals over the open orbit, and Harish-Chandra formal degree & stable orbital integral identity harish_chandra_degree_and_orbital (TauCeti DualWeylModule.WeylCharacter covers GL_N Schur trace only)."
         }
       ],
-      "loc_current": 26577,
-      "loc_retired": 393,
+      "loc_current": 26535,
+      "loc_retired": 435,
       "module_count": 40,
       "modules": [
         {
@@ -9741,11 +9741,14 @@
           "imports_rh": [
             "Lib.Adelic.Witt.WittTheorem"
           ],
-          "imports_tauceti": [],
-          "loc": 1224,
+          "imports_tauceti": [
+            "TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Floor"
+          ],
+          "loc": 1182,
           "module": "Lib.DiscreteSeries.Bruhat.FloorGroups",
           "path": "src/Lib/DiscreteSeries/Bruhat/FloorGroups.lean",
-          "status": "blocked"
+          "status": "blocked",
+          "verified_pin": "177c994bb76a9acb0ab6690b6ff2fda8dae911bf"
         },
         {
           "direct_consumers": 10,
@@ -10310,7 +10313,7 @@
         "HolomorphicDiscreteSeriesOfUnitaryGroups"
       ],
       "status": "blocked",
-      "surface_migrated": 7,
+      "surface_migrated": 32,
       "surface_total": 266,
       "verified_pin": null
     },
@@ -21833,9 +21836,17 @@
       "verified_pin": null
     }
   },
-  "rh_rev": "f8a77e947d9",
+  "rh_rev": "a12e7d84f9c",
   "schema_version": 1,
   "session_log": [
+    {
+      "build_results": "120-file consumer cone + Main green (30,777 jobs, 7m28s, 0 new warnings); 96/96 #check signatures byte-for-byte identical; PrintAxioms PASS (all 5 main theorems strictly [propext, Classical.choice, Quot.sound]); bindings regression PASS.",
+      "date": "2026-12-09",
+      "gaps": "No new gaps (first 177c994-unlocked blueprint landed; next P2 Blueprint 43 ProfiniteGalois.lean).",
+      "migrated": "Lib/DiscreteSeries/Bruhat/FloorGroups.lean (Blueprint 42: 25 external surface decls + 1 internal delegated onto TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Floor via private MulEquiv toTauCetiG + membership/Weyl/frameMinor/simpleRootSum/unitaryLevel bridges; all 96 public signatures preserved; deleted private row_eq_one_of_inv_col and exists_besselFrame_of_floor_and_level; 1,224->1,182 LOC, 42 net LOC retired).",
+      "pin": "177c994bb76a",
+      "rh_rev": "a12e7d84f9c"
+    },
     {
       "build_results": "Full Main green (30,769 jobs, 29m02s, 0 Mathlib/TauCeti source compiles, 0 new warnings); bindings regression PASS (tauceti-bindings/Analytic.lean); PrintAxioms PASS (all 5 main theorems strictly [propext, Classical.choice, Quot.sound]); 0 theorem-statement changes.",
       "date": "2026-12-09",
@@ -22089,10 +22100,10 @@
     "gaps_absent": 121,
     "gaps_substantive_mismatch": 2,
     "gaps_total": 123,
-    "loc_current": 481918,
-    "loc_retired": 8217,
-    "surface_migrated": 132,
-    "surface_percent": 2.88,
+    "loc_current": 481876,
+    "loc_retired": 8259,
+    "surface_migrated": 157,
+    "surface_percent": 3.43,
     "surface_total": 4576,
     "total_modules": 810,
     "total_pillars": 29
