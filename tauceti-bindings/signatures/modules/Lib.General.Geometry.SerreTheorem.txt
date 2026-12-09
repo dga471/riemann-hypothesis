@@ -1,0 +1,109 @@
+New.Variety.HasProjEmbedding.of_isClosedImmersion_pi : ∀ {S : AlgebraicGeometry.Scheme.{0}} {ι : Type} {W : CategoryTheory.Over.{0, 1} S} [inst : Finite.{1} ι]
+  {A : ι → CategoryTheory.Over.{0, 1} S} (i : Quiver.Hom.{0, 1} W (CategoryTheory.Limits.piObj.{0, 0, 1} A))
+  [AlgebraicGeometry.IsClosedImmersion.{0} (CategoryTheory.Over.Hom.left.{0, 1} i)]
+  [h : ∀ (l : ι), New.Variety.HasProjEmbedding (CategoryTheory.Over.hom.{0, 1} (A l))],
+  New.Variety.HasProjEmbedding (CategoryTheory.Over.hom.{0, 1} W)
+New.Variety.absFrobenius : {k : Type} →
+  {l : ℕ} →
+    [inst : Field.{0} k] →
+      [CharP.{0} k l] →
+        [Fact (Nat.Prime l)] →
+          ℕ →
+            (X : CategoryTheory.Over.{0, 1} (AlgebraicGeometry.Spec.{0} ↧k)) →
+              Quiver.Hom.{0, 1} (CategoryTheory.Over.left.{0, 1} X) (CategoryTheory.Over.left.{0, 1} X)
+New.Variety.absFrobenius.congr_simp : ∀ {k : Type} {l l_1 : ℕ} (e_l : Eq.{1} l l_1) [inst : Field.{0} k] [inst_1 : CharP.{0} k l]
+  [inst_2 : Fact (Nat.Prime l)] (f f_1 : ℕ),
+  Eq.{1} f f_1 →
+    ∀ (X : CategoryTheory.Over.{0, 1} (AlgebraicGeometry.Spec.{0} ↧k)),
+      Eq.{1} (New.Variety.absFrobenius f X) (New.Variety.absFrobenius f_1 X)
+New.Variety.absFrobenius_apply : ∀ {k : Type} {l : ℕ} [inst : Field.{0} k] [inst_1 : CharP.{0} k l] [inst_2 : Fact (Nat.Prime l)] (f : ℕ)
+  (X : CategoryTheory.Over.{0, 1} (AlgebraicGeometry.Spec.{0} ↧k)) (x : ↥(CategoryTheory.Over.left.{0, 1} X)),
+  Eq.{1} ((New.Variety.absFrobenius f X) x) x
+New.Variety.absFrobenius_comm : ∀ {k : Type} {l : ℕ} [inst : Field.{0} k] [inst_1 : CharP.{0} k l] [inst_2 : Fact (Nat.Prime l)] (f : ℕ)
+  (X Y : CategoryTheory.Over.{0, 1} (AlgebraicGeometry.Spec.{0} ↧k))
+  (g : Quiver.Hom.{0, 1} (CategoryTheory.Over.left.{0, 1} X) (CategoryTheory.Over.left.{0, 1} Y)),
+  Eq.{1} (CategoryTheory.CategoryStruct.comp.{0, 1} (New.Variety.absFrobenius f X) g)
+    (CategoryTheory.CategoryStruct.comp.{0, 1} g (New.Variety.absFrobenius f Y))
+New.Variety.comp_absFrobenius : ∀ {k : Type} {l : ℕ} [inst : Field.{0} k] [inst_1 : CharP.{0} k l] [inst_2 : Fact (Nat.Prime l)] (f : ℕ)
+  (X : CategoryTheory.Over.{0, 1} (AlgebraicGeometry.Spec.{0} ↧k)) {B : CommRingCat.{0}}
+  (t : Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} B) (CategoryTheory.Over.left.{0, 1} X)),
+  Eq.{1} (CategoryTheory.CategoryStruct.comp.{0, 1} t (New.Variety.absFrobenius f X))
+    (CategoryTheory.CategoryStruct.comp.{0, 1} (New.specMap (New.Variety.frobPow.{0} ⋯ f)) t)
+New.Variety.eq_zero_of_apply_eq_zero_of_dominant : ∀ {k ι : Type} [inst : CommRing.{0} k] {X : CategoryTheory.Over.{0, 1} (AlgebraicGeometry.Spec.{0} ↧k)}
+  {L : New.LineBundle (CategoryTheory.Over.left.{0, 1} X) ι} {B : CommRingCat.{0}}
+  (ξ : Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} B) (CategoryTheory.Over.left.{0, 1} X))
+  [AlgebraicGeometry.IsSchemeTheoreticallyDominant.{0} ξ] [AlgebraicGeometry.QuasiCompact.{0} ξ] {i : ι},
+  New.LandsIn ξ (L.opens i) → ∀ (s : ↥(L.H0 k)), Eq.{1} (↑s i B ξ) 0 → Eq.{2} s 0
+New.Variety.eventually_mem_formSpan_of_mul.{u_1, u_2} : ∀ {k : Type u_1} {F : Type u_2} {ι : Type} [inst : CommRing.{u_1} k] [IsNoetherianRing.{u_1} k] [Finite.{1} ι]
+  [inst_3 : CommRing.{u_2} F] [inst_4 : Algebra.{u_1, u_2} k F] (x : ι → F) {r : ι},
+  Eq.{u_2 + 1} (x r) 1 →
+    ∀ᶠ (D : ℕ) in Filter.atTop.{0},
+      ∀ (f : F),
+        (∀ (j : ι),
+            Membership.mem.{u_2, u_2} (New.ThetaTori.formSpan.{u_1, u_2} k x (HAdd.hAdd.{0, 0, 0} D 1))
+              (HMul.hMul.{u_2, u_2, u_2} f (x j))) →
+          Membership.mem.{u_2, u_2} (New.ThetaTori.formSpan.{u_1, u_2} k x D) f
+New.Variety.eventually_mem_formSpan_of_mul_pow.{u_1, u_2} : ∀ {k : Type u_1} {F : Type u_2} {ι : Type} [inst : CommRing.{u_1} k] [IsNoetherianRing.{u_1} k] [Finite.{1} ι]
+  [inst_3 : CommRing.{u_2} F] [inst_4 : Algebra.{u_1, u_2} k F] (x : ι → F) {r : ι},
+  Eq.{u_2 + 1} (x r) 1 →
+    ∀ᶠ (D : ℕ) in Filter.atTop.{0},
+      ∀ (f : F),
+        (∀ (i : ι),
+            ∃ N,
+              Membership.mem.{u_2, u_2} (New.ThetaTori.formSpan.{u_1, u_2} k x (HAdd.hAdd.{0, 0, 0} D N))
+                (HMul.hMul.{u_2, u_2, u_2} f (HPow.hPow.{u_2, 0, u_2} (x i) N))) →
+          Membership.mem.{u_2, u_2} (New.ThetaTori.formSpan.{u_1, u_2} k x D) f
+New.Variety.eventually_span_coordSection : ∀ {k F ι : Type} [inst : CommRing.{0} k] [IsNoetherianRing.{0} k] [Finite.{1} ι] [inst_3 : Field.{0} F]
+  {A : CategoryTheory.Over.{0, 1} (AlgebraicGeometry.Spec.{0} ↧F)}
+  [AlgebraicGeometry.IsIntegral.{0} (CategoryTheory.Over.left.{0, 1} A)]
+  {N : New.LineBundle (CategoryTheory.Over.left.{0, 1} A) ι}
+  (A' : CategoryTheory.Over.{0, 1} (AlgebraicGeometry.Spec.{0} ↧k)),
+  N.IsProjEmbedding (CategoryTheory.Over.hom.{0, 1} A) →
+    ∀ {p : Quiver.Hom.{0, 1} (CategoryTheory.Over.left.{0, 1} A') (CategoryTheory.Over.left.{0, 1} A)}
+      {b : Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} ↧k) (AlgebraicGeometry.Spec.{0} ↧F)},
+      CategoryTheory.IsPullback.{0, 1} p (CategoryTheory.Over.hom.{0, 1} A') (CategoryTheory.Over.hom.{0, 1} A) b →
+        ∀ᶠ (m : ℕ) in Filter.atTop.{0},
+          ∀ (h : ((N.pull p).pow m).IsLinearSystem),
+            Eq.{2} (Submodule.span.{0, 1} k (Set.range.{1, 1} (New.Variety.coordSection h))) Top.top.{1}
+New.Variety.exists_mul_pow_mem_formSpan_of_isSection : ∀ {k ι : Type} [inst : CommRing.{0} k] [Finite.{1} ι] {X : CategoryTheory.Over.{0, 1} (AlgebraicGeometry.Spec.{0} ↧k)}
+  {L : New.LineBundle (CategoryTheory.Over.left.{0, 1} X) ι},
+  L.IsProjEmbedding (CategoryTheory.Over.hom.{0, 1} X) →
+    ∀ {m : ℕ} {t : (Fin m → ι) → New.PointFn (CategoryTheory.Over.left.{0, 1} X)},
+      (L.pow m).IsSection t →
+        ∀ {B : CommRingCat.{0}} [inst_2 : Algebra.{0, 0} k ↑B]
+          {ξ : Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} B) (CategoryTheory.Over.left.{0, 1} X)},
+          Eq.{1} (algebraMap.{0, 0} k ↑B)
+              (CommRingCat.Hom.hom.{0}
+                (AlgebraicGeometry.Spec.preimage.{0}
+                  (CategoryTheory.CategoryStruct.comp.{0, 1} ξ (CategoryTheory.Over.hom.{0, 1} X)))) →
+            ∀ {i j : ι},
+              New.LandsIn ξ (L.opens i) →
+                New.LandsIn ξ (L.opens j) →
+                  ∃ N,
+                    Membership.mem.{0, 0}
+                      (New.ThetaTori.formSpan.{0, 0} k (fun l => L.transition i l B ξ) (HAdd.hAdd.{0, 0, 0} m N))
+                      (HMul.hMul.{0, 0, 0} (t (fun x => i) B ξ) (HPow.hPow.{0, 0, 0} (L.transition i j B ξ) N))
+New.Variety.instHasProjEmbeddingHomSchemeObjOverMap : ∀ {X S : AlgebraicGeometry.Scheme.{0}} {s : Quiver.Hom.{0, 1} X S} {A : CategoryTheory.Over.{0, 1} X}
+  [hA : New.Variety.HasProjEmbedding (CategoryTheory.Over.hom.{0, 1} A)] [hs : New.Variety.HasProjEmbedding s],
+  New.Variety.HasProjEmbedding
+    (CategoryTheory.Over.hom.{0, 1} (CategoryTheory.Functor.obj.{0, 0, 1, 1} (CategoryTheory.Over.map.{0, 1} s) A))
+New.Variety.mul_mem_formSpan_succ.{u_1, u_2} : ∀ {k : Type u_1} {F : Type u_2} {ι : Type} [inst : CommRing.{u_1} k] [inst_1 : CommRing.{u_2} F]
+  [inst_2 : Algebra.{u_1, u_2} k F] {x : ι → F} (j : ι) {m : ℕ} {f : F},
+  Membership.mem.{u_2, u_2} (New.ThetaTori.formSpan.{u_1, u_2} k x m) f →
+    Membership.mem.{u_2, u_2} (New.ThetaTori.formSpan.{u_1, u_2} k x (HAdd.hAdd.{0, 0, 0} m 1))
+      (HMul.hMul.{u_2, u_2, u_2} f (x j))
+New.Variety.natCast_eq_zero_of_over_charP : ∀ {k : Type} [inst : CommRing.{0} k] {l : ℕ} {B : CommRingCat.{0}} [CharP.{0} k l]
+  (s : Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} B) (AlgebraicGeometry.Spec.{0} ↧k)), Eq.{1} (↑l) 0
+New.Variety.picClass_pull_absFrobenius : ∀ {k : Type} {l : ℕ} [inst : Field.{0} k] [inst_1 : CharP.{0} k l] [inst_2 : Fact (Nat.Prime l)] (f : ℕ)
+  (X : CategoryTheory.Over.{0, 1} (AlgebraicGeometry.Spec.{0} ↧k)) {ι : Type}
+  {L : New.LineBundle (CategoryTheory.Over.left.{0, 1} X) ι},
+  L.IsLinearSystem →
+    Eq.{2} (HSMul.hSMul.{0, 1, 1} (HPow.hPow.{0, 0, 0} l f) L.picClass) (L.pull (New.Variety.absFrobenius f X)).picClass
+New.Variety.pow_transition_apply : ∀ {X : AlgebraicGeometry.Scheme.{0}} {ι : Type} (L : New.LineBundle X ι) {m : ℕ} (c d : Fin m → ι) {B : CommRingCat.{0}}
+  (ξ : Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} B) X),
+  Eq.{1} ((L.pow m).transition c d B ξ) (∏ a, L.transition (c a) (d a) B ξ)
+New.isProper_pi.{u_1, u_2} : ∀ {S : AlgebraicGeometry.Scheme.{u_2}} {J : Type u_1} [inst : Finite.{u_1 + 1} J]
+  {A : J → CategoryTheory.Over.{u_2, u_2 + 1} S}
+  [h : ∀ (l : J), AlgebraicGeometry.IsProper.{u_2} (CategoryTheory.Over.hom.{u_2, u_2 + 1} (A l))],
+  AlgebraicGeometry.IsProper.{u_2}
+    (CategoryTheory.Over.hom.{u_2, u_2 + 1} (CategoryTheory.Limits.piObj.{u_1, u_2, u_2 + 1} A))

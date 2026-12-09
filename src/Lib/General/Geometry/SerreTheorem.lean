@@ -9,6 +9,7 @@ import Mathlib.RingTheory.SimpleRing.Principal
 public import TauCeti.AlgebraicGeometry.Frobenius.Iterate
 import TauCeti.CategoryTheory.Limits.MorphismProperty
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
+import TauCeti.RingTheory.MvPolynomial.Homogeneous.Saturation
 public import Lib.Shimura.ThetaGroup
 public import Lib.Shimura.ThetaNormality.NormalGeneration
 public import Lib.General.Algebra.AbsIntegrallyClosed
@@ -140,90 +141,21 @@ variable {k F : Type*} {ι : Type} [CommRing k] [IsNoetherianRing k] [Finite ι]
   [Algebra k F] (x : ι → F) {r : ι} (hr : x r = 1)
 include hr
 
-omit [IsNoetherianRing k] [Finite ι] hr in
-/-- The ideal of polynomials `p` whose degree-`n` values `g = (p(X · x)).coeff n` satisfy
-`g * x i ∈ formSpan k x n` for every `i`, and `g ∈ formSpan k x (n - 1)` for every `n > c`. -/
-private noncomputable def formSpanSaturationIdeal (c : ℕ) : Ideal (MvPolynomial ι k) where
-  carrier := {p | ∀ n : ℕ,
-    (∀ i : ι, (aeval (fun j ↦ Polynomial.X * .C (x j)) p).coeff n * x i ∈ formSpan k x n) ∧
-      (c < n → (aeval (fun j ↦ Polynomial.X * .C (x j)) p).coeff n ∈ formSpan k x (n - 1))}
-  add_mem' := by simp_all [add_mul, add_mem]
-  zero_mem' := by simp
-  smul_mem' q p hp := by
-    let φ : MvPolynomial ι k →ₐ[k] Polynomial F := aeval fun i ↦ Polynomial.X * .C (x i)
-    have φ_mul_X (p : MvPolynomial ι k) (j : ι) :
-        φ (p * X j) = φ p * Polynomial.X * .C (x j) := by
-      simp [φ, mul_assoc]
-    change ∀ n, (∀ i, (φ (q • p)).coeff n * x i ∈ formSpan k x n) ∧
-      (c < n → (φ (q • p)).coeff n ∈ formSpan k x (n - 1))
-    change ∀ n, (∀ i, (φ p).coeff n * x i ∈ formSpan k x n) ∧
-      (c < n → (φ p).coeff n ∈ formSpan k x (n - 1)) at hp
-    induction q using MvPolynomial.induction_on with
-    | C a => simp_all [smul_mem, p.C_mul']
-    | add q q' hq hq' => simp_all [add_mul, add_mem]
-    | mul_X q j hq =>
-      -- Multiplying by a variable shifts the coefficients: the new one in degree `n + 1` is
-      -- the old one in degree `n` times `x j`.
-      intro n
-      rw [smul_eq_mul, mul_right_comm, φ_mul_X, Polynomial.coeff_mul_C]
-      rcases n with _ | n
-      · simp
-      · rw [Polynomial.coeff_mul_X]
-        exact ⟨fun i ↦ mul_mem_formSpan_succ i ((hq n).1 j), fun _ ↦ (hq n).1 j⟩
-
 /-- Cancellation: let `k` be a noetherian ring, `F` a commutative `k`-algebra and `x` a finite
 family in `F` with `x r = 1`. For all large `D`: if every `f * x j` is the value at `x` of a form of
 degree `D + 1`, then `f` is the value at `x` of a form of degree `D`. -/
 lemma eventually_mem_formSpan_of_mul :
     ∀ᶠ D : ℕ in atTop, ∀ f : F,
-      (∀ j : ι, f * x j ∈ formSpan k x (D + 1)) → f ∈ formSpan k x D := by
-  -- Idea: the ideals `I c = formSpanSaturationIdeal x c` increase with `c`, hence stabilise
-  -- at some `c`. For `D ≥ c`, `f = f * x r` is the value of a homogeneous `p ∈ I (D + 1) = I c`.
-  let I : ℕ → Ideal (MvPolynomial ι k) := formSpanSaturationIdeal x
-  have I_mono : Monotone I := fun c c' hcc' p hp n ↦
-    ⟨(hp n).1, fun hn ↦ (hp n).2 (hcc'.trans_lt hn)⟩
-  obtain ⟨c, hc : ∀ m, c ≤ m → I c = I m⟩ := WellFoundedGT.monotone_chain_condition ⟨I, I_mono⟩
-  filter_upwards [eventually_ge_atTop c] with D hD f hf
-  obtain ⟨p, hp_homog, hp_val⟩ : ∃ p : MvPolynomial ι k, p.IsHomogeneous (D + 1) ∧ p.aeval x = f :=
-    (map_homogeneousSubmodule_eq_formSpan k x (D + 1)).ge (by simpa [hr] using hf r)
-  have hp : aeval (fun i ↦ Polynomial.X * .C (x i)) p =
-      .X ^ (D + 1) * algebraMap F (Polynomial F) f := by
-    rw [← hp_val, ← p.aeval_algebraMap_apply (Polynomial F)]
-    exact hp_homog.eval₂_const_mul ..
-  have hp_mem : p ∈ I (D + 1) := fun n ↦ by
-    rw [hp]
-    obtain rfl | hn := eq_or_ne n (D + 1) <;> simp [*]
-  rw [← hc (D + 1) (by lia)] at hp_mem
-  have h_coeff := (hp_mem (D + 1)).2 (by lia)
-  rw [hp] at h_coeff
-  simpa using h_coeff
+      (∀ j : ι, f * x j ∈ formSpan k x (D + 1)) → f ∈ formSpan k x D :=
+  TauCeti.eventually_mem_span_range_pow_of_mul x (hr ▸ subset_span ⟨r, rfl⟩)
 
 /-- Saturation: let `k` be a noetherian ring, `F` a commutative `k`-algebra and `x` a finite family
 in `F` with `x r = 1`. For all large `D`: if for each `i` some `f * x i ^ N` is the value at
 `x` of a form of degree `D + N`, then `f` is the value at `x` of a form of degree `D`. -/
 lemma eventually_mem_formSpan_of_mul_pow :
     ∀ᶠ D : ℕ in atTop, ∀ f : F,
-      (∀ i : ι, ∃ N : ℕ, f * x i ^ N ∈ formSpan k x (D + N)) → f ∈ formSpan k x D := by
-  classical
-  -- Induction on the exponents `N i` reduces to the case where all of them are `1`.
-  obtain ⟨c, cancel⟩ : ∃ c : ℕ, ∀ D ≥ c, ∀ f : F,
-      (∀ j : ι, f * x j ∈ formSpan k x (D + 1)) → f ∈ formSpan k x D :=
-    eventually_atTop.1 (eventually_mem_formSpan_of_mul x hr)
-  refine eventually_atTop.2 ⟨c, fun D hD f hf ↦ ?_⟩
-  -- Choose exponents `N i` with `f * x i ^ N i` a form.
-  choose N hN using hf
-  induction N using WellFoundedLT.induction generalizing D f with | ind N ih
-  refine cancel D hD f fun j ↦ ?_
-  rcases h_exp : N j with _ | n
-  · simpa [h_exp] using mul_mem_formSpan_succ j (hN j)
-  · -- Apply the induction hypothesis to `f * x j`, with `N j` lowered by one.
-    refine ih (Function.update N j n) (update_lt_self_iff.2 (by lia)) (D + 1) (by lia) (f * x j)
-      fun i ↦ ?_
-    obtain rfl | hij := eq_or_ne i j
-    · rw [Function.update_self, mul_assoc, ← pow_succ', add_right_comm, add_assoc, ← h_exp]
-      exact hN i
-    · rw [Function.update_of_ne hij, mul_right_comm, add_right_comm]
-      exact mul_mem_formSpan_succ j (hN i)
+      (∀ i : ι, ∃ N : ℕ, f * x i ^ N ∈ formSpan k x (D + N)) → f ∈ formSpan k x D :=
+  TauCeti.eventually_mem_span_range_pow_of_mul_pow x (hr ▸ subset_span ⟨r, rfl⟩)
 
 end FormSpanSaturation
 
