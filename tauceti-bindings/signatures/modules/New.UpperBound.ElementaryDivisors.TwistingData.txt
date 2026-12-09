@@ -101,6 +101,10 @@ New.FrobeniusCycle.letterMatrix_apply : ∀ {k N : ℕ} {W R : Type} [inst : Com
   Eq.{1} ((T.letterMatrix s) g)
     (Matrix.map.{0, 0, 0, 0} (ite.{1} (Eq.{1} (T.isEven s) true) (↑g) (Matrix.transpose.{0, 0, 0} ↑(Inv.inv.{0} g)))
       ⇑(T.embedding s))
+New.FrobeniusCycle.letterMatrix_eq_zero_of_mem_levi : ∀ {k N : ℕ} {W R : Type} [inst : CommRing.{0} W] [inst_1 : IsLocalRing.{0} W] [inst_2 : CommRing.{0} R]
+  (T : New.FrobeniusCycle N W R) {τ : Fin k → ℕ} {g : Matrix.GeneralLinearGroup.{0, 0} (Fin k) W},
+  Membership.mem.{0, 0} (New.levi W τ) g →
+    ∀ (s : ZMod N) {i j : Fin k}, Ne.{1} (τ i) (τ j) → Eq.{1} ((T.letterMatrix s) g i j) 0
 New.FrobeniusCycle.letterRep : {k N : ℕ} →
   {W R : Type} →
     [inst : CommRing.{0} W] →

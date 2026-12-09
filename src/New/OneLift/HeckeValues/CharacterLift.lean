@@ -232,11 +232,7 @@ lemma rightRegular_kernelValue_blockDatum (g : Gf E Unit)
       X.descentPair.residueLevelChar.comp (levelOf.reduction ..) k •
         X.kernelValue 1 X.descentPair.blockDatum g := by
   ext h' i
-  have h_omega : X.descentPair.pairThetaKernel.ω ((1, 1), 1, k.val) X.descentPair.blockDatum.val =
-      X.descentPair.residueLevelChar.comp (levelOf.reduction ..) k •
-        X.descentPair.blockDatum.val := by
-    simpa using X.descentPair.omega_blockDatum_eq_smul 1 ⟨k, levelOf_le_stdLevel k.property⟩
-      (levelOf.reduction _ _ k) (by simp [levelOf.reduction]; rfl)
+  have h_omega := X.descentPair.omega_blockDatum_level k
   -- The jets are linear in the datum, and `ω` is multiplicative.
   simpa [kernelValue, rep_apply_apply, smul_mulVec] using
     congr_fun (congr_fun (congr_arg (X.kernelValue 1 · g) h_omega) h') i
@@ -285,13 +281,7 @@ lemma kernelForm_invariant :
     -- reduction at the places `chosenPlace`, and that is `1`.
     rintro _ ⟨k, hk : stdLevel.reduceFamily _ k = 1, rfl⟩ g
     refine Subtype.ext (Subtype.ext (funext fun h ↦ ?_))
-    have h_omega : X.descentPair.pairThetaKernel.ω ((1, k.val), 1, 1) X.descentPair.blockDatum.val =
-        X.descentPair.blockDatum.val := by
-      have h_smul := X.descentPair.omega_blockDatum_eq_smul k 1 1
-        (by rw [map_one, hk, map_one, OneMemClass.coe_one, mul_one])
-      simp only [hk, Pi.one_apply, Units.val_one, det_one, map_one, Finset.prod_const_one,
-        inv_one, mul_one, one_smul] at h_smul
-      exact h_smul
+    have h_omega := X.descentPair.omega_blockDatum_of_reduceFamily_eq_one k hk
     simpa [kernelForm, kernelValue, rep_apply_apply] using
       congr_fun (congr_arg (X.kernelValue 1 · g) h_omega) h
 
