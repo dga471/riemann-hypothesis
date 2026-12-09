@@ -24,6 +24,7 @@ Lib.GaloisRep.Hilbert90.TameActions
 Lib.GaloisRep.Main.DivisibleSelmerModules
 Lib.General.Algebra.AdicCompletion
 Lib.General.Algebra.CartanMap
+Lib.General.Analysis.FourierTransforms
 Lib.General.Groups.ProfiniteCharacters
 Lib.General.LinearAlgebra.IntegralLattices
 Lib.General.LinearAlgebra.PolarDecomposition

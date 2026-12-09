@@ -1,0 +1,187 @@
+HilbertBasis.mk.congr_simp.{u_1, u_2, u_3} : ∀ {ι : Type u_1} {𝕜 : Type u_2} [inst : RCLike.{u_2} 𝕜] {E : Type u_3} [inst_1 : NormedAddCommGroup.{u_3} E]
+  [inst_2 : InnerProductSpace.{u_2, u_3} 𝕜 E] [inst_3 : CompleteSpace.{u_3} E] {v v_1 : ι → E}
+  (e_v : Eq.{max (u_1 + 1) (u_3 + 1)} v v_1) (hv : Orthonormal.{u_2, u_3, u_1} 𝕜 v)
+  (hsp :
+    LE.le.{u_3} Top.top.{u_3}
+      (Submodule.topologicalClosure.{u_2, u_3} (Submodule.span.{u_2, u_3} 𝕜 (Set.range.{u_3, u_1 + 1} v)))),
+  Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)} (HilbertBasis.mk.{u_1, u_2, u_3} hv hsp)
+    (HilbertBasis.mk.{u_1, u_2, u_3} ⋯ ⋯)
+New.IsDualFamily.{u_1, u_2} : {B : Type u_1} →
+  [inst : AddCommGroup.{u_1} B] →
+    [TopologicalSpace.{u_1} B] →
+      {I : outParam.{u_2 + 2} (Type u_2)} →
+        [AddCommGroup.{u_2} I] → AddSubgroup.{u_1} B → outParam.{max (u_1 + 1) (u_2 + 1)} (I → B → ℂ) → Prop
+New.IsDualFamily.add_left.{u_1, u_2} : ∀ {B : Type u_1} {inst : AddCommGroup.{u_1} B} {inst_1 : TopologicalSpace.{u_1} B} {I : outParam.{u_2 + 2} (Type u_2)}
+  {inst_2 : AddCommGroup.{u_2} I} (B₀ : AddSubgroup.{u_1} B) {χ : outParam.{max (u_1 + 1) (u_2 + 1)} (I → B → ℂ)}
+  [self : New.IsDualFamily.{u_1, u_2} B₀ χ] (i j : I) (x : B),
+  Eq.{1} (χ (HAdd.hAdd.{u_2, u_2, u_2} i j) x) (HMul.hMul.{0, 0, 0} (χ i x) (χ j x))
+New.IsDualFamily.add_right.{u_1, u_2} : ∀ {B : Type u_1} {inst : AddCommGroup.{u_1} B} {inst_1 : TopologicalSpace.{u_1} B} {I : outParam.{u_2 + 2} (Type u_2)}
+  {inst_2 : AddCommGroup.{u_2} I} (B₀ : AddSubgroup.{u_1} B) {χ : outParam.{max (u_1 + 1) (u_2 + 1)} (I → B → ℂ)}
+  [self : New.IsDualFamily.{u_1, u_2} B₀ χ] (i : I) (x y : B),
+  Eq.{1} (χ i (HAdd.hAdd.{u_1, u_1, u_1} x y)) (HMul.hMul.{0, 0, 0} (χ i x) (χ i y))
+New.IsDualFamily.apply_ne_zero.{u_1, u_2} : ∀ {B : Type u_1} [inst : AddCommGroup.{u_1} B] [inst_1 : TopologicalSpace.{u_1} B] {I : Type u_2}
+  [inst_2 : AddCommGroup.{u_2} I] {B₀ : AddSubgroup.{u_1} B} {χ : I → B → ℂ} [hχ : New.IsDualFamily.{u_1, u_2} B₀ χ]
+  (i : I) (x : B), Ne.{1} (χ i x) 0
+New.IsDualFamily.conj_apply.{u_1, u_2} : ∀ {B : Type u_1} [inst : AddCommGroup.{u_1} B] [inst_1 : TopologicalSpace.{u_1} B] {I : Type u_2}
+  [inst_2 : AddCommGroup.{u_2} I] {B₀ : AddSubgroup.{u_1} B} {χ : I → B → ℂ} [hχ : New.IsDualFamily.{u_1, u_2} B₀ χ]
+  (i : I) (x : B), Eq.{1} ((starRingEnd.{0} ℂ) (χ i x)) (χ (Neg.neg.{u_2} i) x)
+New.IsDualFamily.eq_of_forall_apply_out_eq.{u_1, u_2} : ∀ {B : Type u_1} [inst : AddCommGroup.{u_1} B] [inst_1 : TopologicalSpace.{u_1} B] {I : Type u_2}
+  [inst_2 : AddCommGroup.{u_2} I] {B₀ : AddSubgroup.{u_1} B} {χ : I → B → ℂ} [hχ : New.IsDualFamily.{u_1, u_2} B₀ χ]
+  {p q : HasQuotient.Quotient.{u_1, u_1} B B₀},
+  (∀ (i : I), Eq.{1} (χ i (Quotient.out.{u_1 + 1} p)) (χ i (Quotient.out.{u_1 + 1} q))) → Eq.{u_1 + 1} p q
+New.IsDualFamily.eq_zero_of_forall_eq_one.{u_1, u_2} : ∀ {B : Type u_1} {inst : AddCommGroup.{u_1} B} {inst_1 : TopologicalSpace.{u_1} B} {I : outParam.{u_2 + 2} (Type u_2)}
+  {inst_2 : AddCommGroup.{u_2} I} (B₀ : AddSubgroup.{u_1} B) {χ : outParam.{max (u_1 + 1) (u_2 + 1)} (I → B → ℂ)}
+  [self : New.IsDualFamily.{u_1, u_2} B₀ χ] (i : I), (∀ (x : B), Eq.{1} (χ i x) 1) → Eq.{u_2 + 1} i 0
+New.IsDualFamily.eq_zero_of_quotMean_mul_eq_zero.{u_1, u_2} : ∀ {B : Type u_1} [inst : AddCommGroup.{u_1} B] [inst_1 : TopologicalSpace.{u_1} B] {I : Type u_2}
+  [inst_2 : AddCommGroup.{u_2} I] {B₀ : AddSubgroup.{u_1} B} {F : B → ℂ} {χ : I → B → ℂ}
+  [hχ : New.IsDualFamily.{u_1, u_2} B₀ χ] [inst_3 : IsTopologicalAddGroup.{u_1} B]
+  [inst_4 : CompactSpace.{u_1} (HasQuotient.Quotient.{u_1, u_1} B B₀)],
+  New.IsContPeriodic.{u_1} B₀ F →
+    (∀ (i : I),
+        New.RespectsQuasiPeriods.{u_1} (χ i) F →
+          Eq.{1} (New.quotMean.{u_1} B₀ fun y => HMul.hMul.{0, 0, 0} (χ i y) (F y)) 0) →
+      ∀ (x : B), Eq.{1} (F x) 0
+New.IsDualFamily.fourier_inversion.{u_1, u_2} : ∀ {B : Type u_1} [inst : AddCommGroup.{u_1} B] [inst_1 : TopologicalSpace.{u_1} B] {I : Type u_2}
+  [inst_2 : AddCommGroup.{u_2} I] {B₀ : AddSubgroup.{u_1} B} {F : B → ℂ} {χ : I → B → ℂ}
+  [hχ : New.IsDualFamily.{u_1, u_2} B₀ χ] [inst_3 : IsTopologicalAddGroup.{u_1} B]
+  [inst_4 : CompactSpace.{u_1} (HasQuotient.Quotient.{u_1, u_1} B B₀)],
+  New.IsContPeriodic.{u_1} B₀ F →
+    ∀ {a : I → ℂ},
+      Summable.{0, u_2} a →
+        (∀ (i : I), Eq.{1} (a i) (New.quotMean.{u_1} B₀ fun y => HMul.hMul.{0, 0, 0} (χ i y) (F y))) →
+          ∀ (x : B), HasSum.{0, u_2} (fun i => HMul.hMul.{0, 0, 0} (χ (Neg.neg.{u_2} i) x) (a i)) (F x)
+New.IsDualFamily.isContPeriodic_mul.{u_1, u_2} : ∀ {B : Type u_1} [inst : AddCommGroup.{u_1} B] [inst_1 : TopologicalSpace.{u_1} B] {I : Type u_2}
+  [inst_2 : AddCommGroup.{u_2} I] {B₀ : AddSubgroup.{u_1} B} {F : B → ℂ} {χ : I → B → ℂ}
+  [hχ : New.IsDualFamily.{u_1, u_2} B₀ χ],
+  New.IsContPeriodic.{u_1} B₀ F → ∀ (i : I), New.IsContPeriodic.{u_1} B₀ fun x => HMul.hMul.{0, 0, 0} (χ i x) (F x)
+New.IsDualFamily.mem_of_forall_eq_one.{u_1, u_2} : ∀ {B : Type u_1} {inst : AddCommGroup.{u_1} B} {inst_1 : TopologicalSpace.{u_1} B} {I : outParam.{u_2 + 2} (Type u_2)}
+  {inst_2 : AddCommGroup.{u_2} I} {B₀ : AddSubgroup.{u_1} B} {χ : outParam.{max (u_1 + 1) (u_2 + 1)} (I → B → ℂ)}
+  [self : New.IsDualFamily.{u_1, u_2} B₀ χ] (x : B), (∀ (i : I), Eq.{1} (χ i x) 1) → Membership.mem.{u_1, u_1} B₀ x
+New.IsDualFamily.mk.{u_1, u_2} : ∀ {B : Type u_1} [inst : AddCommGroup.{u_1} B] [inst_1 : TopologicalSpace.{u_1} B] {I : outParam.{u_2 + 2} (Type u_2)}
+  [inst_2 : AddCommGroup.{u_2} I] {B₀ : AddSubgroup.{u_1} B} {χ : outParam.{max (u_1 + 1) (u_2 + 1)} (I → B → ℂ)},
+  (∀ (i : I), New.IsContPeriodic.{u_1} B₀ (χ i)) →
+    (∀ (i j : I) (x : B), Eq.{1} (χ (HAdd.hAdd.{u_2, u_2, u_2} i j) x) (HMul.hMul.{0, 0, 0} (χ i x) (χ j x))) →
+      (∀ (i : I) (x y : B), Eq.{1} (χ i (HAdd.hAdd.{u_1, u_1, u_1} x y)) (HMul.hMul.{0, 0, 0} (χ i x) (χ i y))) →
+        (∀ (i : I) (x : B), Eq.{1} (norm.{0} (χ i x)) 1) →
+          (∀ (x : B), (∀ (i : I), Eq.{1} (χ i x) 1) → Membership.mem.{u_1, u_1} B₀ x) →
+            (∀ (i : I), (∀ (x : B), Eq.{1} (χ i x) 1) → Eq.{u_2 + 1} i 0) → New.IsDualFamily.{u_1, u_2} B₀ χ
+New.IsDualFamily.mul_quotMean_translate.{u_1, u_2} : ∀ {B : Type u_1} [inst : AddCommGroup.{u_1} B] [inst_1 : TopologicalSpace.{u_1} B] {I : Type u_2}
+  [inst_2 : AddCommGroup.{u_2} I] {B₀ : AddSubgroup.{u_1} B} {F : B → ℂ} {χ : I → B → ℂ}
+  [hχ : New.IsDualFamily.{u_1, u_2} B₀ χ] [inst_3 : IsTopologicalAddGroup.{u_1} B]
+  [inst_4 : CompactSpace.{u_1} (HasQuotient.Quotient.{u_1, u_1} B B₀)],
+  New.IsContPeriodic.{u_1} B₀ F →
+    ∀ (i : I) (a : B),
+      Eq.{1}
+        (HMul.hMul.{0, 0, 0} (χ i a)
+          (New.quotMean.{u_1} B₀ fun x => HMul.hMul.{0, 0, 0} (χ i x) (F (HAdd.hAdd.{u_1, u_1, u_1} x a))))
+        (New.quotMean.{u_1} B₀ fun x => HMul.hMul.{0, 0, 0} (χ i x) (F x))
+New.IsDualFamily.norm_eq_one.{u_1, u_2} : ∀ {B : Type u_1} {inst : AddCommGroup.{u_1} B} {inst_1 : TopologicalSpace.{u_1} B} {I : outParam.{u_2 + 2} (Type u_2)}
+  {inst_2 : AddCommGroup.{u_2} I} (B₀ : AddSubgroup.{u_1} B) {χ : outParam.{max (u_1 + 1) (u_2 + 1)} (I → B → ℂ)}
+  [self : New.IsDualFamily.{u_1, u_2} B₀ χ] (i : I) (x : B), Eq.{1} (norm.{0} (χ i x)) 1
+New.IsDualFamily.periodic.{u_1, u_2} : ∀ {B : Type u_1} {inst : AddCommGroup.{u_1} B} {inst_1 : TopologicalSpace.{u_1} B} {I : outParam.{u_2 + 2} (Type u_2)}
+  {inst_2 : AddCommGroup.{u_2} I} {B₀ : AddSubgroup.{u_1} B} {χ : outParam.{max (u_1 + 1) (u_2 + 1)} (I → B → ℂ)}
+  [self : New.IsDualFamily.{u_1, u_2} B₀ χ] (i : I), New.IsContPeriodic.{u_1} B₀ (χ i)
+New.IsDualFamily.quotMean_eq_ite.{u_1, u_2} : ∀ {B : Type u_1} [inst : AddCommGroup.{u_1} B] [inst_1 : TopologicalSpace.{u_1} B] {I : Type u_2}
+  [inst_2 : AddCommGroup.{u_2} I] {B₀ : AddSubgroup.{u_1} B} {χ : I → B → ℂ} [hχ : New.IsDualFamily.{u_1, u_2} B₀ χ]
+  [inst_3 : IsTopologicalAddGroup.{u_1} B] [inst_4 : CompactSpace.{u_1} (HasQuotient.Quotient.{u_1, u_1} B B₀)]
+  [inst_5 : DecidableEq.{u_2 + 1} I] (i : I), Eq.{1} (New.quotMean.{u_1} B₀ (χ i)) (ite.{1} (Eq.{u_2 + 1} i 0) 1 0)
+New.IsDualFamily.rec.{u, u_1, u_2} : {B : Type u_1} →
+  [inst : AddCommGroup.{u_1} B] →
+    [inst_1 : TopologicalSpace.{u_1} B] →
+      {I : Type u_2} →
+        [inst_2 : AddCommGroup.{u_2} I] →
+          {B₀ : AddSubgroup.{u_1} B} →
+            {χ : I → B → ℂ} →
+              {motive : New.IsDualFamily.{u_1, u_2} B₀ χ → Sort u} →
+                ((periodic : ∀ (i : I), New.IsContPeriodic.{u_1} B₀ (χ i)) →
+                    (add_left :
+                        ∀ (i j : I) (x : B),
+                          Eq.{1} (χ (HAdd.hAdd.{u_2, u_2, u_2} i j) x) (HMul.hMul.{0, 0, 0} (χ i x) (χ j x))) →
+                      (add_right :
+                          ∀ (i : I) (x y : B),
+                            Eq.{1} (χ i (HAdd.hAdd.{u_1, u_1, u_1} x y)) (HMul.hMul.{0, 0, 0} (χ i x) (χ i y))) →
+                        (norm_eq_one : ∀ (i : I) (x : B), Eq.{1} (norm.{0} (χ i x)) 1) →
+                          (mem_of_forall_eq_one :
+                              ∀ (x : B), (∀ (i : I), Eq.{1} (χ i x) 1) → Membership.mem.{u_1, u_1} B₀ x) →
+                            (eq_zero_of_forall_eq_one : ∀ (i : I), (∀ (x : B), Eq.{1} (χ i x) 1) → Eq.{u_2 + 1} i 0) →
+                              motive ⋯) →
+                  (t : New.IsDualFamily.{u_1, u_2} B₀ χ) → motive t
+New.IsDualFamily.tsum_coeff_eq_quotMean.{u_1, u_2, u_3} : ∀ {B : Type u_1} [inst : AddCommGroup.{u_1} B] [inst_1 : TopologicalSpace.{u_1} B] {I : Type u_2}
+  [inst_2 : AddCommGroup.{u_2} I] {B₀ : AddSubgroup.{u_1} B} {χ : I → B → ℂ} [hχ : New.IsDualFamily.{u_1, u_2} B₀ χ]
+  [inst_3 : IsTopologicalAddGroup.{u_1} B] [inst_4 : CompactSpace.{u_1} (HasQuotient.Quotient.{u_1, u_1} B B₀)]
+  {ι : Type u_3} {c : ι → ℂ} [Countable.{u_3 + 1} ι] (ξ : ι → I) {S : Set.{u_3} ι},
+  (∀ (i : ι), Eq.{u_2 + 1} (ξ i) 0 ↔ Membership.mem.{u_3, u_3} S i) →
+    Summable.{0, u_3} c →
+      Eq.{1} (∑' (i : ↑S), c ↑i) (New.quotMean.{u_1} B₀ fun x => ∑' (i : ι), HMul.hMul.{0, 0, 0} (χ (ξ i) x) (c i))
+New.IsDualFamily.zero_apply.{u_1, u_2} : ∀ {B : Type u_1} [inst : AddCommGroup.{u_1} B] [inst_1 : TopologicalSpace.{u_1} B] {I : Type u_2}
+  [inst_2 : AddCommGroup.{u_2} I] {B₀ : AddSubgroup.{u_1} B} {χ : I → B → ℂ} [hχ : New.IsDualFamily.{u_1, u_2} B₀ χ]
+  (x : B), Eq.{1} (χ 0 x) 1
+New.RespectsQuasiPeriods.{u_1} : {B : Type u_1} → [AddCommGroup.{u_1} B] → (B → ℂ) → (B → ℂ) → Prop
+New.exists_pow_mul_norm_fourier_le.{u} : ∀ {V : Type u} [inst : NormedAddCommGroup.{u} V] [inst_1 : InnerProductSpace.{0, u} ℝ V]
+  [inst_2 : FiniteDimensional.{0, u} ℝ V] [inst_3 : MeasurableSpace.{u} V] [inst_4 : BorelSpace.{u} V] {T : Type u}
+  [inst_5 : NormedAddCommGroup.{u} T] [inst_6 : NormedSpace.{0, u} ℝ T] [ProperSpace.{u} T] {K : Set.{u} V},
+  IsCompact.{u} K →
+    ∀ (M : ℕ) {c q : Prod.{u, u} T V → ℂ},
+      ContDiff.{0, u, 0} ℝ (↑Top.top.{0}) c →
+        ContDiff.{0, u, 0} ℝ (↑Top.top.{0}) q →
+          (∀ (s : T), ∀ x ∉ K, Eq.{1} (c (Prod.mk.{u, u} s x)) 0) →
+            ∃ C,
+              ∀ (b : V) (s : T) (a : ℂ) (D : ℝ),
+                LE.le.{0} (norm.{u} s) 1 →
+                  LE.le.{0} (norm.{0} a) 1 →
+                    (∀ (x : V),
+                        Membership.mem.{u, u} K x →
+                          LE.le.{0} (norm.{0} (Complex.exp (HDiv.hDiv.{0, 0, 0} (q (Prod.mk.{u, u} s x)) a))) D) →
+                      LE.le.{0}
+                        (HMul.hMul.{0, 0, 0}
+                          (HPow.hPow.{0, 0, 0} (HMul.hMul.{0, 0, 0} (norm.{0} a) (HAdd.hAdd.{0, 0, 0} 1 (norm.{u} b)))
+                            M)
+                          (norm.{0}
+                            (FourierTransform.fourier.{u, u}
+                              (fun x =>
+                                HMul.hMul.{0, 0, 0} (c (Prod.mk.{u, u} s x))
+                                  (Complex.exp (HDiv.hDiv.{0, 0, 0} (q (Prod.mk.{u, u} s x)) a)))
+                              b)))
+                        (HMul.hMul.{0, 0, 0} C D)
+New.norm_fourier_le_of_forall_notMem_eq_zero.{u} : ∀ {V : Type u} [inst : NormedAddCommGroup.{u} V] [inst_1 : InnerProductSpace.{0, u} ℝ V]
+  [inst_2 : FiniteDimensional.{0, u} ℝ V] [inst_3 : MeasurableSpace.{u} V] [inst_4 : BorelSpace.{u} V] {K : Set.{u} V},
+  IsCompact.{u} K →
+    ∀ {f : V → ℂ} {B : ℝ},
+      (∀ x ∉ K, Eq.{1} (f x) 0) →
+        (∀ (x : V), Membership.mem.{u, u} K x → LE.le.{0} (norm.{0} (f x)) B) →
+          ∀ (b : V),
+            LE.le.{0} (norm.{0} (FourierTransform.fourier.{u, u} f b))
+              (HMul.hMul.{0, 0, 0} B (MeasureTheory.Measure.real.{u} MeasureTheory.volume.{u} K))
+New.one_add_norm_le_norm_I_add_inner.{u_1} : ∀ {V : Type u_1} [inst : NormedAddCommGroup.{u_1} V] [inst_1 : InnerProductSpace.{0, u_1} ℝ V] (b : V),
+  LE.le.{0} (HAdd.hAdd.{0, 0, 0} 1 (norm.{u_1} b))
+    (norm.{0}
+      (HAdd.hAdd.{0, 0, 0} Complex.I
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ↑Real.pi) Complex.I)
+          ↑(inner.{0, u_1} ℝ b (HSMul.hSMul.{0, u_1, u_1} (Inv.inv.{0} (norm.{u_1} b)) b)))))
+New.quotMean.congr_simp.{u_1} : ∀ {B : Type u_1} [inst : AddCommGroup.{u_1} B] [inst_1 : TopologicalSpace.{u_1} B]
+  [inst_2 : IsTopologicalAddGroup.{u_1} B] (B₀ B₀_1 : AddSubgroup.{u_1} B) (e_B₀ : Eq.{u_1 + 1} B₀ B₀_1)
+  [inst_3 : CompactSpace.{u_1} (HasQuotient.Quotient.{u_1, u_1} B B₀)] (F F_1 : B → ℂ),
+  Eq.{u_1 + 1} F F_1 → Eq.{1} (New.quotMean.{u_1} B₀ F) (New.quotMean.{u_1} B₀_1 F_1)
+New.stone_weierstrass_span.{u_2} : ∀ {K : Type u_2} [inst : TopologicalSpace.{u_2} K] [CompactSpace.{u_2} K]
+  (M : Submonoid.{u_2} (ContinuousMap.{u_2, 0} K ℂ)),
+  (∀ (f : ContinuousMap.{u_2, 0} K ℂ), Membership.mem.{u_2, u_2} M f → Membership.mem.{u_2, u_2} M (star.{u_2} f)) →
+    (∀ (x y : K),
+        (∀ (f : ContinuousMap.{u_2, 0} K ℂ), Membership.mem.{u_2, u_2} M f → Eq.{1} (f x) (f y)) → Eq.{u_2 + 1} x y) →
+      Dense.{u_2} ↑(Submodule.span.{0, u_2} ℂ ↑M)
+StarSubalgebra.topologicalClosure.congr_simp.{u_1, u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommSemiring.{u_1} R] [inst_1 : StarRing.{u_1} R]
+  [inst_2 : TopologicalSpace.{u_2} A] [inst_3 : Semiring.{u_2} A] [inst_4 : Algebra.{u_1, u_2} R A]
+  [inst_5 : StarRing.{u_2} A] [inst_6 : StarModule.{u_1, u_2} R A] [inst_7 : IsSemitopologicalSemiring.{u_2} A]
+  [inst_8 : ContinuousStar.{u_2} A] (s s_1 : StarSubalgebra.{u_1, u_2} R A),
+  Eq.{u_2 + 1} s s_1 →
+    Eq.{u_2 + 1} (StarSubalgebra.topologicalClosure.{u_1, u_2} s) (StarSubalgebra.topologicalClosure.{u_1, u_2} s_1)
+fderiv_mul_exp_div_apply.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : NormedSpace.{0, u_1} ℝ E] {g h : E → ℂ} {x : E},
+  DifferentiableAt.{0, u_1, 0} ℝ g x →
+    DifferentiableAt.{0, u_1, 0} ℝ h x →
+      ∀ (a : ℂ) (v : E),
+        Eq.{1}
+          ((fderiv.{0, u_1, 0} ℝ (fun y => HMul.hMul.{0, 0, 0} (g y) (Complex.exp (HDiv.hDiv.{0, 0, 0} (h y) a))) x) v)
+          (HAdd.hAdd.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} ((fderiv.{0, u_1, 0} ℝ g x) v) (Complex.exp (HDiv.hDiv.{0, 0, 0} (h x) a)))
+            (HMul.hMul.{0, 0, 0} (g x)
+              (HMul.hMul.{0, 0, 0} (Complex.exp (HDiv.hDiv.{0, 0, 0} (h x) a))
+                (HDiv.hDiv.{0, 0, 0} ((fderiv.{0, u_1, 0} ℝ h x) v) a))))
