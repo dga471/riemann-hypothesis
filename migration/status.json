@@ -18462,22 +18462,25 @@
           "what_is_missing": "\u2113-adic bound on the inner product of orthogonal projections of two integral test forms onto the line \u2102 \u2219 Y.trivialLift in terms of DenominatorLe and the \u2113-part of the U(1) class number."
         }
       ],
-      "loc_current": 18743,
-      "loc_retired": 0,
+      "loc_current": 18740,
+      "loc_retired": 3,
       "module_count": 24,
       "modules": [
         {
           "direct_consumers": 3,
+          "imports": [
+            "TauCeti.LinearAlgebra.Matrix.MvPolynomial.StackedDet"
+          ],
           "imports_rh": [
             "Lib.GLn.SchurModule.SchurMatrix",
             "Lib.General.LinearAlgebra.HermiteForm",
             "Lib.General.LinearAlgebra.MatrixPolynomials"
           ],
           "imports_tauceti": [],
-          "loc": 222,
+          "loc": 219,
           "module": "New.OneLift.ComparisonOperator.DeterminantProducts",
           "path": "src/New/OneLift/ComparisonOperator/DeterminantProducts.lean",
-          "status": "blocked"
+          "status": "migrated"
         },
         {
           "direct_consumers": 11,
@@ -18880,7 +18883,7 @@
         "NormsOfThetaLiftsAndExchangeIdentities"
       ],
       "status": "blocked",
-      "surface_migrated": 0,
+      "surface_migrated": 3,
       "surface_total": 30,
       "verified_pin": null
     },
@@ -21846,9 +21849,17 @@
       "verified_pin": null
     }
   },
-  "rh_rev": "cf26cb481af",
+  "rh_rev": "abb6a99328b",
   "schema_version": 1,
   "session_log": [
+    {
+      "actions": "New/OneLift/ComparisonOperator/DeterminantProducts.lean (Blueprint 50: 3 external surface decls [New.Rows.twoSidedSubst, New.Rows.stackedDetProd, New.Rows.twoSidedSubst_stackedDetProd] delegated onto TauCeti.LinearAlgebra.Matrix.MvPolynomial.StackedDet via private twoSidedSubst_eq_familyMvPolynomialSubst and stackedDetProd_eq bridges; deleted 2 private stackedDet helpers; 222->219 LOC, 3 net LOC retired).",
+      "build_results": "22-file consumer cone + Main green (30,835 jobs, 92s, 0 new warnings); 9/9 public signatures byte-for-byte identical; 3/3 #print axioms clean ([propext, Classical.choice, Quot.sound]); PrintAxioms PASS; 53-module bindings & signature regression PASS (1,599 declarations).",
+      "date": "2026-12-09",
+      "gaps": "No new gaps (Blueprint 50 landed; BP 24 CayleyChart and BP 10 Eigenvalues skipped per upstream pre-flight c7a7a383bdd; next untouched READY blueprints are BP 30 AdmissibleCombinations / BP 15 TauFunctions).",
+      "rh_rev": "abb6a99328b",
+      "tauceti_pin": "177c994bb76a"
+    },
     {
       "actions": "Lib/General/LinearAlgebra/PolarDecomposition.lean (Blueprint 56: 4 external surface decls [New.exists_polar, Matrix.IsAccretive.{setOf_mem_nhds, conjTranspose_mul_mul, det_ne_zero_and_inv_mul}] delegated onto TauCeti.Analysis.Matrix.{IndefiniteUnitaryGroup.Polar, Accretive} via private imports; 0 @[expose] def changes; 224->202 LOC, 22 net LOC retired). Skipped BP 55 BesselGroups.lean and BP 46 Charts.lean per upstream pre-flight (touched by upstream commits 0bf0e0c297d and c7a7a383bdd).",
       "build_results": "310-file consumer cone + Main green (30,815 jobs, 11m23s, 0 new warnings); 15/15 public signatures byte-for-byte identical; 4/4 #print axioms clean ([propext, Classical.choice, Quot.sound]); PrintAxioms PASS; 52-module bindings & signature regression PASS (1,590 declarations).",
@@ -22150,10 +22161,10 @@
     "gaps_absent": 121,
     "gaps_substantive_mismatch": 2,
     "gaps_total": 123,
-    "loc_current": 481644,
-    "loc_retired": 8491,
-    "surface_migrated": 185,
-    "surface_percent": 4.04,
+    "loc_current": 481641,
+    "loc_retired": 8494,
+    "surface_migrated": 188,
+    "surface_percent": 4.11,
     "surface_total": 4576,
     "surface_upstream_adapted": 203,
     "total_modules": 810,

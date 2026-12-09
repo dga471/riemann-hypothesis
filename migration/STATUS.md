@@ -1,9 +1,9 @@
 # GRH → TauCeti Migration Status
 
 - **Updated:** 2026-12-09
-- **Last migration commit:** `cf26cb481af` (`migration/tauceti`)
+- **Last migration commit:** `abb6a99328b` (`migration/tauceti`)
 - **TauCeti pin:** `177c994bb76a` (Mathlib `31ce06eaadf4`)
-- **Progress:** **4.04% of surface migrated (185 / 4576 surface declarations), cone green** *(+203 upstream-adapted onto TauCeti, not counted in headline)* (secondary: 8,491 lines retired; 810 modules / 481,644 LOC current)
+- **Progress:** **4.11% of surface migrated (188 / 4576 surface declarations), cone green** *(+203 upstream-adapted onto TauCeti, not counted in headline)* (secondary: 8,494 lines retired; 810 modules / 481,641 LOC current)
 - **Final assembly milestone (GRH theorem on TauCeti):** `pending` *(binary milestone, tracked separately)*
 - **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`; 476 per-declaration blocking rows, 22 closed in TauCeti post-pin)
 
@@ -35,7 +35,7 @@
 | `New/Derivatives` | `blocked` | 23 | 12,076 | 340 | 0/50 | 0.0% | 3 | DivisibilityOfThetaDerivatives |
 | `New/Determinant` | `blocked` | 32 | 22,298 | 100 | 0/37 | 0.0% | 5 | DeterminantsOfThetaLiftChains |
 | `New/Main` | `unmigrated` | 1 | 48 | 0 | 0/0 | — | 0 | Assembly (retained by design) |
-| `New/OneLift` | `blocked` | 24 | 18,743 | 0 | 0/30 | 0.0% | 7 | NormsOfThetaLiftsAndExchangeIdentities |
+| `New/OneLift` | `blocked` | 24 | 18,740 | 3 | 3/30 | 10.0% | 7 | NormsOfThetaLiftsAndExchangeIdentities |
 | `New/Reduction` | `in-progress` | 17 | 5,383 | 297 | 6/149 | 4.0% | 3 | OneSidedPrimeSumBoundsAndAdmissibleData |
 | `New/Spanning` | `blocked` | 89 | 59,969 | 125 | 0/16 | 0.0% | 6 | PairsOfFramesAtOnePlace, RemainingAndMainTermsOfSecondMoments, SecondMomentsOfPoincareSeries |
 | `New/UpperBound` | `blocked` | 55 | 34,860 | 1,260 | 0/199 | 0.0% | 6 | CompositeThetaLiftsAndShortForms, ThetaLiftChainsAndTheSeesawIdentity |
@@ -230,6 +230,7 @@
 
 | Date | Pin | RH Rev | Migrated / Actions | Build Results | Gaps |
 |---|---|---|---|---|---|
+| 2026-12-09 | `177c994bb76a` | `abb6a99328b` | New/OneLift/ComparisonOperator/DeterminantProducts.lean (Blueprint 50: 3 external surface decls [New.Rows.twoSidedSubst, New.Rows.stackedDetProd, New.Rows.twoSidedSubst_stackedDetProd] delegated onto TauCeti.LinearAlgebra.Matrix.MvPolynomial.StackedDet via private twoSidedSubst_eq_familyMvPolynomialSubst & stackedDetProd_eq bridges; deleted 2 private stackedDet helpers; 222→219 LOC, 3 net LOC retired). | 22-file consumer cone + Main green (30,835 jobs, 92s, 0 new warnings); 9/9 public signatures byte-for-byte identical; 3/3 #print axioms clean ([propext, Classical.choice, Quot.sound]); PrintAxioms PASS; 53-module bindings & signature regression PASS (1,599 declarations). | No new gaps (Blueprint 50 landed; BP 24 CayleyChart & BP 10 Eigenvalues skipped per upstream pre-flight `c7a7a383bdd`; next untouched READY blueprints are BP 30 AdmissibleCombinations / BP 15 TauFunctions). |
 | 2026-12-09 | `177c994bb76a` | `cf26cb481af` | Lib/General/LinearAlgebra/PolarDecomposition.lean (Blueprint 56: 4 external surface decls [New.exists_polar, Matrix.IsAccretive.{setOf_mem_nhds, conjTranspose_mul_mul, det_ne_zero_and_inv_mul}] delegated onto TauCeti.Analysis.Matrix.{IndefiniteUnitaryGroup.Polar, Accretive} via private imports; 0 @[expose] def changes; 224→202 LOC, 22 net LOC retired). Skipped BP 55 BesselGroups.lean (`0bf0e0c297d`) & BP 46 Charts.lean (`c7a7a383bdd`) per upstream pre-flight. | 310-file consumer cone + Main green (30,815 jobs, 11m23s, 0 new warnings); 15/15 public signatures byte-for-byte identical; 4/4 #print axioms clean ([propext, Classical.choice, Quot.sound]); PrintAxioms PASS; 52-module bindings & signature regression PASS (1,590 declarations). | No new gaps (Blueprint 56 landed; next untouched READY blueprint is BP 50 DeterminantProducts.lean). |
 | 2026-12-09 | `177c994bb76a` | `9f6b8458b5b` | Lib/General/Groups/ProfiniteCharacters.lean (Blueprint 45: 5 external surface decls [New.QZChar.{exists_apply_ne_zero_of_notMem_ker, mem_of_forall_abelianLift, abelianization_ext, exists_hom_abelianLift_eq, continuous_iff_forall_isOpen_ker_comp}] + 1 internal [New.QZChar.exists_eval_eq] delegated onto TauCeti.Topology.Algebra.Group.{OpenKerHom.Character, TopologicalAbelianization.Dual} via private qzCharEquiv & abelianLift_eq_openKerHom_lift; deleted 2 zero-caller public + 1 private helpers; 397→349 LOC, 48 net LOC retired). | 553-file consumer cone + Main green (30,793 jobs, 12m59s, 0 new warnings); 29/29 retained public signatures byte-for-byte identical; 6/6 #print axioms clean ([propext, Classical.choice, Quot.sound]); PrintAxioms PASS; 51-module bindings & signature regression PASS (1,575 declarations). | No new gaps (Blueprint 45 landed; next Blueprint 55 BesselGroups.lean / Blueprint 56 PolarDecomposition.lean). |
 | 2026-12-09 | `177c994bb76a` | `a3b3e12c014` | Reflection #7(a,c): extended `tauceti-bindings/run-regression.sh` with per-module signature regression (`tauceti-bindings/check-module-signatures.py` + `migrated-modules.txt` + 50 baseline files in `tauceti-bindings/signatures/modules/`); confirmed pin bump `1fb0789b`→`177c994bb76a` changed 0 signatures in migrated modules; added `summary.surface_upstream_adapted` (= 203, lower bound) to `status.json` and headline. | `tauceti-bindings/run-regression.sh` PASS (77s: `Analytic.lean` PASS + 50/50 migrated modules / 1,546 declarations byte-for-byte identical). | No new gaps. |
