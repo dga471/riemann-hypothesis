@@ -11345,8 +11345,8 @@
           "what_is_missing": "Hermitian quadric disintegration existence & uniqueness (QuadricDisintegration), pushforward Haar modulus of GL_n & generalized index (HaarModulus), and cocompact-subgroup / layer-cake / L^2 integral operator norm bounds (IntegralOperators); FibreMeasure, Group, HaarNormalisation, and IdempotentKernel are already adapted."
         }
       ],
-      "loc_current": 26866,
-      "loc_retired": 282,
+      "loc_current": 26818,
+      "loc_retired": 330,
       "module_count": 70,
       "modules": [
         {
@@ -11912,12 +11912,13 @@
             "TauCeti.Algebra.Module.CharacterModule",
             "TauCeti.Analysis.SpecialFunctions.Complex.Circle.Basic",
             "TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic",
-            "TauCeti.Topology.Algebra.Group.OpenSubgroup.Compact"
+            "TauCeti.Topology.Algebra.Group.OpenSubgroup.Compact",
+            "TauCeti.Topology.Algebra.Group.TopologicalAbelianization.Dual"
           ],
-          "loc": 397,
+          "loc": 349,
           "module": "Lib.General.Groups.ProfiniteCharacters",
           "path": "src/Lib/General/Groups/ProfiniteCharacters.lean",
-          "status": "blocked"
+          "status": "migrated"
         },
         {
           "direct_consumers": 13,
@@ -12451,7 +12452,7 @@
         "HolomorphicDiscreteSeriesOfUnitaryGroups"
       ],
       "status": "blocked",
-      "surface_migrated": 14,
+      "surface_migrated": 19,
       "surface_total": 970,
       "verified_pin": null
     },
@@ -21841,9 +21842,17 @@
       "verified_pin": null
     }
   },
-  "rh_rev": "a3b3e12c014",
+  "rh_rev": "9f6b8458b5b",
   "schema_version": 1,
   "session_log": [
+    {
+      "actions": "Lib/General/Groups/ProfiniteCharacters.lean (Blueprint 45: 5 external surface decls [New.QZChar.{exists_apply_ne_zero_of_notMem_ker, mem_of_forall_abelianLift, abelianization_ext, exists_hom_abelianLift_eq, continuous_iff_forall_isOpen_ker_comp}] + 1 internal [New.QZChar.exists_eval_eq] delegated onto TauCeti.Topology.Algebra.Group.{OpenKerHom.Character, TopologicalAbelianization.Dual} via private qzCharEquiv and abelianLift_eq_openKerHom_lift bridges; deleted 2 zero-caller public helpers [isOfFinAddOrder_of_compactSpace, exists_eval_eq_on_finset] + 1 private helper [eq_top_of_separates_hom_QZ]; dropped 2 unused Mathlib imports; 397->349 LOC, 48 net LOC retired).",
+      "build_results": "553-file consumer cone + Main green (30,793 jobs, 12m59s, 0 new warnings); 29/29 retained public signatures byte-for-byte identical; 6/6 #print axioms clean ([propext, Classical.choice, Quot.sound]); PrintAxioms PASS; 51-module bindings & signature regression PASS (1,575 declarations).",
+      "date": "2026-12-09",
+      "gaps": "No new gaps (Blueprint 45 landed; next Blueprint 55 BesselGroups.lean / Blueprint 56 PolarDecomposition.lean).",
+      "rh_rev": "9f6b8458b5b",
+      "tauceti_pin": "177c994bb76a"
+    },
     {
       "actions": "Reflection #7(a,c): extended tauceti-bindings/run-regression.sh with tauceti-bindings/check-module-signatures.py covering all 50 migrated modules (1,546 public declarations, one baseline file per module under tauceti-bindings/signatures/modules/); confirmed 0 signature changes across the 1fb0789b->177c994bb76a pin bump; added summary.surface_upstream_adapted (203 explicit-TauCeti pillar-external decls, lower bound, not counted in headline %).",
       "build_results": "tauceti-bindings/run-regression.sh PASS (77s: Analytic.lean PASS + 50/50 migrated modules / 1,546 declarations byte-for-byte identical).",
@@ -22129,10 +22138,10 @@
     "gaps_absent": 121,
     "gaps_substantive_mismatch": 2,
     "gaps_total": 123,
-    "loc_current": 481714,
-    "loc_retired": 8421,
-    "surface_migrated": 176,
-    "surface_percent": 3.85,
+    "loc_current": 481666,
+    "loc_retired": 8469,
+    "surface_migrated": 181,
+    "surface_percent": 3.96,
     "surface_total": 4576,
     "surface_upstream_adapted": 203,
     "total_modules": 810,
