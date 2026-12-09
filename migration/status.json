@@ -11345,8 +11345,8 @@
           "what_is_missing": "Hermitian quadric disintegration existence & uniqueness (QuadricDisintegration), pushforward Haar modulus of GL_n & generalized index (HaarModulus), and cocompact-subgroup / layer-cake / L^2 integral operator norm bounds (IntegralOperators); FibreMeasure, Group, HaarNormalisation, and IdempotentKernel are already adapted."
         }
       ],
-      "loc_current": 26796,
-      "loc_retired": 352,
+      "loc_current": 26711,
+      "loc_retired": 437,
       "module_count": 70,
       "modules": [
         {
@@ -11613,12 +11613,13 @@
             "Lib.Adelic.QuotientMeasure.Basic"
           ],
           "imports_tauceti": [
+            "TauCeti.Analysis.Fourier.Parametric.Decay",
             "TauCeti.Topology.Algebra.Module.Span"
           ],
-          "loc": 445,
+          "loc": 360,
           "module": "Lib.General.Analysis.FourierTransforms",
           "path": "src/Lib/General/Analysis/FourierTransforms.lean",
-          "status": "blocked"
+          "status": "migrated"
         },
         {
           "direct_consumers": 16,
@@ -12456,7 +12457,7 @@
         "HolomorphicDiscreteSeriesOfUnitaryGroups"
       ],
       "status": "blocked",
-      "surface_migrated": 23,
+      "surface_migrated": 24,
       "surface_total": 970,
       "verified_pin": null
     },
@@ -21849,9 +21850,17 @@
       "verified_pin": null
     }
   },
-  "rh_rev": "abb6a99328b",
+  "rh_rev": "4628519e4a7",
   "schema_version": 1,
   "session_log": [
+    {
+      "actions": "Lib/General/Analysis/FourierTransforms.lean (Blueprint 47: 1 external surface decl [New.exists_pow_mul_norm_fourier_le] delegated onto TauCeti.Analysis.Fourier.Parametric.Decay via private import; deleted 2 private helpers [schwartz_mul_exp_div_lineDeriv, New.mul_norm_fourier_le_of_contDiff]; retained 3 zero-caller public helpers to keep 28/28 public signatures byte-for-byte identical; 445->360 LOC, 85 net LOC retired).",
+      "build_results": "533-file consumer cone + Main green (30,837 jobs, 19m11s, 0 new warnings); 28/28 public signatures byte-for-byte identical; #print axioms clean ([propext, Classical.choice, Quot.sound]); PrintAxioms PASS; 54-module bindings & signature regression PASS (1,627 declarations).",
+      "date": "2026-12-09",
+      "gaps": "No new gaps (Blueprint 47 landed; next untouched READY blueprints are BP 48 SerreTheorem.lean [1 ext, 37-file cone] and BP 51 IwasawaDecomposition.lean [1 ext, 144-file cone]).",
+      "rh_rev": "4628519e4a7",
+      "tauceti_pin": "177c994bb76a"
+    },
     {
       "actions": "New/OneLift/ComparisonOperator/DeterminantProducts.lean (Blueprint 50: 3 external surface decls [New.Rows.twoSidedSubst, New.Rows.stackedDetProd, New.Rows.twoSidedSubst_stackedDetProd] delegated onto TauCeti.LinearAlgebra.Matrix.MvPolynomial.StackedDet via private twoSidedSubst_eq_familyMvPolynomialSubst and stackedDetProd_eq bridges; deleted 2 private stackedDet helpers; 222->219 LOC, 3 net LOC retired).",
       "build_results": "22-file consumer cone + Main green (30,835 jobs, 92s, 0 new warnings); 9/9 public signatures byte-for-byte identical; 3/3 #print axioms clean ([propext, Classical.choice, Quot.sound]); PrintAxioms PASS; 53-module bindings & signature regression PASS (1,599 declarations).",
@@ -22161,10 +22170,10 @@
     "gaps_absent": 121,
     "gaps_substantive_mismatch": 2,
     "gaps_total": 123,
-    "loc_current": 481641,
-    "loc_retired": 8494,
-    "surface_migrated": 188,
-    "surface_percent": 4.11,
+    "loc_current": 481556,
+    "loc_retired": 8579,
+    "surface_migrated": 189,
+    "surface_percent": 4.13,
     "surface_total": 4576,
     "surface_upstream_adapted": 203,
     "total_modules": 810,
