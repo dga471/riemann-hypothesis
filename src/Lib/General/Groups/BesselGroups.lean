@@ -3,7 +3,7 @@ module
 public import Aesop.BuiltinRules
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Lib.General.Groups.CongruenceSubgroups
-import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Triangular
+public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Triangular
 public import TauCeti.LinearAlgebra.Matrix.Kronecker.Pi
 
 /-!
@@ -229,9 +229,13 @@ def Shape.Form.splitGram : Matrix 𝔰.BesselIndex 𝔰.BesselIndex R := Floors.
 lev. -/
 def parabolic : Subgroup (GL n R) where
   carrier := {g : GL n R | g.val.BlockTriangular lev}
-  mul_mem' := BlockTriangular.mul
-  one_mem' := blockTriangular_one
-  inv_mem' := by simp_all [blockTriangular_inv_of_blockTriangular]
+  mul_mem' ha hb := TauCeti.mem_blockTriangularGroup_iff.1 <|
+    (TauCeti.blockTriangularGroup R lev).mul_mem
+      (TauCeti.mem_blockTriangularGroup_iff.2 ha)
+      (TauCeti.mem_blockTriangularGroup_iff.2 hb)
+  one_mem' := TauCeti.mem_blockTriangularGroup_iff.1 (TauCeti.blockTriangularGroup R lev).one_mem
+  inv_mem' ha := TauCeti.mem_blockTriangularGroup_iff.1 <|
+    (TauCeti.blockTriangularGroup R lev).inv_mem (TauCeti.mem_blockTriangularGroup_iff.2 ha)
 
 /-- For the order `False < True` on propositions, the level `· ∉ s` of `j` is below that of `i`
 exactly when `j` is in `s` and `i` is not. -/
@@ -274,8 +278,9 @@ the group of invertible matrices over R that agree with the identity matrix at e
 with r i j. -/
 def agreeWithOneOn (r : n → n → Prop) (R : Type*) [CommRing R]
     (h_split : ∀ i k j : n, r i j → r i k ∨ r k j) : Subgroup (GL n R) :=
-  Subgroup.ofDiv {g : GL n R | ∀ i j : n, r i j → g i j = (1 : Matrix n n R) i j}
-    ⟨1, by simp⟩ fun _ hx _ hy ↦ agreeWithOneOn_mul_inv h_split hx hy
+  (TauCeti.agreeWithOneOn r R h_split).copy
+    {g : GL n R | ∀ i j : n, r i j → g i j = (1 : Matrix n n R) i j}
+    (Set.ext fun _ ↦ TauCeti.mem_agreeWithOneOn.symm)
 
 /-- The group of block upper triangular matrices all of whose diagonal blocks are the identity. -/
 abbrev unitriangular (R : Type*) [CommRing R] : Subgroup (GL n R) :=
@@ -310,12 +315,13 @@ lemma mul_apply_sub_mul_apply_of_unitriangular {N : ℕ} {u : GL (Fin N) R}
 function `lev`, then `d⁻¹ * u * d` is block upper unitriangular for `lev`. -/
 lemma conj_mem_unitriangular {lev : n → α} {u d : GL n R} (hd : d.val.BlockTriangular lev)
     (hu : u ∈ unitriangular lev R) :
-    d⁻¹ * u * d ∈ unitriangular lev R := fun i j hij ↦ sub_eq_zero.mp <| by
-  -- `u - 1` vanishes on and below the block diagonal, and multiplying by the block triangular
-  -- `d⁻¹` and `d` preserves this; `d⁻¹ * (u - 1) * d = d⁻¹ * u * d - 1`.
-  have h := hd.mul_apply_eq_zero_of_le' (((parabolic lev).inv_mem hd).mul_apply_eq_zero_of_le
-    (N := u.val - 1) fun a b hab ↦ sub_eq_zero.mpr (hu a b hab)) hij
-  rwa [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, d.inv_mul] at h
+    d⁻¹ * u * d ∈ unitriangular lev R :=
+  Matrix.blockUnitriangular_iff_forall_le.mp <|
+    (TauCeti.mem_unitriangularSubgroup lev).mp <|
+      TauCeti.conj_mem_unitriangularSubgroup
+        (TauCeti.mem_blockTriangularGroup_iff.mpr hd)
+        ((TauCeti.mem_unitriangularSubgroup lev).mpr
+          (Matrix.blockUnitriangular_iff_forall_le.mpr hu))
 
 /-- A matrix has determinant `1` if it is block upper unitriangular for the level function `lev`,
 that is, agrees with the identity matrix at every entry (a, b) with `lev b ≤ lev a`. -/
@@ -403,11 +409,9 @@ variable {k : ℕ} (W : Type) [CommRing W] [IsLocalRing W] (τ : Fin k → ℕ)
 /-- The Levi subgroup of a labelling τ of the indices: matrices in GL_k(W), W local, whose (i,j)
 entry vanishes whenever τ(i) ≠ τ(j). -/
 def levi : Subgroup (GL (Fin k) W) :=
-  (agreeWithOneOn (fun i j : Fin k ↦ τ i ≠ τ j) W fun _ l _ hij ↦
-      (hij.ne_or_ne (τ l)).imp_right Ne.symm).copy
-      {g : GL (Fin k) W | ∀ i j : Fin k, τ i ≠ τ j → g i j = 0} <| by
-    ext g
-    simp +contextual [ne_of_apply_ne τ]
+  (TauCeti.leviSubgroup τ W).copy
+    {g : GL (Fin k) W | ∀ i j : Fin k, τ i ≠ τ j → g i j = 0}
+    (Set.ext fun _ ↦ (TauCeti.mem_leviSubgroup τ).symm)
 
 /-- The parahoric subgroup of a labelling τ: matrices in GL_k(W), W local, whose (i,j) entry
 lies in the maximal ideal whenever τ(i) < τ(j). -/

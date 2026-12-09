@@ -1,0 +1,200 @@
+New.BesselIndex.level : {ϱ : ℕ} → {μ : Type} → New.SplitIndex ϱ μ → ℕ
+New.BlockIndex : Type → Type → ℕ → Type
+New.Filling.scaleAt.{u_1, u_4} : {R : Type u_1} → [CommRing.{u_1} R] → {μ : Type u_4} → [DecidableEq.{u_4 + 1} μ] → R → μ → Matrix.{u_4, u_4, u_1} μ μ R
+New.Floors.conjTranspose_hyperbolicGram.{u_1, u_4, u_5} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] [inst_1 : StarRing.{u_1} R] {μ : Type u_4} {σ : Type u_5}
+  [inst_2 : DecidableEq.{u_5 + 1} σ] (T : Matrix.{u_4, u_4, u_1} μ μ R),
+  Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_5 + 1)}
+    (Matrix.conjTranspose.{u_1, max u_5 u_4, max u_5 u_4} (New.Floors.hyperbolicGram.{u_1, u_4, u_5} σ T))
+    (New.Floors.hyperbolicGram.{u_1, u_4, u_5} σ (Matrix.conjTranspose.{u_1, u_4, u_4} T))
+New.Floors.hyperbolicGram.{u_1, u_4, u_5} : {R : Type u_1} →
+  [CommRing.{u_1} R] →
+    {μ : Type u_4} →
+      (σ : Type u_5) →
+        [DecidableEq.{u_5 + 1} σ] →
+          Matrix.{u_4, u_4, u_1} μ μ R →
+            Matrix.{max u_5 u_4, max u_5 u_4, u_1} (Sum.{u_5, max u_5 u_4} σ (Sum.{u_4, u_5} μ σ))
+              (Sum.{u_5, max u_5 u_4} σ (Sum.{u_4, u_5} μ σ)) R
+New.Floors.hyperbolicGram_mul.{u_1, u_4, u_5} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {μ : Type u_4} {σ : Type u_5} [inst_1 : Fintype.{u_4} μ]
+  [inst_2 : Fintype.{u_5} σ] [inst_3 : DecidableEq.{u_5 + 1} σ] (T U : Matrix.{u_4, u_4, u_1} μ μ R),
+  Eq.{max (max (u_1 + 1) (u_4 + 1)) (u_5 + 1)}
+    (HMul.hMul.{max (max u_1 u_4) u_5, max (max u_1 u_4) u_5, max (max u_1 u_4) u_5}
+      (New.Floors.hyperbolicGram.{u_1, u_4, u_5} σ T) (New.Floors.hyperbolicGram.{u_1, u_4, u_5} σ U))
+    (Matrix.fromBlocks.{u_5, max u_5 u_4, u_5, max u_5 u_4, u_1} 1 0 0
+      (Matrix.fromBlocks.{u_4, u_5, u_4, u_5, u_1} (HMul.hMul.{max u_1 u_4, max u_1 u_4, max u_1 u_4} T U) 0 0 1))
+New.FreeEntry.{u_2, u_3} : {n : Type u_2} → {α : Type u_3} → [LinearOrder.{u_3} α] → (n → α) → Type u_2
+New.Shape : Type 1
+New.Shape.BesselIndex : New.Shape → Type
+New.Shape.Form.{u_2} : New.Shape → Type u_2 → Type u_2
+New.Shape.Form.G.{u_1} : {R : Type u_1} →
+  [inst : CommRing.{u_1} R] →
+    {𝔰 : New.Shape} →
+      New.Shape.Form.{u_1} 𝔰 R →
+        [StarRing.{u_1} R] → Subgroup.{u_1} (Matrix.GeneralLinearGroup.{0, u_1} 𝔰.BesselIndex R)
+New.Shape.Form.besselFixer.{u_1} : {R : Type u_1} →
+  [inst : CommRing.{u_1} R] →
+    {𝔰 : New.Shape} →
+      {T : New.Shape.Form.{u_1} 𝔰 R} → [inst_1 : StarRing.{u_1} R] → Subgroup.{u_1} ↥(New.Shape.Form.G.{u_1} T)
+New.Shape.Form.besselU.{u_1} : {R : Type u_1} →
+  [inst : CommRing.{u_1} R] →
+    {𝔰 : New.Shape} →
+      {T : New.Shape.Form.{u_1} 𝔰 R} → [inst_1 : StarRing.{u_1} R] → Subgroup.{u_1} ↥(New.Shape.Form.G.{u_1} T)
+New.Shape.Form.besselU0.{u_1} : {R : Type u_1} →
+  [inst : CommRing.{u_1} R] →
+    {𝔰 : New.Shape} →
+      {T : New.Shape.Form.{u_1} 𝔰 R} → [inst_1 : StarRing.{u_1} R] → Subgroup.{u_1} ↥(New.Shape.Form.G.{u_1} T)
+New.Shape.Form.frameGram.{u_1} : {R : Type u_1} →
+  [CommRing.{u_1} R] →
+    {𝔰 : New.Shape} →
+      New.Shape.Form.{u_1} 𝔰 R →
+        Matrix.{0, 0, u_1} 𝔰.BesselIndex 𝔰.BesselIndex R →
+          Matrix.{0, 0, u_1} (Fin (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1)) (Fin (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1)) R
+New.Shape.Form.splitGram.{u_1} : {R : Type u_1} →
+  [CommRing.{u_1} R] → {𝔰 : New.Shape} → New.Shape.Form.{u_1} 𝔰 R → Matrix.{0, 0, u_1} 𝔰.BesselIndex 𝔰.BesselIndex R
+New.Shape.MiddleIndex : New.Shape → Type
+New.Shape.besselFrame : (𝔰 : New.Shape) → Fin (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1) → 𝔰.BesselIndex
+New.Shape.besselIndexEquiv : (𝔰 : New.Shape) → Equiv.{1, 1} (Sum.{0, 0} 𝔰.κ (Fin (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 𝔰.ϱ) 1))) 𝔰.BesselIndex
+New.Shape.ctorIdx : New.Shape → ℕ
+New.Shape.decEqIndex : (self : New.Shape) → DecidableEq.{1} self.κ
+New.Shape.eStar_ne_besselFrame : ∀ (𝔰 : New.Shape) (a : Fin 𝔰.ϱ) (b : Fin 𝔰.n), Ne.{1} (New.eStar a) (𝔰.besselFrame b)
+New.Shape.fintypeIndex : (self : New.Shape) → Fintype.{0} self.κ
+New.Shape.indexX₀ : (𝔰 : New.Shape) → 𝔰.κ → 𝔰.BesselIndex
+New.Shape.k : New.Shape → ℕ
+New.Shape.k₀ : (self : New.Shape) → self.κ
+New.Shape.middleGram.{u_1} : {R : Type u_1} → [CommRing.{u_1} R] → (𝔰 : New.Shape) → R → New.Shape.Form.{u_1} 𝔰 R
+New.Shape.mk : ℕ → (κ : Type) → [fintypeIndex : Fintype.{0} κ] → [decEqIndex : DecidableEq.{1} κ] → κ → New.Shape
+New.Shape.mk.inj : ∀ {ϱ : ℕ} {κ : Type} {fintypeIndex : Fintype.{0} κ} {decEqIndex : DecidableEq.{1} κ} {k₀ : κ} {ϱ_1 : ℕ} {κ_1 : Type}
+  {fintypeIndex_1 : Fintype.{0} κ_1} {decEqIndex_1 : DecidableEq.{1} κ_1} {k₀_1 : κ_1},
+  Eq.{2} { ϱ := ϱ, κ := κ, fintypeIndex := fintypeIndex, decEqIndex := decEqIndex, k₀ := k₀ }
+      { ϱ := ϱ_1, κ := κ_1, fintypeIndex := fintypeIndex_1, decEqIndex := decEqIndex_1, k₀ := k₀_1 } →
+    Eq.{1} ϱ ϱ_1 ∧
+      Eq.{2} κ κ_1 ∧ HEq.{1} fintypeIndex fintypeIndex_1 ∧ HEq.{1} decEqIndex decEqIndex_1 ∧ HEq.{1} k₀ k₀_1
+New.Shape.mk.injEq : ∀ (ϱ : ℕ) (κ : Type) [fintypeIndex : Fintype.{0} κ] [decEqIndex : DecidableEq.{1} κ] (k₀ : κ) (ϱ_1 : ℕ) (κ_1 : Type)
+  (fintypeIndex_1 : Fintype.{0} κ_1) (decEqIndex_1 : DecidableEq.{1} κ_1) (k₀_1 : κ_1),
+  Eq.{1}
+    (Eq.{2} { ϱ := ϱ, κ := κ, fintypeIndex := fintypeIndex, decEqIndex := decEqIndex, k₀ := k₀ }
+      { ϱ := ϱ_1, κ := κ_1, fintypeIndex := fintypeIndex_1, decEqIndex := decEqIndex_1, k₀ := k₀_1 })
+    (Eq.{1} ϱ ϱ_1 ∧
+      Eq.{2} κ κ_1 ∧ HEq.{1} fintypeIndex fintypeIndex_1 ∧ HEq.{1} decEqIndex decEqIndex_1 ∧ HEq.{1} k₀ k₀_1)
+New.Shape.mk.sizeOf_spec : ∀ (ϱ : ℕ) (κ : Type) [fintypeIndex : Fintype.{0} κ] [decEqIndex : DecidableEq.{1} κ] (k₀ : κ),
+  Eq.{1} (sizeOf.{2} { ϱ := ϱ, κ := κ, fintypeIndex := fintypeIndex, decEqIndex := decEqIndex, k₀ := k₀ })
+    (HAdd.hAdd.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (sizeOf.{1} ϱ)) (sizeOf.{2} κ))
+        (sizeOf.{1} fintypeIndex))
+      (sizeOf.{1} k₀))
+New.Shape.n : New.Shape → ℕ
+New.Shape.noConfusionType.{u} : Sort u → New.Shape → New.Shape → Sort u
+New.Shape.r : New.Shape → ℕ
+New.Shape.r_eq : ∀ (𝔰 : New.Shape), Eq.{1} 𝔰.r (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 𝔰.k 1) 𝔰.ϱ))
+New.Shape.rec.{u} : {motive : New.Shape → Sort u} →
+  ((ϱ : ℕ) →
+      (κ : Type) →
+        [fintypeIndex : Fintype.{0} κ] →
+          [decEqIndex : DecidableEq.{1} κ] →
+            (k₀ : κ) → motive { ϱ := ϱ, κ := κ, fintypeIndex := fintypeIndex, decEqIndex := decEqIndex, k₀ := k₀ }) →
+    (t : New.Shape) → motive t
+New.Shape.top : (𝔰 : New.Shape) → Fin (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1)
+New.Shape.z : (𝔰 : New.Shape) → 𝔰.BesselIndex
+New.Shape.κ : New.Shape → Type
+New.Shape.ϱ : New.Shape → ℕ
+New.SplitIndex : ℕ → Type → Type
+New.agreeWithOneOn.{u_2, u_4} : {n : Type u_2} →
+  [inst : Fintype.{u_2} n] →
+    [inst_1 : DecidableEq.{u_2 + 1} n] →
+      (r : n → n → Prop) →
+        (R : Type u_4) →
+          [inst_2 : CommRing.{u_4} R] →
+            (∀ (i k j : n), r i j → r i k ∨ r k j) → Subgroup.{max u_4 u_2} (Matrix.GeneralLinearGroup.{u_2, u_4} n R)
+New.agreeWithOneOn_mul_inv.{u_1, u_2} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {n : Type u_2} [inst_1 : Fintype.{u_2} n] [inst_2 : DecidableEq.{u_2 + 1} n]
+  {r : n → n → Prop},
+  (∀ (i k j : n), r i j → r i k ∨ r k j) →
+    ∀ {x y : Matrix.GeneralLinearGroup.{u_2, u_1} n R},
+      (∀ (i j : n), r i j → Eq.{u_1 + 1} (↑x i j) (1 i j)) →
+        (∀ (i j : n), r i j → Eq.{u_1 + 1} (↑y i j) (1 i j)) →
+          ∀ (i j : n),
+            r i j →
+              Eq.{u_1 + 1} (↑(HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2} x (Inv.inv.{max u_1 u_2} y)) i j)
+                (1 i j)
+New.blockHom.{u_1, u_2, u_3} : {R : Type u_1} →
+  [inst : CommRing.{u_1} R] →
+    {n : Type u_2} →
+      [inst_1 : Fintype.{u_2} n] →
+        [inst_2 : DecidableEq.{u_2 + 1} n] →
+          {α : Type u_3} →
+            [inst_3 : LinearOrder.{u_3} α] →
+              (lev : n → α) →
+                (a : α) →
+                  MonoidHom.{max u_1 u_2, max u_1 u_2} (↥(New.parabolic.{u_1, u_2, u_3} lev))
+                    (Matrix.GeneralLinearGroup.{u_2, u_1} (Subtype.{u_2 + 1} fun i => Eq.{u_3 + 1} (lev i) a) R)
+New.blockNumber : {R T : Type} → (j : ℕ) → New.BlockIndex R T j → Fin (HAdd.hAdd.{0, 0, 0} j 1)
+New.blockTriangular_notMem_iff.{u_4, u_5} : ∀ {α : Type u_4} {β : Type u_5} [inst : Zero.{u_5} β] (M : Matrix.{u_4, u_4, u_5} α α β) (s : Set.{u_4} α),
+  (Matrix.BlockTriangular.{u_5, 0, u_4} M fun x => x ∉ s) ↔
+    ∀ i ∉ s, ∀ (j : α), Membership.mem.{u_4, u_4} s j → Eq.{u_5 + 1} (M i j) 0
+New.conj_mem_unitriangular.{u_1, u_2, u_3} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {n : Type u_2} [inst_1 : Fintype.{u_2} n] [inst_2 : DecidableEq.{u_2 + 1} n]
+  {α : Type u_3} [inst_3 : LinearOrder.{u_3} α] {lev : n → α} {u d : Matrix.GeneralLinearGroup.{u_2, u_1} n R},
+  Matrix.BlockTriangular.{u_1, u_3, u_2} (↑d) lev →
+    Membership.mem.{max u_1 u_2, max u_1 u_2} (New.unitriangular.{u_2, u_3, u_1} lev R) u →
+      Membership.mem.{max u_1 u_2, max u_1 u_2} (New.unitriangular.{u_2, u_3, u_1} lev R)
+        (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2}
+          (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2} (Inv.inv.{max u_1 u_2} d) u) d)
+New.decEqBlockIndex : {S T : Type} → [DecidableEq.{1} S] → [DecidableEq.{1} T] → (j : ℕ) → DecidableEq.{1} (New.BlockIndex S T j)
+New.det_eq_one_of_unitriangular.{u_1, u_2, u_3} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {n : Type u_2} [inst_1 : Fintype.{u_2} n] [inst_2 : DecidableEq.{u_2 + 1} n]
+  {α : Type u_3} [inst_3 : LinearOrder.{u_3} α] {lev : n → α} {Z : Matrix.{u_2, u_2, u_1} n n R},
+  (∀ (a b : n), LE.le.{u_3} (lev b) (lev a) → Eq.{u_1 + 1} (Z a b) (1 a b)) → Eq.{u_1 + 1} (Matrix.det.{u_1, u_2} Z) 1
+New.eStar : {μ : Type} → {ϱ : ℕ} → Fin ϱ → New.SplitIndex ϱ μ
+New.frameImage.{u_1} : {R : Type u_1} →
+  {𝔰 : New.Shape} →
+    Matrix.{0, 0, u_1} 𝔰.BesselIndex 𝔰.BesselIndex R →
+      Matrix.{0, 0, u_1} 𝔰.BesselIndex (Fin (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1)) R
+New.frameMatrix.{u_1} : {R : Type u_1} →
+  [inst : CommRing.{u_1} R] →
+    {𝔰 : New.Shape} →
+      {T : New.Shape.Form.{u_1} 𝔰 R} →
+        [inst_1 : StarRing.{u_1} R] →
+          ↥(New.Shape.Form.G.{u_1} T) →
+            Matrix.{0, 0, u_1} (Fin (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1)) (Fin (HAdd.hAdd.{0, 0, 0} 𝔰.ϱ 1)) R
+New.instFintypeBlockIndex : {S T : Type} → [Fintype.{0} S] → [Fintype.{0} T] → (j : ℕ) → Fintype.{0} (New.BlockIndex S T j)
+New.leadingMinor.{u_1} : {R : Type u_1} → [CommRing.{u_1} R] → {i : ℕ} → Matrix.{0, 0, u_1} (Fin i) (Fin i) R → Fin (HAdd.hAdd.{0, 0, 0} i 1) → R
+New.levi : {k : ℕ} → (W : Type) → [inst : CommRing.{0} W] → (Fin k → ℕ) → Subgroup.{0} (Matrix.GeneralLinearGroup.{0, 0} (Fin k) W)
+New.mem_agreeWithOneOn.{u_1, u_2} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {n : Type u_2} [inst_1 : Fintype.{u_2} n] [inst_2 : DecidableEq.{u_2 + 1} n]
+  {r : n → n → Prop} {h_split : ∀ (i k j : n), r i j → r i k ∨ r k j} {x : Matrix.GeneralLinearGroup.{u_2, u_1} n R},
+  Membership.mem.{max u_1 u_2, max u_1 u_2} (New.agreeWithOneOn.{u_2, u_1} r R h_split) x ↔
+    ∀ (a b : n), r a b → Eq.{u_1 + 1} (↑x a b) (1 a b)
+New.mul_apply_sub_mul_apply_of_unitriangular.{u_1} : ∀ {R : Type u_1} [inst : CommRing.{u_1} R] {N : ℕ} {u : Matrix.GeneralLinearGroup.{0, u_1} (Fin N) R},
+  Membership.mem.{u_1, u_1} (New.unitriangular.{0, 0, u_1} id.{1} R) u →
+    ∀ {A B : Matrix.{0, 0, u_1} (Fin N) (Fin N) R} {i l : Fin N},
+      (∀ (a : Fin N), LT.lt.{0} i a → Eq.{u_1 + 1} (A a l) (B a l)) →
+        Eq.{u_1 + 1}
+          (HSub.hSub.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (↑u) A i l) (HMul.hMul.{u_1, u_1, u_1} (↑u) B i l))
+          (HSub.hSub.{u_1, u_1, u_1} (A i l) (B i l))
+New.norm_wave : ∀ (c : ℂ), Eq.{1} (norm.{0} (New.wave c)) 1
+New.notMem_lt_notMem_iff.{u_4} : ∀ {α : Type u_4} {s : Set.{u_4} α} {i j : α}, LT.lt.{0} (j ∉ s) (i ∉ s) ↔ Membership.mem.{u_4, u_4} s j ∧ i ∉ s
+New.parabolic.{u_1, u_2, u_3} : {R : Type u_1} →
+  [inst : CommRing.{u_1} R] →
+    {n : Type u_2} →
+      [inst_1 : Fintype.{u_2} n] →
+        [inst_2 : DecidableEq.{u_2 + 1} n] →
+          {α : Type u_3} →
+            [LinearOrder.{u_3} α] → (n → α) → Subgroup.{max u_1 u_2} (Matrix.GeneralLinearGroup.{u_2, u_1} n R)
+New.parahoric : {k : ℕ} →
+  (W : Type) →
+    [inst : CommRing.{0} W] →
+      [IsLocalRing.{0} W] → (Fin k → ℕ) → Subgroup.{0} (Matrix.GeneralLinearGroup.{0, 0} (Fin k) W)
+New.unitriangular.{u_2, u_3, u_4} : {n : Type u_2} →
+  [inst : Fintype.{u_2} n] →
+    [inst_1 : DecidableEq.{u_2 + 1} n] →
+      {α : Type u_3} →
+        [LinearOrder.{u_3} α] →
+          (n → α) →
+            (R : Type u_4) →
+              [inst_3 : CommRing.{u_4} R] → Subgroup.{max u_4 u_2} (Matrix.GeneralLinearGroup.{u_2, u_4} n R)
+New.unitriangularEquiv.{u_2, u_3, u_4} : {n : Type u_2} →
+  [inst : Fintype.{u_2} n] →
+    [inst_1 : DecidableEq.{u_2 + 1} n] →
+      {α : Type u_3} →
+        [inst_2 : LinearOrder.{u_3} α] →
+          (lev : n → α) →
+            (R : Type u_4) →
+              [inst_3 : CommRing.{u_4} R] →
+                Equiv.{max (u_2 + 1) (u_4 + 1), max (u_2 + 1) (u_4 + 1)} (↥(New.unitriangular.{u_2, u_3, u_4} lev R))
+                  (New.FreeEntry.{u_2, u_3} lev → R)
+New.wave : ℂ → ℂ
