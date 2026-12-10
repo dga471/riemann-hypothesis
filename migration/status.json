@@ -145,6 +145,8 @@
     },
     {
       "classification": "ABSENT",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "declaration": "New.CMLattice.θ",
       "file": "src/Lib/CM/Sigma/Basic.lean:415",
       "gap_id": "lib-cm-theta-sections",
@@ -154,10 +156,16 @@
       "section_waiting_consumers_direct": 2,
       "section_waiting_consumers_transitive": 131,
       "statement": "def θ (z : ℂ) : ℂ",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.Elliptic.translatedTheta",
+        "file": "TauCeti/Analysis/SpecialFunctions/Elliptic/Weierstrass/TranslatedTheta/Basic.lean"
+      },
       "waiting_consumers": 54
     },
     {
       "classification": "ABSENT",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "declaration": "New.IsPlaceOver",
       "file": "src/Lib/ClassField/Places/GaloisDefs.lean:128",
       "gap_id": "lib-classfield-places-omega-layer1",
@@ -167,10 +175,16 @@
       "section_waiting_consumers_direct": 34,
       "section_waiting_consumers_transitive": 563,
       "statement": "def IsPlaceOver : Prop",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.LiesOver",
+        "file": "TauCeti/NumberTheory/NumberField/AbsoluteGaloisGroup/Place/Over.lean"
+      },
       "waiting_consumers": 53
     },
     {
       "classification": "ABSENT",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "declaration": "New.decompGroup",
       "file": "src/Lib/ClassField/Places/GaloisDefs.lean:90",
       "gap_id": "lib-classfield-places-omega-layer1",
@@ -180,6 +194,10 @@
       "section_waiting_consumers_direct": 34,
       "section_waiting_consumers_transitive": 563,
       "statement": "abbrev decompGroup : Subgroup Γ",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.decompositionGroup",
+        "file": "TauCeti/RingTheory/Valuation/Ramification/DecompositionGroup.lean"
+      },
       "waiting_consumers": 53
     },
     {
@@ -197,6 +215,8 @@
     },
     {
       "classification": "ABSENT",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "declaration": "New.inertiaGroup",
       "file": "src/Lib/ClassField/Places/GaloisDefs.lean:270",
       "gap_id": "lib-classfield-places-omega-layer1",
@@ -206,10 +226,16 @@
       "section_waiting_consumers_direct": 34,
       "section_waiting_consumers_transitive": 563,
       "statement": "def inertiaGroup : Subgroup Γ",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.inertiaGroup",
+        "file": "TauCeti/RingTheory/Valuation/Ramification/DecompositionGroup.lean"
+      },
       "waiting_consumers": 46
     },
     {
       "classification": "ABSENT",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "declaration": "New.IsFrob",
       "file": "src/Lib/ClassField/Places/GaloisDefs.lean:123",
       "gap_id": "lib-classfield-places-omega-layer1",
@@ -219,10 +245,16 @@
       "section_waiting_consumers_direct": 34,
       "section_waiting_consumers_transitive": 563,
       "statement": "def IsFrob (q : ℕ) (σ : Γ) : Prop",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.IsFrob",
+        "file": "TauCeti/RingTheory/Valuation/Ramification/DecompositionGroup.lean"
+      },
       "waiting_consumers": 45
     },
     {
       "classification": "ABSENT",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "declaration": "New.U1Char.HasWeight",
       "file": "src/Lib/ClassField/HeckeCharacter/Basic.lean:150",
       "gap_id": "lib-classfield-hecke-chars-cm-layer7",
@@ -232,11 +264,14 @@
       "section_waiting_consumers_direct": 43,
       "section_waiting_consumers_transitive": 387,
       "statement": "class HasWeight (μ : AutChar E) (e : outParam (NumberField.InfinitePlace E → ℤ)) (ψ : outParam (∀ w : FinPlace E, MulChar (ResField w) ℂ))",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.HasWeightTamePart",
+        "file": "TauCeti/NumberTheory/NumberField/Global/HeckeCharacter/NormOne/Weight.lean"
+      },
       "waiting_consumers": 44
     },
     {
       "classification": "ABSENT",
-      "closed_at_tauceti": "177c994bb76a",
       "closed_tauceti_counterpart": "TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Tame (TauCeti.GlobalNumberFields.NormOneTameCharacter)",
       "declaration": "New.Data.TameChar",
       "file": "src/New/Reduction/Data/LevelAndTwists.lean:275",
@@ -381,6 +416,8 @@
     },
     {
       "classification": "ABSENT",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "declaration": "New.Variety.IsDerivedComplete.cohomology",
       "file": "src/Lib/PadicComparison/Completion.lean:166",
       "gap_id": "lib-padiccomparison-layer3-adic-comparison",
@@ -390,6 +427,10 @@
       "section_waiting_consumers_direct": 2,
       "section_waiting_consumers_transitive": 42,
       "statement": "lemma IsDerivedComplete.cohomology (h_complete : ∀ A : C, IsDerivedComplete a (Φ.obj A)) (N : AbFunctor C) (n : ℕ) : IsDerivedComplete a (H N (moduleCoeff Φ) n)",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.isDerivedComplete_extWithAction",
+        "file": "TauCeti/CategoryTheory/Abelian/FunctorCohomology/DerivedComplete.lean"
+      },
       "waiting_consumers": 27
     },
     {
@@ -485,21 +526,6 @@
     },
     {
       "classification": "ABSENT",
-      "closed_at_tauceti": "177c994bb76a",
-      "closed_tauceti_counterpart": "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Triangular",
-      "declaration": "New.levi",
-      "file": "src/Lib/General/Groups/BesselGroups.lean:405",
-      "gap_id": "lib-general-groups-utilities",
-      "pillar": "Lib/General",
-      "roadmap": "AuxiliaryAlgebraAndAnalysisForThetaLifts",
-      "roadmap_section": "Utility layer (Groups)",
-      "section_waiting_consumers_direct": 25,
-      "section_waiting_consumers_transitive": 617,
-      "statement": "def levi : Subgroup (GL (Fin k) W)",
-      "waiting_consumers": 23
-    },
-    {
-      "classification": "ABSENT",
       "declaration": "PadicTest.tilt",
       "file": "src/Lib/PadicComparison/Descent/TestCategory.lean:321",
       "gap_id": "lib-padiccomparison-layer1-tests",
@@ -526,6 +552,8 @@
     },
     {
       "classification": "ABSENT",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "declaration": "New.Space.projOn",
       "file": "src/Lib/Weil/Construction/AdelicRepresentation.lean:1024",
       "gap_id": "lib-weil-adelic-rep-layer3",
@@ -535,6 +563,10 @@
       "section_waiting_consumers_direct": 14,
       "section_waiting_consumers_transitive": 359,
       "statement": "def projOn (S : Set (FinPlace E)) : 𝒮 V →L[ℂ] 𝒮 V",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.projOn",
+        "file": "TauCeti/NumberTheory/NumberField/CMField/UnitaryGroup/VacuumProjection.lean"
+      },
       "waiting_consumers": 21
     },
     {
@@ -565,7 +597,6 @@
     },
     {
       "classification": "ABSENT",
-      "closed_at_tauceti": "177c994bb76a",
       "closed_tauceti_counterpart": "TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.Tame",
       "declaration": "New.Data.MFoldTwist",
       "file": "src/New/Reduction/Data/LevelAndTwists.lean:385",
@@ -606,6 +637,8 @@
     },
     {
       "classification": "ABSENT",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "declaration": "New.Variety.PadicTest",
       "file": "src/Lib/PadicComparison/Descent/TestCategory.lean:268",
       "gap_id": "lib-padiccomparison-layer1-tests",
@@ -615,11 +648,16 @@
       "section_waiting_consumers_direct": 10,
       "section_waiting_consumers_transitive": 217,
       "statement": "structure PadicTest {p : ℕ} [ThePrime p]",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.Perfectoid.PadicTest",
+        "file": "TauCeti/RingTheory/Perfectoid/PadicTest/Basic.lean"
+      },
       "waiting_consumers": 19
     },
     {
       "classification": "ABSENT",
-      "closed_at_tauceti": "f98bd9c3c2",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "closed_tauceti_counterpart": "TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.TranslatedCoordinates (commit 8ca48cc893 / #54362)",
       "declaration": "translatedY",
       "file": "src/Lib/CM/Sigma/Basic.lean:421",
@@ -630,10 +668,15 @@
       "section_waiting_consumers_direct": 2,
       "section_waiting_consumers_transitive": 131,
       "statement": "def translatedY (z : ℂ) : ℂ",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.Elliptic.translatedY",
+        "file": "TauCeti/Analysis/SpecialFunctions/Elliptic/Weierstrass/TranslatedCoordinates.lean"
+      },
       "waiting_consumers": 19
     },
     {
       "classification": "ABSENT",
+      "closed_at_pin": "177c994bb76a",
       "closed_at_tauceti": "177c994bb76a",
       "closed_tauceti_counterpart": "TauCeti.FieldTheory.Galois.IsProfiniteGaloisGroup (TauCeti.IsProfiniteGaloisGroup)",
       "declaration": "New.IsProGalois",
@@ -645,10 +688,16 @@
       "section_waiting_consumers_direct": 34,
       "section_waiting_consumers_transitive": 563,
       "statement": "class IsProGalois [TopologicalSpace Γ] extends IsGaloisGroup Γ K Ω, IsGalois K Ω, IsTopologicalGroup Γ, CompactSpace Γ, TotallyDisconnectedSpace Γ",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.IsProfiniteGaloisGroup",
+        "file": "TauCeti/FieldTheory/Galois/IsProfiniteGaloisGroup.lean"
+      },
       "waiting_consumers": 18
     },
     {
       "classification": "ABSENT",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "declaration": "New.Lift",
       "file": "src/Lib/LocalGL/Shintani/CosetDescent.lean:118",
       "gap_id": "lib-localgl-shintani-lifting",
@@ -658,6 +707,10 @@
       "section_waiting_consumers_direct": 5,
       "section_waiting_consumers_transitive": 102,
       "statement": "def Lift : Prop",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.HallAlgebra.LiftsTo",
+        "file": "TauCeti/RepresentationTheory/CharacterTable/GLn/HallAlgebra/Shintani/Lift.lean"
+      },
       "waiting_consumers": 18
     },
     {
@@ -727,7 +780,8 @@
     },
     {
       "classification": "ABSENT",
-      "closed_at_tauceti": "f98bd9c3c2",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "closed_tauceti_counterpart": "TauCeti.NumberTheory.Padics.Complex.KummerChart (commit 78300f30ba / #54837)",
       "declaration": "New.Lift.KummerChart",
       "file": "src/Lib/PadicHodge/Kisin/KummerChartExistence.lean:292",
@@ -738,10 +792,15 @@
       "section_waiting_consumers_direct": 6,
       "section_waiting_consumers_transitive": 133,
       "statement": "class KummerChart extends chart : Chart",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.Perfectoid.Chart.ofUntiltPowMulEqNeg",
+        "file": "TauCeti/RingTheory/Perfectoid/Chart/Existence.lean"
+      },
       "waiting_consumers": 16
     },
     {
       "classification": "ABSENT",
+      "closed_at_pin": "177c994bb76a",
       "closed_at_tauceti": "177c994bb76a",
       "closed_tauceti_counterpart": "TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Basic",
       "declaration": "New.Shape.Form.besselU0",
@@ -753,6 +812,10 @@
       "section_waiting_consumers_direct": 25,
       "section_waiting_consumers_transitive": 617,
       "statement": "def besselU0 : Subgroup T.G",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.besselU0",
+        "file": "TauCeti/LinearAlgebra/Matrix/IndefiniteUnitaryGroup/Bessel/Basic.lean"
+      },
       "waiting_consumers": 16
     },
     {
@@ -874,6 +937,7 @@
     },
     {
       "classification": "ABSENT",
+      "closed_at_pin": "177c994bb76a",
       "closed_at_tauceti": "177c994bb76a",
       "closed_tauceti_counterpart": "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Triangular",
       "declaration": "New.parahoric",
@@ -885,6 +949,10 @@
       "section_waiting_consumers_direct": 25,
       "section_waiting_consumers_transitive": 617,
       "statement": "def parahoric : Subgroup (GL (Fin k) W)",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.parahoricSubgroup",
+        "file": "TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Block/Triangular.lean"
+      },
       "waiting_consumers": 15
     },
     {
@@ -915,6 +983,8 @@
     },
     {
       "classification": "ABSENT",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "declaration": "New.tupleIdem",
       "file": "src/Lib/LocalGL/Green/LabelCharacters.lean:519",
       "gap_id": "lib-localgl-green-label-characters",
@@ -924,6 +994,10 @@
       "section_waiting_consumers_direct": 8,
       "section_waiting_consumers_transitive": 115,
       "statement": "noncomputable def tupleIdem : MonoidAlgebra ℂ ((i : ι) → GL n (k i))",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.HallAlgebra.tupleIdempotent",
+        "file": "TauCeti/RepresentationTheory/CharacterTable/GLn/HallAlgebra/LabelChar/Idempotent.lean"
+      },
       "waiting_consumers": 14
     },
     {
@@ -1097,6 +1171,7 @@
     },
     {
       "classification": "ABSENT",
+      "closed_at_pin": "177c994bb76a",
       "closed_at_tauceti": "177c994bb76a",
       "closed_tauceti_counterpart": "TauCeti.LinearAlgebra.Matrix.MatchedFunctions (Subring.AreMatrixPartners, matrixRowPartner, existsUnique_areMatrixPartners_iff, translate)",
       "declaration": "New.PartnerAlgebra.AreMatched",
@@ -1108,11 +1183,16 @@
       "section_waiting_consumers_direct": 67,
       "section_waiting_consumers_transitive": 512,
       "statement": "structure AreMatched {S : Type*} [CommMonoidWithZero S] (χ : MulChar R S) (Φ : Matrix a n R → S) (Ψ : Matrix n b R → S)",
+      "tauceti_counterpart": {
+        "declaration": "Subring.AreMatrixPartners",
+        "file": "TauCeti/LinearAlgebra/Matrix/MatchedFunctions.lean"
+      },
       "waiting_consumers": 12
     },
     {
       "classification": "ABSENT",
-      "closed_at_tauceti": "f98bd9c3c2",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "closed_tauceti_counterpart": "TauCeti.RingTheory.Perfectoid.AMax + ACris.{Basic,Galois}",
       "declaration": "New.Period.Amax",
       "file": "src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean:72",
@@ -1123,10 +1203,15 @@
       "section_waiting_consumers_direct": 3,
       "section_waiting_consumers_transitive": 298,
       "statement": "def Amax : Type",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.Perfectoid.AMax",
+        "file": "TauCeti/RingTheory/Perfectoid/AMax.lean"
+      },
       "waiting_consumers": 12
     },
     {
       "classification": "ABSENT",
+      "closed_at_pin": "177c994bb76a",
       "closed_at_tauceti": "177c994bb76a",
       "closed_tauceti_counterpart": "TauCeti.LinearAlgebra.PiTensorProduct.Chain.Basic (TauCeti.TensorChain.liftₗ, lift)",
       "declaration": "New.TensorChain",
@@ -1138,6 +1223,10 @@
       "section_waiting_consumers_direct": 67,
       "section_waiting_consumers_transitive": 512,
       "statement": "def New.TensorChain : ℕ → ModuleCat ℂ | 0 => ModuleCat.of ℂ ℂ | j + 1 => ModuleCat.of ℂ (S j ⊗[ℂ] TensorChain j)",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.TensorChain.liftInPairs",
+        "file": "TauCeti/LinearAlgebra/TensorProduct/Comp.lean"
+      },
       "waiting_consumers": 12
     },
     {
@@ -1207,6 +1296,8 @@
     },
     {
       "classification": "ABSENT",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "declaration": "New.Floors.TraceOne.heisenbergElem",
       "file": "src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean:80",
       "gap_id": "lib-discreteseries-split-floors-bigcell",
@@ -1216,6 +1307,10 @@
       "section_waiting_consumers_direct": 8,
       "section_waiting_consumers_transitive": 108,
       "statement": "def _root_.New.Floors.TraceOne.heisenbergElem : U T.splitGram",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.floorHeisenbergElement",
+        "file": "TauCeti/LinearAlgebra/Matrix/IndefiniteUnitaryGroup/Bessel/Heisenberg.lean"
+      },
       "waiting_consumers": 11
     },
     {
@@ -1233,6 +1328,8 @@
     },
     {
       "classification": "ABSENT",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "declaration": "New.IsBesselFunction",
       "file": "src/Lib/DiscreteSeries/Bessel/Basic.lean:786",
       "gap_id": "lib-discreteseries-bessel-measures-schur",
@@ -1242,6 +1339,10 @@
       "section_waiting_consumers_direct": 17,
       "section_waiting_consumers_transitive": 99,
       "statement": "structure IsBesselFunction (F : 𝔰.G₁ → EuclideanSpace ℂ I) extends IsBoundedMeasurable F",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.IsBesselFunction",
+        "file": "TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Bessel/BesselFunction.lean"
+      },
       "waiting_consumers": 11
     },
     {
@@ -1259,7 +1360,8 @@
     },
     {
       "classification": "ABSENT",
-      "closed_at_tauceti": "f98bd9c3c2",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "closed_tauceti_counterpart": "TauCeti.RepresentationTheory.DiscreteSeries.HolomorphicWeight (commit 50616e2c66 / #54506)",
       "declaration": "New.IsHolOfWeight",
       "file": "src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean:448",
@@ -1270,6 +1372,10 @@
       "section_waiting_consumers_direct": 52,
       "section_waiting_consumers_transitive": 349,
       "statement": "def IsHolOfWeight (F : (Φ → USign ε) → ℂ) (ε' : n → ℤˣ",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.IsHolOfWeight",
+        "file": "TauCeti/RepresentationTheory/DiscreteSeries/HolomorphicWeight.lean"
+      },
       "waiting_consumers": 11
     },
     {
@@ -1352,6 +1458,8 @@
     },
     {
       "classification": "ABSENT",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "declaration": "hodgeFil",
       "file": "src/Lib/PadicHodge/TateSen.lean:223",
       "gap_id": "lib-padichodge-layer1-bmax-tatesen",
@@ -1361,10 +1469,16 @@
       "section_waiting_consumers_direct": 3,
       "section_waiting_consumers_transitive": 298,
       "statement": "noncomputable def hodgeFil (n : ℤ) : Submodule BdRPlus BdR",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.Perfectoid.bDeRhamFil",
+        "file": "TauCeti/RingTheory/Perfectoid/BDeRham/Filtration.lean"
+      },
       "waiting_consumers": 11
     },
     {
       "classification": "ABSENT",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "declaration": "IsCell",
       "file": "src/Lib/PadicComparison/Descent/TestCategory.lean:261",
       "gap_id": "lib-padiccomparison-layer1-tests",
@@ -1374,6 +1488,10 @@
       "section_waiting_consumers_direct": 10,
       "section_waiting_consumers_transitive": 217,
       "statement": "class IsCell extends IsDomain T, ValuationRing T, IsAdicComplete (span {(p : T)}) T, IsAbsIntegrallyClosed T",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.Perfectoid.IsCell",
+        "file": "TauCeti/RingTheory/Perfectoid/PadicTest/Basic.lean"
+      },
       "waiting_consumers": 10
     },
     {
@@ -1456,7 +1574,8 @@
     },
     {
       "classification": "ABSENT",
-      "closed_at_tauceti": "f98bd9c3c2",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "closed_tauceti_counterpart": "TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.TranslatedCoordinates (commit 8ca48cc893 / #54362)",
       "declaration": "translatedX",
       "file": "src/Lib/CM/Sigma/Basic.lean:418",
@@ -1467,6 +1586,10 @@
       "section_waiting_consumers_direct": 2,
       "section_waiting_consumers_transitive": 131,
       "statement": "def translatedX (z : ℂ) : ℂ",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.Elliptic.translatedX",
+        "file": "TauCeti/Analysis/SpecialFunctions/Elliptic/Weierstrass/TranslatedCoordinates.lean"
+      },
       "waiting_consumers": 10
     },
     {
@@ -2173,6 +2296,7 @@
     },
     {
       "classification": "ABSENT",
+      "closed_at_pin": "177c994bb76a",
       "closed_at_tauceti": "177c994bb76a",
       "closed_tauceti_counterpart": "TauCeti.NumberTheory.ThetaLift.StandardData.Basic + TauCeti.LinearAlgebra.Matrix.MatchedFunctions",
       "declaration": "New.stdColDatum",
@@ -2184,10 +2308,15 @@
       "section_waiting_consumers_direct": 8,
       "section_waiting_consumers_transitive": 45,
       "statement": "def stdColDatum (y : Matrix n b F) : ℂ",
+      "tauceti_counterpart": {
+        "declaration": "Subring.standardColDatum",
+        "file": "TauCeti/NumberTheory/ThetaLift/StandardData/Basic.lean"
+      },
       "waiting_consumers": 6
     },
     {
       "classification": "ABSENT",
+      "closed_at_pin": "177c994bb76a",
       "closed_at_tauceti": "177c994bb76a",
       "closed_tauceti_counterpart": "TauCeti.NumberTheory.ThetaLift.StandardData.Basic + TauCeti.LinearAlgebra.Matrix.MatchedFunctions",
       "declaration": "New.stdRowDatum",
@@ -2199,6 +2328,10 @@
       "section_waiting_consumers_direct": 8,
       "section_waiting_consumers_transitive": 45,
       "statement": "def stdRowDatum (x : Matrix a n F) : ℂ",
+      "tauceti_counterpart": {
+        "declaration": "Subring.standardRowDatum",
+        "file": "TauCeti/NumberTheory/ThetaLift/StandardData/Basic.lean"
+      },
       "waiting_consumers": 6
     },
     {
@@ -2567,7 +2700,8 @@
     },
     {
       "classification": "ABSENT",
-      "closed_at_tauceti": "f98bd9c3c2",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "closed_tauceti_counterpart": "TauCeti.RepresentationTheory (commit 93ee67d1c8 / #53330: maxCompact, diagTorusK, kTypeNormSq, kTypeChar)",
       "declaration": "New.HCParam.kTypeChar",
       "file": "src/Lib/DiscreteSeries/Character/WeylCharacterFormula.lean:486",
@@ -2578,6 +2712,10 @@
       "section_waiting_consumers_direct": 4,
       "section_waiting_consumers_transitive": 42,
       "statement": "noncomputable def _root_.New.HCParam.kTypeChar (ν : HCParam ε) : C(maxCompactU ε, ℂ)",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.Fock.kTypeChar",
+        "file": "TauCeti/RepresentationTheory/DiscreteSeries/MaximalCompact.lean"
+      },
       "waiting_consumers": 4
     },
     {
@@ -2868,7 +3006,8 @@
     },
     {
       "classification": "ABSENT",
-      "closed_at_tauceti": "f98bd9c3c2",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "closed_tauceti_counterpart": "TauCeti.Algebra.Homology.Ext.FiniteLerayHirsch (commit f3a1d560c2 / #54461)",
       "declaration": "IsFiniteLerayHirsch",
       "file": "src/Lib/PadicComparison/Duality/LineIntegration.lean:648",
@@ -2879,6 +3018,10 @@
       "section_waiting_consumers_direct": 2,
       "section_waiting_consumers_transitive": 33,
       "statement": "def IsFiniteLerayHirsch (N : AbFunctor (TestOver A)) : Prop",
+      "tauceti_counterpart": {
+        "declaration": "CategoryTheory.IsFiniteLerayHirsch",
+        "file": "TauCeti/Algebra/Homology/Ext/FiniteLerayHirsch.lean"
+      },
       "waiting_consumers": 3
     },
     {
@@ -2909,7 +3052,8 @@
     },
     {
       "classification": "ABSENT",
-      "closed_at_tauceti": "f98bd9c3c2",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "closed_tauceti_counterpart": "TauCeti.Analysis.SpecialFunctions.Elliptic.CMLattice.GaloisConjugate",
       "declaration": "New.CMLattice.galConjugate",
       "file": "src/Lib/CM/ConjugateCurve.lean:426",
@@ -2920,6 +3064,10 @@
       "section_waiting_consumers_direct": 2,
       "section_waiting_consumers_transitive": 126,
       "statement": "noncomputable def galConjugate : CMLattice d",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.CMLattice.exists_galConjugate",
+        "file": "TauCeti/Analysis/SpecialFunctions/Elliptic/CMLattice/GaloisConjugate.lean"
+      },
       "waiting_consumers": 3
     },
     {
@@ -3704,6 +3852,7 @@
     },
     {
       "classification": "ABSENT",
+      "closed_at_pin": "177c994bb76a",
       "closed_at_tauceti": "177c994bb76a",
       "closed_tauceti_counterpart": "TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.BoundaryNonvanishing (TauCeti.primeEulerProduct_boundary_ne_zero)",
       "declaration": "New.IsHeckeOfType.eulerProd_ne_zero",
@@ -3715,6 +3864,10 @@
       "section_waiting_consumers_direct": 7,
       "section_waiting_consumers_transitive": 239,
       "statement": "lemma eulerProd_ne_zero (h : IsHeckeOfType ψ n) (hS : S.Finite) (hψ_sq : ψ ^ 2 ≠ 1) {s : ℝ} (hs : 1 ≤ s) : eulerProd (heckeCoeff ψ S) s ≠ 0",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.primeEulerProduct_boundary_ne_zero",
+        "file": "TauCeti/NumberTheory/ArithmeticDirichletSeries/DirichletDensity/BoundaryNonvanishing.lean"
+      },
       "waiting_consumers": 2
     },
     {
@@ -4759,7 +4912,8 @@
     },
     {
       "classification": "ABSENT",
-      "closed_at_tauceti": "f98bd9c3c2",
+      "closed_at_tauceti": "e84b508324",
+      "closed_on_main": "e84b508324",
       "closed_tauceti_counterpart": "TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.BigCell",
       "declaration": "New.Filling.exists_big_cell_decomp",
       "file": "src/Lib/DiscreteSeries/Bruhat/BigCell.lean:461",
@@ -4770,6 +4924,10 @@
       "section_waiting_consumers_direct": 8,
       "section_waiting_consumers_transitive": 108,
       "statement": "theorem exists_big_cell_decomp {A : Type} [Field A] [StarRing A] [TraceOne A] {T : 𝔰.Form A} [hT : IsHermitianUnit T.splitGram] {γ : T.G} (h_minor : ∀ l : Fin 𝔰.n, leadingMinor (T.frameGram γ) l.castSucc ≠ 0) : ∃ u ∈ T.besselU, ∃ u' ∈ T.besselU, ∃ p : ℕ → Aˣ, ∃ σ ∈ T.floorGroup 𝔰.ϱ, γ = u⁻¹ * (weylElem 𝔰.ϱ p * σ) * u'",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.exists_eq_inv_mul_splitWeylElement_mul_mul",
+        "file": "TauCeti/LinearAlgebra/Matrix/IndefiniteUnitaryGroup/Bessel/BigCell.lean"
+      },
       "waiting_consumers": 1
     },
     {
@@ -4878,6 +5036,7 @@
     },
     {
       "classification": "ABSENT",
+      "closed_at_pin": "177c994bb76a",
       "closed_at_tauceti": "177c994bb76a",
       "closed_tauceti_counterpart": "TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.BoundaryNonvanishing (TauCeti.hasPrimeDensity_of_analyticAt_primeEulerProduct)",
       "declaration": "New.IsHeckeOfType.exists_hasPrimeDensity_neg_natCast",
@@ -4889,6 +5048,10 @@
       "section_waiting_consumers_direct": 7,
       "section_waiting_consumers_transitive": 239,
       "statement": "lemma exists_hasPrimeDensity_neg_natCast (h : IsHeckeOfType ψ n) (hS : S.Finite) (hψ_ne : ψ ≠ 1) : ∃ m : ℕ, (m = 0 → ∀ s : ℝ, 1 ≤ s → eulerProd (heckeCoeff ψ S) s ≠ 0) ∧ HasPrimeDensity (heckeCoeff ψ S) (-m)",
+      "tauceti_counterpart": {
+        "declaration": "TauCeti.hasPrimeDensity_of_analyticAt_primeEulerProduct",
+        "file": "TauCeti/NumberTheory/ArithmeticDirichletSeries/DirichletDensity/BoundaryNonvanishing.lean"
+      },
       "waiting_consumers": 1
     },
     {
@@ -6192,14 +6355,20 @@
       "waiting_consumers": 0
     }
   ],
-  "blocking_declarations_count": 473,
-  "closed_blocking_declarations_count": 21,
+  "blocking_declarations_count": 472,
+  "closed_at_pin_count": 33,
+  "closed_blocking_declarations_count": 33,
+  "closed_split": {
+    "closed_at_previous_pin_177c994bb76a": 9,
+    "closed_on_tauceti_main_e84b508324": 24,
+    "note": "TauCeti main e84b508324 is now the pin, so all of these are closed at the current pin."
+  },
   "final_assembly_milestone": {
     "name": "GRH theorem resting on TauCeti",
     "note": "Binary milestone tracked separately from surface migration percentage.",
     "status": "pending"
   },
-  "mathlib_pin": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "mathlib_pin": "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52",
   "pillars": {
     "Lib/Adelic": {
       "adapter": null,
@@ -21812,9 +21981,17 @@
       "verified_pin": null
     }
   },
-  "rh_rev": "95bb5c90dea",
+  "rh_rev": "d5066becb9c",
   "schema_version": 1,
   "session_log": [
+    {
+      "actions": "Pin bump (Daniel-approved option d, done by C1): TauCeti 177c994bb76a -> e84b508324fd (TauCeti main), Mathlib 31ce06eaadf4 -> 9a422c5b432b. Proof/import fixes only in 127 Lean files (+384/-909 incl. 610 lines of re-blessed baselines); patterns P1-P14/T8-T12 in E:/RH/migration/analysis/TRIAL-TCMAIN.md. Coordinator-approved: rename Functor.mulPairing -> algMulPairing (TauCeti name clash), re-bless 6 stale Lib.Analytic stub baselines. Deleted 3 RH duplicates now in TauCeti (Valuation.map_sub_one_pow_le_of_pow_eq_one, Matrix.det_mul_apply_eq_mul_det_updateCol_of_mulVec_eq_smul, RingHom.map_det_eq_zero_of_map_mulVec_eq_zero). No surface moved (headline unchanged).",
+      "build_results": "lake exe cache get: 0 Mathlib / 0 TauCeti modules built; build Main + 57 migrated modules green (31,893 jobs, 49.5 min at 6 threads); PrintAxioms clean ([propext, Classical.choice, Quot.sound], 5/5); tauceti-bindings regression PASS (57 modules, 1,672 decls byte-for-byte).",
+      "date": "2026-12-10",
+      "gaps": "Closed-gap split: 9 closed at old pin 177c994 + 24 closed on TauCeti main e84b5083 (now the pin) = 33 of 472 blocking rows closed at the current pin. N2 to regenerate gaps.json at d5066becb9c.",
+      "pin": "e84b508324fd",
+      "rh_rev": "d5066becb9c"
+    },
     {
       "actions": "Lib/General/Groups/BesselGroups.lean (Blueprint 55: 4 external surface decls [New.parabolic, New.agreeWithOneOn, New.conj_mem_unitriangular, New.levi] + 0 internal delegated onto TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Triangular; New.parahoric retained via (parabolic ...).comap because TauCeti.blockTriangularGroup is non-@[expose] and downstream ParahoricStructure/CosetDescent/TwistingData unfold it; 419->423 LOC, +4 net LOC, moves +4 external surface per Reflection #1/#7).",
       "build_results": "562-file consumer cone + Main green (30,841 jobs, 26m16s, 0 new warnings); 64/64 public signatures byte-for-byte identical (-1 auto-generated agreeWithOneOn.congr_simp); 5/5 #print axioms clean ([propext, Classical.choice, Quot.sound]); PrintAxioms PASS; 57-module tauceti-bindings regression PASS (1,739 decls).",
@@ -22181,7 +22358,7 @@
     "total_modules": 810,
     "total_pillars": 29
   },
-  "tauceti_pin": "177c994bb76a9acb0ab6690b6ff2fda8dae911bf",
-  "updated": "2026-12-09",
-  "updated_at": "2026-12-09"
+  "tauceti_pin": "e84b508324fd0391cea732ce74fb4c3d597edc83",
+  "updated": "2026-12-10",
+  "updated_at": "2026-12-10"
 }

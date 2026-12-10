@@ -1,11 +1,11 @@
 # GRH → TauCeti Migration Status
 
-- **Updated:** 2026-12-09
-- **Last migration commit:** `95bb5c90dea` (`migration/tauceti`)
-- **TauCeti pin:** `177c994bb76a` (Mathlib `31ce06eaadf4`)
+- **Updated:** 2026-12-10
+- **Last migration commit:** `d5066becb9c` (`migration/tauceti`, pin bump)
+- **TauCeti pin:** `e84b508324fd` (TauCeti main; Mathlib `9a422c5b432b`)
 - **Progress:** **4.28% of surface migrated (196 / 4576 surface declarations), cone green** *(+203 upstream-adapted onto TauCeti, not counted in headline)* (secondary: 8,600 lines retired; 810 modules / 481,535 LOC current)
 - **Final assembly milestone (GRH theorem on TauCeti):** `pending` *(binary milestone, tracked separately)*
-- **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`; 473 per-declaration blocking rows, 21 closed in TauCeti post-pin)
+- **Classified gaps:** 123 total (2 `SUBSTANTIVE-MISMATCH`, 121 `ABSENT`; 472 per-declaration blocking rows; closed in TauCeti: closed_at_pin 9 (old pin `177c994`) + closed_on_main 24 (`e84b5083`, now the pin) = 33 closed at the current pin)
 
 ## Per-Pillar Status
 
@@ -171,6 +171,8 @@
 
 ## Top 50 Blocking Declarations (by Waiting Consumers)
 
+*Rendered from `analysis/gaps.json` (generated 2026-12-09, rh_rev `689b514c753`).*
+
 | # | Waiting | Class | Pillar | Declaration | File | Closed at TauCeti | Roadmap |
 |---:|---:|---|---|---|---|---|---|
 | 1 | 370 | `ABSENT` | `Lib/Cohomology` | `New.Variety.TestCohomology.map` | `src/Lib/Cohomology/Etale/Basic.lean:419` | — | CohomologyOfFunctorsOnTestRings |
@@ -184,14 +186,14 @@
 | 9 | 67 | `ABSENT` | `Lib/General` | `New.inclMatrix` | `src/Lib/General/Groups/CongruenceSubgroups.lean:139` | — | AuxiliaryAlgebraAndAnalysisForThetaLifts |
 | 10 | 64 | `ABSENT` | `Lib/Adelic` | `New.Space.quotMeasure` | `src/Lib/Adelic/Reduction/FiniteVolume.lean:413` | — | AdelicUnitaryGroupsAndAlgebraicModularForms |
 | 11 | 62 | `ABSENT` | `Lib/General` | `New.Core.numInfPlaces` | `src/Lib/General/NumberTheory/EmbeddingsAndDifferent.lean:90` | — | AuxiliaryAlgebraAndAnalysisForThetaLifts |
-| 12 | 54 | `ABSENT` | `Lib/CM` | `New.CMLattice.θ` | `src/Lib/CM/Sigma/Basic.lean:415` | — | ThetaFunctionsAndUnitsOfCMLattices |
-| 13 | 53 | `ABSENT` | `Lib/ClassField` | `New.IsPlaceOver` | `src/Lib/ClassField/Places/GaloisDefs.lean:128` | — | IdelicReciprocityCountsAndCyclotomicClassGroups |
-| 14 | 53 | `ABSENT` | `Lib/ClassField` | `New.decompGroup` | `src/Lib/ClassField/Places/GaloisDefs.lean:90` | — | IdelicReciprocityCountsAndCyclotomicClassGroups |
+| 12 | 54 | `ABSENT` | `Lib/CM` | `New.CMLattice.θ` | `src/Lib/CM/Sigma/Basic.lean:415` | `e84b508324` | ThetaFunctionsAndUnitsOfCMLattices |
+| 13 | 53 | `ABSENT` | `Lib/ClassField` | `New.IsPlaceOver` | `src/Lib/ClassField/Places/GaloisDefs.lean:128` | `e84b508324` | IdelicReciprocityCountsAndCyclotomicClassGroups |
+| 14 | 53 | `ABSENT` | `Lib/ClassField` | `New.decompGroup` | `src/Lib/ClassField/Places/GaloisDefs.lean:90` | `e84b508324` | IdelicReciprocityCountsAndCyclotomicClassGroups |
 | 15 | 52 | `ABSENT` | `Lib/Weil` | `New.pairWeil` | `src/Lib/Weil/DualPair/Defs.lean:198` | — | WeilRepresentationsOnBanachSpacesOfData |
-| 16 | 46 | `ABSENT` | `Lib/ClassField` | `New.inertiaGroup` | `src/Lib/ClassField/Places/GaloisDefs.lean:270` | — | IdelicReciprocityCountsAndCyclotomicClassGroups |
-| 17 | 45 | `ABSENT` | `Lib/ClassField` | `New.IsFrob` | `src/Lib/ClassField/Places/GaloisDefs.lean:123` | — | IdelicReciprocityCountsAndCyclotomicClassGroups |
-| 18 | 44 | `ABSENT` | `Lib/ClassField` | `New.U1Char.HasWeight` | `src/Lib/ClassField/HeckeCharacter/Basic.lean:150` | — | IdelicReciprocityCountsAndCyclotomicClassGroups |
-| 19 | 43 | `ABSENT` | `New/Reduction` | `New.Data.TameChar` | `src/New/Reduction/Data/LevelAndTwists.lean:275` | `177c994bb76a` | OneSidedPrimeSumBoundsAndAdmissibleData |
+| 16 | 46 | `ABSENT` | `Lib/ClassField` | `New.inertiaGroup` | `src/Lib/ClassField/Places/GaloisDefs.lean:270` | `e84b508324` | IdelicReciprocityCountsAndCyclotomicClassGroups |
+| 17 | 45 | `ABSENT` | `Lib/ClassField` | `New.IsFrob` | `src/Lib/ClassField/Places/GaloisDefs.lean:123` | `e84b508324` | IdelicReciprocityCountsAndCyclotomicClassGroups |
+| 18 | 44 | `ABSENT` | `Lib/ClassField` | `New.U1Char.HasWeight` | `src/Lib/ClassField/HeckeCharacter/Basic.lean:150` | `e84b508324` | IdelicReciprocityCountsAndCyclotomicClassGroups |
+| 19 | 43 | `ABSENT` | `New/Reduction` | `New.Data.TameChar` | `src/New/Reduction/Data/LevelAndTwists.lean:275` | — | OneSidedPrimeSumBoundsAndAdmissibleData |
 | 20 | 36 | `ABSENT` | `New/Reduction` | `New.Data.Twist` | `src/New/Reduction/Data/LevelAndTwists.lean:296` | — | OneSidedPrimeSumBoundsAndAdmissibleData |
 | 21 | 35 | `ABSENT` | `Lib/Adelic` | `New.SemilocalField` | `src/Lib/Adelic/Adeles/LocalFactors.lean:369` | — | AdelicUnitaryGroupsAndAlgebraicModularForms |
 | 22 | 35 | `ABSENT` | `Lib/Weil` | `New.Space.finitePart` | `src/Lib/Weil/Construction/VacuumProjections.lean:777` | — | WeilRepresentationsOnBanachSpacesOfData |
@@ -202,7 +204,7 @@
 | 27 | 29 | `ABSENT` | `Lib/Adelic` | `New.ideleAbs` | `src/Lib/Adelic/Adeles/IdeleModulus.lean:98` | — | AdelicUnitaryGroupsAndAlgebraicModularForms |
 | 28 | 27 | `ABSENT` | `Lib/CM` | `New.CMLattice` | `src/Lib/CM/Sigma/Basic.lean:371` | — | ThetaFunctionsAndUnitsOfCMLattices |
 | 29 | 27 | `ABSENT` | `Lib/General` | `New.QuadField` | `src/Lib/General/NumberTheory/ImaginaryQuadraticField.lean:120` | — | AuxiliaryAlgebraAndAnalysisForThetaLifts |
-| 30 | 27 | `ABSENT` | `Lib/PadicComparison` | `New.Variety.IsDerivedComplete.cohomology` | `src/Lib/PadicComparison/Completion.lean:166` | — | PadicComparisonForFunctorCohomology |
+| 30 | 27 | `ABSENT` | `Lib/PadicComparison` | `New.Variety.IsDerivedComplete.cohomology` | `src/Lib/PadicComparison/Completion.lean:166` | `e84b508324` | PadicComparisonForFunctorCohomology |
 | 31 | 26 | `ABSENT` | `Lib/Shimura` | `New.CMBase` | `src/Lib/Shimura/Uniformisation/AdelicFrames.lean:70` | — | AbelianSchemesWithThetaStructuresAndTheirCohomology |
 | 32 | 26 | `ABSENT` | `Lib/Adelic` | `New.Space.Form` | `src/Lib/Adelic/AutomorphicForms/Basic.lean:246` | — | AdelicUnitaryGroupsAndAlgebraicModularForms |
 | 33 | 26 | `ABSENT` | `Lib/General` | `New.genIndex` | `src/Lib/General/Measure/HaarModulus.lean:233` | — | HolomorphicDiscreteSeriesOfUnitaryGroups |
@@ -210,24 +212,25 @@
 | 35 | 24 | `ABSENT` | `Lib/DiscreteSeries` | `New.HCParam.dsCoeff` | `src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean:222` | — | HolomorphicDiscreteSeriesOfUnitaryGroups |
 | 36 | 23 | `ABSENT` | `Lib/PadicHodge` | `Bmax` | `src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean:83` | — | CrystallineRepresentationsAndKisinModules |
 | 37 | 23 | `ABSENT` | `New/UpperBound` | `New.Data.descentPair` | `src/New/UpperBound/Objects/Rows.lean:336` | — | ThetaLiftChainsAndTheSeesawIdentity |
-| 38 | 23 | `ABSENT` | `Lib/General` | `New.levi` | `src/Lib/General/Groups/BesselGroups.lean:405` | `177c994bb76a` | AuxiliaryAlgebraAndAnalysisForThetaLifts |
-| 39 | 23 | `ABSENT` | `Lib/PadicComparison` | `PadicTest.tilt` | `src/Lib/PadicComparison/Descent/TestCategory.lean:321` | — | PadicComparisonForFunctorCohomology |
-| 40 | 22 | `ABSENT` | `Lib/General` | `New.IsHermitianInvolution` | `src/Lib/General/LinearAlgebra/HermitianMatrices.lean:273` | — | AuxiliaryAlgebraAndAnalysisForThetaLifts |
-| 41 | 21 | `ABSENT` | `Lib/Weil` | `New.Space.projOn` | `src/Lib/Weil/Construction/AdelicRepresentation.lean:1024` | — | WeilRepresentationsOnBanachSpacesOfData |
-| 42 | 21 | `ABSENT` | `Lib/GaloisRep` | `New.conjGal` | `src/Lib/GaloisRep/Main/SelmerModules.lean:105` | — | GaloisRepresentationsOfUnitaryEigenforms |
-| 43 | 21 | `ABSENT` | `Lib/Adelic` | `New.ψf` | `src/Lib/Adelic/Adeles/AdditiveCharacter.lean:158` | — | AdelicUnitaryGroupsAndAlgebraicModularForms |
-| 44 | 20 | `ABSENT` | `New/Reduction` | `New.Data.MFoldTwist` | `src/New/Reduction/Data/LevelAndTwists.lean:385` | `177c994bb76a` | OneSidedPrimeSumBoundsAndAdmissibleData |
-| 45 | 19 | `ABSENT` | `Lib/General` | `New.Variety.LineBundle` | `src/Lib/General/Geometry/LineBundles.lean:119` | — | CohomologyOfFunctorsOnTestRings |
-| 46 | 19 | `ABSENT` | `Lib/Shimura` | `New.Variety.PEL` | `src/Lib/Shimura/ThetaModuli/PELThetaTori.lean:101` | — | AbelianSchemesWithThetaStructuresAndTheirCohomology |
-| 47 | 19 | `ABSENT` | `Lib/PadicComparison` | `New.Variety.PadicTest` | `src/Lib/PadicComparison/Descent/TestCategory.lean:268` | — | PadicComparisonForFunctorCohomology |
-| 48 | 19 | `ABSENT` | `Lib/CM` | `translatedY` | `src/Lib/CM/Sigma/Basic.lean:421` | `f98bd9c3c2` | ThetaFunctionsAndUnitsOfCMLattices |
-| 49 | 18 | `ABSENT` | `Lib/ClassField` | `New.IsProGalois` | `src/Lib/ClassField/Places/GaloisDefs.lean:78` | `177c994bb76a` | IdelicReciprocityCountsAndCyclotomicClassGroups |
-| 50 | 18 | `ABSENT` | `Lib/LocalGL` | `New.Lift` | `src/Lib/LocalGL/Shintani/CosetDescent.lean:118` | — | IntegralRepresentationsOfGeneralLinearGroups |
+| 38 | 23 | `ABSENT` | `Lib/PadicComparison` | `PadicTest.tilt` | `src/Lib/PadicComparison/Descent/TestCategory.lean:321` | — | PadicComparisonForFunctorCohomology |
+| 39 | 22 | `ABSENT` | `Lib/General` | `New.IsHermitianInvolution` | `src/Lib/General/LinearAlgebra/HermitianMatrices.lean:273` | — | AuxiliaryAlgebraAndAnalysisForThetaLifts |
+| 40 | 21 | `ABSENT` | `Lib/Weil` | `New.Space.projOn` | `src/Lib/Weil/Construction/AdelicRepresentation.lean:1024` | `e84b508324` | WeilRepresentationsOnBanachSpacesOfData |
+| 41 | 21 | `ABSENT` | `Lib/GaloisRep` | `New.conjGal` | `src/Lib/GaloisRep/Main/SelmerModules.lean:105` | — | GaloisRepresentationsOfUnitaryEigenforms |
+| 42 | 21 | `ABSENT` | `Lib/Adelic` | `New.ψf` | `src/Lib/Adelic/Adeles/AdditiveCharacter.lean:158` | — | AdelicUnitaryGroupsAndAlgebraicModularForms |
+| 43 | 20 | `ABSENT` | `New/Reduction` | `New.Data.MFoldTwist` | `src/New/Reduction/Data/LevelAndTwists.lean:385` | — | OneSidedPrimeSumBoundsAndAdmissibleData |
+| 44 | 19 | `ABSENT` | `Lib/General` | `New.Variety.LineBundle` | `src/Lib/General/Geometry/LineBundles.lean:119` | — | CohomologyOfFunctorsOnTestRings |
+| 45 | 19 | `ABSENT` | `Lib/Shimura` | `New.Variety.PEL` | `src/Lib/Shimura/ThetaModuli/PELThetaTori.lean:101` | — | AbelianSchemesWithThetaStructuresAndTheirCohomology |
+| 46 | 19 | `ABSENT` | `Lib/PadicComparison` | `New.Variety.PadicTest` | `src/Lib/PadicComparison/Descent/TestCategory.lean:268` | `e84b508324` | PadicComparisonForFunctorCohomology |
+| 47 | 19 | `ABSENT` | `Lib/CM` | `translatedY` | `src/Lib/CM/Sigma/Basic.lean:421` | `e84b508324` | ThetaFunctionsAndUnitsOfCMLattices |
+| 48 | 18 | `ABSENT` | `Lib/ClassField` | `New.IsProGalois` | `src/Lib/ClassField/Places/GaloisDefs.lean:78` | `177c994bb76a` | IdelicReciprocityCountsAndCyclotomicClassGroups |
+| 49 | 18 | `ABSENT` | `Lib/LocalGL` | `New.Lift` | `src/Lib/LocalGL/Shintani/CosetDescent.lean:118` | `e84b508324` | IntegralRepresentationsOfGeneralLinearGroups |
+| 50 | 18 | `ABSENT` | `Lib/Adelic` | `New.realConv` | `src/Lib/Adelic/AutomorphicForms/Basic.lean:90` | — | AdelicUnitaryGroupsAndAlgebraicModularForms |
 
 ## Session Log
 
 | Date | Pin | RH Rev | Migrated / Actions | Build Results | Gaps |
 |---|---|---|---|---|---|
+| 2026-12-10 | `e84b508324fd` | `d5066becb9c` | Pin bump (Daniel-approved option d, done by C1): TauCeti 177c994bb76a -> e84b508324fd (TauCeti main), Mathlib 31ce06eaadf4 -> 9a422c5b432b. Proof/import fixes only in 127 Lean files (+384/-909 incl. 610 lines of re-blessed baselines); patterns P1-P14/T8-T12 in E:/RH/migration/analysis/TRIAL-TCMAIN.md. Coordinator-approved: rename Functor.mulPairing -> algMulPairing (TauCeti name clash), re-bless 6 stale Lib.Analytic stub baselines. Deleted 3 RH duplicates now in TauCeti (Valuation.map_sub_one_pow_le_of_pow_eq_one, Matrix.det_mul_apply_eq_mul_det_updateCol_of_mulVec_eq_smul, RingHom.map_det_eq_zero_of_map_mulVec_eq_zero). No surface moved (headline unchanged). | lake exe cache get: 0 Mathlib / 0 TauCeti modules built; build Main + 57 migrated modules green (31,893 jobs, 49.5 min at 6 threads); PrintAxioms clean ([propext, Classical.choice, Quot.sound], 5/5); tauceti-bindings regression PASS (57 modules, 1,672 decls byte-for-byte). | Closed-gap split: 9 closed at old pin 177c994 + 24 closed on TauCeti main e84b5083 (now the pin) = 33 of 472 blocking rows closed at the current pin. N2 to regenerate gaps.json at d5066becb9c. |
 | 2026-12-09 | `177c994bb76a` | `95bb5c90dea` | Lib/General/Groups/BesselGroups.lean (Blueprint 55: 4 external surface decls [New.parabolic, New.agreeWithOneOn, New.conj_mem_unitriangular, New.levi] + 0 internal delegated onto TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Triangular; New.parahoric retained via (parabolic ...).comap because TauCeti.blockTriangularGroup is non-@[expose] and downstream ParahoricStructure/CosetDescent/TwistingData unfold it; 419->423 LOC, +4 net LOC, moves +4 external surface per Reflection #1/#7). | 562-file consumer cone + Main green (30,841 jobs, 26m16s, 0 new warnings); 64/64 public signatures byte-for-byte identical (-1 auto-generated agreeWithOneOn.congr_simp); 5/5 #print axioms clean ([propext, Classical.choice, Quot.sound]); PrintAxioms PASS; 57-module tauceti-bindings regression PASS (1,739 decls). | No new gaps (Blueprint 55 landed; handing off C:/rh/riemann-hypothesis to C1 via STOP-N1 for Daniel-approved option (d) TauCeti main + Mathlib bump). |
 | 2026-12-09 | `177c994bb76a` | `6ac9d26021d` | Upstream sync: merged upstream/main @ 142190d427c (41 commits, 15 src/ files, 0 new TauCeti imports). Single conflict in src/Lib/DiscreteSeries/Bessel/Basic.lean (upstream 7058c26a5cc only added docstrings; kept our TauCeti bridges + preserved upstream docstring under standing conflict rule). | Full Main green (30,841 jobs, 117s, 0 Mathlib/TauCeti rebuilds, 0 new warnings); 56-module tauceti-bindings regression PASS (1,675 declarations byte-for-byte identical); PrintAxioms PASS (all 5 main theorems strictly [propext, Classical.choice, Quot.sound]). | No new gaps; un-paused upstream-touched READY blueprints (BP 55 BesselGroups, BP 46 Charts, BP 58 HeckeGL, BP 24 CayleyChart, BP 10 Eigenvalues, BP 59 Grading). |
 | 2026-12-09 | `177c994bb76a` | `d30aa53051e` | Lib/Adelic/AutomorphicForms/HeckeEigenforms.lean (Blueprint 57: 2 external surface decls [New.deltaForm, New.classSum_deltaForm] + 5 internal [deltaFun, deltaForm_apply, rightRegular_deltaFun, deltaFun_map_mul, sum_deltaForm_apply_rep] delegated onto TauCeti.GroupTheory.DoubleCoset.DeltaForm via private rangeDistribMulAction + deltaFun_eq_tauCeti bridge; 446->488 LOC, +42 net LOC, moves +2 external surface per Reflection #1/#7). Skipped BPs 55/46/58/24/10/59 per upstream pre-flight (touched by upstream PR #17256 acad4f204fd). | 126-file consumer cone + Main green (30,841 jobs, 14m22s, 0 new warnings); 28/28 public signatures byte-for-byte identical; 5/5 #print axioms clean ([propext, Classical.choice, Quot.sound]); PrintAxioms PASS; 56-module tauceti-bindings regression PASS (1,675 decls; +2 auto-generated .congr_simp lemmas in PolarDecomposition/Fock.Basic). | No new gaps (Blueprint 57 landed; upstream PR #17256 touched 6 top READY blueprints [17 ext total], so next untouched READY blueprint is BP 51 IwasawaDecomposition [1 ext] or an upstream sync to unlock those 17+ ext). |
