@@ -1,6 +1,7 @@
 module
 
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import Mathlib.Topology.ExtendFrom
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.TendstoOfTendstoExp
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convergence
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.DirichletDensity.PrimeDensity

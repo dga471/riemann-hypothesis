@@ -1,5 +1,7 @@
 module
 
+import Mathlib.LinearAlgebra.Matrix.Dual
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
 import Mathlib.Algebra.AffineMonoid.UniqueSums
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import Mathlib.NumberTheory.MulChar.Lemmas
@@ -467,6 +469,7 @@ private lemma finMean_labelChar_mul_inv_det_hyperplaneGroup {K : Type*} [Field K
           labelChar T c (simClassOf (blockTriangularEnd 1 g.val x)) := by
     have h_const : g.val 1 = -(LinearMap.charpoly g.val).coeff 0 := by
       simp [← LinearMap.det_ring, LinearMap.det_eq_sign_charpoly_coeff]
+    simp only [Matrix.toLin'_apply'] at h_cls
     simp [mul_comm (labelChar _ c _), h_det, h_cls, ← χ.star_apply', Hall.evalGL,
       h_const, detChar]
   rw [finMean_equiv param (fun p ↦ h_term p.1 p.2), finMean_prod]

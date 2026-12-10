@@ -1,6 +1,7 @@
 module
 
 import Mathlib.Algebra.AffineMonoid.UniqueSums
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Lib.CM.FormalGroup.IntegralParameter
 public import Lib.CM.Integrality.TorsionValues
 import Lib.CM.GoodReduction

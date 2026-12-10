@@ -2,6 +2,7 @@ module
 
 public import TauCeti.Algebra.Group.Units.UnitOrOne
 import TauCeti.Algebra.GroupWithZero.Basic
+import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 import TauCeti.NumberTheory.Cyclotomic.Irreducible
 import TauCeti.NumberTheory.Cyclotomic.RootsOfUnity
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Place.Cardinality

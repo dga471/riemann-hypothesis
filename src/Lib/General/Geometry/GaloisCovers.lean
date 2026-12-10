@@ -1,5 +1,8 @@
 module
 
+import Mathlib.Topology.Baire.LocallyCompactRegular
+import Mathlib.Data.Finsupp.Encodable
+import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.AlgebraicGeometry.Modules.Sheaf
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem

@@ -5,8 +5,9 @@ public import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
 public import Lib.General.NumberTheory.ImaginaryQuadraticField
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.Entire
 public import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogDeriv.ZeroFreeRegion
-public import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogarithmicWindows.PowerModulus
-public import TauCeti.Analysis.LaplaceTransform.TauberianRate
+public import TauCeti.NumberTheory.DirichletCharacter.LFunction.LogarithmicWindows.PolynomialModulus
+public import TauCeti.Analysis.LaplaceTransform.QuantitativeTauberian
+public import TauCeti.MeasureTheory.Integral.Exp.Complex
 public import TauCeti.NumberTheory.LSeries.Quadratic.ZeroFreePrime
 public import TauCeti.Analysis.Contour.Residue.SimplePole
 public import TauCeti.Analysis.LaplaceTransform.Basic
@@ -75,7 +76,7 @@ lemma isPolar_of_tendsto {E : ℝ → ℝ} {r Φ : ℂ → ℂ} (hΦ : Meromorph
     have h_cover : (-1 : WithTop ℤ) ⋖ 0 := WithTop.coe_covBy_coe.2 (Order.covBy_succ (-1 : ℤ))
     have h_one : meromorphicOrderAt Φ ρ = (-1 : ℤ) := (h_cover.le_of_lt h_neg).antisymm h_order
     exact TauCeti.Contour.residue_eq_meromorphicTrailingCoeffAt_of_order_eq_neg_one h_one
-  · exact TauCeti.Contour.residue_eq_zero_of_meromorphicOrderAt_nonneg (not_lt.1 h_neg)
+  · exact TauCeti.Contour.residue_eq_zero_of_meromorphicOrderAt_nonneg (hΦ ρ hρ) (not_lt.1 h_neg)
 
 /-- **No pole to the right of `β`**, by Landau's lemma and the sign of the residues at real points.
 Suppose `IsPolar E r`: the transform `∫₀^∞ E(v) e^{(1-s)v} dv` converges for `re s > 2` and has a
@@ -138,9 +139,10 @@ theorem eventually_norm_logDeriv_entireL_le {N : ℕ} [NeZero N] (χ : Dirichlet
 theorem exists_prime_modEq_one_log_mem (M A : ℕ) [NeZero M] :
     ∀ᶠ W : ℝ in atTop, ∀ k : ℕ, 1 < k → (M : ℝ) ^ k ≤ W ^ A → ∀ U : ℝ, U ∈ Set.Icc W (W ^ A) →
       ∃ p : ℕ, p.Prime ∧ p ≡ 1 [MOD M ^ k] ∧ Real.log p ∈ Set.Icc U (U + W) := by
-  filter_upwards [TauCeti.LSeries.eventually_exists_prime_log_mem_Icc_pow_modulus M A,
+  filter_upwards [TauCeti.LSeries.eventually_exists_prime_log_mem_Icc A,
     eventually_ge_atTop 0] with W hW hW0 k _ hk U hU
-  obtain ⟨p, hp, hp1, hlog⟩ := hW k (by simpa using hk) U ⟨hW0.trans hU.1, hU.2⟩
+  haveI : NeZero (M ^ k) := ⟨pow_ne_zero k (NeZero.ne M)⟩
+  obtain ⟨p, hp, hp1, hlog⟩ := hW (q := M ^ k) (by simpa using hk) U ⟨hW0.trans hU.1, hU.2⟩
     (1 : (ZMod (M ^ k))ˣ)
   refine ⟨p, hp, ?_, hlog⟩
   have hp1' : (p : ZMod (M ^ k)) = ((1 : ℕ) : ZMod (M ^ k)) := by
@@ -195,7 +197,14 @@ theorem eventually_abs_le_inv_pow_of_transform {R : ℝ → ℝ} {F : ℂ → �
     rw [h_transform s hs]
     refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi fun v _ ↦ ?_
     simp only [smul_eq_mul, neg_sub, mul_comm]
-  have h := hLip.eventually_norm_le_inv_pow_of_laplace_dslope hLint hF B
+  have hshift (z : ℂ) (hz : 1 < z.re) :
+      TauCeti.HasLaplace (fun v : ℝ ↦ (R v : ℂ)) z (dslope F 1 (1 + z)) := by
+    have hz' : 2 < (1 + z).re := by rw [Complex.add_re, Complex.one_re]; linarith
+    have hne : 1 + z ≠ 1 := fun h ↦ by simp [h] at hz'
+    refine TauCeti.HasLaplace.intro (hLip.integrableOn_cexp_smul (zero_lt_one.trans hz)) ?_
+    rw [dslope_of_ne F hne, slope_def_field]
+    simpa only [add_sub_cancel_left] using (hLint (1 + z) hz').symm
+  have h := TauCeti.eventually_norm_le_inv_pow_of_hasLaplace_dslope hLip hshift hF B
   filter_upwards [h] with u hu
   simpa only [one_div, Complex.norm_real, Real.norm_eq_abs] using hu
 

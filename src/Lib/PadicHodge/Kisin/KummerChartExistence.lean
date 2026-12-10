@@ -56,6 +56,10 @@ noncomputable section
 
 namespace New.Lift
 
+-- TauCeti main's `@[simp] Valuation.valuationSubring_comap` rewrites the unfolded `valRingBelow`
+-- into `valuationSubring.comap` form, which the `valRingBelow` hypotheses here no longer match.
+attribute [-simp] Valuation.valuationSubring_comap
+
 /-! ## Embedding the Witt coefficients in ℚ̄_p by θ -/
 
 section WittEmbedding

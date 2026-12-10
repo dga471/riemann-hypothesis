@@ -1,5 +1,6 @@
 module
 
+import Mathlib.Algebra.Algebra.Subalgebra.IsSimpleOrder
 import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
 import Mathlib.Algebra.Order.Star.Int
 import Mathlib.FieldTheory.Finite.Extension
@@ -501,6 +502,9 @@ variable {k k' n K : Type*} {r : ℕ} [Field k] [Field k'] [Algebra k k'] [Finit
   [Fintype n] [DecidableEq n] [Field K] [Algebra k K] [Algebra k' K] (hp : (finrank k k').Prime)
   (T : MulChar K ℂ) [IsFaithfulMulChar K T] {c : k[X]}
 
+-- Mathlib 9a422c5b: `AlgEquiv` takes `[SMul R A]`, and `Gal(k'/k')` would pick `Mul.toSMul`
+-- instead of the local `[Algebra k' k']`; restore the pre-bump elaboration of the statement.
+attribute [local instance high] Algebra.toSMul in
 /-- Let `k'` be an algebra over itself (through some automorphism) whose Galois group is trivial
 (`h_gal`), and let the structure map raise the roots of every polynomial to the power `a`
 (`h_roots`). Then for every `η : K → ℂ` the Brauer lift of `y ↦ η (y ^ a)` lifts to the Brauer
@@ -518,6 +522,9 @@ private lemma lift_brauerLift_pow_of_forall_eq_one [Algebra k' k']
   refine hasCommonLift_of_gal_trivial h_gal h_span fun g ↦ ?_
   simp [Hall.evalGL, charpoly_map, h_roots]
 
+-- Mathlib 9a422c5b: `AlgEquiv` takes `[SMul R A]`, and `Gal(k'/k')` would pick `Mul.toSMul`
+-- instead of the local `[Algebra k' k']`; restore the pre-bump elaboration of the statement.
+attribute [local instance high] Algebra.toSMul in
 /-- In the situation of `lift_brauerLift_pow_of_forall_eq_one`, let the structure map of `k'` over
 itself also keep irreducible polynomials irreducible (`h_irr`). Then for every label `c` over `k'`
 the function `labelChar T` of the image of `c` lifts to `labelChar T c`, by induction on the
@@ -547,6 +554,9 @@ private lemma lift_labelChar_map_of_forall_eq_one [Algebra k' k']
     exact (lift_brauerLift_pow_of_forall_eq_one h_gal h_roots _).rankPart_mulMoebius_mul_constOne
   simpa using h_lift_P.mul h_lift_c
 
+-- Mathlib 9a422c5b: `AlgEquiv` takes `[SMul R A]`, and `Gal(k'/k')` would pick `Mul.toSMul`
+-- instead of the local `[Algebra k' k']`; restore the pre-bump elaboration of the statement.
+attribute [local instance high] Algebra.toSMul in
 omit [Finite k'] in
 /-- Let `k'` be an algebra over itself with surjective structure map `s` (`h_surj`), and let `F`
 lift to `F'` over it. Then `F'` at `s(g)` is `F` at `g`: a common lift `Φ` is `F'` on `GL n k'`
@@ -561,6 +571,8 @@ private lemma evalGL_map_eq_of_lift [Algebra k' k'] {F F' : Hall k'} (h_lift : L
     _ = Φ (inl (g.map (algebraMap k' k'))) := by rw [← DescendsTo.iff_comp_inl_eq_evalGL.mp hΦ]
     _ = F.evalGL g := hΦ_twist 1 h_fixed (inl (g.map (algebraMap k' k'))) g rfl (by simp)
 
+-- (same as above; the statement elaborates identically, checked with `pp.explicit`)
+attribute [local instance high] Algebra.toSMul in
 /-- Galois equivariance of Green's functions. Let `T` be a faithful character (`K` algebraically
 closed, `T : K → ℂ` injective), and let `Ξ_c = labelChar T c`, the parabolic-induction product of
 the `τ_P` over the irreducible factors `P` of `c`. Then for `σ ∈ Gal(k'/k)`, every label `c` of
@@ -664,7 +676,7 @@ lemma hasFixedField_iff_ne_one {σ : Gal(k'/k)} : HasFixedField k σ ↔ σ ≠ 
   set fixed : Subalgebra k k' := σ.toAlgHom.equalizer 1 with h_fixed
   calc HasFixedField k σ
     _ ↔ fixed = ⊥ := eq_comm.trans (SetLike.coe_set_eq (p := fixed) (q := ⊥))
-    _ ↔ fixed < ⊤ := (isSimpleOrder_of_finrank_prime k k' hp).lt_top_iff_eq_bot.symm
+    _ ↔ fixed < ⊤ := (Subalgebra.isSimpleOrder_of_finrank_prime k k' hp).lt_top_iff_eq_bot.symm
     _ ↔ σ ≠ 1 := by simp [h_fixed, lt_top_iff_ne_top, SetLike.ext_iff, DFunLike.ext_iff]
 
 /-- Let `k'/k` have prime degree, and let the class functions `Φ` and `Ψ` on

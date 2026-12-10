@@ -140,7 +140,7 @@ instance : UniformContinuousConstSMul ℤ_[p] (PadicAlgCl p) :=
 
 /-- The absolute Galois group of `ℚ_p` stabilises the valuation ring of `ℚ̄_p`. -/
 lemma mem_decompGroup_intQpBar : g ∈ decompGroup (Gp p) (intQpBar p) :=
-  mem_decompGroup_iff.mpr fun x ↦ by simp [← nndist_zero_right, ← nndist_smul g x]
+  mem_decompGroup_iff.mpr fun x ↦ by simp [← nnDist_zero_right, ← nnDist_smul g x]
 
 /-- On `ℚ̄_p`, the Frobenius congruence for `q` is the norm bound `‖g • x - x ^ q‖ < 1` on
 the closed unit ball. -/

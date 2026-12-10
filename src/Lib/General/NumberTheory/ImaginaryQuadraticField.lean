@@ -3,6 +3,7 @@ module
 public import Mathlib.GroupTheory.Nilpotent
 public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 public import Mathlib.NumberTheory.LSeries.DirichletContinuation
+public import Mathlib.Data.FunLike.Fintype
 public import Mathlib.Algebra.AffineMonoid.Basic
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.RingTheory.DedekindDomain.Different

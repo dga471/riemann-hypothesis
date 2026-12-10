@@ -3,7 +3,7 @@ module
 public import Lib.LocalGL.Iwahori.ParahoricStructure
 import Lib.General.LinearAlgebra.HermiteForm
 import TauCeti.RepresentationTheory.Smooth.Iwahori.QuadraticRelation
-import TauCeti.RepresentationTheory.Smooth.Iwahori.UOperatorInjective
+import TauCeti.RepresentationTheory.Smooth.Iwahori.UOperatorBijective
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Iwahori
 
 /-!
@@ -287,7 +287,7 @@ lemma exists_iwahoriHeckeHom_injective [CompactSpace 𝒪[F]] (hϖ : v ϖ.val = 
     mem_proIwahori.trans TauCeti.mem_map_iwahoriOne_iff_valued.symm
   have : CompactSpace I₁ := hI₁ ▸ inferInstance
   have heq := (Valued.v (R := F)).isEquiv_valuation_valuationSubring
-  obtain ⟨t, ht, h_inj⟩ := Representation.exists_strictMono_iwahoriUOperatorHom_injective ρ.ρ
+  obtain ⟨t, ht, h_inj⟩ := Representation.exists_strictMono_iwahoriUOperatorHom_bijective ρ.ρ
     (TauCeti.hasUnitProOrder_of_algebra ℂ)
     (by simpa using (heq.lt_iff_lt (y := 1)).mp (by simp [hϖ])) fun x hx ↦ (heq x ϖ.val).mp <| by
       rcases eq_or_ne (v x) 0 with h0 | h0
@@ -300,7 +300,7 @@ lemma exists_iwahoriHeckeHom_injective [CompactSpace 𝒪[F]] (hϖ : v ϖ.val = 
   have h_avg {H : Subgroup _} [CompactSpace H] : proIwahori = H → Representation.smoothAverage
       (σ := ρ.ρ.comp H.subtype) (TauCeti.hasUnitProOrder_of_algebra ℂ) =
         compactMean ρ.ρ proIwahori := by rintro rfl; exact (compactMean_eq_smoothAverage _ _).symm
-  have hx' := (injective_iff_map_eq_zero _).mp h_inj
+  have hx' := (injective_iff_map_eq_zero _).mp h_inj.injective
     ⟨x.val, fun g ↦ by simpa using x.prop ⟨g.1, hI₁.symm ▸ g.2⟩⟩ <| Subtype.ext <| by
       simp only [Representation.coe_iwahoriUOperatorHom_apply, Representation.uOperator_apply,
         ZeroMemClass.coe_zero, show TauCeti.diagGL t = diagGL t from Units.ext (by

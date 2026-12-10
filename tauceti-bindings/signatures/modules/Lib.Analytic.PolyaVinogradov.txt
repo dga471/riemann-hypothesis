@@ -1,5 +1,1 @@
-New.polya_vinogradov : ∀ {q : ℕ} [NeZero.{0} q] {χ : DirichletCharacter.{0} ℂ q},
-  Ne.{1} χ 1 →
-    ∀ (X : ℕ),
-      LE.le.{0} (norm.{0} (∑ v ∈ Finset.Ioc.{0} 0 X, χ ↑v))
-        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 √↑q) (HAdd.hAdd.{0, 0, 0} 1 (Real.log ↑q)))
+

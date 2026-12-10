@@ -43,6 +43,10 @@ namespace New
 
 variable {K : Type} [Field K] [NumberField K] [Algebra K Ω]
 
+-- Mathlib 9a422c5b: `AlgEquiv` terms are larger, and the `MulSemiringAction Gal(L/K) (𝓞 L)` search
+-- in this statement needs more than the default budgets.
+set_option synthInstance.maxHeartbeats 100000 in
+set_option maxRecDepth 4000 in
 /-- If `w` is a finite place of a finite normal intermediate field `L / K` lying over
 `v : FinPlace K` and `τ : Gal(Ω/K)` is an arithmetic Frobenius at `placeOver w` for `v.q`, then the
 restriction `τ.restrictNormal L` is an arithmetic Frobenius at `w.asIdeal` over `𝓞 K`. -/
@@ -52,7 +56,8 @@ private lemma IsFrob.isArithFrobAt_restrictNormal {L : IntermediateField K Ω} [
     IsArithFrobAt (𝓞 K) (τ.restrictNormal L) w.asIdeal := by
   intro x
   have h_mem : τ.restrictNormal L • x - x ^ v.q ∈ w.asIdeal :=
-    w.isPlaceOver_placeOver.sub_pow_mem_asIdeal hτ (by simp [AlgEquiv.restrictNormal_commutes])
+    w.isPlaceOver_placeOver.sub_pow_mem_asIdeal hτ
+      (by rw [AlgEquiv.smul_def]; exact (AlgEquiv.restrictNormal_commutes τ L x).symm)
   simpa [← w.asIdeal.over_def v.asIdeal, FinPlace.q, Ideal.absNorm_eq_natCard] using h_mem
 
 /-- Let `U` be an open subgroup of `Gal(Ω/K)` whose fixed field `L = fixedFieldOf U` is normal over

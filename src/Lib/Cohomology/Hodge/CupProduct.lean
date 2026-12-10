@@ -4,7 +4,7 @@ public import Lib.Cohomology.Etale.BijectiveComparisons -- shake: keep (instance
 public import TauCeti.Algebra.Category.Grp.FunctorTensor
 public import TauCeti.Algebra.Homology.Ext.Total
 import TauCeti.CategoryTheory.Abelian.FunctorCohomology.ExternalProduct
-import TauCeti.CategoryTheory.Abelian.FunctorCohomology.TotalExternalProduct
+import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Total.ExternalProduct
 
 /-!
 # Pointwise tensor product of functors, total Ext with Yoneda composition, external products

@@ -335,15 +335,17 @@ lemma wittVector_map_algebraMap [CharP S p] (f : R →+* S) (a : ℤ_[p]) :
   simp [← h_comp]
 
 instance [MulSemiringAction M R] : SMulCommClass M ℤ_[p] (WittVector p R) :=
-  ⟨fun _ ↦ map_smul (AlgHom.mk _ (wittVector_map_algebraMap _))⟩
+  ⟨fun _ ↦ map_smul ({ toRingHom := _, commutes' := wittVector_map_algebraMap _ } : AlgHom ..)⟩
 
 instance [MulSemiringAction M Ainf] [MulSemiringAction M S] [Algebra ℤ_[p] S] [Algebra Ainf S]
     [IsScalarTower ℤ_[p] Ainf S] [SMulCommClass M ℤ_[p] Ainf] [SMulDistribClass M Ainf S] :
     SMulCommClass M ℤ_[p] S where
-  smul_comm := by simp [← algebraMap_smul Ainf, smul_distrib_smul]
+  smul_comm m n a := by
+    rw [← algebraMap_smul Ainf n a, ← algebraMap_smul Ainf n (m • a), smul_distrib_smul,
+      smul_algebraMap]
 
 instance [CharP S p] [Algebra R S] : IsScalarTower ℤ_[p] (WittVector p R) (WittVector p S) :=
-  .of_algHom ⟨_, wittVector_map_algebraMap _⟩
+  .of_algHom { toRingHom := _, commutes' := wittVector_map_algebraMap _ }
 
 /-- On `O^♭` the Frobenius `φ`, written `frobEnd`, is `x ↦ x ^ p`. -/
 lemma OFlat.frobEnd_apply : frobEnd x = x ^ p := by
@@ -391,7 +393,7 @@ variable {p : ℕ} [ThePrime p]
 /-- The ℤ_p-algebra homomorphism A_inf = W(O^♭) → W(k), for k the residue field of O^♭, that
 applies the residue map O^♭ → k to each Witt coordinate. -/
 noncomputable def toWittResidue : Ainf →ₐ[ℤ_[p]] WittVector p (ResidueField OFlat) :=
-  ⟨map (residue OFlat), wittVector_map_algebraMap (residue OFlat)⟩
+  { toRingHom := map (residue OFlat), commutes' := wittVector_map_algebraMap (residue OFlat) }
 
 variable {k : Type*} [CommRing k] [CharP k p] {a c : WittVector p k}
 
