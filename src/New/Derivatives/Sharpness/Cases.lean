@@ -86,13 +86,17 @@ conjugate of `D.piMBar`. -/
 noncomputable def taylorScale : ℂ_[p] :=
   ιₚ (P.periodFactor D.towerExp * conj (D.piMBar : ℂ))
 
+/-- In `ℂ`, the product of `D.piMBar` with its complex conjugate equals `D.M`. -/
 lemma piMBar_mul_conj : D.piMBar * conj (D.piMBar : ℂ) = D.M := by
   simpa [M] using congrArg (fun z : 𝓞 P.K ↦ (z : ℂ)) D.piMBar_mul_star
 
+/-- As a complex number, `D.piMBar` is nonzero. -/
 lemma coe_piMBar_ne_zero : (D.piMBar : ℂ) ≠ 0 :=
   left_ne_zero_of_mul (D.piMBar_mul_conj.trans_ne (cast_ne_zero.2 (NeZero.ne D.M)))
 
 omit [Fintype J] in
+/-- At each place `τ ∈ D.Φ`, `New.Φ τ` maps the `i`-th resolution vector `D.resolutionVectors w i`
+to `New.Φ τ (w i) / D.piMBar`. -/
 lemma phi_resolutionVectors {w : J → D.E} (τ : D.Φ) (i : J) :
     New.Φ τ (D.resolutionVectors w i ()) = New.Φ τ (w i) / D.piMBar := by
   rw [resolutionVectors, map_div₀, P.phi_algebraMap]

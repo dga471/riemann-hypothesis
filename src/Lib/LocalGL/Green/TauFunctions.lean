@@ -102,8 +102,6 @@ variable (K) in
 def chosenRoot : K := Classical.epsilon fun x : K ↦ P.aeval x = 0
 
 omit [Finite k] in
-/-- Guarantees `chosenRoot K P` is a root of `P` whenever one exists in `K`, used in
-`chosenRoot_X_sub_C` and `greenTau_eq`. -/
 theorem aeval_chosenRoot {P : k[X]} {x : K} (hx : P.aeval x = 0) :
     P.aeval (chosenRoot K P) = 0 :=
   Classical.epsilon_spec (p := fun x : K ↦ P.aeval x = 0) ⟨x, hx⟩
@@ -291,8 +289,6 @@ lemma thetaChar_charName (χ : MulChar k ℂ) (y : k) :
 
 variable {T}
 
-/-- Shows `(charName T χ).val` has order dividing `M` when `χ ^ M = 1`, used in
-`isLiftSetting_descentPair` and `hyperplaneSum_mul_e₀`. -/
 lemma charName_pow_eq_one {χ : MulChar k ℂ} {M : ℕ} (hχ : χ ^ M = 1) :
     (charName T χ).val ^ M = (1 : k) := by
   simp [← val_pow_eq_pow_val, ← map_pow, hχ]
@@ -341,8 +337,6 @@ lemma isCuspidal_greenTau : (greenTau T P).IsCuspidal := by
   · simpa [blockAverage] using isCuspidal_greenCuspidal _ a b ha hb
   · simp
 
-/-- Vanishing of `greenTau T P c` off degree `P.natDegree`, used in `rankPart_labelChar`,
-`rankInner_labelChar_mul_constOne`, and `rankInner_labelChar` (`LabelCharacters.lean`). -/
 lemma greenTau_eq_zero_of_dim_ne (c : SimClass k) (hc : c.dim ≠ P.natDegree) :
     greenTau T P c = 0 := by
   simp [hc, greenTau]

@@ -148,11 +148,14 @@ lemma artinAt_trivial_iff_decompGroup_le :
     (∀ x : (LocField v)ˣ, abelianLift χ (New.artinAt Γ v x) = 1) ↔ decompGroup Γ A ≤ ker χ := by
   simp [← Subgroup.map_eq_bot_iff, ← h.range_abelianLift_comp_artinAt, Subgroup.eq_bot_iff_forall]
 
+set_option doc.verso true in
+set_option doc.verso.suggestions false in
 /-- Let `A` be a place of `Ω` over `v`. A character `χ` kills the local symbols of the units of
 `K_v` exactly when it is trivial on the inertia group of `A`.
 
-This is one side of the mutual annihilation of unramified classes (Milne, Arithmetic Duality
-Theorems, I.2.6), for global characters. -/
+This is one side of the mutual annihilation of unramified classes
+({cite "milne2006"}[Milne, _Arithmetic Duality Theorems_ (Chapter I, Theorem 2.6)]), for global
+characters. -/
 lemma artinAt_units_trivial_iff_inertiaGroup_le :
     (∀ x : (LocField v)ˣ, Valued.v x.val = 1 → abelianLift χ (New.artinAt Γ v x) = 1) ↔
       inertiaGroup Γ A ≤ ker χ := by

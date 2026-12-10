@@ -48,8 +48,6 @@ noncomputable def scalarIsometry (ζ : R) (hζ : ζ * star ζ = 1) : U J :=
   ⟨⟨ζ • 1, star ζ • 1, by simp [smul_smul, mul_comm, hζ], by simp [smul_smul, hζ]⟩,
     mem_unitaryGroupOf_iff.2 <| show (ζ • 1)ᴴ * J * (ζ • 1) = J by simp [smul_smul, hζ]⟩
 
-/-- Shows `scalarIsometry J 1 h = 1`, used in
-`AvoidsScalarCosets.not_normOnePairOccursFrom_zero` for the trivial scalar factor. -/
 lemma scalarIsometry_one (h : (1 : R) * star 1 = 1) : scalarIsometry J 1 h = 1 := by
   ext : 2
   simp [scalarIsometry]
@@ -679,6 +677,17 @@ private lemma pow_div_prod_levelPrime_mul_mainSecondMoment_le [hS : S.IsAdmissib
       field
     _ ≤ (S.b ^ 30)⁻¹ * S.identitySecondMoment := by grw [pow_le_pow_right₀ S.one_le_b h_exp]
 
+/-- If `0 ≤ b`, `0 ≤ y`, `√a ≤ √x + (b ^ k)⁻¹ * √y`, and `x ≤ (b ^ (k * 2))⁻¹ * y`, then
+`√a ≤ 2 * (b ^ k)⁻¹ * √y`. -/
+private lemma sqrt_le_two_mul_inv_pow_mul_sqrt {a x y b : ℝ} {k : ℕ} (hb : 0 ≤ b) (hy : 0 ≤ y)
+    (h₁ : √a ≤ √x + (b ^ k)⁻¹ * √y) (h₂ : x ≤ (b ^ (k * 2))⁻¹ * y) :
+    √a ≤ 2 * (b ^ k)⁻¹ * √y :=
+  calc √a ≤ √x + (b ^ k)⁻¹ * √y := h₁
+    _ ≤ √((b ^ (k * 2))⁻¹ * y) + (b ^ k)⁻¹ * √y := by grw [h₂]
+    _ = 2 * (b ^ k)⁻¹ * √y := by
+      rw [Real.sqrt_mul' _ hy, Real.sqrt_inv, pow_mul b k 2, Real.sqrt_sq (by positivity)]
+      ring
+
 /-- The second moment near the Bessel subgroup. Let `E` contain a primitive `5040`-th root of unity
 and let the filling `S` be admissible (`IsAdmissible`). Let `Ω` be the set of `s` that coincide with
 an element of `R̄₀` at the chosen places above `p_i`. Then the second moment over `Ω` of the terms
@@ -708,17 +717,10 @@ theorem secondMoment_compl_besselS_le [HasEnoughRootsOfUnity E 5040] [hS : S.IsA
     pow_div_prod_levelPrime_mul_mainSecondMoment_le i
   have h_sqrt : √(secondMoment (S.amplitudeSum .full (S.ratMiddle E).besselSᶜ) Ω) ≤
       2 * (S.b ^ 15)⁻¹ * √S.identitySecondMoment :=
-    calc _ ≤ √((S.b ^ (2 * Core.numInfPlaces E) / meetBound) ^ 𝔰.k * S.mainSecondMoment) +
-          (S.b ^ 15)⁻¹ * √S.identitySecondMoment :=
-          sqrt_secondMoment_compl_besselS_le (avoidsScalarCosets_setOf_exists_apply_eq i)
-            (by positivity)
-            (linkSecondMoment_le_of_le_meetNorm h_meetBound_ne h_meet)
-      _ ≤ √((S.b ^ 30)⁻¹ * S.identitySecondMoment) + (S.b ^ 15)⁻¹ * √S.identitySecondMoment := by
-        grw [h_links]
-      _ = 2 * (S.b ^ 15)⁻¹ * √S.identitySecondMoment := by
-        rw [Real.sqrt_mul' _ h_id_nonneg, Real.sqrt_inv, pow_mul _ 15 2,
-          Real.sqrt_sq (by positivity)]
-        ring
+    sqrt_le_two_mul_inv_pow_mul_sqrt (by positivity) h_id_nonneg
+      (sqrt_secondMoment_compl_besselS_le (avoidsScalarCosets_setOf_exists_apply_eq i)
+        (by positivity) (linkSecondMoment_le_of_le_meetNorm h_meetBound_ne h_meet))
+      h_links
   have h_small : (2 * (S.b ^ 15)⁻¹) ^ 2 ≤ (S.b ^ 12)⁻¹ := by
     have h_four : 4 ≤ S.b ^ 18 := le_trans (by linarith) (le_self_pow₀ S.one_le_b (by norm_num))
     field_simp

@@ -646,8 +646,6 @@ lemma exists_isFrob_notMem (m : ℕ) [NeZero m] {U V : OpenSubgroup Gal(Ω/ℚ)}
     (h_frob.mem_ker_cyclotomicCharMod_iff (hA.valuation_natCast_eq_one_iff.2 hv)).1 hσ,
     A, σ, hA.valuation_q_lt_one, h_frob, not_or.1 hσ_not⟩
 
-/-- Constructs a `ClosurePlace` above any prime `r` via `IsAlgClosed.lift`, used in
-`exists_ne_zero_forall_isTrivialAbove` and `exists_detecting_points_component`. -/
 lemma exists_place_above (r : Primes) : ∃ A : ClosurePlace, A.valuation (r : Ω) < 1 :=
   have : Fact (r : ℕ).Prime := ⟨r.prop⟩
   ⟨_, valuation_comap_intQpBar_lt_one (IsAlgClosed.lift : Ω →ₐ[ℚ] PadicAlgCl r).toRingHom⟩
@@ -855,12 +853,19 @@ private lemma sum_floorDiff_mul_eq_zero {a : ℕ} (hla : l.Coprime a) (ha : a �
       ← map_nsmul, hJ_level.ordRat_eq (h_tors _)] using (hμ u).symm
   simpa [h_ord, Algebra.smul_def, map_ofNat] using h_law
 
+set_option doc.verso true in
+set_option doc.verso.suggestions false in
 /-- An analogue of Stickelberger's theorem. Let `X` have the Stickelberger property
 `IsStickelbergerBound N e X` (a divisibility for each prime and a congruence for the Stickelberger
 sums), let `cyc ^ e ψ` be odd (its value at the complex conjugation `cmConj` is `-1`), and let
 `e ≠ 0`. Then `4 X²` kills every cocycle `z` in `component l e ψ ν`, the locally constant cocycles
 `Gal(Ω/ℚ) → O/l^ν` for `(cyc ^ e ψ)⁻¹` that vanish at `cmConj` and at the elements of
-`Gal(Ω/ℚ(μ_N))` lying in an inertia group at a place prime to `l` or in `shaLocalSet l ℚ 1`. -/
+`Gal(Ω/ℚ(μ_N))` lying in an inertia group at a place prime to `l` or in `shaLocalSet l ℚ 1`.
+
+References: {cite "coates-sinnott1974"}[Coates and Sinnott,
+_An analogue of Stickelberger's theorem for the higher K-groups_ (Theorem 1.2, p. 152)];
+{cite "coates-sinnott1974"}[Coates and Sinnott,
+_An analogue of Stickelberger's theorem for the higher K-groups_ (Theorem 2.1, p. 157)]. -/
 lemma nsmul_component_eq_zero (h_bound : IsStickelbergerBound N e X)
     (hc : cyclotomicPowDirichlet l e ψ cmConj = -1) (he_ne_zero : e ≠ 0)
     {z : Gal(Ω/ℚ) → QuotSpan (l ^ ν : O)} (hz : z ∈ component l e ψ ν) :

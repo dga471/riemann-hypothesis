@@ -109,6 +109,8 @@ lemma iCoord_levi_iAdelic (m : GL Unit (𝔸 E)) (g : G E s) :
     A.iCoord * ((A.levi (m, g)).adeleMatrix * A.iAdelic) = g.adeleMatrix := by
   simp [levi_mul_iAdelic, coord_mul_frame_mul]
 
+/-- The inverse of `lineLevi X (c, h)` is the Levi element of `X` acting by the scalar `c` on the
+line and by `h⁻¹` on `V`. -/
 private lemma lineLevi_inv (c : (𝔸 E)ˣ) (h : G E t) :
     (lineLevi X (c, h))⁻¹ = X.levi (GeneralLinearGroup.scalar Unit c, h⁻¹) := by
   rw [← map_inv]

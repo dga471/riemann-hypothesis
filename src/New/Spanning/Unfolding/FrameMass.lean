@@ -43,13 +43,16 @@ open Finset Real Filling Shape NumberField
 
 variable {P : Parameters} (D : Data P)
 
+/-- Since the prime level `N` is at least `2`, the number `N ^ k - 1` is positive. -/
+lemma pow_sub_one_pos : (0 : ℝ) < D.N ^ D.k - 1 :=
+  sub_pos.mpr (one_lt_pow₀ (mod_cast D.N_prime.one_lt) D.k_pos.ne')
+
 /-- For the prime level `N` and the rank `k ≥ 1` of the data, the logarithm of `N ^ k / (N ^ k - 1)`
 is at most `2 / N`. -/
 lemma log_pow_div_pow_sub_one_le : log (D.N ^ D.k / (D.N ^ D.k - 1)) ≤ (2 / D.N : ℝ) := by
   have two_le_N : 2 ≤ D.N := D.N_prime.two_le
   have N_le_pow : D.N ≤ D.N ^ D.k := Nat.le_self_pow D.k_pos.ne' D.N
-  have pow_sub_one_pos : (0 : ℝ) < D.N ^ D.k - 1 :=
-    sub_pos.mpr (one_lt_pow₀ (mod_cast D.N_prime.one_lt) D.k_pos.ne')
+  have pred_pos : (0 : ℝ) < D.N ^ D.k - 1 := D.pow_sub_one_pos
   calc _ ≤ (D.N ^ D.k : ℝ) / (D.N ^ D.k - 1) - 1 := log_le_sub_one_of_pos (by positivity)
     _ = 1 / (D.N ^ D.k - 1) := by field
     _ ≤ 2 / D.N := by
@@ -172,8 +175,7 @@ private lemma prod_unitSphereMass_mul_mass_le :
   have mass_k_pos : 0 < mass D.E D.k := mass_pos D.E D.k
   have mass_r_pos : 0 < mass D.E D.r := mass_pos D.E D.r
   have ratio_pos : (0 : ℝ) < D.N ^ D.k / (D.N ^ D.k - 1) := div_pos
-    (mod_cast pow_pos D.N_prime.pos _)
-    (sub_pos.mpr (one_lt_pow₀ (mod_cast D.N_prime.one_lt) D.k_pos.ne'))
+    (mod_cast pow_pos D.N_prime.pos _) D.pow_sub_one_pos
   have h_ratio : D.f * log (D.N ^ D.k / (D.N ^ D.k - 1)) ≤ D.f * (2 / D.N) :=
     mul_le_mul_of_nonneg_left D.log_pow_div_pow_sub_one_le D.f.cast_nonneg
   rw [← log_le_log_iff (by positivity) (by positivity)]

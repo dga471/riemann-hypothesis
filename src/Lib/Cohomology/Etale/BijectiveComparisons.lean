@@ -713,13 +713,9 @@ lemma isCohomEquiv_iff_isBijective {α : N ⟶ G} :
 
 alias ⟨IsCohomEquiv.bij, Comparison.IsBijective.eqv⟩ := isCohomEquiv_iff_isBijective
 
-/-- Bijectivity of `push N γ n` for an isomorphism `γ`, used in
-`isBijective_iff_of_coeff_iso` and `IsDerivedComplete.cohomology`. -/
 lemma H.push_bijective_of_isIso {γ : F ⟶ G} (hγ : IsIso γ) (n : ℕ) : Bijective (push N γ n) :=
   bijective_of_isIso ((extFunctorObj N n).map γ)
 
-/-- Yoneda naturality for `pointMap`, used in `isBijective_snd_fiber_of_isPullback`,
-`DenseSubfunctors.lean`, `DepthVanishing.lean`, and `IsLocalSymbol.map`. -/
 lemma pointMap_comp (y : E.obj A) (p : E ⟶ Y) : pointMap y ≫ p = pointMap (p A y) := by
   ext
   apply p.naturality_apply

@@ -148,8 +148,8 @@ lemma New.eval_weylKernel_single_eq_det {N : Type} [Fintype N] (τ : Φ) {h : �
     (weylKernel (fun _ : Φ ↦ N) (Pi.single τ (Pi.single h 1)) y).eval x =
       (of fun a b : Fin h ↦ ∑ u : N, y (⟨τ, u⟩, a) * x (⟨τ, u⟩, b)).det := by
   -- Of the leading minors in `highestPoly`, only the one of size `h` at `τ` has nonzero exponent.
-  simp [weylKernel, highestPoly, tableauPoly, minor, det_apply, rowSubst,
-    Fin.val_eq_val _ ⟨h, h_lt⟩, Pi.single_apply, ite_apply, apply_ite]
+  simp [weylKernel, GL.rowSubst_highestPoly, Pi.single_apply, ite_apply, apply_ite,
+    h_lt, RingHom.map_det, Matrix.map]
 
 open Matrix Finset in
 /-- The real part of a Gram determinant is bounded by the product of the squared column norms. -/

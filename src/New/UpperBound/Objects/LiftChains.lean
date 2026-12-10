@@ -187,8 +187,6 @@ def classPoints {m : ℕ} (c : ∀ j : Fin m, StdClasses (K j)) (g : ∀ j : ℕ
   if h : j < m then (c ⟨j, h⟩).out else g j
 
 omit [∀ j, IsLevel (K j)] in
-/-- Shows `classPoints c g j = g j` for `m ≤ j`, used in `gaugeLe_chainCombination`
-(`ChainValuation.lean`) and `IsJointlyInvariant.sum_chain_mem_nsmul`. -/
 lemma classPoints_of_le {m j : ℕ} (c : ∀ j : Fin m, StdClasses (K j)) (g : ∀ j : ℕ, Gf E (n j))
     (h_le : m ≤ j) : classPoints c g j = g j := dite_eq_right h_le.not_gt
 
@@ -344,6 +342,29 @@ lemma apply_kernelProduct_le_prod_mul (size : ∀ j : ℕ, Gf E (n j) → (WeylI
     _ ≤ r j * ((∏ i ∈ range j, r i) * B) := mul_le_mul_of_nonneg_left hv (hr j)
     _ = (∏ i ∈ range (j + 1), r i) * B := by rw [prod_range_succ_comm, mul_assoc]
 
+omit [Module ℚ M] [∀ j, IsLevel (K j)] in
+/-- If `P` holds for the values of `φ`, each kernel `k j` preserves `P`, and `∑ x ∈ s, L x (v x)`
+lies in `A` whenever `v x` has `P` at `q m` and is the image of the pure tensor `pure (Φ x) m`
+under one linear map, then `∑ x ∈ s, L x (kernelProduct k (Φ x) φ q m)` lies in `A`. -/
+private lemma sum_kernelProduct_mem_of_induction {X : Type*} {m : ℕ} {s : Finset X}
+    {L : X → (WeylIndex (n m) κ → ℂ) →ₗ[ℂ] M} {Φ : X → ∀ j : ℕ, S j}
+    {φ : AlgForm (n 0) κ (e 0)}
+    (P : ∀ j : ℕ, Gf E (n j) → (WeylIndex (n j) κ → ℂ) → Prop)
+    (h_step : ∀ x ∈ s, ∀ j < m, ∀ (g : Gf E (n j)) (g' : Gf E (n (j + 1)))
+      (v : WeylIndex (n j) κ → ℂ),
+      P j g v → P (j + 1) g' ((k j).jetMap ((k j).ω (g, g') (Φ x j)) v))
+    (h_base : ∀ g : Gf E (n 0), P 0 g (φ.val g)) {q : ∀ j : ℕ, Gf E (n j)} {A : Set M}
+    (hA : ∀ β : TensorChain S m →ₗ[ℂ] WeylIndex (n m) κ → ℂ,
+      let v (x : X) : WeylIndex (n m) κ → ℂ := β (pure (Φ x) m)
+      (∀ x ∈ s, P m (q m) (v x)) → ∑ x ∈ s, L x (v x) ∈ A) :
+    ∑ x ∈ s, L x (kernelProduct k (Φ x) φ q m) ∈ A := by
+  -- The product of the kernels is linear in the tensor of the data.
+  let β : TensorChain S m →ₗ[ℂ] WeylIndex (n m) κ → ℂ :=
+    lift (fun j : ℕ ↦ (k j).jetMap ∘ₗ (k j).ω (q j, q (j + 1))) (φ.val (q 0)) m
+  have hβ (x : X) : β (pure (Φ x) m) = kernelProduct k (Φ x) φ q m := by simp [β, kernelProduct]
+  simpa only [hβ] using hA β fun x hx ↦ by
+    simpa [hβ] using kernelProduct_induction k P (h_step x hx) h_base q
+
 /-- Let `φ : AlgForm (n 0) κ (e 0)` be an algebraic form of stage `0` fixed by the level `K 0`. Let
 `∑ x ∈ s, L x ⊗ Φ x` be jointly invariant for the theta kernels `k j`: it is unchanged when
 `a j ∈ K j`, `j < m`, move each datum `Φ x j` by `ω(a j, a (j + 1))`, with `a m = 1`. Let the levels
@@ -370,14 +391,8 @@ lemma IsJointlyInvariant.sum_chain_mem_nsmul {X : Type*} {m : ℕ} {s : Finset X
       (∏ j ∈ range m, Nat.card (StdClasses (K j))) • A := by
   obtain ⟨g, rfl⟩ : ∃ g : ∀ j : ℕ, Gf E (n j), g m = p := ⟨Pi.mulSingle m p, by simp⟩
   have h_term (c : ∀ j : Fin m, StdClasses (K j)) :
-      ∑ x ∈ s, L x (kernelProduct k (Φ x) φ (classPoints c g) m) ∈ A := by
-    let q : ∀ j : ℕ, Gf E (n j) := classPoints c g
-    -- The product of the kernels is linear in the tensor of the data.
-    let β : TensorChain S m →ₗ[ℂ] WeylIndex (n m) κ → ℂ :=
-      lift (fun j : ℕ ↦ (k j).jetMap ∘ₗ (k j).ω (q j, q (j + 1))) (φ.val (q 0)) m
-    have hβ (x : X) : β (pure (Φ x) m) = kernelProduct k (Φ x) φ q m := by simp [β, kernelProduct]
-    simpa only [hβ] using hA β fun x hx ↦ by
-      simpa [hβ, q, classPoints_of_le] using kernelProduct_induction k P (h_step x hx) h_base q
+      ∑ x ∈ s, L x (kernelProduct k (Φ x) φ (classPoints c g) m) ∈ A :=
+    sum_kernelProduct_mem_of_induction k P h_step h_base (by simpa [classPoints_of_le] using hA)
   rw [h_inv.sum_chain_eq_sum_kernelProduct k h_free hφ g]
   simpa [prod_range] using Set.finsetSum_mem_finsetSum univ _ _ fun c _ ↦ h_term c
 

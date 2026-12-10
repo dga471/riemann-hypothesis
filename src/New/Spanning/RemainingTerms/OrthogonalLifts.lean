@@ -425,7 +425,7 @@ lemma torsionIndex_dvd_submoduleIndex
 onto all columns of `D`, then the index of `colLattice (Ô E) C` in `colLattice (Ô E) D` divides
 that of `colLattice (Ô E) A` in `colLattice (Ô E) B`. -/
 private lemma submoduleIndex_colLattice_dvd_of_mulVec {m n α β γ δ : Type}
-    [Fintype n] [Fintype α] [Fintype β] [Fintype γ] [Fintype δ] [DecidableEq β]
+    [Fintype n] [Fintype α] [Fintype β] [Fintype γ] [Fintype δ]
     (φ : Matrix m n (𝔸f E)) {A : Matrix n α (𝔸f E)} {B : Matrix n β (𝔸f E)}
     {C : Matrix m γ (𝔸f E)} {D : Matrix m δ (𝔸f E)}
     (hA : ∀ i, ∃ v ∈ colLattice (Ô E) C, φ *ᵥ A.col i = v)

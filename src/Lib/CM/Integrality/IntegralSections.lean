@@ -95,6 +95,21 @@ lemma exists_translatedX_eq (c : ℂ) : ∃ z : ℂ, z + C.t ∉ C.Λ ∧ C.tran
   obtain ⟨w, hw, hw_eq⟩ := C.periodPair.exists_weierstrassP_eq (c + C.weierstrassP C.t)
   exact ⟨w - C.t, by simpa using hw, by simp [translatedX, hw_eq]⟩
 
+/-- Odd-part vanishing for `eq_zero_of_even_of_eq_theta_pow_mul_eval`: if an even function `f`
+equals `θ ^ m (P₀(x) + y P₁(x))` off `t + Λ`, then `x'(z) P₁(x(z)) = 0` off `t + Λ`. -/
+private lemma deriv_translatedX_mul_eval_eq_zero {P₀ P₁ : Polynomial ℂ} (hf_even : f.Even)
+    (h_eq : ∀ z : ℂ, z + C.t ∉ C.Λ → f z = C.θ z ^ m *
+      (P₀.eval (C.translatedX z) + C.translatedY z * P₁.eval (C.translatedX z)))
+    {z : ℂ} (hz : z + C.t ∉ C.Λ) :
+    deriv C.translatedX z * P₁.eval (C.translatedX z) = 0 := by
+  have h_neg : f z = C.θ z ^ m * (P₀.eval (C.translatedX z) +
+      C.translatedY (-z) * P₁.eval (C.translatedX z)) := by
+    simpa only [hf_even z, theta_neg, translatedX_neg] using
+      h_eq (-z) (by rwa [← theta_eq_zero_iff, theta_neg, theta_eq_zero_iff])
+  refine mul_left_cancel₀ (pow_ne_zero m (mt C.theta_eq_zero_iff.1 hz)) ?_
+  rw [← translatedY_sub_translatedY_neg]
+  linear_combination h_neg - h_eq z hz
+
 /-- If an even function `f` is `θ ^ m (P₀(x) + y P₁(x))` off `t + Λ`, where `x = translatedX` and
 `y = translatedY`, then `P₁ = 0`. -/
 lemma eq_zero_of_even_of_eq_theta_pow_mul_eval {P₀ P₁ : Polynomial ℂ} (hf_even : f.Even)
@@ -102,14 +117,8 @@ lemma eq_zero_of_even_of_eq_theta_pow_mul_eval {P₀ P₁ : Polynomial ℂ} (hf_
       (P₀.eval (C.translatedX z) + C.translatedY z * P₁.eval (C.translatedX z))) : P₁ = 0 := by
   -- As `θ` and `x` are even, the odd part `x' P₁(x) / 2` of the bracket vanishes.
   have h_odd (z : ℂ) (hz : z + C.t ∉ C.Λ) :
-      deriv C.translatedX z * P₁.eval (C.translatedX z) = 0 := by
-    have h_neg : f z = C.θ z ^ m * (P₀.eval (C.translatedX z) +
-        C.translatedY (-z) * P₁.eval (C.translatedX z)) := by
-      simpa only [hf_even z, theta_neg, translatedX_neg] using
-        h_eq (-z) (by rwa [← theta_eq_zero_iff, theta_neg, theta_eq_zero_iff])
-    refine mul_left_cancel₀ (pow_ne_zero m (mt C.theta_eq_zero_iff.1 hz)) ?_
-    rw [← translatedY_sub_translatedY_neg]
-    linear_combination h_neg - h_eq z hz
+      deriv C.translatedX z * P₁.eval (C.translatedX z) = 0 :=
+    C.deriv_translatedX_mul_eval_eq_zero hf_even h_eq hz
   -- Multiply by `x'`, whose square is `x Q(x)`; as `x` takes every value, `X Q P₁ = 0`.
   let Q : Polynomial ℂ := 4 * .X ^ 2 + .C (C.a₁ ^ 2) * .X + 4
   have hQ (c : ℂ) : Q.eval c = 4 * c ^ 2 + C.a₁ ^ 2 * c + 4 := by simp [Q]

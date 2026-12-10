@@ -218,19 +218,17 @@ lemma forall_ψf_mul_eq_one_iff {x : 𝔸f E} :
   -- Choose `a` in `E` with `x - a` integral. The left side says that `a` lies in the trace dual
   -- of `𝓞 E`, the right side that it lies in the inverse different.
   obtain ⟨a, ha⟩ : ∃ a : E, x - a ∈ Ô E := exists_sub_mem_Ô x
-  have h_mem (u : 𝓞 E) : algebraMap E (𝔸f E) u ∈ Ô E := algebraMap_mem_Ô.2 (isIntegral_coe u)
   have h_trace (u : 𝓞 E) :
       ψf E (algebraMap E (𝔸f E) u * x) = Real.fourierChar (trace ℚ E (u * a)) := by
-    rw [← sub_add_cancel x a, mul_add, map_add_eq_mul, ψf_eq_one_of_mem (mul_mem (h_mem u) ha),
-      one_mul,
-      ← map_mul, ψf_coe]
+    rw [← sub_add_cancel x a, mul_add, map_add_eq_mul,
+      ψf_eq_one_of_mem (mul_mem (coe_mem_Ô u) ha), one_mul, ← map_mul, ψf_coe]
   have h_int (d : 𝓞 E) : algebraMap E (𝔸f E) d * x ∈ Ô E ↔ IsIntegral ℤ (d * a) := by
-    rw [← sub_add_cancel x a, mul_add, add_mem_cancel_left (mul_mem (h_mem d) ha), ← map_mul,
+    rw [← sub_add_cancel x a, mul_add, add_mem_cancel_left (mul_mem (coe_mem_Ô d) ha), ← map_mul,
       algebraMap_mem_Ô]
   calc (∀ u ∈ Ô E, ψf E (u * x) = 1)
     -- `𝓞 E` is dense in `Ô E` and `ψf` is continuous, so it is enough to test on `𝓞 E`
     _ ↔ ∀ u : 𝓞 E, ψf E (algebraMap E (𝔸f E) u * x) = 1 :=
-      ⟨fun h u ↦ h _ (h_mem u), fun h ↦ Subtype.forall'.2 (denseRange_algebraMap_Ô.eq h)⟩
+      ⟨fun h u ↦ h _ (coe_mem_Ô u), fun h ↦ Subtype.forall'.2 (denseRange_algebraMap_Ô.eq h)⟩
     _ ↔ ∀ u : 𝓞 E, ∃ n : ℤ, trace ℚ E (u * a) = n := by
       simp only [h_trace, Real.fourierChar_eq_one_iff, ← Rat.cast_intCast (α := ℝ), Rat.cast_inj]
     _ ↔ a ∈ dual ℤ ℚ (1 : FractionalIdeal (nonZeroDivisors (𝓞 E)) E) := by

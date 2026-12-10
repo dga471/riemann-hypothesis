@@ -151,6 +151,18 @@ lemma mem_levelOf_bot [NumberField E] [NumberField.IsCMField E] {I : Type} {w : 
   exact exists_congr fun _ ↦ forall_congr' fun i ↦
     (stdLevel.map_eq_one ι).trans (forall₂_congr fun b c ↦ reduceAt_eq_zero)
 
+/-- Scaling row `o` by `π⁻¹` and column `o` by `star π⁻¹` preserves having valuation strictly less
+than `1` at any place `w` such that neither `w` nor `star w` lies in the support `P` of `π`. -/
+private lemma valuation_evalAt_scaleAt_mul_mul_scaleAt_lt_one {α : Type*} [Fintype α]
+    [DecidableEq α] {P : Finset (FinPlace E)} {o x x' : α} {A : Matrix α α (𝔸f E)} {w : FinPlace E}
+    (hπ : IsSplitSquarefree P N π) (hw : w ∉ P) (hw_star : star w ∉ P)
+    (hA : Valued.v (evalAt w (A x x')) < 1) :
+    Valued.v (evalAt w ((scaleAt π⁻¹.val o * (A * scaleAt (star π⁻¹.val) o)) x x')) < 1 := by
+  -- An entry is multiplied by some of `π⁻¹` and `star π⁻¹`, which are units at `w`.
+  simp only [scaleAt, diagonal_mul, mul_diagonal]
+  split_ifs <;>
+    simpa [idele_inv_apply_and_ne_zero, hπ.v_apply, hw, hw_star] using hA
+
 /-- Suppose that the frame `V.xFin` of `V` spans the glued lattice, the `Ô`-span of the explicit
 basis `gradedLatticeBasis Y.indexEquiv a π u` (`SpansLattice`), that `N = π π̄` with `π` a
 uniformizer at the places of `P` and a unit elsewhere, `P` being without conjugate pairs
@@ -174,10 +186,7 @@ lemma Grading.inclXFin_mem_levelOf {P : Finset (FinPlace E)} {u : unitary (𝔸f
   have M_small (x x' : X ⊕ Unit) : Valued.v (evalAt (w i) (M x x')) < 1 := by
     rw [hM]
     split
-    · -- An entry is multiplied by some of `π⁻¹` and `star π⁻¹`, which are units at `w i`.
-      simp only [scaleAt, diagonal_mul, mul_diagonal]
-      split_ifs <;>
-        simpa [idele_inv_apply_and_ne_zero, hπ.v_apply, hw, hw_star] using h_small i x x'
+    · exact valuation_evalAt_scaleAt_mul_mul_scaleAt_lt_one hπ (hw i) (hw_star i) (h_small i x x')
     · exact h_small i x x'
   -- Each entry of `Rᴴ M R` is a sum of products of an entry of `M` with two integral elements.
   simp only [Matrix.mul_apply, Finset.mul_sum, map_sum, map_mul]

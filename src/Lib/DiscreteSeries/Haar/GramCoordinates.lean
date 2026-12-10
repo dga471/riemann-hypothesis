@@ -406,6 +406,14 @@ theorem measurePreserving_skewAddHerm :
 
 /-! ### Blocks -/
 
+omit [Fintype n] in
+/-- For distinct indices `a ≠ b`, the squared norm of the `(a, b)` entry of `hermOfReal t` is
+`t a b ^ 2 + t b a ^ 2`. -/
+private lemma norm_sq_hermOfReal_of_ne (t : Matrix n n ℝ) {a b : n} (hab : a ≠ b) :
+    ‖hermOfReal t a b‖ ^ 2 = t a b ^ 2 + t b a ^ 2 := by
+  simp [hermOfReal, skewOfReal, hab, div_pow, RCLike.norm_sq_eq_def]
+  ring
+
 /-- Splitting the real coordinates `t` of a hermitian matrix along `e : n₁ ⊕ n₂ ≃ n` into its two
 diagonal real blocks and its complex off-diagonal block preserves the sum of squared norms. -/
 private lemma sum_sq_hermBlocks_eq [Fintype n₁] [Fintype n₂]
@@ -416,9 +424,8 @@ private lemma sum_sq_hermBlocks_eq [Fintype n₁] [Fintype n₂]
       ∑ a : n, ∑ b : n, t a b ^ 2 := by
   have h_entry (a : n₁) (b : n₂) :
       ‖hermOfReal t (e (.inl a)) (e (.inr b))‖ ^ 2 =
-        t (e (.inl a)) (e (.inr b)) ^ 2 + t (e (.inr b)) (e (.inl a)) ^ 2 := by
-    simp [hermOfReal, skewOfReal, div_pow, RCLike.norm_sq_eq_def]
-    ring
+        t (e (.inl a)) (e (.inr b)) ^ 2 + t (e (.inr b)) (e (.inl a)) ^ 2 :=
+    norm_sq_hermOfReal_of_ne t (e.injective.ne Sum.inl_ne_inr)
   simp only [h_entry, ← e.sum_comp, Fintype.sum_sum_type, Finset.sum_add_distrib]
   rw [Finset.sum_comm (s := (Finset.univ : Finset n₂)) (t := (Finset.univ : Finset n₁))]
   ring

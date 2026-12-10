@@ -146,8 +146,6 @@ over `i < j`, the number of cosets in `K t K / K`. -/
   exact Representation.doubleCosetOperator_diagGL_apply_eq_prod_relIndex_smul_uOperator
     ρ hI₁ h_mono h_inv
 
-/-- Identifies `(normAbsChar x).val` with the local field norm `‖x.val‖`, used in
-`IwahoriEigenforms.lean` and `IwahoriCompatibility.lean`. -/
 lemma coe_normAbsChar_locField (x : (LocField w)ˣ) : (normAbsChar x).val = ‖x.val‖ := by
   simp [normAbsChar, norm_locField_eq_q_zpow, ← card_ResField,
     show Nat.card 𝓀[LocField w] = Nat.card (ResField w) from rfl]
@@ -230,9 +228,6 @@ lemma mul_mem_partialCosets_iff :
   · simpa using h_mul_mul_mem (g * k) 1 k⁻¹ (inv_mem hk) (one_mem _) h
   · simpa using h_mul_mul_mem g 1 k hk (one_mem _) h
 
-/-- Since `partialCosets m j ⊆ basicDoubleCoset (Fin N) w j`, its indicator inherits
-finite cosets from `isHeckeFunction_basicDoubleCoset`, enabling `heckeFun_mem_levelSpace`
-and `heckeFun_comp`. -/
 lemma hasFiniteCosets_partialCosets :
     HasFiniteCosets (A := ℂ) (localIntGL (Fin N) w) ((partialCosets m j).indicator 1) := by
   have h_sub : partialCosets m j ⊆ basicDoubleCoset (Fin N) w j := Set.sep_subset _ _

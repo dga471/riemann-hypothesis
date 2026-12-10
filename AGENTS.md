@@ -36,6 +36,7 @@ the claim bot before starting work, or work on the GRH roadmap of
 - A new or wider `seal` without a timing that shows it is needed.
 - Adding or changing a reference to the literature without checking it against the source. Say
   which edition you checked and give the theorem number.
+- Docstrings that list where a declaration is used, or that only repeat its statement.
 
 ## Pull requests
 

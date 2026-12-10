@@ -116,8 +116,6 @@ lemma cmCurve_area : P.cmCurve.area = ‖(P.cmPeriod : ℂ)‖ ^ 2 * √P.d / 2 
 `cmCurve`. See `norm_iota_chowlaSelbergUnit` and `area_mul_norm_chowlaSelbergUnit_sq`. -/
 def chowlaSelbergUnit : ℂ := P.cmCurve.chowla_selberg.choose
 
-/-- Shows `P.chowlaSelbergUnit` is a `p`-adic unit (`‖ιₚ ·‖ = 1`), used in
-`norm_iota_periodFactor` to compute the `p`-adic norm of the period factor. -/
 lemma norm_iota_chowlaSelbergUnit (p : ℕ) [Fact p.Prime] [PadicPlace p] :
     ‖ιₚ P.chowlaSelbergUnit‖ = 1 :=
   P.cmCurve.chowla_selberg.choose_spec.1 p
@@ -313,7 +311,7 @@ lemma norm_iota_periodFactor_eq_one (hp : ¬p ∣ P.q₁ s) : ‖ιₚ (P.period
 the finite adele `α⁻¹ a` (`finiteImage id a`) lies in `Ô (P.E s)`. -/
 lemma finiteImage_coe_mem (a : 𝓞 (P.E s)) : finiteImage id (a : P.E s) ∈ Ô (P.E s) := by
   rw [finiteImage_id_eq_inv_alpha_mul]
-  exact mul_mem inv_alpha_mem (algebraMap_mem_Ô.2 a.isIntegral_coe)
+  exact mul_mem inv_alpha_mem (coe_mem_Ô a)
 
 /-- Two embeddings `Φ σ`, `Φ τ` of the CM type that agree on a primitive `q₁`-th root of unity
 belong to the same infinite place. -/
@@ -527,8 +525,6 @@ lemma _root_.New.mvPowerSeries_eq_of_forall_line {σ : Type*} [Fintype σ] {S T 
     MvPolynomial.funext fun v ↦ by rw [h_eval, h_eval, h_line]
   rw [← coeff_truncFinset_of_mem S hα, ← coeff_truncFinset_of_mem T hα, h_trunc]
 
-/-- Evaluates `entireTheta f 0` as `V.θ f`, used in `norm_gal_thetaProduct_le` and
-`IsResolutionProduct.theta_translate`. -/
 lemma entireTheta_zero {ε : n → ℤˣ} {V : Space E n ε} (f : 𝒮 V) : entireTheta f 0 = V.θ f := by
   rw [entireTheta, map_zero, ← theta_apply, realVac, star_zero, zero_dotProduct, neg_zero,
     zero_div, Complex.exp_zero, div_one]

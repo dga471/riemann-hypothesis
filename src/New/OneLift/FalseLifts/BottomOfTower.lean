@@ -1328,6 +1328,38 @@ lemma sum_blockAction_eq_zero {y : O.FormV} [DecidableEq O.TwistIndex]
     simp_rw [blockAction_mulSingle_inr]
     rw [← sum_smul, sum_inv_det_hyperplaneGroup_eq_zero hχ hl, zero_smul]
 
+/-- Given a row `l` at the place `O.placeAt j` and an element `s = 1 + v₀ λ` in its hyperplane
+group over the residue field, there is an integral lift `v` of `v₀` and an element `h` of
+`stdLevel E n` whose local component is `rowShear O.incl v l` at `O.placeAt j` and `1` at the
+other places of `O`, with the corresponding reductions modulo the maximal ideals. -/
+private lemma exists_stdLevel_rowShear [DecidableEq O.TwistIndex]
+    {j : O.ChosenIndex ⊕ O.TwistIndex} {l : n → LocInt (O.placeAt j)}
+    {s : GL r (ResField (O.placeAt j))}
+    (hs : s ∈ hyperplaneGroup fun b : r ↦ residue (LocInt (O.placeAt j)) (l (O.incl b))) :
+    let res : LocInt (O.placeAt j) →+* ResField (O.placeAt j) := residue _
+    ∃ (v : r → LocInt (O.placeAt j)) (h : stdLevel E n),
+      s.val = 1 + vecMulVec (res ∘ v) ((res ∘ l) ∘ O.incl) ∧
+      (h.val.atPlace (O.placeAt j)).val =
+        (rowShear O.incl v l).map (LocInt (O.placeAt j)).subtype ∧
+      (∀ i : O.ChosenIndex ⊕ O.TwistIndex, i ≠ j → h.val.atPlace (O.placeAt i) = 1) ∧
+      (stdLevel.reduceAt (O.placeAt j) h).val = rowShear O.incl (res ∘ v) (res ∘ l) ∧
+      ∀ i : O.ChosenIndex ⊕ O.TwistIndex, i ≠ j → stdLevel.reduceAt (O.placeAt i) h = 1 := by
+  intro res
+  obtain ⟨v₀, hs⟩ : ∃ v₀, s.val = 1 + vecMulVec v₀ ((res ∘ l) ∘ O.incl) := hs
+  obtain ⟨v, rfl⟩ : ∃ v, res ∘ v = v₀ := residue_surjective.comp_left _
+  have h_det : res (rowShear O.incl v l).det = s.val.det := by
+    rw [RingHom.map_det, RingHom.mapMatrix_apply, map_rowShear, det_rowShear, hs]
+  have h_unit : IsUnit (rowShear O.incl v l).det :=
+    (isUnit_map_iff (residue _) _).1 (h_det.trans_ne s.det_ne_zero).isUnit
+  let τ : ∀ i, GL n (LocInt (O.placeAt i)) := Pi.mulSingle j (.mk'' (rowShear O.incl v l) h_unit)
+  obtain ⟨h, h_at⟩ := exists_stdLevel_atPlace_eq τ
+  refine ⟨v, h, hs, ?_, fun i hi ↦ ?_, ?_, fun i hi ↦ ?_⟩
+  · simp [h_at j, τ]
+  · simp [h_at i, τ, hi]
+  · simp only [reduceAt_eq_of_atPlace (h_at j), τ, Pi.mulSingle_eq_same]
+    exact map_rowShear O.incl res v l
+  · simp [reduceAt_eq_of_atPlace (h_at i), τ, hi]
+
 /-- Let `l` be an annihilating row for `z` at the place `w` of index `j`: an integral row with
 `l z = 0` at `w` whose part `λ`, the entries indexed by `O.incl`, is not `≡ 0`, and whose other
 entries are `≡ 0` if `w ∈ Q`. Let `s = 1 + v λ` be invertible over the residue field, for some
@@ -1345,42 +1377,26 @@ lemma exists_leftMul_eq_and_blockAction_eq [DecidableEq O.TwistIndex] {z : n × 
       (O.blockAction (Pi.mulSingle j s) y).val = algFormRep O.columnCount O.detExp h y.val := by
   -- Lift the column `v`, and let `h` be the matrix `rowShear O.incl v l` at `w` and `1` at the
   -- other places of `O`.
-  let res : LocInt (O.placeAt j) →+* ResField (O.placeAt j) := residue _
-  obtain ⟨v₀, hs⟩ : ∃ v₀, s.val = 1 + vecMulVec v₀ ((res ∘ l) ∘ O.incl) := hs
-  obtain ⟨v, rfl⟩ : ∃ v, res ∘ v = v₀ := residue_surjective.comp_left _
-  have h_det : res (rowShear O.incl v l).det = s.val.det := by
-    rw [RingHom.map_det, RingHom.mapMatrix_apply, map_rowShear, det_rowShear, hs]
-  have h_unit : IsUnit (rowShear O.incl v l).det :=
-    (isUnit_map_iff (residue _) _).1 (h_det.trans_ne s.det_ne_zero).isUnit
-  let τ : ∀ i, GL n (LocInt (O.placeAt i)) := Pi.mulSingle j (.mk'' (rowShear O.incl v l) h_unit)
-  obtain ⟨h, h_at⟩ := exists_stdLevel_atPlace_eq τ
-  have h_red_self : (stdLevel.reduceAt (O.placeAt j) h).val = rowShear O.incl (res ∘ v)
-    (res ∘ l) := by
-    simp only [reduceAt_eq_of_atPlace (h_at j), τ, Pi.mulSingle_eq_same]
-    exact map_rowShear O.incl res v l
-  have h_red_ne {i : O.ChosenIndex ⊕ O.TwistIndex} (hi : i ≠ j) :
-      stdLevel.reduceAt (O.placeAt i) h = 1 := by simp [reduceAt_eq_of_atPlace (h_at i), τ, hi]
+  obtain ⟨v, h, hs_eq, h_at_self, h_at_ne, h_red_self, h_red_ne⟩ := exists_stdLevel_rowShear hs
   refine ⟨h, idem_smul_eq_of_matrixAt_eq fun i ↦ ?_,
     smul_chosenGLRep_eq_apply_of_triangular y h (Pi.mulSingle j s) (fun i ↦ ?_) fun i ↦ ?_⟩
   · -- The row `l` annihilates the component of `z` at `w`, so the shear fixes it.
-    rw [matrixAt_leftMul, h_at]
+    rw [matrixAt_leftMul]
     obtain rfl | hi := eq_or_ne i j
-    · simp only [τ, Pi.mulSingle_eq_same]
-      change (rowShear O.incl v l).map (LocInt _).subtype * matrixAt (O.placeAt i) z = _
-      rw [map_rowShear]
+    · rw [h_at_self, map_rowShear]
       exact rowShear_mul_eq_self_of_vecMul_eq_zero O.incl hl.vecMul_eq_zero
-    · simp [τ, hi]
+    · simp [h_at_ne i hi]
   · -- The reduction of the shear is block upper triangular with first block `s`.
     obtain rfl | hi := eq_or_ne (Sum.inl i) j
-    · rw [h_red_self, Pi.mulSingle_eq_same, hs, rowShear_mul_inclMatrix]
-    · simp only [h_red_ne hi, Pi.mulSingle_eq_of_ne hi, Units.val_one, Matrix.one_mul,
+    · rw [h_red_self, Pi.mulSingle_eq_same, hs_eq, rowShear_mul_inclMatrix]
+    · simp only [h_red_ne _ hi, Pi.mulSingle_eq_of_ne hi, Units.val_one, Matrix.one_mul,
         Matrix.mul_one]
   · -- At a place of `Q` the entries of `l` outside `O.incl` reduce to `0`, so the reduction of the
     -- shear is block lower triangular.
     obtain rfl | hi := eq_or_ne (Sum.inr i) j
-    · rw [h_red_self, Pi.mulSingle_eq_same, hs]
+    · rw [h_red_self, Pi.mulSingle_eq_same, hs_eq]
       exact transpose_rowShear_mul_inclMatrix _ _ (hl.residue_eq_zero Bool.false_ne_true)
-    · simp only [h_red_ne hi, Pi.mulSingle_eq_of_ne hi, Units.val_one, transpose_one,
+    · simp only [h_red_ne _ hi, Pi.mulSingle_eq_of_ne hi, Units.val_one, transpose_one,
         Matrix.one_mul, Matrix.mul_one]
 
 end

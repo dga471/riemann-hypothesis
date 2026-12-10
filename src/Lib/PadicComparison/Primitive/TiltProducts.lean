@@ -130,6 +130,16 @@ variable (p : ℕ) (S : Type) [CommRing S]
 
 variable {p S}
 
+/-- Whiskering a natural isomorphism `asModules (𝟭 (CommAlg S)) ⋙ Q ≅ asModules Q'` on the left
+by `tilt ⋙ wittFunctor ⋙ algBaseChange S` and on the right by `tensorWith K K`, stated for
+arbitrary functors `Q` and `Q'` in place of the two completions. -/
+private noncomputable def whiskerCompletionIso {Q : ModuleCat S ⥤ ModuleCat S}
+    {Q' : CommAlg S ⥤ CommAlg S} (ι : asModules (𝟭 (CommAlg S)) ⋙ Q ≅ asModules Q') :
+    asModules (tilt ⋙ wittFunctor ⋙ algBaseChange S) ⋙ Q ⋙ tensorWith K K ≅
+      asModules (tilt ⋙ wittFunctor ⋙ algBaseChange S ⋙ Q') ⋙ tensorWith K K :=
+  (Functor.isoWhiskerRight ((tilt ⋙ wittFunctor ⋙ algBaseChange S).isoWhiskerLeft ι)
+    (tensorWith K K) :)
+
 /-- Let `Ψ` be isomorphic (by `θ`) to the period coefficient `c ↦ K ⊗ (S ⊗ W(R♭))^`. Then `Ψ` has
 partitions: tests can be cut along idempotents, and `Ψ` sends a product of two tests to the
 product of its values. -/
@@ -143,15 +153,8 @@ lemma hasPartitions_periodAlg (θ : asModules (tilt ⋙ periodAlg S) ⋙ tensorW
   have h_ten : Function.Bijective fun x : Φ.obj A ↦ (Φ.map f x, Φ.map g x) :=
     ((bijective_prod_witt f g hfg).map_prod (tensorWith S S ⋙ forget _)).map_prod
       (moduleCompletion S p ⋙ tensorWith K K ⋙ forget _)
-  -- The composite `Φ` is isomorphic to `Ψ`, by `moduleCompletionIso` and `θ`. The whiskering `κ`
-  -- is stated for any functors `Q`, `Q'` in place of the two completions.
-  let κ {Q : ModuleCat S ⥤ ModuleCat S} {Q' : CommAlg S ⥤ CommAlg S}
-      (ι : asModules (𝟭 (CommAlg S)) ⋙ Q ≅ asModules Q') :
-      asModules (tilt ⋙ wittFunctor ⋙ algBaseChange S) ⋙ Q ⋙ tensorWith K K ≅
-        asModules (tilt ⋙ wittFunctor ⋙ algBaseChange S ⋙ Q') ⋙ tensorWith K K :=
-    (Functor.isoWhiskerRight ((tilt ⋙ wittFunctor ⋙ algBaseChange S).isoWhiskerLeft ι)
-      (tensorWith K K) :)
-  let θ' : Φ ≅ Ψ := κ (moduleCompletionIso S p) ≪≫ θ
+  -- The composite `Φ` is isomorphic to `Ψ`, by `moduleCompletionIso` and `θ`.
+  let θ' : Φ ≅ Ψ := whiskerCompletionIso K (moduleCompletionIso S p) ≪≫ θ
   exact ((bijective_pair_iff_of_iso θ' f g).mp h_ten).map_prod (forget _ ⋙ uliftFunctor.{1})
 
 end PeriodPairs

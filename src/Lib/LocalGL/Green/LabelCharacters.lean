@@ -591,6 +591,18 @@ lemma IsLabel.scaleRoots (hc : IsLabel r c) : IsLabel r (c.scaleRoots a) := by
 
 variable [Finite k]
 
+/-- For `s ≠ 0` and a prime `l`, `s * (81 * s + 27) + 3` does not divide `l ^ a`: it is divisible
+by `3`, not by `9`, and strictly greater than `3`. -/
+private lemma not_dvd_prime_pow_of_nine_mul_add_three {s l a : ℕ} (hs : s ≠ 0) (hl : Nat.Prime l) :
+    ¬(s * (81 * s + 27) + 3) ∣ l ^ a := by
+  intro h_dvd_pow
+  have h_three_dvd : 3 ∣ s * (81 * s + 27) + 3 := by lia
+  obtain rfl : 3 = l := prime_eq_prime_of_dvd_pow prime_three hl (h_three_dvd.trans h_dvd_pow)
+  obtain ⟨i, -, _⟩ : ∃ i ≤ a, s * (81 * s + 27) + 3 = 3 ^ i := (dvd_prime_pow hl).mp h_dvd_pow
+  -- The expression is `> 3` since `s ≠ 0`, and `9` divides `3 ^ (i + 2)` but not
+  -- `s * (81 * s + 27) + 3`.
+  rcases i with _ | _ | i <;> grind
+
 /-- Let `q = Nat.card k ≡ 1 mod 9` (`h_nine`), `r = 3 ^ (e + 1)`, `ξ` a primitive `(q ^ r - 1)`-th
 root of unity in `K` and `l` a prime. Then `ξ ^ l ^ a` has `r` distinct conjugates: its `q ^ i`-th
 powers, `0 ≤ i < r`, are distinct. -/
@@ -613,13 +625,8 @@ lemma injOn_Iio_pow_card_pow_of_isPrimitiveRoot {ξ : K} {e l : ℕ} (a : ℕ)
     lia
   have h_primitive : IsPrimitiveRoot (ξ ^ (9 * s)) b := hξ.pow (by simpa) h_order_eq
   -- `b` is no power of `l`: it is divisible by `3`, not by `9`, and `b ≠ 3` as `s ≠ 0`
-  have h_not_dvd : ¬b ∣ l ^ a := by
-    intro h_dvd_pow
-    have h_three_dvd_b : 3 ∣ b := by lia
-    obtain rfl : 3 = l := prime_eq_prime_of_dvd_pow prime_three hl (h_three_dvd_b.trans h_dvd_pow)
-    obtain ⟨i, -, _⟩ : ∃ i ≤ a, b = 3 ^ i := (dvd_prime_pow hl).mp h_dvd_pow
-    -- `b ≥ 3`, `b = 3` would force `s = 0`, and `9` divides `3 ^ (i + 2)` but not `b`.
-    rcases i with _ | _ | i <;> grind [one_lt_pow]
+  have hs_ne : s ≠ 0 := by grind [one_lt_pow]
+  have h_not_dvd : ¬b ∣ l ^ a := not_dvd_prime_pow_of_nine_mul_add_three hs_ne hl
   have h_period : minimalPeriod (fun x : K ↦ x ^ Nat.card k) (ξ ^ l ^ a) = 3 ^ (e + 1) := by
     refine minimalPeriod_eq_prime_pow ?_ ?_
     · -- `ξ ^ l ^ a` is not fixed by `x ↦ x ^ Nat.card k ^ 3 ^ e`: that would make

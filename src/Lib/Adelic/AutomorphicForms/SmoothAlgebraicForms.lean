@@ -294,6 +294,8 @@ variable {Φ n : Type} [Fintype Φ] [Fintype n]
 
 /-! ### Existence of parameters, and cyclicity of the highest vector -/
 
+/-- For each place `w : Φ`, the sequence `hcParameter κ e N w` of entries of twice the
+Harish-Chandra parameter is strictly decreasing. -/
 lemma hcParameter_strictAnti {w : Φ} : StrictAnti (hcParameter κ e N w) :=
   strictAnti_nat_of_succ_lt (by grind [hcParameter])
 

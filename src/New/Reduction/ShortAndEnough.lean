@@ -69,6 +69,7 @@ def invGainFactor : ℚ :=
   (insert (⟨D.N, D.N_prime⟩ : Nat.Primes) D.smallGainPrimes).inverseGainFactor (fun p ↦ D.gain p)
     (fun p ↦ D.allowedLoss p)
 
+/-- The inverse gain factor `D.invGainFactor` is strictly positive. -/
 lemma invGainFactor_pos : 0 < D.invGainFactor := inverseGainFactor_pos ..
 
 /-- The level prime `D.N` packaged as an element of `Nat.Primes`. -/

@@ -230,6 +230,19 @@ lemma IsNear.of_floorGroup_mul (h_near : F.IsNear i (x * g)) (hx : x ∈ floorGr
   (isNear_mul_iff (mem_partialUnitriangularGroup_of_mem_floorGroup hx)).mp (h_near.anti hji)
 
 open Pointwise in
+/-- The pointwise product of a subgroup `H` with a set `S` consists of the elements `g` for which
+some `ξ ∈ H` moves `g` into `S`. -/
+private lemma subgroup_mul_eq_setOf_exists_mul {G : Type*} [Group G] (H : Subgroup G) (S : Set G) :
+    (H : Set G) * S = {g : G | ∃ ξ ∈ H, ξ * g ∈ S} := by
+  ext g
+  constructor
+  · rintro ⟨ξ, hξ, x, hx, rfl⟩
+    refine ⟨ξ⁻¹, inv_mem hξ, ?_⟩
+    rwa [inv_mul_cancel_left]
+  · rintro ⟨ξ, hξ, hξ_mem⟩
+    exact ⟨ξ⁻¹, inv_mem hξ, ξ * g, hξ_mem, inv_mul_cancel_left ξ g⟩
+
+open Pointwise in
 /-- The set of points of the unitary group that are near at `j` for the place datum `F` (some
 element of `partialUnitriangularGroup j` moves them into the compact set `F.boxSet`) is
 measurable. -/
@@ -239,14 +252,8 @@ lemma measurableSet_isNear : MeasurableSet {g : T.G | F.IsNear j g} := by
   have h_closed : IsClosed (T.partialUnitriangularGroup j : Set T.G) :=
     isClosed_of_entries_eq_one (H := partialUnitriangularGroup j) .rfl
   have h_box : IsCompact F.boxSet := F.isCompact_boxSet_and_measurableSet_positions.1
-  have h_eq : (T.partialUnitriangularGroup j : Set T.G) * F.boxSet = {g : T.G | F.IsNear j g} := by
-    ext g
-    constructor
-    · rintro ⟨ξ, hξ, x, _, rfl⟩
-      refine ⟨ξ⁻¹, inv_mem hξ, ?_⟩
-      rwa [inv_mul_cancel_left]
-    · rintro ⟨ξ, hξ, hξ_box⟩
-      exact ⟨ξ⁻¹, inv_mem hξ, ξ * g, hξ_box, inv_mul_cancel_left ξ g⟩
+  have h_eq : (T.partialUnitriangularGroup j : Set T.G) * F.boxSet = {g : T.G | F.IsNear j g} :=
+    subgroup_mul_eq_setOf_exists_mul (T.partialUnitriangularGroup j) F.boxSet
   rw [← h_eq]
   exact (h_closed.mul_right_of_isCompact h_box).measurableSet
 

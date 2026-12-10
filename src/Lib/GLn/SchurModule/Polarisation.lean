@@ -183,6 +183,22 @@ lemma span_conjWeylRep_eq_top (e : Φ → ℤ) {v : WeylIndex n κ → ℂ} (hv 
 
 end
 
+/-- Entrywise complex conjugation on the unitary group `USign (1 : n → ℤˣ)`. -/
+private noncomputable abbrev conjUnitary : USign (1 : n → ℤˣ) →* USign (1 : n → ℤˣ) :=
+  U.map (starRingEnd ℂ)
+
+/-- The map `toPoly` intertwines the conjugate Weyl representation `conjWeylRep κ 0` of
+`U(n)^Φ` with row substitution by the transpose of the entrywise complex conjugate. -/
+private lemma toPoly_conjWeylRep [DecidableEq Φ] (x : Φ → USign (1 : n → ℤˣ))
+    (v : WeylIndex n κ → ℂ) :
+    toPoly (fun _ : Φ ↦ n) κ (conjWeylRep κ 0 x v) =
+      rowSubst (fun τ : Φ ↦ (conjUnitary (x τ)).val.valᵀ) (toPoly (fun _ : Φ ↦ n) κ v) := by
+  have h_rep : conjWeylRep κ 0 x v =
+      schur κ (fun τ : Φ ↦ (conjUnitary (x τ)).val.val) *ᵥ v := by
+    simp [conjWeylRep, weylRep, conjUnitary, U.map]
+  rw [h_rep, toPoly_schur FitsRanks.refl]
+  simp [schurDetExp, detPow]
+
 /-- The module `New.nablaFamily` of Borel semi-invariant polynomials of weight `κ` is irreducible
 under U(n)^Φ: if `f` is a non-zero member (a polynomial in `MatrixPoly (Σ _ : Φ, n) ℂ`, whose
 variables are `X (⟨τ, i⟩, t)` with row `(τ, i)` and column `t : ℕ`), each member `g` is a linear
@@ -202,19 +218,15 @@ lemma mem_span_rowSubst_unitary {f g : MatrixPoly (Σ _ : Φ, n) ℂ}
   rw [← range_toPoly] at hf hg
   obtain ⟨v, rfl⟩ := hf
   obtain ⟨w, rfl⟩ := hg
-  let bar : USign (1 : n → ℤˣ) →* USign (1 : n → ℤˣ) := U.map (starRingEnd ℂ)
   have h_translate (x : Φ → USign (1 : n → ℤˣ)) :
       toPoly (fun _ : Φ ↦ n) κ (conjWeylRep κ 0 x v) =
-        rowSubst (fun τ : Φ ↦ (bar (x τ)).val.valᵀ) (toPoly (fun _ : Φ ↦ n) κ v) := by
-    have h_rep : conjWeylRep κ 0 x v = schur κ (fun τ : Φ ↦ (bar (x τ)).val.val) *ᵥ v := by
-      simp [conjWeylRep, weylRep, bar, U.map]
-    rw [h_rep, toPoly_schur FitsRanks.refl]
-    simp [schurDetExp, detPow]
+        rowSubst (fun τ : Φ ↦ (conjUnitary (x τ)).val.valᵀ) (toPoly (fun _ : Φ ↦ n) κ v) :=
+    toPoly_conjWeylRep x v
   have hw : w ∈ span ℂ (Set.range fun x : Φ → USign (1 : n → ℤˣ) ↦ conjWeylRep κ 0 x v) := by
     simp [span_conjWeylRep_eq_top 0 (ne_zero_of_map hf_ne)]
   refine span_mono ?_ (apply_mem_span_image_of_mem_span (toPoly (fun _ : Φ ↦ n) κ) hw)
   rintro _ ⟨-, ⟨x, rfl⟩, rfl⟩
-  exact ⟨bar ∘ x, (h_translate x).symm⟩
+  exact ⟨conjUnitary ∘ x, (h_translate x).symm⟩
 
 /-- For an injective map `r : p → n`, the polynomial `pairedDetProd` on the first `card p` columns
 of variables at the constant family `(1 : Matrix n n ℂ).submatrix r id` is nonzero. -/

@@ -275,6 +275,29 @@ private lemma lmarginal_sobolev_trace_induction {L D : Type*} [Fintype L] [Finty
     exact ih fun i hi ↦
       lmarginal_sobolev_trace_step hε normSq normSq_meas hd_notMem (h_trace · d) hM hi
 
+/-- One-dimensional Sobolev trace inequality along the coordinate line `t ↦ update x d t` through a
+point `x ∈ [0, ε] ^ D` with `x d = 0`. -/
+private lemma lintegral_sobolev_trace_slice {Ω E L D : Type*} [MeasurableSpace Ω] {σ : Measure Ω}
+    [SFinite σ] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
+    [OpensMeasurableSpace E] [Fintype L] [DecidableEq D]
+    {g : (D → ℝ) → Ω → E} {h : L → (D → ℝ) → Ω → E}
+    (hg : Measurable ↿g) (hh : ∀ l : L, Measurable ↿(h l))
+    {ε Λ : ℝ} (hε : 0 < ε) (hε_le : ε ≤ 1) {d : D} {x : D → ℝ}
+    (hx : x ∈ Icc 0 fun _ : D ↦ ε) (hxd : x d = 0)
+    (h_deriv : ∀ᵐ ω : Ω ∂σ, ∀ t : ℝ, update x d t ∈ Icc 0 (fun _ : D ↦ ε) →
+      ∃ f' : E, HasDerivAt (fun s : ℝ ↦ g (update x d s) ω) f' t ∧
+        ‖f'‖ ≤ ∑ l : L, Λ * ‖h l (update x d t) ω‖) :
+    ∫⁻ ω, ‖g x ω‖ₑ ^ 2 ∂σ ≤ ∫⁻ t in Icc 0 ε, .ofReal (2 / ε) *
+      ((∫⁻ ω, ‖g (update x d t) ω‖ₑ ^ 2 ∂σ) +
+        .ofReal (card L * Λ ^ 2) * ∑ l, ∫⁻ ω, ‖h l (update x d t) ω‖ₑ ^ 2 ∂σ) := by
+  have in_cube (t : ℝ) (ht : t ∈ Icc 0 ε) : update x d t ∈ Icc 0 fun _ : D ↦ ε :=
+    ⟨le_update_iff.2 ⟨ht.1, fun j _ ↦ hx.1 j⟩, update_le_iff.2 ⟨ht.2, fun j _ ↦ hx.2 j⟩⟩
+  have h_zero : update x d 0 = x := update_eq_self_iff.2 hxd.symm
+  simpa [h_zero] using lintegral_sobolev_trace
+    (g := fun t ↦ g (update x d t)) (h := fun l t ↦ h l (update x d t))
+    (by fun_prop) (fun l ↦ by fun_prop) hε hε_le
+    (h_deriv.mono fun ω hω t ht ↦ hω t (in_cube t ht))
+
 /-- Sobolev trace at the corner of a cube. Let `D` and `L` be finite types and, for every word
 (list) `i` in the alphabet `L`, let `f i x ω` take values in a real inner product space and be
 measurable in `x ∈ ℝ ^ D` and a parameter `ω`.
@@ -305,14 +328,9 @@ lemma sobolev_trace_cube {Ω E L D : Type*} [MeasurableSpace Ω] {σ : Measure �
   have trace (i : List L) (d : D) (x : D → ℝ) (hx : x ∈ Icc 0 fun _ : D ↦ ε) (hxd : x d = 0) :
       normSq i x ≤ ∫⁻ t in Icc 0 ε, .ofReal (2 / ε) *
         (normSq i (update x d t) +
-          .ofReal (card L * Λ ^ 2) * ∑ l, normSq (l :: i) (update x d t)) := by
-    have in_cube (t : ℝ) (ht : t ∈ Icc 0 ε) : update x d t ∈ Icc 0 fun _ : D ↦ ε :=
-      ⟨le_update_iff.2 ⟨ht.1, fun j _ ↦ hx.1 j⟩, update_le_iff.2 ⟨ht.2, fun j _ ↦ hx.2 j⟩⟩
-    have h_zero : update x d 0 = x := update_eq_self_iff.2 hxd.symm
-    simpa [h_zero] using lintegral_sobolev_trace
-      (g := fun t ↦ f i (update x d t)) (h := fun l t ↦ f (l :: i) (update x d t))
-      (by fun_prop) (fun l ↦ by fun_prop) hε hε_le
-      (h_deriv.mono fun ω hω t ht ↦ hω i d x t (in_cube t ht))
+          .ofReal (card L * Λ ^ 2) * ∑ l, normSq (l :: i) (update x d t)) :=
+    lintegral_sobolev_trace_slice (h_meas i) (fun l ↦ h_meas (l :: i)) hε hε_le hx hxd
+      (h_deriv.mono fun ω hω t ht ↦ hω i d x t ht)
   simp_rw [volume_pi, ← pi_univ_Icc, restrict_pi_pi, lintegral_eq_lmarginal_univ 0] at h_cube
   exact lmarginal_sobolev_trace_induction hε normSq normSq_meas trace .univ h_cube
 

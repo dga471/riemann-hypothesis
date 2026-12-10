@@ -60,6 +60,22 @@ namespace New
 
 variable {p : ℕ} [Fact p.Prime] {I X : Type}
 
+/-- For an integral series `G : MvPowerSeries I (valRingCp p)`, some monomial `∏ i, f i ^ e i`
+with `e.degree ≤ α.degree` has at least as large an `α`-th coefficient norm after multiplying by
+`s` as `(seriesToCp G).subst f * s`. -/
+private lemma exists_monomial_norm_coeff_subst_seriesToCp_mul_le [Fintype I]
+    {f : I → MvPowerSeries X ℂ_[p]} (hf : HasSubst f) (G : MvPowerSeries I (valRingCp p))
+    (s : MvPowerSeries X ℂ_[p]) (α : X →₀ ℕ) :
+    ∃ e : I →₀ ℕ, e.degree ≤ α.degree ∧
+      ‖coeff α ((seriesToCp G).subst f * s)‖ ≤ ‖coeff α ((∏ i : I, f i ^ e i) * s)‖ := by
+  obtain ⟨e, he, h_bound⟩ := MvPowerSeries.exists_monomial_norm_coeff_subst_mul_le hf
+    (fun i ↦ (hf.const_coeff i).eq_zero) (seriesToCp G) s α
+    (fun d _ ↦ by
+      rw [seriesToCp, MvPowerSeries.coeff_map]
+      exact mem_valRingCp.1 (coeff d G).property)
+  rw [substAlgHom_apply, Finsupp.prod_pow] at h_bound
+  exact ⟨e, he, h_bound⟩
+
 /-- Let the `f i` be finitely many series over `ℂ_p` without constant term (`HasSubst f`), and let
 `s` be a series. There is a monomial `∏ f i ^ m i` with `|m| ≤ |α|` such that the coefficient at `α`
 of `(∏ f i ^ m i) * s` is at least as large in norm as that of `G(f) * s`, for every series `G` over
@@ -73,12 +89,7 @@ lemma exists_monomial_max_norm_coeff [Fintype I] {f : I → MvPowerSeries X ℂ_
   obtain ⟨m, hm_deg, hm_max⟩ := Set.exists_max_image {d : I →₀ ℕ | d.degree ≤ α.degree}
     (fun d ↦ ‖coeff α ((∏ i, f i ^ d i) * s)‖) (finite_of_degree_le _) ⟨0, by simp⟩
   refine ⟨m, hm_deg, fun G ↦ ?_⟩
-  obtain ⟨e, he, h_bound⟩ := MvPowerSeries.exists_monomial_norm_coeff_subst_mul_le hf
-    (fun i ↦ (hf.const_coeff i).eq_zero) (seriesToCp G) s α
-    (fun d _ ↦ by
-      rw [seriesToCp, MvPowerSeries.coeff_map]
-      exact mem_valRingCp.1 (coeff d G).property)
-  rw [substAlgHom_apply, Finsupp.prod_pow] at h_bound
+  obtain ⟨e, he, h_bound⟩ := exists_monomial_norm_coeff_subst_seriesToCp_mul_le hf G s α
   exact h_bound.trans (hm_max e he)
 
 end New

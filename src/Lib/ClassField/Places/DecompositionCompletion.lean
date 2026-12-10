@@ -698,7 +698,9 @@ lemma exists_isFrob (h : IsPlaceOver A v) : ∃ φ : Γ, IsFrob A v.q φ := by
 
 /-! ### The normalised order -/
 
-/-- Compare powers of a unit with a base-field uniformiser using the order normalised on K. -/
+/-- If A lies over v and `π` is a uniformiser of v, then for a unit x of Ω, the `n`-th power
+of the valuation of x at A equals the `a`-th power of the valuation of `π` at A if and only if
+`n * ordRat K A x = a`. -/
 private lemma valuation_pow_eq_zpow_iff_ordRat (h : IsPlaceOver A v) (G : Type*)
     [Group G] [TopologicalSpace G] [MulSemiringAction G Ω] [IsProGalois G K Ω] {π : Kˣ}
     (hπ : v.valuation K π = exp (-1)) {x : DiscreteUnits Ω} (n : ℕ) (a : ℤ) :

@@ -157,6 +157,17 @@ def firstColsCoord {p : ℕ} [Fintype Φ] (κ : Φ → ℕ → ℕ) (F : MvPolyn
       (nablaBasis (MvPolynomial (Φ × N × L) ℂ) (fun _ : Φ ↦ N) κ l)
 
 omit [DecidableEq L] [DecidableEq N] in
+/-- Under `inFirstCols`, the substitution `(c, diag(1, g))` splits into `twoSidedSubst c g` on
+coefficients followed by `rowSubst cᵀ` on the first `p` columns. -/
+private lemma inFirstCols_comp_twoSidedSubst_fromBlocks {p : ℕ} (c : Φ → Matrix N N ℂ)
+    (g : Φ → Matrix L L ℂ) :
+    (inFirstCols (p := p)).comp (twoSidedSubst c fun τ : Φ ↦ fromBlocks 1 0 0 (g τ)) =
+      ((rowSubst fun τ : Φ ↦ ((c τ).map C)ᵀ).restrictScalars ℂ).comp
+        ((mapAlgHom (twoSidedSubst c g)).comp inFirstCols) := by
+  classical
+  exact algHom_ext <| by simp [inFirstCols, rowSubst, ← C_mul', Matrix.one_apply]
+
+omit [DecidableEq L] [DecidableEq N] in
 /-- Under `inFirstCols`, the substitution `(c, diag(1, g))` splits into `twoSidedSubst c g` on the
 coefficients and `rowSubst cᵀ` on the first `p` columns; taking the Fock pairing with `nablaBasis`
 passes to the adjoint `rowSubst c`, yielding the `l`-th Schur combination of `twoSidedSubst c g`
@@ -177,7 +188,7 @@ private lemma fockPairing_inFirstCols_twoSidedSubst {p : ℕ} [Fintype Φ]
   have h_split : (inFirstCols (p := p)).comp (twoSidedSubst c fun τ ↦ fromBlocks 1 0 0 (g τ)) =
       ((rowSubst fun τ ↦ ((c τ).map C)ᵀ).restrictScalars ℂ).comp
         ((mapAlgHom (twoSidedSubst c g)).comp inFirstCols) :=
-    algHom_ext <| by simp [inFirstCols, rowSubst, ← C_mul', Matrix.one_apply]
+    inFirstCols_comp_twoSidedSubst_fromBlocks c g
   let v : WeylIndexFamily (fun _ : Φ ↦ N) κ → MatrixPoly ((_ : Φ) × N) R := nablaBasis R _ κ
   -- `φ` passes through the pairing with a basis vector, since it fixes that vector.
   have h_pass (l' : WeylIndexFamily (fun _ : Φ ↦ N) κ) (G : MatrixPoly ((_ : Φ) × N) R) :

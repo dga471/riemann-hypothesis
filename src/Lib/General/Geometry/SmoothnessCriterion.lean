@@ -219,6 +219,27 @@ lemma New.Variety.eq_inl_comp_fst_of_formallyUnramified {A B K M : Type*} [CommR
     FormallyUnramified.ext' _ ⟨2, kerIdeal_sq K M⟩ _ _ (fun y ↦ by simp [θ₀])
   exact congrArg AlgHom.toRingHom θ_eq.symm
 
+/-- On an affine open `W` where `f` is invertible at `φ b`, if `θ : Γ(X, W)[1/f] ⟶ ℂ[ε]`
+represents a jet of `φ` at `b` in direction `v` and the derivative of `a : A` along `φ` vanishes
+at `b` in direction `v`, then the `ε`-component of `θ` vanishes on `a`. -/
+private lemma New.Variety.snd_of_isJet_away_eq_zero {A : Type*} [CommRing A] {d : ℕ} {X : Scheme}
+    {W : X.Opens} [Algebra A Γ(X, W)] {f : Γ(X, W)}
+    {φ : (Fin d → ℂ) → (Spec (of ℂ) ⟶ X)} {b v : Fin d → ℂ} (hW : IsAffineOpen W)
+    (hb : LandsIn (φ b) W) {θ : of (Away f) ⟶ of (TrivSqZeroExt ℂ ℂ)}
+    (hτ : IsJet φ b (applyₗ v)
+      (Spec.map θ ≫ specMap (algebraMap Γ(X, W) (Away f)) ≫ hW.fromSpec))
+    {a : A}
+    (ha : fderiv ℂ
+      (fun w : Fin d → ℂ ↦ PointFn.ofSection (algebraMap A Γ(X, W) a) (of ℂ) (φ w)) b v = 0) :
+    (θ (algebraMap A (Away f) a)).snd = 0 := by
+  have jet : θ (algebraMap Γ(X, W) (Away f) (algebraMap A Γ(X, W) a)) =
+      .inl (PointFn.ofSection (algebraMap A Γ(X, W) a) (of ℂ) (φ b)) + .inr (fderiv ℂ
+        (fun w ↦ PointFn.ofSection (algebraMap A Γ(X, W) a) (of ℂ) (φ w)) b v) := by
+    refine .trans ?_ (hτ.ofSection_eq hb (algebraMap A Γ(X, W) a))
+    rw [← map_comp_assoc, ofSection_map_fromSpec]
+    simp
+  simp [IsScalarTower.algebraMap_apply A Γ(X, W) (Away f), jet, ha]
+
 /-- Let `φ` be a holomorphic immersion at `b`, let `W` be an affine open and `f` a function on it
 such that `Γ(X, W)[1/f]` is formally unramified over `A`, and let `φ b` land in the locus where `f`
 is invertible. If the functions coming from `A` are constant to first order on the family along
@@ -240,14 +261,8 @@ lemma New.Variety.eq_zero_of_fderiv_ofSection_eq_zero {A : Type*} [CommRing A] {
   obtain ⟨θ, rfl⟩ : ∃ θ : of (Away f) ⟶ of (TrivSqZeroExt ℂ ℂ),
       Spec.map θ ≫ specMap (algebraMap Γ(X, W) (Away f)) ≫ hW.fromSpec = τ :=
     landsIn_opensRange.1 (hτ.landsIn hb_f)
-  have θ_snd (a : A) : (θ (algebraMap A (Away f) a)).snd = 0 := by
-    have jet : θ (algebraMap Γ(X, W) (Away f) (algebraMap A Γ(X, W) a)) =
-        .inl (PointFn.ofSection (algebraMap A Γ(X, W) a) (of ℂ) (φ b)) + .inr (fderiv ℂ
-          (fun w ↦ PointFn.ofSection (algebraMap A Γ(X, W) a) (of ℂ) (φ w)) b v) := by
-      refine .trans ?_ (hτ.ofSection_eq hb (algebraMap A Γ(X, W) a))
-      rw [← map_comp_assoc, ofSection_map_fromSpec]
-      simp
-    simp [IsScalarTower.algebraMap_apply A Γ(X, W) (Away f), jet, hA]
+  have θ_snd (a : A) : (θ (algebraMap A (Away f) a)).snd = 0 :=
+    snd_of_isJet_away_eq_zero hW hb hτ (hA a)
   have θ_eq : θ = ofHom ((inlHom ℂ ℂ).comp ((fstHom ℂ ℂ ℂ).toRingHom.comp θ.hom)) :=
     hom_ext (eq_inl_comp_fst_of_formallyUnramified θ.hom θ_snd)
   rw [← hτ.fst_comp]

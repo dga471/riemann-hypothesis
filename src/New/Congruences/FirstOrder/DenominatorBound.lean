@@ -289,6 +289,19 @@ lemma exists_eventually_hasRootChain_mostFrobeniiAt {P : Parameters} {D : Data P
   obtain ⟨f, ⟨hf, -⟩, hf_ne⟩ := x.prop
   exact hF (eventually_exists_hasRootChain hf hf_ne h_weak (h_int x))
 
+/-- If `u` has lift trace `ψ · tr R + ∑_{e < t} cyc⁻¹ ^ e` (`HasLiftTrace`), then for every
+Galois element `g` the characteristic polynomial of `u g` is the characteristic polynomial of
+`ψ g • R g` times `∏_{i < t} (X - cyc⁻¹(g) ^ i)`. -/
+private lemma HasLiftTrace.charpoly_eq_mul {P : Parameters} {D : Data P} {ℓ : ℕ} [ThePrime ℓ]
+    {m n : Type} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
+    {ψ : AbsGal D →* PadicAlgCl ℓ} {R : GalRep ℓ D.E m} {t : ℕ} {u : GalRep ℓ D.E n}
+    (h_trace : HasLiftTrace ψ R t u) (g : AbsGal D) :
+    (u g).val.charpoly =
+      (ψ g • (R g).val).charpoly *
+        ∏ i ∈ Finset.range t, (X - C (cyclotomicInv ℓ D.E (PadicAlgCl ℓ) g ^ i)) := by
+  refine charpoly_eq_mul_of_trace_pow_add _ _ _ fun k ↦ ?_
+  simpa [_root_.smul_pow, pow_right_comm] using h_trace (g ^ k)
+
 /-- The auxiliary places of the Taylor–Wiles method. Let the types `c` form a lift setting for the
 pair of hermitian spaces `O` and the auxiliary twist `ϑ` of ramification at most `ram`, and let the
 systems of the base data `B` have integral characteristic polynomials. Let `x₀` lift the row `R` of
@@ -376,9 +389,7 @@ lemma exists_taylorWilesPlaces_hasRootChain {P : Parameters} {D : Data P} {ℓ :
   obtain ⟨Q, h_triangle, hQ : ∀ j : J, Q.frobData j ∈ W⟩ := h_places ν hν
   -- The polynomials of `x₀` are those of the twist of `R` times the chain, as the traces of all
   -- powers agree.
-  have hx₀ (g : AbsGal D) : χ x₀ g = twisted g * chain g := by
-    refine charpoly_eq_mul_of_trace_pow_add _ _ _ fun k ↦ ?_
-    simpa [_root_.smul_pow, pow_right_comm] using h_trace (g ^ k)
+  have hx₀ (g : AbsGal D) : χ x₀ g = twisted g * chain g := h_trace.charpoly_eq_mul g
   have h_good (j : J) : Q.place j ∉ badPlaces D ℓ := by
     obtain ⟨h_notMem, -⟩ := hQ j
     exact h_notMem

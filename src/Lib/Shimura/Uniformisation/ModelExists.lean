@@ -164,6 +164,39 @@ lemma exists_map_eq_and_eq_polarisationForm_of_fourierChar_eq
     simp [h_weil, ← hβ, 𝐞.map_sub_eq_div, ← ψf_coe, xiForm, frameCoords, dotProduct, mulVec]
   exact ⟨β, hβ, hR⟩
 
+/-- From the Weil-pairing identity `𝐞 (B.riemannForm (Q y) (Q z)) = ψf (ξ · zᴴ (ε mᴴ m) y)` for
+a positive Riemann form `B`, obtain a rational form matrix `β` whose polarisation form is
+`B.riemannForm` transported along `Q`, together with the invertibility of `m` and the Gram identity
+showing `m⁻¹` is a frame for `β`. -/
+private lemma exists_formMatrix_and_isUnit_of_fourierChar_eq {V : Type} [FinComplexSpace V]
+    {L : Submodule ℤ V} {B : ThetaTori.LatticeForm L} (h_pos : IsPosRiemann B)
+    (Q : RealVectors E D.Index ≃L[ℝ] V) {m : Matrix D.Index D.Index (𝔸f E)} {ε : (Ô ℚ)ˣ}
+    (h_weil : ∀ y z : D.Index → E,
+      𝐞 (LinearMap.BilinForm.congr Q.toLinearEquiv.symm B.riemannForm (toRealVectors y)
+          (toRealVectors z)) =
+        ψf E (xiForm D.ξ ((finAdeleIncl ℚ E ε • mᴴ * m) *ᵥ frameCoords 1 y) (frameCoords 1 z))) :
+    ∃ (β : Matrix D.Index D.Index E) (m' : GL D.Index (𝔸f E)),
+      m'.val = m ∧
+      m'.valᴴ * (finAdeleIncl ℚ E ε • 1) * m'.val = β.map (algebraMap E (𝔸f E)) ∧
+      LinearMap.BilinForm.congr Q.toLinearEquiv.symm B.riemannForm = polarisationForm D β := by
+  let R : LinearMap.BilinForm ℝ (RealVectors E D.Index) :=
+    LinearMap.BilinForm.congr Q.toLinearEquiv.symm B.riemannForm
+  let M : Matrix D.Index D.Index (𝔸f E) := finAdeleIncl ℚ E ε • mᴴ * m
+  obtain ⟨β, hβ, hR⟩ := exists_map_eq_and_eq_polarisationForm_of_fourierChar_eq R M h_weil
+  -- The Riemann form is nondegenerate, so `β`, then `M` and its right factor `m`, are invertible.
+  have hβ_inj : Function.Injective (of β).mulVec := by
+    intro y z h_mulVec
+    have h_eq : R (toRealVectors y) = R (toRealVectors z) :=
+      ext (denseRange_toRealVectors.eq (by simp [hR, h_mulVec]))
+    exact toRealVectors_injective
+      (R.ker_eq_bot.mp (h_pos.nondegenerate.congr Q.toLinearEquiv.symm).ker_eq_bot h_eq)
+  have hM : IsUnit M := by
+    rw [← hβ]
+    exact (mulVec_injective_iff_isUnit.mp hβ_inj).map (RingHom.mapMatrix _)
+  obtain ⟨m, rfl⟩ : IsUnit m := isUnit_of_mul_isUnit_right hM
+  -- `m⁻¹` is a frame for `β`, as `mᴴ (ε • 1) m = β`
+  exact ⟨of β, m, rfl, by simp [hβ, M], hR⟩
+
 /-- Let `x` over `ℂ` have structure map `Φ v₀` on `𝓞 E` and full structure `e`, let `u` uniformise
 `x.groupScheme` by `V`, and let `Q : (E ⊗ ℝ)ⁿ ≃ V` be a period map for `ℓ` (`i` acts as `i ℓ` at
 `v₀`, as `i` elsewhere) with `u.expMap ∘ Q` `𝓞 E`-linear, sending `y` in `Eⁿ` to the torsion point
@@ -189,29 +222,13 @@ lemma exists_torusModel_of_isPeriodMap
   obtain ⟨h_par, -⟩ := x.hasClassLaws
   obtain ⟨B, χ, θ, h_theta, h_pos⟩ := u.appell_humbert x.isProjEmbedding h_par
   obtain ⟨ε, h_weil⟩ := exists_fourierChar_riemannForm_eq_ψf_xiForm e u Q h_ev h_theta
-  let R : LinearMap.BilinForm ℝ (RealVectors E D.Index) :=
-    LinearMap.BilinForm.congr Q.toLinearEquiv.symm B.riemannForm
-  let M : Matrix D.Index D.Index (𝔸f E) := finAdeleIncl ℚ E ε • mᴴ * m
-  obtain ⟨β, hβ, hR⟩ := exists_map_eq_and_eq_polarisationForm_of_fourierChar_eq R M h_weil
-  -- The Riemann form is nondegenerate, so `β`, then `M` and its right factor `m`, are invertible.
-  have hβ_inj : Function.Injective (of β).mulVec := by
-    intro y z h_mulVec
-    have h_eq : R (toRealVectors y) = R (toRealVectors z) :=
-      ext (denseRange_toRealVectors.eq (by simp [hR, h_mulVec]))
-    exact toRealVectors_injective
-      (R.ker_eq_bot.mp (h_pos.nondegenerate.congr Q.toLinearEquiv.symm).ker_eq_bot h_eq)
-  have hM : IsUnit M := by
-    rw [← hβ]
-    exact (mulVec_injective_iff_isUnit.mp hβ_inj).map (RingHom.mapMatrix _)
-  obtain ⟨m, rfl⟩ : IsUnit m := isUnit_of_mul_isUnit_right hM
-  -- `m⁻¹` is a frame for `β`, as `mᴴ (ε • 1) m = β`
-  have h_gram : m.valᴴ * (finAdeleIncl ℚ E ε • 1) * m.val = (of β).map (algebraMap E (𝔸f E)) := by
-    simp [hβ, M]
+  obtain ⟨β, m, rfl, h_gram, hR⟩ :=
+    exists_formMatrix_and_isUnit_of_fourierChar_eq h_pos Q h_weil
   replace h_ev (y : D.Index → E) :
       e.torsionPoint (frameTorsionClass m⁻¹ y) = u.expMap (Q (toRealVectors y)) := by
     simpa [frameCoords, frameTorsionClass] using h_ev y
   refine ⟨m⁻¹,
-    { formMatrix := of β, realEquiv := Q, automorphyForm := B, isFrameFor := ⟨ε,
+    { formMatrix := β, realEquiv := Q, automorphyForm := B, isFrameFor := ⟨ε,
       gram_inv_of_gram_eq h_gram⟩
       isPeriodMap := h_per, re_symm := h_theta.isAppellHumbert.re_symm
       riemannForm_eq := congr_fun₂ hR, isPosRiemann := h_pos },

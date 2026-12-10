@@ -119,6 +119,10 @@ lemma Selmer.exists_mul_eq_algebraMap_det {A Λ : Type*} [CommRing A] [Ring Λ]
     exact hρw x i j
   · rw [map_mul ρ, hv, Algebra.algebraMap_eq_smul_one]
 
+/-- Auxiliary version of `Selmer.det_mem_of_coeff_mem` for an arbitrary `A`-algebra `Y → L`: if
+`κ : O →+* A` lifts `algebraMap O (Y → L)` and the characteristic polynomial coefficients of all
+group elements lie in the range of `algebraMap A (Y → L)`, then so does the determinant of every
+`w : O[G]`. -/
 private lemma Selmer.det_mem_of_coeff_mem_aux {A : Type*} [CommRing A] [Algebra A (Y → L)]
     (u : Y → O[G] →ₐ[O] Matrix σ σ O) (κ : O →+* A)
     (hκ : (algebraMap A (Y → L)).comp κ = algebraMap O (Y → L))

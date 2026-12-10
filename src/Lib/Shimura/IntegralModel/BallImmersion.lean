@@ -258,16 +258,13 @@ lemma ModuliPoint.exists_finite_analyticFamily_isLevelIso (D : PEL E) (ν : ℕ)
   rw [h_pt]
   simpa [a', isLevelIso_iff, mul_assoc]
 
-/-- Let `f` be an analytic family and `P` marked vectors. The map sending a parameter `p` to the
-point `U.datumPoint 𝔪 (f.ballPoint P p)` of the fibre power of the universal family `U` (the member
-of `f` at `p`, with its non-zero `𝔪`-torsion points and the points `P` translated by `p.2`) is a
-holomorphic immersion at every `p` whose base coordinate `p.1` lies in the domain of `f`. -/
-lemma UniversalFamily.isHolomorphicImmersionAt_datumPoint {f : AnalyticFamily D}
+/-- Let `f` be an analytic family and `P` marked vectors. The map sending a parameter `q` to the
+point `U.datumPoint 𝔪 (f.ballPoint P q)` of the fibre power of the universal family `U` is
+holomorphic at every `p` whose base coordinate `p.1` lies in the domain of `f`. -/
+private lemma UniversalFamily.holomorphicAt_datumPoint {f : AnalyticFamily D}
     {P : Fin ν → RealVectors E D.Index} {𝔪 : nonZeroDivisors (𝓞 E)}
     (p : BallBase D.Index × (Fin ν → BallFibre E D.Index)) (hp : p.1 ∈ f.domain) :
-    IsHolomorphicImmersionAt (fun q ↦ (U.datumPoint 𝔪 (f.ballPoint P q)).left) p := by
-  obtain ⟨h_base_hol, h_base_imm⟩ : IsHolomorphicImmersionAt (fun b ↦ (U.obj (f, b)).left) p.1 :=
-    f.isHolomorphicImmersionAt_of_holomorphicAt (U.model ⟨f, ·⟩) hp (U.holomorphic f _ hp)
+    HolomorphicAt (fun q ↦ (U.datumPoint 𝔪 (f.ballPoint P q)).left) p := by
   have h_an (w : RealVectors E D.Index) : ContDiffAt ℂ ⊤ (fun q ↦ (f.torus q.1).realEquiv w) p :=
     (f.analyticAt _ hp w).contDiffAt.fst''
   -- The uniformisation of the family at an analytic fibre coordinate `k` is holomorphic.
@@ -279,21 +276,33 @@ lemma UniversalFamily.isHolomorphicImmersionAt_datumPoint {f : AnalyticFamily D}
       (ContDiffAt.analyticAt (by fun_prop))
   -- Describe the points by the models of the family `f`; holomorphy is tested on the projections
   -- to the factors of the fibre power.
-  have h_hol : HolomorphicAt (fun q ↦ (U.datumPoint 𝔪 (f.ballPoint P q)).left) p := by
-    simp_rw [← IsPointOf.eq_datumPoint (a := f.ballPoint P _) ⟨U.model (f, _), rfl⟩]
-    refine HasGermAt.of_jointly_mono (fun l ↦ (Over.map U.base.hom).map (Limits.Pi.π _ l))
-      (fun h_eq ↦ ext (fibrePower_ext_iff.mpr ⟨?_, fun l ↦ congrArg (·.left) (h_eq l)⟩)) ?_
-      -- over the base point: `simp` leaves `Spec.map _ = ?b`, and `rfl` fixes the implicit `b`
-      (by simp; rfl)
-    · -- The projections separate points: there is at least one factor, and it sees the base.
-      simpa using congrArg (·.left ≫ U.family.total.hom) (h_eq Classical.ofNonempty)
-    · -- The torsion points and the marked points have analytic fibre coordinates.
-      rintro (l | i)
-      · -- `using!`: a torsion point is the exponential of its period only after unfolding.
-        simpa using! h_unif
-          (fun q ↦ (f.torus q.1).realEquiv (toRealVectors (ThetaTori.ratLift f.frame l.val.val)))
-            (h_an _)
-      · simpa [π] using h_unif (fun q ↦ q.2 i + (f.torus q.1).realEquiv (P i)) (by fun_prop)
+  simp_rw [← IsPointOf.eq_datumPoint (a := f.ballPoint P _) ⟨U.model (f, _), rfl⟩]
+  refine HasGermAt.of_jointly_mono (fun l ↦ (Over.map U.base.hom).map (Limits.Pi.π _ l))
+    (fun h_eq ↦ ext (fibrePower_ext_iff.mpr ⟨?_, fun l ↦ congrArg (·.left) (h_eq l)⟩)) ?_
+    -- over the base point: `simp` leaves `Spec.map _ = ?b`, and `rfl` fixes the implicit `b`
+    (by simp; rfl)
+  · -- The projections separate points: there is at least one factor, and it sees the base.
+    simpa using congrArg (·.left ≫ U.family.total.hom) (h_eq Classical.ofNonempty)
+  · -- The torsion points and the marked points have analytic fibre coordinates.
+    rintro (l | i)
+    · -- `using!`: a torsion point is the exponential of its period only after unfolding.
+      simpa using! h_unif
+        (fun q ↦ (f.torus q.1).realEquiv (toRealVectors (ThetaTori.ratLift f.frame l.val.val)))
+          (h_an _)
+    · simpa [π] using h_unif (fun q ↦ q.2 i + (f.torus q.1).realEquiv (P i)) (by fun_prop)
+
+/-- Let `f` be an analytic family and `P` marked vectors. The map sending a parameter `p` to the
+point `U.datumPoint 𝔪 (f.ballPoint P p)` of the fibre power of the universal family `U` (the member
+of `f` at `p`, with its non-zero `𝔪`-torsion points and the points `P` translated by `p.2`) is a
+holomorphic immersion at every `p` whose base coordinate `p.1` lies in the domain of `f`. -/
+lemma UniversalFamily.isHolomorphicImmersionAt_datumPoint {f : AnalyticFamily D}
+    {P : Fin ν → RealVectors E D.Index} {𝔪 : nonZeroDivisors (𝓞 E)}
+    (p : BallBase D.Index × (Fin ν → BallFibre E D.Index)) (hp : p.1 ∈ f.domain) :
+    IsHolomorphicImmersionAt (fun q ↦ (U.datumPoint 𝔪 (f.ballPoint P q)).left) p := by
+  obtain ⟨h_base_hol, h_base_imm⟩ : IsHolomorphicImmersionAt (fun b ↦ (U.obj (f, b)).left) p.1 :=
+    f.isHolomorphicImmersionAt_of_holomorphicAt (U.model ⟨f, ·⟩) hp (U.holomorphic f _ hp)
+  have h_hol : HolomorphicAt (fun q ↦ (U.datumPoint 𝔪 (f.ballPoint P q)).left) p :=
+    U.holomorphicAt_datumPoint p hp
   refine ⟨h_hol, fun (v, y) hv ↦ ?_⟩
   -- Project to the base to get `v = 0`, then to the `i`-th marked point to get `y i = 0`.
   have h_base_still : IsFirstOrderConst (fun b ↦ (U.obj (f, b)).left) p.1

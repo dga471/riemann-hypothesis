@@ -571,8 +571,8 @@ lemma New.Selmer.normLength_dualDefect_le_of_noMultipleNear {Q m h μ G b δ η 
   -- `n` jumps lie in `[-η, η]`, it is at most `f (n (16 (v + 1) + 1) + 3 rank L · (W + 1))` times
   -- the length of `O / ℓ`.
   obtain ⟨h_zero, h_defect_le⟩ :=
-    k.dualDefect_eq_zero_and_dualDefect_le ζ h_open h_un (by omega) h_height (by omega) h_far h_gap
-      hL hU hU'
+    k.dualDefect_eq_zero_and_dualDefect_le ζ h_open h_un (by omega)
+      (fun i ↦ ⟨h_height i, h_far i, h_gap i⟩) (by omega) hL hU hU'
   by_cases h_few : h / 5 ≤ v ∧ HasFewLowJumps L h μ η U U'
   · -- At most `μ` low jumps, and `⌊h / 5⌋ ≤ v`: the bound `h_defect_le` is at most
     -- `f (33 μ v + 3 rank L · K)` times the length of `O / ℓ`, and `f` is the index.

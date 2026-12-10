@@ -338,12 +338,10 @@ lemma tiedSelmer_le_of_slope_eq_zero (ha : a ∣ ℓ ^ M) (h_slope : ∀ v ∈ J
     T.tiedSelmer J J x i a ≤ selmerModule T.ρ T.places T.classRelations (QuotSpan a) := by
   classical
   intro c hc
-  obtain ⟨-, -, h_ties : c ∈ obeying (tieRelations J x i) (QuotSpan a), -⟩ :=
-    mem_selmerModule_iff.1 (mem_selmerModule_of_subset hc Set.subset_union_right .rfl)
   -- The ties at `v` and at its conjugate have slope `0`.
   have h_zero (v : FinPlace E) (hv : v ∈ J) (b : Bool) :
       c (idOrConjInv b (x v).1.tameGenerator) = 0 := by
-    rw [mem_obeying_tieRelations_iff.1 h_ties v hv b, h_slope v hv, zero_smul]
+    rw [T.apply_tameGenerator_eq hc hv b, h_slope v hv, zero_smul]
   have h_ker : c ∈ ker (pi fun v : ↥(J \ ∅) ↦ evalConjPair (O := O) (x v).1.tameGenerator) := by
     ext ⟨v, hv⟩ ⟨b, k⟩
     exact congrFun (h_zero v (sdiff_subset hv) b) k
@@ -390,12 +388,8 @@ lemma tiedSelmer_update_le {P : FinPlace E} {l : AuxPrimeData E (ℓ ^ N)} (hP :
     rintro r ⟨⟨⟨v, hv⟩, b⟩, rfl⟩
     exact ⟨(⟨v, mem_insert_of_mem hv⟩, b), by simp [ne_of_mem_of_not_mem hv hP]⟩
   have h_new (b : Bool) : c (idOrConjInv b l.tameGenerator) = s j • c (idOrConjInv b l.frob) := by
-    have h_rel : Finsupp.single (idOrConjInv b l.tameGenerator) 1 -
-        Finsupp.single (idOrConjInv b l.frob) (s j • 1) ∈
-          tieRelations (n := n) (insert P J) (update x P (l, s)) j :=
-      ⟨(⟨P, mem_insert_self P J⟩, b), by simp⟩
-    obtain ⟨-, -, h_obey, -⟩ := mem_selmerModule_iff.1 hc
-    simpa [sub_eq_zero, funext_iff, Matrix.one_apply] using mem_obeying.1 h_obey _ (.inr h_rel)
+    simpa only [Function.update_self] using
+      T.apply_tameGenerator_eq hc (mem_insert_self P J) b
   refine ⟨mem_selmerModule_of_subset hc (Set.union_subset_union_right _ h_old) .rfl, ?_⟩
   ext ⟨b, k⟩
   simp [evalConjPair_apply, h_new b]

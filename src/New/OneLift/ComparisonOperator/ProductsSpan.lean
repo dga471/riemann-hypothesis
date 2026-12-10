@@ -405,6 +405,45 @@ lemma firstMinimum_paddedSpace (g : New.G D.E (D.signsW j)) :
       (fun _ _ ↦ rfl), inf_idem]
   exact inf_eq_left.2 Space.firstMinimum_le_one
 
+/-- The finite datum on `W♭` supported on the inclusion matrix `inclMatrix _ e` modulo `ϖ²`. -/
+private noncomputable abbrev flatDatum (e : D.CarrierIndex ↪ D.FlatIndex) :
+    Matrix D.FlatIndex D.CarrierIndex (D.untwistedModulus 2).ResidueRing → ℂ :=
+  Pi.single (inclMatrix (D.untwistedModulus 2).ResidueRing e) 1
+
+/-- The product of determinants on `W♭` formed from the short basis rows `D.shortRows r`. -/
+private noncomputable abbrev flatRowPoly (r : D.RowChoice) :
+    MvPolynomial (D.Φ × D.FlatIndex × D.CarrierIndex) ℂ :=
+  pairedDetProd (fun τ a b ↦ .X (τ, a, inl b)) fun w k ↦
+    ((D.shortRows r).map (Φ w)).submatrix (r.rows w k) id
+
+/-- Reproduction on `(S, W♭)`: the translates of the power of one minor lie in the span of the
+products of determinants formed with the short basis `shortRows` of each class. -/
+private lemma exists_reproducing_flatKernel {o : D.CarrierIndex → ℤ}
+    (ho : IsPosFirstOrder (1 ⊕ᵥ -1) o)
+    (h_int : MeasureTheory.Integrable (holMinorsPi (1 ⊕ᵥ -1) (flatKernelWeight D)))
+    (h_card : 2 * card D.CarrierIndex < card D.FlatIndex)
+    (e : D.CarrierIndex ↪ D.FlatIndex) (g₁ : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) :
+    ∃ c : D.RowChoice → ℂ,
+      ∀ ψ ∈ rapidOfLevel (signedSpace D.E (1 ⊕ᵥ -1)) (D.piM ^ 2),
+        ∫ h : GInf D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ),
+          ψ (g₁ * (h, 1)) * holMinorsPi (1 ⊕ᵥ -1) (flatKernelWeight D) h =
+        ∑ r, c r * ∫ x, ψ x *
+          modKernelStdSpace (signedSpace D.E (1 ⊕ᵥ -1)) (upsilonU1 ^ D.m) 1
+            (D.untwistedModulus 2) (flatDatum e) (flatRowPoly r) x r.classRep
+            ∂(signedSpace D.E (1 ⊕ᵥ -1)).quotMeasure := by
+  have h_weight : flatKernelWeight D =
+      fun _ ↦ (-D.reducedHalfGap ⊕ᵥ card D.FlatIndex : D.CarrierIndex → ℤ) := by
+    ext w (_ | _) <;> simp [flatKernelWeight]
+  rw [h_weight] at h_int ⊢
+  obtain ⟨minor_ne, minor_hol⟩ := prod_variableMinor_mem_holomorphicData (E := D.E) ho
+    (Function.Embedding.inl.trans e) D.reducedHalfGap fun _ ↦ D.m
+  have h_unit (r : D.RowChoice) : IsUnit (D.shortRows r) := by simp [shortRows]
+  exact reproducing_formula_modKernel ho D.ideal_untwistedModulus_eq_span
+    (nonempty_modulus_places (ϑ := TameChar.one) (b := false)) (signedSpace D.E (1 ⊕ᵥ -1))
+    (hasWeight_upsilonU1_pow D.m) .one (by simp [IsKDominant]) h_int
+    h_card e minor_ne minor_hol (fun p rows ↦ flatRowPoly (p, rows))
+    (fun p ↦ realPairWeil_mem_span_pairedDetProd _ (h_unit (p, 0)) _ _) g₁
+
 /-- Step 1 of the proof that products span. Let `1 ≤ j ≤ m`, let `W_j` be the diagonal space with
 signs `D.signsW j`, let `W̃ = paddedSpace j` be its sum with a definite space of each sign, and let
 `S = signedSpace D.E (1 ⊕ᵥ -1)` be the space of signature `(2 m, m)`. Assume that the order `o` puts
@@ -442,11 +481,8 @@ lemma exists_sum_choiceFn_eq_integral {o : D.CarrierIndex → ℤ} (ho : IsPosFi
     omega
   obtain ⟨e⟩ : Nonempty (D.CarrierIndex ↪ D.FlatIndex) :=
     Function.Embedding.nonempty_of_card_le (by omega)
-  let δ : Matrix D.FlatIndex D.CarrierIndex 𝔪.ResidueRing → ℂ :=
-    Pi.single (inclMatrix 𝔪.ResidueRing e) 1
-  let Q (r : D.RowChoice) : MvPolynomial (D.Φ × D.FlatIndex × D.CarrierIndex) ℂ :=
-    pairedDetProd (fun τ a b ↦ .X (τ, a, inl b)) fun w k ↦
-      ((D.shortRows r).map (Φ w)).submatrix (r.rows w k) id
+  let δ : Matrix D.FlatIndex D.CarrierIndex 𝔪.ResidueRing → ℂ := flatDatum e
+  let Q (r : D.RowChoice) : MvPolynomial (D.Φ × D.FlatIndex × D.CarrierIndex) ℂ := flatRowPoly r
   -- The kernels on `(S, W̃)`, on `(S, W♭)` and on `(S, W̃ ⊕ W♭)`.
   let θ₁ (g : New.G D.E (D.signsW j)) (x : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) : ℂ :=
     modKernel S (paddedSpace j) (upsilonU1 ^ D.m) (carrierChar j) 𝔪 Ψ (paddedMinorProd j) x
@@ -466,19 +502,8 @@ lemma exists_sum_choiceFn_eq_integral {o : D.CarrierIndex → ℤ} (ho : IsPosFi
   obtain ⟨c, h_repro⟩ : ∃ c : D.RowChoice → ℂ, ∀ ψ ∈ rapidOfLevel S (D.piM ^ 2),
       ∫ h : GInf D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ),
         ψ (g₁ * (h, 1)) * holMinorsPi (1 ⊕ᵥ -1) (flatKernelWeight D) h =
-      ∑ r, c r * ∫ x, ψ x * θ₂ r x ∂S.quotMeasure := by
-    have h_weight : flatKernelWeight D =
-        fun _ ↦ (-D.reducedHalfGap ⊕ᵥ card D.FlatIndex : D.CarrierIndex → ℤ) := by
-      ext w (_ | _) <;> simp [flatKernelWeight]
-    rw [h_weight] at h_int ⊢
-    obtain ⟨minor_ne, minor_hol⟩ := prod_variableMinor_mem_holomorphicData (E := D.E) ho
-      (Function.Embedding.inl.trans e) D.reducedHalfGap fun _ ↦ D.m
-    have h_unit (r : D.RowChoice) : IsUnit (D.shortRows r) := by simp [shortRows]
-    exact reproducing_formula_modKernel ho D.ideal_untwistedModulus_eq_span
-      (nonempty_modulus_places (ϑ := TameChar.one) (b := false)) S (hasWeight_upsilonU1_pow D.m)
-      .one (by simp [IsKDominant]) h_int
-      h_card e minor_ne minor_hol (fun p rows ↦ Q (p, rows))
-      (fun p ↦ realPairWeil_mem_span_pairedDetProd _ (h_unit (p, 0)) _ _) g₁
+      ∑ r, c r * ∫ x, ψ x * θ₂ r x ∂S.quotMeasure :=
+    exists_reproducing_flatKernel ho h_int h_card e g₁
   -- The product of `Ψ` with the datum `δ` is a combination of additive characters.
   obtain ⟨f, h_fourier⟩ : ∃ f : Matrix D.CarrierIndex (FirstFactorIndex j) 𝔪.ResidueRing → ℂ,
       ∑ Λ, f Λ • traceChar Λ = fun z ↦ Ψ z.toRows₁ * δ z.toRows₂ :=

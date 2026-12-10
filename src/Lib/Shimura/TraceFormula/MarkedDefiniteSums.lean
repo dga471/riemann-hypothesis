@@ -558,6 +558,7 @@ abbrev blockPoint (Y : Multiplicative (Matrix n n (LocField w₀.val))) :
     MarkedTriple (levelGU n 𝔑) n :=
   markedTriple (levelGU n 𝔑) (x * conjAtSplit w₀ (splittingRadical (localAut w₀ y x) Y)) y μ
 
+/-- The block `tripleBlock (levelGU n 𝔑) w₀ x y μ` is the range of `blockPoint 𝔑 w₀ x y μ`. -/
 lemma tripleBlock_eq_range_blockPoint :
     tripleBlock (levelGU n 𝔑) w₀ x y μ = range (blockPoint 𝔑 w₀ x y μ) := rfl
 

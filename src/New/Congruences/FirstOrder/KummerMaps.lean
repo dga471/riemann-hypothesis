@@ -283,15 +283,10 @@ variable (ℓ E) in
 def cyclotomicPlusMod (ν : ℕ) : Gal(Ω/maximalRealSubfield E) →* (ZMod (ℓ ^ ν))ˣ :=
   (Units.map (toZModPow ν).toMonoidHom).comp (cyclotomicPlus ℓ E)
 
-/-- Expresses `cyclotomicPlusMod ℓ E ν g` via `cyclotomicCharMod Ω (ℓ ^ ν) (ofGalPlus g)`,
-used in `cyclotomicKerPlus_le_ker`, `IsKummerMap.hasKummerType`, and `comp_ofGalPlus_mem_Z1`. -/
 lemma cyclotomicPlusMod_apply (ν : ℕ) (g : Gal(Ω/maximalRealSubfield E)) :
     cyclotomicPlusMod ℓ E ν g = cyclotomicCharMod Ω (ℓ ^ ν) (ofGalPlus g) := by
   simp [cyclotomicPlusMod, cyclotomicCharMod_prime_pow_eq, cyclotomicPlus_apply]
 
-/-- Shows that the open subgroup `cyclotomicKerPlus ℓ E ν` lies in the kernel of
-`cyclotomicPlusMod ℓ E ν`, yielding openness of the kernel and trivial action on
-`tateTwistPlus`. -/
 lemma cyclotomicKerPlus_le_ker (ν : ℕ) :
     (cyclotomicKerPlus ℓ E ν).toSubgroup ≤ (cyclotomicPlusMod ℓ E ν).ker := by
   intro g hg

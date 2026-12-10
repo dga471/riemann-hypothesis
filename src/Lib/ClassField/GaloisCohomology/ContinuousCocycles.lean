@@ -314,11 +314,15 @@ lemma QZChar.apply_mul (χ : QZChar G) (g h : G) :
     (χ : G → QZ) (g * h) = (χ : G → QZ) g + (χ : G → QZ) h := by
   simpa using χ.prop.right g h
 
+/-- The underlying function of a continuous `ℚ/ℤ`-character `χ : QZChar G` is continuous. -/
+@[fun_prop]
+lemma QZChar.continuous_val (χ : QZChar G) : Continuous χ.val :=
+  χ.prop.1
+
 /-- For a continuous character `χ : G → ℚ/ℤ` and an invariant `w` of `ρ`, the function
 `(g, h) ↦ carry (χ g) (χ h) • w` on `G × G` is a continuous 2-cocycle of `ρ`. -/
 lemma carry_smul_mem_Z2 (χ : QZChar G) (w : ρ.invariants) :
     (fun p : G × G ↦ ((χ : G → QZ) p.fst).carry ((χ : G → QZ) p.snd) • (w : M)) ∈ Z2 ρ := by
-  have hχ_cont : Continuous (χ : G → QZ) := χ.prop.left
   refine ⟨by fun_prop, fun g h k ↦ ?_⟩
   set f : G → QZ := (χ : G → QZ)
   change (f (g * h)).carry (f k) • (w : M) =
@@ -416,7 +420,7 @@ lemma QZChar.toHom_apply (g : Γ) : toHom χ g = Multiplicative.ofAdd ((χ : Γ 
 
 /-- The kernel of a continuous character `χ : Γ → ℚ/ℤ` is closed in `Γ`. -/
 lemma QZChar.isClosed_ker : IsClosed (QZChar.ker χ : Set Γ) :=
-  (isClosed_discrete {0}).preimage χ.prop.left
+  (isClosed_discrete {0}).preimage (QZChar.continuous_val χ)
 
 /-- The homomorphism induced by the continuous character `χ` on the topological abelianisation of
 `Γ`, with values in `ℚ/ℤ` written multiplicatively. -/

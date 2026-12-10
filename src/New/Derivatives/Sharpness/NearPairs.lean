@@ -259,20 +259,26 @@ than `x` and `k`. -/
 lemma x_pow_le_lossFactorCount : D.x ^ 42 ≤ D.lossFactorCount :=
   (D.le_of_hasLogBound : D.x ^ 42 ≤ (⌈6 * D.b / D.k⌉₊ : ℝ))
 
+/-- If `3 ≤ p` and `n ≤ 2 * exp L`, then `n < p ^ (⌈L⌉₊ + 1)`: the number of digits of `n` in base
+`p ≥ e` is at most `⌈L⌉₊ + 1`. -/
+private lemma lt_pow_ceil_add_one_of_le_two_mul_exp {p n : ℕ} {L : ℝ} (hp3 : 3 ≤ p)
+    (hn : (n : ℝ) ≤ 2 * exp L) : n < p ^ (⌈L⌉₊ + 1) := by
+  rify
+  calc (n : ℝ) ≤ 2 * exp L := hn
+    _ < exp 1 * exp L := mul_lt_mul_of_pos_right exp_one_gt_two (exp_pos _)
+    _ ≤ exp 1 ^ (⌈L⌉₊ + 1) := by grw [_root_.pow_succ', exp_one_pow, ← le_ceil]
+    _ ≤ p ^ (⌈L⌉₊ + 1) := by grw [exp_one_lt_three.le, ← hp3, cast_ofNat]
+
 /-- Legendre's formula up to `O(log b)`: for `n ≤ 2 b` and `p ≥ 3`, the `p`-adic valuation
 `v(n!) = padicValNat p n!` lies between `n / (p - 1) - (log b + 2)` and `n / (p - 1)`; here `b` is
 the size parameter of the data `D` and `D.logB = log b`. -/
 lemma padicValNat_factorial_mem_Icc_of_le {p : ℕ} [Fact p.Prime] (hp3 : 3 ≤ p) {n : ℕ}
     (hn : n ≤ 2 * D.b) :
     (padicValNat p n ! : ℝ) ∈ Set.Icc (n / (p - 1) - (D.logB + 2)) (n / (p - 1) : ℝ) := by
-  -- The number of digits of `n` in base `p ≥ e` is at most `⌈log b⌉ + 1`.
   have h_logB : 0 ≤ D.logB := (HasLogBound.pos D).le
-  have h_digits : n < p ^ (⌈D.logB⌉₊ + 1) := by
-    rify
-    calc (n : ℝ) ≤ 2 * exp D.logB := hn -- by the definition of `b`
-      _ < exp 1 * exp D.logB := mul_lt_mul_of_pos_right exp_one_gt_two (exp_pos _)
-      _ ≤ exp 1 ^ (⌈D.logB⌉₊ + 1) := by grw [_root_.pow_succ', exp_one_pow, ← le_ceil]
-      _ ≤ p ^ (⌈D.logB⌉₊ + 1) := by grw [exp_one_lt_three.le, ← hp3, cast_ofNat]
+  -- The number of digits of `n` in base `p ≥ e` is at most `⌈log b⌉ + 1`.
+  have h_digits : n < p ^ (⌈D.logB⌉₊ + 1) :=
+    lt_pow_ceil_add_one_of_le_two_mul_exp hp3 hn -- by the definition of `b`
   refine Set.Icc_subset_Icc_left ?_ (padicValNat_factorial_mem_Icc h_digits)
   push_cast
   linarith only [ceil_lt_add_one h_logB]

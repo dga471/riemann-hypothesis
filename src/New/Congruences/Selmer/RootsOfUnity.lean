@@ -56,36 +56,27 @@ private def intQpBarEquivValuationSubring (ℓ : ℕ) [ThePrime ℓ] :
 
 /-- The order-preserving additive map `ℝ≥0∞ →+ WithTop ℝ` sending `⊤` to `⊤` and finite values to
 their real coercions. -/
-private def ennrealToWithTop : ℝ≥0∞ →+ WithTop ℝ where
-  toFun a := if a = ⊤ then ⊤ else (a.toReal : ℝ)
-  map_zero' := by simp
-  map_add' a b := by
-    cases a with
-    | top => simp
-    | coe a =>
-      cases b with
-      | top => simp
-      | coe b => simp [← ENNReal.coe_add, ← WithTop.coe_add]
+private abbrev ennrealToWithTop : ℝ≥0∞ →+ WithTop ℝ :=
+  NNReal.toRealHom.toAddMonoidHom.withTopMap
 
 /-- `ennrealToWithTop` preserves and reflects the order: `ennrealToWithTop a ≤ ennrealToWithTop b`
 if and only if `a ≤ b`. -/
 private lemma ennrealToWithTop_le_iff {a b : ℝ≥0∞} :
-    ennrealToWithTop a ≤ ennrealToWithTop b ↔ a ≤ b := by
-  cases a with
-  | top => cases b <;> simp [ennrealToWithTop]
-  | coe a => cases b <;> simp [ennrealToWithTop]
+    ennrealToWithTop a ≤ ennrealToWithTop b ↔ a ≤ b :=
+  WithTop.map_le_iff _ NNReal.coe_le_coe
 
 /-- On elements of `PadicAlgCl ℓ` with `‖z‖ ≤ 1`, `normAddVal ℓ z` agrees with
 `ennrealToWithTop (ellVal z)`. -/
 private lemma normAddVal_eq_ennrealToWithTop_ellVal {z : PadicAlgCl ℓ} (hz : ‖z‖ ≤ 1) :
     normAddVal ℓ z = ennrealToWithTop (ellVal z) := by
   by_cases h0 : ‖z‖ = 0
-  · simp [normAddVal, ellVal, h0, ennrealToWithTop,
-      (AddValuation.ofNorm_eq_top_iff TauCeti.one_lt_natCast_p).2 h0]
+  · rw [(AddValuation.ofNorm_eq_top_iff TauCeti.one_lt_natCast_p).2 h0, ellVal, ite_eq_left h0]
+    rfl
   · have hnn : 0 ≤ -Real.logb ℓ ‖z‖ :=
       neg_nonneg.2 (Real.logb_nonpos TauCeti.one_lt_natCast_p (norm_nonneg z) hz)
-    rw [AddValuation.ofNorm_of_norm_ne_zero TauCeti.one_lt_natCast_p h0]
-    simp [ellVal, ennrealToWithTop, h0, ENNReal.toReal_ofReal hnn]
+    rw [AddValuation.ofNorm_of_norm_ne_zero TauCeti.one_lt_natCast_p h0, ellVal, ite_eq_right h0,
+      ENNReal.ofReal]
+    exact congrArg WithTop.some (Real.coe_toNNReal _ hnn).symm
 
 /-- Let a natural number s₀, a rational ρ > 0, β ≥ 0 and ε > 0 be given. There is an h₀
 with the following property. Let P i be finitely many polynomials over ℤ̄_ℓ = intQpBar ℓ in one
@@ -106,7 +97,7 @@ theorem exists_rootsOfUnity_ellVal_eval_le_add (s₀ : ℕ) {ρ : ℚ≥0} (hρ 
           ellVal (MvPolynomial.eval (x i) (P i)).val + ε := by
   let e : intQpBar ℓ ≃+* (normAddVal ℓ).toValuation.valuationSubring :=
     intQpBarEquivValuationSubring ℓ
-  have htoW_coe (r : ℝ≥0) : ennrealToWithTop (r : ℝ≥0∞) = (r : ℝ) := by simp [ennrealToWithTop]
+  have htoW_coe (r : ℝ≥0) : ennrealToWithTop (r : ℝ≥0∞) = (r : ℝ) := rfl
   have htoW_rat : ennrealToWithTop ((ρ : ℝ≥0) : ℝ≥0∞) = (ρ : ℝ) := by
     rw [htoW_coe]; norm_cast
   obtain ⟨h₀, hmain⟩ := TauCeti.exists_rootsOfUnity_ofNorm_eval_le_add (p := ℓ) s₀ hρ β hε
@@ -114,11 +105,7 @@ theorem exists_rootsOfUnity_ellVal_eval_le_add (s₀ : ℕ) {ρ : ℚ≥0} (hρ 
   have heval (i : ι) (y : σ → intQpBar ℓ) :
       (MvPolynomial.eval (fun j ↦ e (y j)) (MvPolynomial.map e.toRingHom (P i)) : PadicAlgCl ℓ) =
         (MvPolynomial.eval y (P i) : PadicAlgCl ℓ) := by
-    have h1 : MvPolynomial.eval (fun j ↦ e (y j)) (MvPolynomial.map e.toRingHom (P i)) =
-        e (MvPolynomial.eval y (P i)) := by
-      rw [MvPolynomial.eval_map]
-      exact (MvPolynomial.hom_eval₂ (P i) (RingHom.id _) e.toRingHom y).symm
-    exact congrArg Subtype.val h1
+    exact congrArg Subtype.val (MvPolynomial.map_eval e.toRingHom y (P i)).symm
   obtain ⟨ζ', hpow', hval', heach'⟩ := hmain σ ι
     (fun i ↦ MvPolynomial.map e.toRingHom (P i)) (fun i j ↦ e (x i j)) hσ
     (fun i j ↦ by

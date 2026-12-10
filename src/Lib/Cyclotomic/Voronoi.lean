@@ -56,8 +56,6 @@ by a character χ mod N, takes c ≡ 1 mod N and uses the primorial-scaled value
 
 open Finset DirichletCharacter Nat Polynomial NeZero ZMod
 
-/-- Deduces `a.Coprime b` from `a ≡ 1 [MOD b]`, used in `DerivativeCocycles.lean`
-(`sum_commutatorLog_eq_of_isJacobiFamily`). -/
 lemma Nat.ModEq.coprime_of_modEq_one {a b : ℕ} (h : a ≡ 1 [MOD b]) : a.Coprime b := by
   simpa using h.gcd_eq
 
@@ -191,6 +189,20 @@ lemma sum_range_mul_eq_sum_sum {α : Type*} [AddCommMonoid α] (F : ℕ → α) 
   rw [Finset.sum_range_mul_eq_sum_sum, Finset.sum_comm]
   simp only [Nat.add_comm, Nat.mul_comm]
 
+/-- Grouping a character-twisted power sum over `0 ≤ t < N m` by residue classes modulo `N`
+rewrites `c * ∑_{t < N m} χ(t) t ^ k - m * (d * ∑_{a : ZMod N} χ(a) f(a))` as a single sum over
+`a : ZMod N`. -/
+private lemma mul_sum_char_pow_sub_eq_sum_zmod {O : Type*} [CommRing O]
+    (χ : DirichletCharacter O N) (k m : ℕ) (c d : O) (f : ZMod N → O) :
+    c * ∑ t ∈ range (N * m), χ t * (t : O) ^ k - m * (d * ∑ a : ZMod N, χ a * f a) =
+      ∑ a : ZMod N, χ a * (c * ∑ i ∈ range m, ((a.val : O) + i * N) ^ k - d * f a * m) := by
+  rw [sum_range_mul_eq_sum_sum, ← sum_val_eq_sum_range (n := N), mul_sum, mul_sum, mul_sum,
+    ← sum_sub_distrib]
+  refine sum_congr rfl fun a _ ↦ ?_
+  simp only [Nat.cast_add, Nat.cast_mul, natCast_self, mul_zero, add_zero, natCast_zmod_val,
+    ← mul_sum]
+  ring
+
 /-- Power-sum congruence twisted by a Dirichlet character `χ` modulo `N`, scaled by
 `primorial (e + 2) * (e + 2)`: for any `m : ℕ` and commutative ring `O`,
 `P_{e+2} (e + 2) ∑_{t < N m} χ(t) t ^ (e + 1) ≡ m (e + 2) ∑_{a : ZMod N} χ(a) β(a)` modulo `m²`,
@@ -210,13 +222,8 @@ private lemma sq_dvd_primorial_mul_sum_char_pow_sub {O : Type*} [CommRing O]
         m * ((e + 2) * ∑ a : ZMod N, χ a * TauCeti.primorialBernoulli N (e + 1) a) =
       ∑ a : ZMod N, χ a *
         (primorial (e + 2) * (e + 2) * ∑ i ∈ range m, ((a.val : O) + i * N) ^ (e + 1) -
-          (e + 2) * TauCeti.primorialBernoulli N (e + 1) a * m) := by
-    rw [sum_range_mul_eq_sum_sum, ← sum_val_eq_sum_range (n := N), mul_sum, mul_sum, mul_sum,
-      ← sum_sub_distrib]
-    refine sum_congr rfl fun a _ ↦ ?_
-    simp only [Nat.cast_add, Nat.cast_mul, natCast_self, mul_zero, add_zero, natCast_zmod_val,
-      ← mul_sum]
-    ring
+          (e + 2) * TauCeti.primorialBernoulli N (e + 1) a * m) :=
+    mul_sum_char_pow_sub_eq_sum_zmod N χ (e + 1) m _ _ _
   simpa only [h_split] using dvd_sum fun a _ ↦ h_class a
 
 /-- Voronoi's congruence for the Stickelberger sums, scaled by `P_{e+2} * (e + 2)`, where

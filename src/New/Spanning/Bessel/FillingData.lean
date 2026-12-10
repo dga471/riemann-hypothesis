@@ -77,8 +77,6 @@ open MeasureTheory Matrix Finset Fintype Filling RealPlace DiscreteSeries Norms.
 
 variable {P : Parameters} (D : Data P)
 
-lemma card_X₀ : Fintype.card (D.X 0) = D.k := by grind [card_X, n]
-
 /-- Existence of an orthonormal frame with the signs of `Y₀`. -/
 lemma nonempty_unitarySignFrameY : Nonempty (UnitarySignFrame D.shape (D.signsY 0 ·)) := by
   -- For a string of length `2 ϱ + 1`, `exists_conjTranspose_mul_gradedGram_mul_eq_signMatrix` asks

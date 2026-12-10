@@ -173,8 +173,6 @@ def integralVectors (ι : PrimePadicIso) : Submodule ι.valuationSubring V :=
   ⨅ (ξ : T) (_ : L.IsAllowed ι.prime ξ),
     (L.lattice ξ ι).comap ((L.lift ξ).restrictScalars ι.valuationSubring)
 
-/-- Membership characterization for `L.integralVectors ι`, used in
-`mem_integralVectors_targetLattice` and `exists_matrix_elim_mem_lattice`. -/
 lemma mem_integralVectors {L : TwistedLattice V T} {ι : PrimePadicIso} {y : V} :
     y ∈ L.integralVectors ι ↔ ∀ ξ : T, L.IsAllowed ι.prime ξ → L.lift ξ y ∈ L.lattice ξ ι := by
   simp [integralVectors]
@@ -358,8 +356,6 @@ def volume (ξ : T) : ℂ := (L.lift ξ).normDet ^ 2
 
 variable {L}
 
-/-- Nonvanishing of `L.volume ξ` for injective `L.lift ξ`, used in
-`covolume_add_index_nonneg_of_auxiliary_extension` and `covolume_add_index_nonneg`. -/
 lemma volume_ne_zero {ξ : T} (h_inj : Function.Injective (L.lift ξ)) : L.volume ξ ≠ 0 := by
   simp [volume, LinearMap.normDet_eq_zero_iff_ker_ne_bot, LinearMap.ker_eq_bot.2 h_inj]
 

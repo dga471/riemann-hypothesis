@@ -41,8 +41,6 @@ def nonInducedPlaces : Finset (FinPlace D.E) :=
   univ.image fun τ : D.Φ ↦ star (D.inducedPlace τ)
 
 open scoped Classical in
-/-- Places `star (D.inducedPlace τ)` in `D.nonInducedPlaces`, used in
-`isSplitLevel_nonInducedPlaces`, `map_adeleExtension_diagPoint`, and `ColengthAtLevel.lean`. -/
 lemma star_inducedPlace_mem_nonInducedPlaces (τ : D.Φ) :
     star (D.inducedPlace τ) ∈ D.nonInducedPlaces :=
   mem_image_of_mem _ (mem_univ τ)

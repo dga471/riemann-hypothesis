@@ -93,8 +93,6 @@ structure IsCutBessel (F : C(𝔰.G₁, EuclideanSpace ℂ I))
 def positionBall (𝔰 : Shape) (T : ℝ) : Set 𝔰.G₁ :=
   {x | ∀ a c : 𝔰.BesselIndex, ‖(x.val.val - 1) a c‖ ≤ T ^ (99 * 𝔰.n)}
 
-/-- Measurability of `positionBall 𝔰 T`, used in `RealBandLimits.lean` and
-`formConst_mul_setLIntegral_compl_positionBall_le` to split integrals over the ball. -/
 lemma measurableSet_positionBall (T : ℝ) : MeasurableSet (positionBall 𝔰 T) := by
   simp only [positionBall, Set.ofPred_forall]
   exact .iInter fun a ↦ .iInter fun c ↦ measurableSet_le (by fun_prop) measurable_const
@@ -189,6 +187,27 @@ lemma volumeExponent_eq :
 
 end
 
+/-- Product of `max 1 ‖∏ a ∈ range (l + 1), r a‖⁻¹` over `l < j`, used to enlarge the gauge radius
+in `exists_gauge_isHead`. -/
+private abbrev invProdWeight (j : ℕ) (r : ℕ → ℂˣ) : ℝ :=
+  ∏ l ∈ range j, max 1 ‖(∏ a ∈ range (l + 1), r a).val‖⁻¹
+
+/-- Every factor of `invProdWeight j r` is at least `1`, so `1 ≤ invProdWeight j r`. -/
+private lemma one_le_invProdWeight (j : ℕ) (r : ℕ → ℂˣ) : 1 ≤ invProdWeight j r :=
+  one_le_prod₀ fun _ _ ↦ le_max_left ..
+
+/-- The inverse modulus of each partial product `∏ a ∈ range l, r a` for `l ≤ j` is bounded by
+`invProdWeight j r`. -/
+private lemma inv_norm_prod_le_invProdWeight {j l : ℕ} (hl : l ≤ j) (r : ℕ → ℂˣ) :
+    ‖(∏ a ∈ range l, r a).val‖⁻¹ ≤ invProdWeight j r := by
+  cases l with
+  | zero => simpa using one_le_invProdWeight j r
+  | succ l =>
+    dsimp only [invProdWeight]
+    rw [← mul_prod_erase (range j) _ (mem_range.2 (Nat.lt_of_succ_le hl))]
+    exact (le_max_right 1 _).trans
+      (le_mul_of_one_le_right (by positivity) (one_le_prod₀ fun _ _ ↦ le_max_left ..))
+
 /-- For a cut Bessel function `F` of box radius ρ and lists p, q there is L ≥ ρ such that (a) p and
 q are heads of length j for the gauge of size L: the products of their first l terms, l ≤ j, have
 inverse modulus at most L; (b) L ^ K ≤ ρ ^ K times the weights `New.headWeight` R K j of p and q,
@@ -202,25 +221,19 @@ lemma exists_gauge_isHead (j : ℕ) (p q : ℕ → ℂˣ) (K : ℕ) :
   -- Take `L` directly as `ρ` times the products of `max 1 ‖δ‖⁻¹` over the partial products `δ` of
   -- `p` and `q`; each factor is at least `1`, and `L ^ K` equals the right-hand side.
   have one_le_ρ : 1 ≤ ρ := by linarith [hF.four_le]
-  let W (r : ℕ → ℂˣ) : ℝ := ∏ l ∈ range j, max 1 ‖(∏ a ∈ range (l + 1), r a).val‖⁻¹
-  have one_le_W (r : ℕ → ℂˣ) : 1 ≤ W r := one_le_prod₀ fun _ _ ↦ le_max_left ..
-  have hL : ρ ≤ ρ * (W p * W q) :=
+  have one_le_W (r : ℕ → ℂˣ) : 1 ≤ invProdWeight j r := one_le_invProdWeight j r
+  have hL : ρ ≤ ρ * (invProdWeight j p * invProdWeight j q) :=
     le_mul_of_one_le_right (by positivity) (by nlinarith [one_le_W p, one_le_W q])
-  have head_of {r : ℕ → ℂˣ} (hr : W r ≤ W p * W q) : (hF.gauge hL).IsHead j r := by
-    refine (hF.isHead_gauge_iff hL).2 fun l hl ↦
-      le_trans ?_ (hr.trans (le_mul_of_one_le_left (by positivity) one_le_ρ))
-    cases l with
-    | zero => simpa using one_le_W r
-    | succ l =>
-      dsimp only [W]
-      rw [← mul_prod_erase (range j) _ (mem_range.2 (Nat.lt_of_succ_le hl))]
-      exact (le_max_right 1 _).trans
-        (le_mul_of_one_le_right (by positivity) (one_le_prod₀ fun _ _ ↦ le_max_left ..))
+  have head_of {r : ℕ → ℂˣ} (hr : invProdWeight j r ≤ invProdWeight j p * invProdWeight j q) :
+      (hF.gauge hL).IsHead j r :=
+    (hF.isHead_gauge_iff hL).2 fun l hl ↦
+      (inv_norm_prod_le_invProdWeight hl r).trans
+        (hr.trans (le_mul_of_one_le_left (by positivity) one_le_ρ))
   have pow_W {r : ℕ → ℂˣ} {R : ℝ} (hr : ∀ l ≤ j, ‖(∏ a ∈ range l, r a).val‖ ≤ R) :
-      W r ^ K = headWeight R K j r := by
+      invProdWeight j r ^ K = headWeight R K j r := by
     rw [← prod_pow, headWeight]
     exact prod_congr rfl fun l hl ↦ by simp [← Units.coe_prod, hr (l + 1) (mem_range.1 hl)]
-  refine ⟨ρ * (W p * W q), hL,
+  refine ⟨ρ * (invProdWeight j p * invProdWeight j q), hL,
     head_of (le_mul_of_one_le_right (by positivity) (one_le_W q)),
     head_of (le_mul_of_one_le_left (by positivity) (one_le_W p)),
     fun R h_le ↦ le_of_eq ?_⟩

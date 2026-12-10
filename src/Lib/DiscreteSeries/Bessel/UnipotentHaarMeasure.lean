@@ -730,8 +730,6 @@ end
 lemma eichlerVectors_unipotentOf (q : 𝔰.UnipotentParams) : eichlerVectors (unipotentOf q) = q.1ᴴ :=
   eichlerVectors_eq_of_coe_eq (coe_unipotentOf_eq_eichlerMatrix q)
 
-/-- Recovers the `eichlerScalars` block of `unipotentOf q`, used in
-`coe_eq_eichlerMatrix_of_mem_besselU0` and `besselHaar₀_homogeneousBall`. -/
 lemma eichlerScalars_unipotentOf (q : 𝔰.UnipotentParams) :
     eichlerScalars (unipotentOf q) = (2⁻¹ : ℂ) • (q.1 * q.1ᴴ) - skewOfReal q.2 :=
   eichlerScalars_eq_of_coe_eq (coe_unipotentOf_eq_eichlerMatrix q)
@@ -810,7 +808,6 @@ theorem besselHaar₀_homogeneousBall {ρ : ℝ} (hρ : 0 < ρ) :
   rw [h_volume, h_volume, ← h_ball, ← abs_of_pos (pow_pos hρ _), ← h_det,
     ← addHaar_image_linearMap, Set.image_preimage_eq _ h_surj]
 
-/-- Supplies the `measure_ne_zero` field for the tube constructed in `exists_tube`. -/
 lemma besselHaar₀_homogeneousBall_ne_zero {ρ : ℝ} (hρ : 0 < ρ) :
     𝔰.besselHaar₀ (homogeneousBall ρ) ≠ 0 := by
   -- The ball is a neighbourhood of `1`, where ω and μ vanish.
@@ -826,8 +823,8 @@ lemma mem_homogeneousBall_of_norm_le {t : ℝ} {u : (𝔰.middleGram (1 : ℂ)).
   -- Up to sign, ω and μ are blocks of the matrix of `u`; and `t ≤ t ^ 2`, as `1 ≤ ‖u‖ ≤ t`.
   have h_block {m : Type} [Fintype m] [DecidableEq m] {e : m → 𝔰.BesselIndex} (he : Injective e) :
       ‖-((inclMatrix ℂ e)ᴴ * (u : 𝔰.G₁).val.val * 𝔰.dualCols)‖ ≤ t := by
-    grw [norm_neg, l2_opNorm_mul, l2_opNorm_mul, l2_opNorm_conjTranspose, norm_inclMatrix_le_one he,
-      norm_inclMatrix_le_one (by simp [Injective]), one_mul, mul_one, hu]
+    rw [norm_neg, conjTranspose_inclMatrix_mul_mul_inclMatrix]
+    exact (l2_opNorm_submatrix_le _ he (by simp [Injective])).trans hu
   exact ⟨h_block (by simp [Injective]), (h_block Sum.inl_injective).trans
     (le_self_pow₀ ((U.one_le_norm _).trans hu) two_ne_zero)⟩
 
@@ -851,8 +848,6 @@ lemma norm_le_of_mem_homogeneousBall {ρ : ℝ} {u : (𝔰.middleGram (1 : ℂ))
     _ ≤ 1 + ρ + ρ + ρ ^ 2 := by grw [l2_opNorm_conjTranspose, hu_ω, hu_μ]
     _ = (1 + ρ) ^ 2 := by ring
 
-/-- Compactness of `homogeneousBall ρ`, used in `exists_tube` to supply the compact
-domain `Ω` for the tube. -/
 lemma isCompact_homogeneousBall (ρ : ℝ) : IsCompact (homogeneousBall (𝔰 := 𝔰) ρ) :=
   .of_isClosed_subset ((isCompact_U_norm_le ((1 + ρ) ^ 2)).preimage_val
     (isClosed_of_entries_eq_one mem_besselU0_iff_apply)) (isClosed_homogeneousBall ρ)

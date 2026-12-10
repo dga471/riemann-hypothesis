@@ -252,6 +252,42 @@ lemma HasCellRank.abs_norm_minor_gram_linkVectors_mul_le (h_cell : S.HasCellRank
       simp [field, prod_pow, pow_mul, prod_mul_distrib, prod_div_distrib]
     grw [h_det, h_norm, termDiscNorm, ← le_max_left]
 
+/-- Given `r` rows `ρ` of the two `z`-forms that pair nondegenerately with `y` and agree with an
+integral-lift matrix `w` on `y v`, Liouville's inequality bounds `x ^ 2` by `S.linkDiscSq y v`
+times the absolute norm of the Gram determinant of the corresponding columns of
+`linkVectorPairs γ`. -/
+private lemma sq_le_linkDiscSq_mul_gram_linkVectorPairs (hs : S.Agrees s)
+    (h_term : γ ∈ S.termsOver c s c') (hx : x ≤ S.meetNorm s) {r : ℕ} (hr_eq : x ≠ 1 → r = 2)
+    {y : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) (Fin r) E} (hy_le : colSpan y ≤ link γ)
+    (v : GL (Fin r) (𝔸f E)) {w : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) (Fin r) (𝔸f E)}
+    (h_lift : HasIntegralLifts c γ w)
+    (h_forms : finAdeleMatrix (zRowBlockDiagonal (S.ratMiddle E)) * w =
+      finAdeleMatrix (zRowBlockDiagonal (S.ratMiddle E) * y) * v.val)
+    {ρ : Fin r → Unit ⊕ Unit} (hρ_inj : ρ.Injective)
+    (hρ : ((zRowBlockDiagonal (S.ratMiddle E) * y).submatrix ρ id).det ≠ 0) :
+    x ^ 2 ≤ S.linkDiscSq y v *
+      |(Algebra.norm ℚ
+        (((linkVectorPairs γ).submatrix id ρ)ᴴ * S.linkMetric *
+          ((linkVectorPairs γ).submatrix id ρ)).det : ℝ)| := by
+  let e : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) (Fin r) E := (linkVectorPairs γ).submatrix id ρ
+  have he_repr : eᴴ * S.linkMetric * y = (zRowBlockDiagonal (S.ratMiddle E) * y).submatrix ρ id :=
+    congrArg (fun A ↦ A.submatrix ρ id) (linkVectorPairs_mul_linkMetric_mul hy_le)
+  have h_pairing :
+      (1 : GL (Fin r) (𝔸f E)).valᴴ * (finAdeleMatrix (eᴴ * S.linkMetric * y) * v.val) =
+        (finAdeleMatrix (zRowBlockDiagonal (S.ratMiddle E)) * w).submatrix ρ id := by
+    rw [h_forms, he_repr, Units.val_one, conjTranspose_one, Matrix.one_mul]
+    rfl
+  have h_index :
+      IsUnit ((finAdeleMatrix (zRowBlockDiagonal (S.ratMiddle E)) * w).submatrix ρ id).det →
+      x ≤ genIndex ((finAdeleMatrix (zRowBlockDiagonal (S.ratMiddle E)) * w).submatrix ρ id).det :=
+    h_lift.le_genIndex_det_zRowBlockDiagonal hs h_term hx
+      fun h_ne ↦ hρ_inj.bijective_of_nat_card_le (by simp [hr_eq h_ne])
+  rw [← h_pairing] at h_index
+  have h_det : (eᴴ * S.linkMetric * y).det ≠ 0 := by rwa [he_repr]
+  refine (liouville_gram linkMetric_posDef e y 1 v h_det x.cast_nonneg h_index).trans_eq ?_
+  rw [Units.val_one, det_one, map_one, linkDiscSq]
+  ring
+
 /-- **The part seen by the `z`-forms.** Let `γ` have cell rank `j` and be a term over the classes
 `c`, `c'` with reduction `s`, where `s` is compatible with the unipotent character (`S.Agrees s`).
 Let the `r` columns of `y` lie in the link, where `r ≤ 2`, and `r ≤ 1` unless `j = ϱ + 1`. Let the
@@ -276,9 +312,6 @@ lemma minorNorm_sq_le_linkDiscSq_mul (hs : S.Agrees s) (h_term : γ ∈ S.termsO
   -- them, by `ρ`, that pair nondegenerately with `y`. The determinant of the pairing has index at
   -- least `x`, so the squared discriminant of the lattice is at least `x ^ 2 / D`, where `D` is
   -- the absolute norm of their Gram determinant.
-  let ε : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) (Unit ⊕ Unit) E := linkVectorPairs γ
-  have hε_repr : εᴴ * S.linkMetric * y = zRowBlockDiagonal (S.ratMiddle E) * y :=
-    linkVectorPairs_mul_linkMetric_mul hy_le
   obtain ⟨ρ, hρ⟩ : ∃ ρ : Fin r → Unit ⊕ Unit,
       ((zRowBlockDiagonal (S.ratMiddle E) * y).submatrix ρ id).det ≠ 0 :=
     not_forall.1 (TauCeti.det_eval_eq_zero_iff_not_linearIndependent.not_left.2
@@ -287,29 +320,14 @@ lemma minorNorm_sq_le_linkDiscSq_mul (hs : S.Agrees s) (h_term : γ ∈ S.termsO
     intro a b h_eq
     by_contra h_ne
     exact hρ (det_zero_of_row_eq h_ne (by simp [funext_iff, h_eq]))
-  let e : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) (Fin r) E := ε.submatrix id ρ
-  have he_repr : eᴴ * S.linkMetric * y = (zRowBlockDiagonal (S.ratMiddle E) * y).submatrix ρ id :=
-    congrArg (fun A ↦ A.submatrix ρ id) hε_repr
-  have h_pairing : (1 : GL (Fin r) (𝔸f E)).valᴴ * (finAdeleMatrix (eᴴ * S.linkMetric * y) * v.val) =
-      (finAdeleMatrix (zRowBlockDiagonal (S.ratMiddle E)) * w).submatrix ρ id := by
-    rw [h_forms, he_repr, Units.val_one, conjTranspose_one, Matrix.one_mul]
-    rfl
+  let e : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) (Fin r) E := (linkVectorPairs γ).submatrix id ρ
   have h_gram : eᴴ * S.linkMetric * e =
       ((linkVectors γ)ᴴ * S.positiveGram * linkVectors γ).submatrix
         (zFormIndex ∘ ρ) (zFormIndex ∘ ρ) :=
     congrArg (fun A ↦ A.submatrix ρ ρ) (gram_linkVectorPairs γ)
-  have h_index :
-      IsUnit ((finAdeleMatrix (zRowBlockDiagonal (S.ratMiddle E)) * w).submatrix ρ id).det →
-      x ≤ genIndex ((finAdeleMatrix (zRowBlockDiagonal (S.ratMiddle E)) * w).submatrix ρ id).det :=
-    h_lift.le_genIndex_det_zRowBlockDiagonal hs h_term hx
-      fun h_ne ↦ hρ_inj.bijective_of_nat_card_le (by simp [hr_eq h_ne])
-  rw [← h_pairing] at h_index
   set D : ℝ := |(Algebra.norm ℚ (eᴴ * S.linkMetric * e).det : ℝ)| with hD
-  have h_liouville : x ^ 2 ≤ S.linkDiscSq y v * D := by
-    have h_det : (eᴴ * S.linkMetric * y).det ≠ 0 := by rwa [he_repr]
-    refine (liouville_gram linkMetric_posDef e y 1 v h_det x.cast_nonneg h_index).trans_eq ?_
-    rw [Units.val_one, det_one, map_one, linkDiscSq]
-    ring
+  have h_liouville : x ^ 2 ≤ S.linkDiscSq y v * D :=
+    sq_le_linkDiscSq_mul_gram_linkVectorPairs hs h_term hx hr_eq hy_le v h_lift h_forms hρ_inj hρ
   have h_minor : D * S.minorNorm j γ ^ 2 ≤
       (S.termDiscNorm γ ⊔ S.N ^ numInfPlaces E * S.minorNorm j γ) ^ 2 := by
     rw [hD, h_gram]

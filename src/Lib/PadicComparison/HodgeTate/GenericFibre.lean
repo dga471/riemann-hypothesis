@@ -156,16 +156,12 @@ lemma ker_thetaGeneric_eq_span_xi :
     (WittVector.map (algebraMap OFlat c.TiltRing) xi))}
   simp [thetaGeneric, ker_map, map_span]
 
-/-- Packages surjectivity of `c.thickeningProj` and `ker c.thetaGeneric = (ξ)`, used in
-`mulMu_eq_mk_xi_mul_iff` and `exact_mulMu_proj` to prove exactness of `mulMu` and `proj`. -/
 lemma thickeningProj_surjective_and_ker_thetaGeneric :
     Surjective c.thickeningProj ∧
       ker c.thetaGeneric =
         span {algebraMap Ainf (Localization.Away (p : WittVector p c.TiltRing)) xi} :=
   ⟨c.thickeningProj_surjective, c.ker_thetaGeneric_eq_span_xi⟩
 
-/-- Square-zero nilpotency of `ker c.thickeningProj`, used in
-`mul_eq_zero_of_mem_ker_thickeningProj` and `existsUnique_lift_thickening`. -/
 lemma ker_thickeningProj_sq : ker c.thickeningProj ^ 2 = ⊥ := by
   simp [thickeningProj, ker_quotient_lift, ← Ideal.map_pow]
 
@@ -209,9 +205,6 @@ lemma existsUnique_lift_thickening :
 def uniqueLift : PadicAlgCl p →ₐ[ℤ_[p]] c.Thickening :=
   c.existsUnique_lift_thickening.exists.choose
 
-/-- Lifting property of `c.uniqueLift` for `c.genericStructureMap` along `c.thickeningProj`,
-used in `uniqueLift_comp_eq_uniqueLift_twist`, `eq_uniqueLift`, `mapThickening_uniqueLift`, and
-`proj`. -/
 lemma thickeningProj_uniqueLift (z : PadicAlgCl p) :
     c.thickeningProj (c.uniqueLift z) = c.genericStructureMap z :=
   c.existsUnique_lift_thickening.exists.choose_spec z

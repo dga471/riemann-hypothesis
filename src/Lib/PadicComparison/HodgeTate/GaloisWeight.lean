@@ -89,6 +89,14 @@ lemma algebraMap_smul_eq_twist (a : Ainf) :
   exact (congrArg (PreTilt.map p c.structureMap) (pow_one _)).trans
     (RingHom.congr_fun (PreTilt.map_comp p c.structureMap (toRingHom (Gp p) OC g)) _).symm
 
+/-- The structure map `ℂ_p → c.GenericRing` of a `p`-adic test `c` agrees with that of its
+`g`-twist on the image of any `z : ℤ_[p]`, because `g ∈ G_p` fixes `ℚ_[p]`. -/
+private lemma genericStructureMap_algebraMap_twist (z : ℤ_[p]) :
+    c.genericStructureMap (algebraMap ℤ_[p] (PadicAlgCl p) z) =
+      (twist g c).genericStructureMap (algebraMap ℤ_[p] (PadicAlgCl p) z) := by
+  rw [c.genericStructureMap_twist, UniformSpace.Completion.algEquiv_smul_coe,
+    IsScalarTower.algebraMap_apply ℤ_[p] ℚ_[p] (PadicAlgCl p), g.commutes]
+
 end PadicTest
 
 /-- Multiplying `c.thickeningProj x` by the image of `χ : ℤ_[p]` via `ℂ_p → c.GenericRing` scales
@@ -125,9 +133,8 @@ lemma thickeningOver.mulMu_twist [EmbeddedInQpBar p k] (g : Gp p) (c : PadicTest
       c'.mul_eq_zero_of_mem_ker_thickeningProj c'.thetaGeneric_mu c'.thetaGeneric_mu
   have h_scalar :
       c.genericStructureMap (algebraMap ℤ_[p] (PadicAlgCl p) χ) =
-        c'.genericStructureMap (algebraMap ℤ_[p] (PadicAlgCl p) χ) := by
-    rw [c.genericStructureMap_twist, UniformSpace.Completion.algEquiv_smul_coe,
-      IsScalarTower.algebraMap_apply ℤ_[p] ℚ_[p] (PadicAlgCl p), g.commutes]
+        c'.genericStructureMap (algebraMap ℤ_[p] (PadicAlgCl p) χ) :=
+    c.genericStructureMap_algebraMap_twist g χ
   rw [mulMu_thickeningProj, h_mu, c.algebraMap_smul_eq_twist g, h_scalar]
   let x' : c'.Thickening := x
   refine Eq.trans ?_ (mulMu_algebraMap_mul_thickeningProj c' χ x').symm

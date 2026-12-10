@@ -545,6 +545,29 @@ theorem enorm_sq_le_of_forall_mem_inner_sq_le {H : Submodule ℂ E} {V : E} {B :
   · simp [h_zero]
   exact (ENNReal.mul_le_mul_iff_left h_ne (by simp)).1 h_self
 
+/-- Inner-product bound for Schur's bound: for `u` in the span of the orbit `w`, the squared
+extended norm of `⟪u, ∫ g, z g • convolve w x g⟫` is at most
+`‖convolve w x 1‖ ^ 2 / d * (∫⁻ y, ‖z y‖ₑ ^ 2) * ‖u‖ₑ ^ 2`. -/
+private lemma IsIdempotentKernel.enorm_inner_integral_convolve_sq_le (hx : Integrable x)
+    (hψ : IsIdempotentKernel ψ) (hψ_one : ψ 1 = d) (hψ_bdd : IsBoundedMeasurable ψ)
+    (hx_conv : convolve ψ x = x) {w : G → E} {q : ℝ}
+    (hw : ∀ a b : G, ⟪w a, w b⟫_ℂ = ψ (a⁻¹ * b) / d * q)
+    (hv_bdd : IsBoundedMeasurable (convolve w x))
+    (hz : Integrable z) {u : E} (hu : u ∈ Submodule.span ℂ (Set.range w))
+    (h_inner : ⟪u, ∫ g : G, z g • convolve w x g⟫_ℂ = ∫ g : G, z g * ⟪u, convolve w x g⟫_ℂ) :
+    ‖⟪u, ∫ g : G, z g • convolve w x g⟫_ℂ‖ₑ ^ 2 ≤
+      ENNReal.ofReal (‖convolve w x 1‖ ^ 2 / d) * (∫⁻ y : G, ‖z y‖ₑ ^ 2) * ‖u‖ₑ ^ 2 := by
+  have coef_int : Integrable fun g : G ↦ ⟪u, convolve w x g⟫_ℂ :=
+    hψ.integrable_inner_convolve hx hψ_one hx_conv hw hu
+  calc
+    _ ≤ (∫⁻ g, ‖z g * ⟪u, convolve w x g⟫_ℂ‖ₑ) ^ 2 := by
+      grw [h_inner, eNorm_integral_le_lintegral_eNorm]
+    _ ≤ (∫⁻ g, ‖z g‖ₑ ^ 2) * ∫⁻ g, ‖⟪u, convolve w x g⟫_ℂ‖ₑ ^ 2 :=
+      sq_lintegral_le (hz.1.eNorm.pow_const 2) (coef_int.1.eNorm.pow_const 2) (by simp [mul_pow])
+    _ = ENNReal.ofReal (‖convolve w x 1‖ ^ 2 / d) * (∫⁻ y : G, ‖z y‖ₑ ^ 2) * ‖u‖ₑ ^ 2 := by
+      rw [hψ.lintegral_enorm_inner_convolve_sq hx hψ_one hψ_bdd hx_conv hw hv_bdd.memLp_top hu]
+      ring
+
 /-- **Schur's bound.** Let `ψ` be a bounded idempotent kernel with `ψ 1 = d`, `x` integrable with
 `ψ * x = x`, and `⟪w a, w b⟫ = ψ (a⁻¹ * b) / d * q`. The average of the translates of
 `v = convolve w x 1` against an integrable function `z` has squared norm at most
@@ -560,22 +583,12 @@ theorem IsIdempotentKernel.enorm_integral_convolve_sq_le (hx : Integrable x)
   have w_bdd : IsBoundedMeasurable w := hψ.isBoundedMeasurable_of_inner_eq hψ_one hw
   have v_bdd : IsBoundedMeasurable (convolve w x) := w_bdd.convolve_right hx
   set V : E := ∫ g : G, z g • convolve w x g
-  set B : ℝ≥0∞ := .ofReal (‖convolve w x 1‖ ^ 2 / d) * ∫⁻ y : G, ‖z y‖ₑ ^ 2 with hB
+  set B : ℝ≥0∞ := .ofReal (‖convolve w x 1‖ ^ 2 / d) * ∫⁻ y : G, ‖z y‖ₑ ^ 2
   let H : Submodule ℂ E := Submodule.span ℂ (Set.range w)
   have inner_V (u : E) : ⟪u, V⟫_ℂ = ∫ g : G, z g * ⟪u, convolve w x g⟫_ℂ := by
     simpa [inner_smul_right] using (integral_inner (𝕜 := ℂ) (v_bdd.integrable_smul hz 1) u).symm
-  have bound (u : E) (hu : u ∈ H) : ‖⟪u, V⟫_ℂ‖ₑ ^ 2 ≤ B * ‖u‖ₑ ^ 2 := by
-    have coef_int : Integrable fun g : G ↦ ⟪u, convolve w x g⟫_ℂ :=
-      hψ.integrable_inner_convolve hx hψ_one hx_conv hw hu
-    calc
-      _ ≤ (∫⁻ g, ‖z g * ⟪u, convolve w x g⟫_ℂ‖ₑ) ^ 2 := by
-        grw [inner_V, eNorm_integral_le_lintegral_eNorm]
-      _ ≤ (∫⁻ g, ‖z g‖ₑ ^ 2) * ∫⁻ g, ‖⟪u, convolve w x g⟫_ℂ‖ₑ ^ 2 :=
-        sq_lintegral_le (hz.1.eNorm.pow_const 2) (coef_int.1.eNorm.pow_const 2) (by simp [mul_pow])
-      _ = B * ‖u‖ₑ ^ 2 := by
-        rw [hψ.lintegral_enorm_inner_convolve_sq hx hψ_one hψ_bdd hx_conv hw v_bdd.memLp_top hu,
-          hB]
-        ring
+  have bound (u : E) (hu : u ∈ H) : ‖⟪u, V⟫_ℂ‖ₑ ^ 2 ≤ B * ‖u‖ₑ ^ 2 :=
+    hψ.enorm_inner_integral_convolve_sq_le hx hψ_one hψ_bdd hx_conv hw v_bdd hz hu (inner_V u)
   have V_mem : V ∈ closure (H : Set E) := by
     rw [← Submodule.topologicalClosure_coe, ← Submodule.orthogonal_orthogonal_eq_closure]
     intro u hu

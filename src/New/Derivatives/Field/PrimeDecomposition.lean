@@ -350,8 +350,6 @@ lemma star_deltaE : star (P.deltaE s) = -P.deltaE s := by
   rw [deltaE_def, ← mul_assoc, star_mul', star_differentGenPhase_mul_relDifferentGen,
     star_sqrtNegDInE, mul_neg]
 
-/-- Shows `P.deltaE s` generates `differentIdeal ℤ (𝓞 (P.E s))`, used in
-`prod_deltaE_eq_rootDiscr_pow` and `rootDisc_mem_Icc` (`ChosenPlaces.lean`). -/
 lemma differentIdeal_eq_span_deltaE : differentIdeal ℤ (𝓞 (P.E s)) = span {P.deltaE s} := by
   rw [deltaE_def, span_singleton_mul_left_unit isUnit_differentGenPhase,
     differentIdeal_eq_span_relDifferentGen_mul]
@@ -470,6 +468,17 @@ lemma isCoprime_q₀_of_not_dvd (hp_not_dvd : ¬p ∣ P.q₁ s) : IsCoprime (p :
   Nat.isCoprime_iff_coprime.2 <| hp.out.coprime_iff_not_dvd.2 fun h_dvd ↦
     hp_not_dvd (h_dvd.mul_right (towerDeg s))
 
+/-- If `(c, e)` is the identity with sign `1` or complex conjugation with sign `-1` and
+`p ∤ P.q₁ s`, then `c (P.zetaInt s) ^ p ^ n` equals the image of `P.zetaInt s` under the Galois
+element `galOfPlaceInt (P.placeOfInt s (e * p ^ n))`. -/
+private lemma apply_zetaInt_pow_eq_galOfPlaceInt (hp_not_dvd : ¬p ∣ P.q₁ s) (n : ℕ)
+    (h_sign : IsIdOrConjWithSign c e) :
+    c (P.zetaInt s) ^ p ^ n = galOfPlaceInt (P.placeOfInt s (e * p ^ n)) (P.zetaInt s) := by
+  -- At `zetaInt`: conjugation inverts it, so both sides are `ζ ^ (e * p ^ n)`.
+  have h_coprime : IsCoprime ((p : ℤ) ^ n) P.q₀ := (isCoprime_q₀_of_not_dvd hp_not_dvd).pow_left
+  rcases h_sign with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> simp [RingOfIntegers.ext_iff, ← zpow_natCast,
+    galOfPlace_placeOfInt_zeta h_coprime, galOfPlace_placeOfInt_zeta h_coprime.neg_left]
+
 /-- Let `E = P.E s`, `p ∤ q₁ = P.q₁ s` be prime, and `φ : 𝓞 E → R` a ring map to characteristic `p`.
 Let `(c, e)` be the identity with sign `1` or complex conjugation with sign `-1`. Write
 `σ v = galOfPlaceInt v` for the Galois element of the infinite place `v`. Then
@@ -491,12 +500,9 @@ lemma forall_map_galOfPlaceInt_eq_pow_iff (hp_not_dvd : ¬p ∣ P.q₁ s) (φ : 
     refine ⟨fun h_all ↦ ⟨h_all _, h_all _⟩, fun ⟨h_zeta, h_beta⟩ ↦ ?_⟩
     exact DFunLike.congr_fun (ringHom_ext_zetaInt_betaKInE (f := φ.comp (galOfPlaceInt v))
       (g := (iterateFrobenius R p n).comp (φ.comp c.toRingHom)) h_zeta h_beta)
-  -- At `zetaInt`: conjugation inverts it, so both sides are `ζ ^ (e * p ^ n)`.
   have at_zeta : c (P.zetaInt s) ^ p ^ n =
-      galOfPlaceInt (P.placeOfInt s (e * p ^ n)) (P.zetaInt s) := by
-    have h_coprime : IsCoprime ((p : ℤ) ^ n) P.q₀ := (isCoprime_q₀_of_not_dvd hp_not_dvd).pow_left
-    rcases h_sign with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> simp [RingOfIntegers.ext_iff, ← zpow_natCast,
-      galOfPlace_placeOfInt_zeta h_coprime, galOfPlace_placeOfInt_zeta h_coprime.neg_left]
+      galOfPlaceInt (P.placeOfInt s (e * p ^ n)) (P.zetaInt s) :=
+    apply_zetaInt_pow_eq_galOfPlaceInt hp_not_dvd n h_sign
   -- At `betaKInE`: Frobenius multiplies `√-d = 2 * betaKInE - 1` by `chiK P.d p`.
   have at_beta : φ (galOfPlaceInt v (P.betaKInE s)) = φ (c (P.betaKInE s)) ^ p ^ n ↔
       2 * φ (galOfPlaceInt v (P.betaKInE s)) - 1 = chiK P.d p ^ n * φ (c (P.sqrtNegDInE s)) :=

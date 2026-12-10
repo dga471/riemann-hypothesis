@@ -211,6 +211,8 @@ private lemma mem_integralU1_iff {S : Finset (FinPlace E)} {u : unitary (𝔸 E)
   Iff.rfl
 
 variable {E : Type*} [Field E] [NumberField E] in
+/-- An integral finite adele `x` reduces to `1` modulo a finite place `w` if and only if
+`Valued.v (x.val w - 1) < 1`. -/
 private lemma reduceAt_eq_one_iff {w : FinPlace E} {x : Ô E} :
     reduceAt w x = 1 ↔ Valued.v (x.val w - 1) < 1 := by
   rw [← sub_eq_zero, ← map_one (reduceAt w), ← map_sub, reduceAt_eq_zero]

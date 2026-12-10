@@ -524,6 +524,7 @@ lemma constantCoeff_subst_translatedY_subst (μ : I → X → ℂ_[p]) (G : MvPo
       (fun i : I ↦ C.constantCoeff_translatedY_subst_linearSeries (μ i)) (by simp)
   rwa [subst_sub hy, subst_C, map_sub, constantCoeff_C, sub_eq_zero] at h_sub
 
+/-- The constant term of any element of `C.multiSeriesRing μ` has `p`-adic norm at most `1`. -/
 lemma norm_constantCoeff_le_of_mem_multiSeriesRing (hH : H ∈ C.multiSeriesRing μ) :
     ‖constantCoeff H‖ ≤ 1 := by
   obtain ⟨G, rfl⟩ := C.mem_multiSeriesRing_iff.1 hH

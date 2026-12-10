@@ -271,6 +271,15 @@ private lemma exists_isOpenImmersion_specOver_ne_top_isReduced {B : Over (Spec �
     exact isReduced_of_injective _ (quotIdealMapEquivTensorQuot L (maximalIdeal R)).injective
   exact ⟨L, inferInstance, inferInstance, homMk i hτ.symm, i_open, proper, reduced⟩
 
+omit [IsLocalRing R] in
+/-- If `u : specOver R D ⟶ B` is a flat morphism to a flat scheme `B` over `Spec R`, then the
+structure map `(specOver R D).hom : Spec D ⟶ Spec R` is generalizing. -/
+private lemma generalizingMap_specOver_hom_of_flat {D : Type} [CommRing D] [Algebra R D]
+    {B : Over (Spec ⟨R⟩)} [Flat B.hom] (u : specOver R D ⟶ B) [Flat u.left] :
+    GeneralizingMap (specOver R D).hom := by
+  rw [← u.w]
+  exact generalizingMap (u.left ≫ B.hom)
+
 /-- For an abelian scheme `B` over a local ring `R`, there exists a local `R`-algebra `D` with a
 flat morphism `u : specOver R D ⟶ B` such that the maximal ideal of `R` generates the maximal ideal
 of `D` and the structure map `Spec D ⟶ Spec R` is surjective. -/
@@ -299,9 +308,7 @@ private lemma exists_flat_specOver_map_maximalIdeal_eq (B : Over (Spec ⟨R⟩))
     inferInstanceAs (Flat (Spec.map (ofHom (algebraMap L D)) ≫ i.left))
   -- The image of `Spec D` in `Spec R` is stable under generalisation and has the closed point.
   have D_surj : Surjective (specOver R D).hom := by
-    have lifts : GeneralizingMap (specOver R D).hom := by
-      rw [← u.w]
-      exact generalizingMap (u.left ≫ B.hom)
+    have lifts : GeneralizingMap (specOver R D).hom := generalizingMap_specOver_hom_of_flat u
     exact ⟨fun x ↦ lifts.stableUnderGeneralization_range (specializes_closedPoint x)
       ⟨closedPoint D, top_unique (α := PrimeSpectrum R) (le_comap_of_map_le max_eq.le)⟩⟩
   exact ⟨D, inferInstance, inferInstance, inferInstance, u, u_flat, max_eq, D_surj⟩

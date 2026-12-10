@@ -667,6 +667,36 @@ private lemma exists_mem_intVectors_inf_mulVec_eq {ι κ : Type} [Fintype ι] [D
       mulVec_sub, hmy_orth, zero_sub, neg_neg]
 
 omit [HasEnoughRootsOfUnity E 5040] in
+/-- Given a vector `v : 𝔰.κ → 𝔸f E` whose image under `S.classCoordX₀ c` is integral and whose
+products with the frame of `g = S.translateByClassReps c c' γ` lie in `M` times the isotropic
+column lattice, there is an integral vector `a : Fin 𝔰.ϱ → 𝔸f E` such that the lifted vector
+`-(S.ideleM • a) ⊕ᵥ (S.classCoordX₀ c *ᵥ v ⊕ᵥ 0)` is integral and orthogonal to the frame of `γ`. -/
+private lemma exists_lift_orthogonal_frameImage {v : 𝔰.κ → 𝔸f E}
+    (hv_int : S.classCoordX₀ c *ᵥ v ∈ intVectors (Ô E) 𝔰.MiddleIndex)
+    (hv_products :
+      ((frameMiddle (S.translateByClassReps c c' γ :
+          Matrix 𝔰.BesselIndex 𝔰.BesselIndex (𝔸f E)))ᴴ *
+        S.latticeMiddle (𝔸f E) * S.classCoordX₀ c) *ᵥ v ∈
+      S.ideleM • colLattice (Ô E)
+        (isotropicRows ((S.latticeMiddle (𝔸f E)).frameGram
+          (S.translateByClassReps c c' γ)))ᴴ) :
+    ∃ a ∈ intVectors (Ô E) (Fin 𝔰.ϱ),
+      -(S.ideleM • a) ⊕ᵥ (S.classCoordX₀ c *ᵥ v ⊕ᵥ 0) ∈ intVectors (Ô E) 𝔰.BesselIndex ∧
+      ((frameImage (S.translateByClassReps c c' γ :
+          Matrix 𝔰.BesselIndex 𝔰.BesselIndex (𝔸f E)))ᴴ *
+        (S.latticeMiddle (𝔸f E)).splitGram) *ᵥ
+        (-(S.ideleM • a) ⊕ᵥ (S.classCoordX₀ c *ᵥ v ⊕ᵥ 0)) = 0 := by
+  obtain ⟨_, ⟨a, ha, rfl⟩, h_products⟩ :=
+    (Submodule.mem_smul_pointwise_iff_exists _ _ _).1 hv_products
+  refine ⟨a, ha, ?_, ?_⟩
+  · rintro (i | i | i)
+    · exact neg_mem (mul_mem S.ideleM_mem (ha i))
+    · exact hv_int i
+    · exact zero_mem _
+  · rw [frameImage_conjTranspose_mulVec, mulVec_mulVec, mulVec_neg, mulVec_smul, neg_add_eq_zero]
+    exact h_products
+
+omit [HasEnoughRootsOfUnity E 5040] in
 /-- Let `γ` and `γ'` lie in `S.termsOver c s c'`: rational elements with `h_c⁻¹ γ h_c'` in `K` that
 reduce to `s`. Work in the coordinates in which the lattice `Λ` of `c` is that of the integral
 vectors and `γ'` acts by `k = S.translateByClassReps c c' γ'`. Take `v` in `S.commonPart c c' γ γ'`,
@@ -693,27 +723,14 @@ lemma map_commonPart_le (h_over : γ ∈ S.termsOver c s c') (h_over' : γ' ∈ 
   -- `γ'`. So `v = M a + M w + m y` with `w = -M⁻¹ (m - 1) y` integral.
   rintro _ ⟨v, h_mem, rfl⟩
   obtain ⟨hv, hv_int, hv_products⟩ := h_mem
-  let g : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (𝔸f E) := S.translateByClassReps c c' γ
   let g' : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (𝔸f E) := S.translateByClassReps c c' γ'
   let m : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (𝔸f E) := S.translateByClassReps c c (γ' * γ⁻¹)
-  obtain ⟨a, ha, h_products⟩ : ∃ a ∈ intVectors (Ô E) (Fin 𝔰.ϱ),
-      S.ideleM • (isotropicRows ((S.latticeMiddle (𝔸f E)).frameGram g))ᴴ *ᵥ a =
-        ((frameMiddle g)ᴴ * S.latticeMiddle (𝔸f E) * S.classCoordX₀ c) *ᵥ v := by
-    obtain ⟨_, ⟨a, ha, rfl⟩, h_products⟩ :=
-      (Submodule.mem_smul_pointwise_iff_exists _ _ _).1 hv_products
-    exact ⟨a, ha, h_products⟩
   let J : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (𝔸f E) := (S.latticeMiddle (𝔸f E)).splitGram
   have hJ : J = (S.latticeMiddle (𝔸f E)).splitGram := rfl
+  -- Lift `v` to an integral vector `y = -(M a) ⊕ (classCoordX₀ c v ⊕ 0)` orthogonal to the frame
+  -- of `γ`.
+  obtain ⟨a, ha, hy_int, hy_orth⟩ := exists_lift_orthogonal_frameImage hv_int hv_products
   set y : 𝔰.BesselIndex → 𝔸f E := -(S.ideleM • a) ⊕ᵥ (S.classCoordX₀ c *ᵥ v ⊕ᵥ 0) with hy
-  have hy_int : y ∈ intVectors (Ô E) 𝔰.BesselIndex := by
-    rintro (i | i | i)
-    · exact neg_mem (mul_mem S.ideleM_mem (ha i))
-    · exact hv_int i
-    · exact zero_mem _
-  have hy_orth : ((frameImage g)ᴴ * J) *ᵥ y = 0 := by
-    rw [hy, hJ, frameImage_conjTranspose_mulVec, mulVec_mulVec, mulVec_neg, mulVec_smul,
-      neg_add_eq_zero]
-    exact h_products
   have h_one : γ' * γ⁻¹ ∈ S.termsOver c 1 c := by
     simpa using termsOver.mul h_over' (termsOver.inv h_over)
   have h_cong : IsIntMatrix (Ô E) (S.ideleM⁻¹ • (m - 1)) :=

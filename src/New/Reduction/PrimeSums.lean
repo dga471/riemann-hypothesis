@@ -117,6 +117,9 @@ lemma card_filter_mem_bPlaces (n : ℕ) :
   · simpa [filter_eq_empty_iff] using
       fun τ hτa hτb ↦ hn ((D.mem_aPlaces_iff_of_mul_mem_bPlaces (τ := τ) hτb).1 hτa)
 
+/-- Splitting `∑ τ ∈ s, g (D.weight (place τ))` by the two weight values: every term contributes
+`g (D.a / D.x₁)`, and each `τ ∈ s` with `place τ ∈ D.bPlaces` adds `g (D.a / D.x) - g (D.a / D.x₁)`.
+-/
 private lemma sum_apply_weight (s : Finset D.Φ) (place : D.Φ → D.Φ) (g : ℝ → ℝ) :
     ∑ τ ∈ s, g (D.weight (place τ)) =
       #s * g (D.a / D.x₁) +

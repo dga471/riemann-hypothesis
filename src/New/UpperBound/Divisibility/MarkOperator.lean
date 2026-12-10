@@ -202,6 +202,7 @@ noncomputable def letterEmbedding (σ : D.Φ) (hσ : inducedPlace σ = l ∨ ind
     l.valuationSubringAtPrime D.E →+* embValRing :=
   (embeddingToward l σ).restrict _ _ fun _ ↦ embeddingToward_mem_embValRing hσ
 
+/-- Coercing `letterEmbedding σ hσ x` to `ℂ` gives `embeddingToward l σ x`. -/
 lemma coe_letterEmbedding (σ : D.Φ) (hσ : inducedPlace σ = l ∨ inducedPlace σ = star l)
     (x : l.valuationSubringAtPrime D.E) : (letterEmbedding σ hσ x : ℂ) = embeddingToward l σ x :=
   rfl

@@ -694,6 +694,9 @@ def lastIndexEquiv : D.Y D.m ≃ D.InitIndex D.m :=
 lemma card_X : card (D.X j) = D.n j := by
   simpa using Nat.sub_add_cancel (by grind [n] : 1 ≤ D.n j)
 
+/-- The index set `D.X 0` has `D.k` elements. -/
+lemma card_X₀ : card (D.X 0) = D.k := by grind [card_X, n]
+
 /-- The index set `D.Y D.m` has `D.n D.m - 1` elements. -/
 lemma card_Y_m : card (D.Y D.m) = D.n D.m - 1 :=
   (card_congr D.lastIndexEquiv).trans (Fintype.card_fin _)

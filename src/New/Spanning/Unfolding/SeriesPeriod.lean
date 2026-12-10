@@ -551,6 +551,23 @@ lemma isCutoff_sum_classWeight [S.IsAdmissible] :
   simpa only [Equiv.coe_mulRight, mul_smul] using
     h.tsum_classWeight_eq_one_of_mem_coset (γ' • r) d hd
 
+omit [WeilData E] in
+/-- For a function `F` right-invariant under `S.stdPrincipalLevel`, the `classWeight`-weighted
+value at `h.classSection c s * (1, k)` factors as the real-variable cutoff value at `s` times the
+indicator of `S.stdPrincipalLevel` at `k`. -/
+private lemma classWeight_smul_classSection_mul {F : Y.besselGroup → ℂ}
+    (hF_level : ∀ (r : Y.besselGroup) (k : Y.besselFin),
+      (k : Gf E 𝔰.BesselIndex) ∈ S.stdPrincipalLevel → F (r * Y.besselProdEquiv (1, k)) = F r)
+    (c : S.Classes) (s : Y.besselReal) (k : Y.besselFin) :
+    (h.classWeight c (h.classSection c s * Y.besselProdEquiv (1, k))).toReal •
+        F (h.classSection c s * Y.besselProdEquiv (1, k)) =
+      ((S.classCutoff c (h.realHomeomorph s)).toReal • F (h.classSection c s)) *
+        (S.stdPrincipalLevel.toSubgroup : Set (Gf E 𝔰.BesselIndex)).indicator 1 k.val := by
+  by_cases hk : k.val ∈ S.stdPrincipalLevel
+  · rw [hF_level _ k hk]
+    simp [classWeight, classSection, Grading.besselProdEquiv, hk]
+  · simp [classWeight, classSection, Grading.besselProdEquiv, hk]
+
 /-- **The quotient `[R] / J'` is the disjoint union of the `U_c \ R(F_∞)`.** Suppose `V` fits the
 admissible filling data `S`.
 
@@ -592,11 +609,8 @@ theorem exists_integral_besselMeasure_eq_sum [S.IsAdmissible] :
   have h_prod (c : S.Classes) (s : Y.besselReal) (k : Y.besselFin) :
       (h.classWeight c (h.classSection c s * Y.besselProdEquiv (1, k))).toReal •
           F (h.classSection c s * Y.besselProdEquiv (1, k)) =
-        Φ c s * (S.stdPrincipalLevel.toSubgroup : Set (Gf E 𝔰.BesselIndex)).indicator 1 k.val := by
-    by_cases hk : k.val ∈ S.stdPrincipalLevel
-    · rw [hF_level _ k hk]
-      simp [Φ, classWeight, classSection, Grading.besselProdEquiv, hk]
-    · simp [classWeight, classSection, Grading.besselProdEquiv, hk]
+        Φ c s * (S.stdPrincipalLevel.toSubgroup : Set (Gf E 𝔰.BesselIndex)).indicator 1 k.val :=
+    h.classWeight_smul_classSection_mul hF_level c s k
   have h_class (c : S.Classes) : Integrable (Φ c) haar ∧
       ∫ r, (h.classWeight c r).toReal • F r ∂haar = volJ' * ∫ s, Φ c s ∂haar :=
     h_coset ⟨h.classPoint c, h.classPoint_mem_besselFin c⟩ (fun s k ↦ by

@@ -137,8 +137,6 @@ noncomputable def diamond : GL (Fin N) (ResField (Q.place j)) :=
 lemma transfer_indLine : (P.indLine (N := N)).transfer = P.indDet :=
   transfer_comp_firstEntry P.ind
 
-/-- Evaluates `P.indDet` on `P.diamond` as `.ofAdd 1`, used in `AuxiliaryPrimeTie.lean`
-and `TiedTraces.lean` when evaluating tied traces at the diamond operator. -/
 lemma indDet_diamond : P.indDet (P.diamond (N := N)) = .ofAdd 1 := by
   rw [MonoidHom.comp_apply, show Matrix.GeneralLinearGroup.det (P.diamond (N := N)) =
     residueUnit P.tameUnit.val from Units.ext (by simp [diamond, ← Units.coe_prod]), P.ind_tameUnit]
@@ -301,8 +299,6 @@ def IsGalRepTwist (N : Isotypic V κ → GalRep ℓ E n) (a : Gal(Ω/E) →* Ell
     (N x g).val = algebraMap EllAdicIntegers (PadicAlgCl ℓ) (a g) • (x.galRep g).val
 
 omit [Nonempty n] [V.IsStd] [WeilData E] in
-/-- Unfolds the twisted Galois action `(N x g).val` as `a g • (x.galRep g).val`, used in
-`charpoly_coeff_mem_heckeAlgebra` and `tameTrace_smul_eq_aevalHecke`. -/
 lemma IsGalRepTwist.coe_apply (hN : IsGalRepTwist N a) (x : Isotypic V κ) (g : Gal(Ω/E)) :
     (N x g).val = algebraMap EllAdicIntegers (PadicAlgCl ℓ) (a g) • (x.galRep g).val :=
   hN x g

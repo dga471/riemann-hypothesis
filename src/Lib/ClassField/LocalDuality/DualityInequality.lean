@@ -397,12 +397,16 @@ lemma card_mul_card_le_of_orthogonal {d : ℕ} (Q : Subgroup Γ)
     have : Finite M := hM.finite
     card_mul_card_le_of_le_pairingAnnihilator Q hd hM h_pow X W h_orth
 
+set_option doc.verso true in
+set_option doc.verso.suggestions false in
 /-- A divisibility form of local duality. Let `M` be finite and `U` an open subgroup of index prime
 to `#M`. Let `X'`, `W'` be groups of cocycles of `U` in `Hom(M, Ωˣ)` and `M` that are orthogonal
 under the cup product, with `#X' · #W'` largest among such pairs, and let `X`, `W` contain the
 coboundaries and corestrictions of `X'`, `W'` (`New.DiscreteModule.HoldsCorestrictions`). Then
 `#L^⊥ · #L` divides `#W · #X` for every group `L` of cocycles of `Γ` in `Hom(M, Ωˣ)`, where `L^⊥`
-is the annihilator of `L` among the cocycles in `M`. -/
+is the annihilator of `L` among the cocycles in `M`.
+
+Reference: {cite "milne2006"}[Milne, _Arithmetic Duality Theorems_ (Chapter I, Corollary 2.3)]. -/
 lemma DiscreteModule.local_duality_card_dvd [Finite M] {U : OpenSubgroup Γ}
     {X : AddSubgroup ↥(Z1 M.cartierDual.ρ)} {W : AddSubgroup ↥(Z1 M.ρ)}
     {X' : AddSubgroup ↥(Z1 (M.cartierDual.restrictTo U).ρ)}

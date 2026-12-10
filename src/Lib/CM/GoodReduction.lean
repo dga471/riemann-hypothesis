@@ -271,6 +271,8 @@ structure IsOrderTwo (L : PeriodPair) (u : ℂ) : Prop where
 discriminant of the lattice after the scaling that makes `℘''(u) = 2`. -/
 noncomputable def scaledDisc (L : PeriodPair) (u : ℂ) : ℂ := 288 * ℘[L] u ^ 2 / deriv ℘'[L] u - 64
 
+/-- The Weierstrass `℘`-function `℘[L]` is periodic under the period lattice `L.lattice`: if
+`u₁ - u₂ ∈ L.lattice`, then `℘[L] u₁ = ℘[L] u₂`. -/
 lemma weierstrassP_congr (h_sub : u₁ - u₂ ∈ L.lattice) : ℘[L] u₁ = ℘[L] u₂ := by
   simpa only [add_sub_cancel] using L.weierstrassP_add_coe u₂ ⟨u₁ - u₂, h_sub⟩
 
@@ -365,8 +367,6 @@ lemma one_sub_eq_quadGen_or_conj (hb : b = quadGen d ∨ b = conj (quadGen d)) :
 
 variable [PrimeSevenModEight d]
 
-/-- Integrality of `ω = (1 + √-d)/2` and `ω̄` in `quadInt d`, used to show that `ω t`
-and `ω̄ t` remain 2-torsion points of a CM lattice. -/
 lemma mem_quadInt_of_eq_quadGen_or_conj (hb : b = quadGen d ∨ b = conj (quadGen d)) :
     b ∈ quadInt d := by
   obtain rfl | rfl := hb

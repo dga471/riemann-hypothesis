@@ -100,8 +100,7 @@ lemma New.Data.CriticalPair.normSqAt_trivialLift_le [DecidableEq n] (h_rank : p.
   have hC : 0 ≤ C := (sqrt_nonneg _).trans (h_ker 1 1)
   -- Both class numbers, of `U(1)` and of `U(n)`, are at most `exp (x ^ 30)`.
   have h_classes_one : Nat.card (StdClasses (n := Unit) D.chosenLevel) ≤ exp (D.x ^ 30) :=
-    D.card_stdClasses_le_exp (D.principalLevel_le_chosenLevel (dvd_mul_right ..))
-      (by simpa using D.nat_le_of_hasLogBound)
+    D.card_stdClasses_chosenLevel_le_exp
   have h_level :
       principalLevel n (D.piM * D.piN) ≤ (lValueData h_rank .one).descentPair.levelGroup := by
     refine principalLevel_le_levelOf ?_
@@ -443,8 +442,6 @@ lemma exists_hasEmptyRow (n : Type) [Fintype n] (h_four_le : 4 ≤ card n) (h_le
   have h_rank : p.HasLiftRank n := ⟨hz, show 2 ≤ z by lia⟩
   exact ⟨p, ⟨h_twist, rfl⟩, fun _ ↦ rfl, h_rank⟩
 
-/-- Extracts `p.HasLiftRank n` from `p.HasEmptyRow n`, used in
-`exists_isMainSummand_mainPair` and `denominatorLe_span_trivialLift` (`FitTwistsExist.lean`). -/
 lemma CriticalPair.HasEmptyRow.hasLiftRank {p : D.CriticalPair} {n : Type} [Fintype n]
     (h_flat : p.HasEmptyRow n) :
     p.HasLiftRank n :=

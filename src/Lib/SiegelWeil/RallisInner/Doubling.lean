@@ -190,6 +190,24 @@ lemma rho_fromCols_zero_doubleDatum (f f' : 𝒮 (S.hom T)) (X : Matrix m n (�
       doubleDatum f' ((S.hom T).ϱ (matrixToVec X) f) := by
   simp [doubleDatum_apply, rho_fromCols_boxProd]
 
+/-- The change-of-variables matrix `(S.hom T).x⁻¹ * (T.J⁻¹ ⊗ₖ S.Jᵀ)` on `m × n` adelic vectors. -/
+private noncomputable abbrev graphChangeOfVars (S : Space E n s) (T : Space E m t) :
+    Matrix (m × n) (m × n) (𝔸 E) :=
+  (S.hom T).x⁻¹.val * (T.J⁻¹ ⊗ₖ S.Jᵀ).map toAdele
+
+/-- The isotropic frame of `graphSplitting S δ` sends `x` to the block column matrix
+`(M * δ⁻¹, normNegOneIdele E • M)`, where `M = vecToMatrix (graphChangeOfVars S T *ᵥ x)`. -/
+private lemma kAdelic_graphSplitting_mulVec (S : Space E n s) (T : Space E m t) (δ : U S.J)
+    (x : m × n → 𝔸 E) :
+    ((graphSplitting S δ).homSource T).kAdelic *ᵥ x =
+      matrixToVec (fromCols (vecToMatrix (graphChangeOfVars S T *ᵥ x) *
+        (S.ratEmbed δ⁻¹).adeleMatrix)
+        (normNegOneIdele E • vecToMatrix (graphChangeOfVars S T *ᵥ x))) := by
+  dsimp only [graphChangeOfVars, kAdelic, homSource, graphSplitting]
+  simp_rw [hom_point_inv_mul_kronecker, kronecker_mulVec_eq_matrixToVec, adeleMatrix_ratEmbed]
+  simp [Space.sum, Space.neg, ← U.form_mul_inv_eq, Matrix.mul_assoc,
+    conjTranspose_fromRows_eq_fromCols_conjTranspose, fromCols_mul_fromBlocks, fromCols_map]
+
 /-- For a rational isometry `δ` of `S`, the zero term of the Siegel–Weil formula along the graph of
 `δ`, taken at the doubled datum `doubleDatum f' f`, is the matrix coefficient `⟨f', ω(δ⁻¹, 1) f⟩`
 of the Weil representation `ω = pairWeil S T 1 b` twisted by the character `b`. -/
@@ -198,9 +216,9 @@ lemma zeroTerm_graphSplitting (b : AutChar E) (δ : U S.J) (f f' : 𝒮 (S.hom T
       weilMatrixCoeff b f f' (S.ratEmbed δ⁻¹) := by
   -- Both sides are means over the adelic vectors modulo the rational ones: the left one by the
   -- formula for the zero term, the right one after the change of variables `P`.
-  let P : Matrix (m × n) (m × n) (𝔸 E) := (S.hom T).x⁻¹.val * (T.J⁻¹ ⊗ₖ S.Jᵀ).map toAdele
+  let P : Matrix (m × n) (m × n) (𝔸 E) := graphChangeOfVars S T
   have hP_rat : ∀ x ∈ ratVectors E (m × n), P.toLin' x ∈ (S.hom T).ratVectors := by
-    simp +contextual [P, map_mulVec_mem_ratVectors, mem_ratVectors_iff]
+    simp +contextual [P, graphChangeOfVars, map_mulVec_mem_ratVectors, mem_ratVectors_iff]
   have hP_unit : IsUnit P := by
     have hT : IsUnit (T.x⁻¹.val * T.J⁻¹.map toAdele) := by simp [map_J_inv]
     have hS : IsUnit (S.J.map toAdele * S.x.val)ᵀ := by simp [isUnit_transpose, S.map_J]
@@ -217,11 +235,8 @@ lemma zeroTerm_graphSplitting (b : AutChar E) (δ : U S.J) (f f' : 𝒮 (S.hom T
   congr! with x
   let M : Matrix m n (𝔸 E) := vecToMatrix (P *ᵥ x)
   have h_frame : ((graphSplitting S δ).homSource T).kAdelic *ᵥ x =
-      matrixToVec (fromCols (M * (S.ratEmbed δ⁻¹).adeleMatrix) (normNegOneIdele E • M)) := by
-    dsimp only [M, P, kAdelic, homSource, graphSplitting]
-    simp_rw [hom_point_inv_mul_kronecker, kronecker_mulVec_eq_matrixToVec, adeleMatrix_ratEmbed]
-    simp [Space.sum, Space.neg, ← U.form_mul_inv_eq, Matrix.mul_assoc,
-      conjTranspose_fromRows_eq_fromCols_conjTranspose, fromCols_mul_fromBlocks, fromCols_map]
+      matrixToVec (fromCols (M * (S.ratEmbed δ⁻¹).adeleMatrix) (normNegOneIdele E • M)) :=
+    kAdelic_graphSplitting_mulVec S T δ x
   have h_rat : pairWeil S T 1 b (S.ratEmbed δ⁻¹, 1) f (P *ᵥ x) =
       f (matrixToVec (M * (S.ratEmbed δ⁻¹).adeleMatrix)) := by
     rw [pairWeil_of_mem_Gamma S T 1 b ⟨δ⁻¹, rfl⟩ (one_mem _), kronecker_mulVec_eq_matrixToVec]

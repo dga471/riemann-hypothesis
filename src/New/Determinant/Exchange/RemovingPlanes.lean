@@ -138,6 +138,34 @@ lemma mem_ratVectors_hom_move {W W₁ : Space E n s} {V V₁ : Space E a t}
 
 variable [WeilData E]
 
+/-- If the points of `W` and `W₁` differ by `(c, k)` and those of `V` and `V₁` differ by
+`(c', k')`, then the theta kernel of `localDatum W V v Φ hπ` at `(g, h)` equals
+`β (det k) / α (det k')` times that of `localDatum W₁ V₁ v Φ hπ` at `(k * g, k' * h)`. -/
+private lemma pairTheta_localDatum_eq_mul_move (W W₁ : Space E n s) (V V₁ : Space E a t)
+    {c : GL n E} {k : G E s} (hk : W.x = (c.map toAdele)⁻¹ * W₁.x * k.toUnitary)
+    {c' : GL a E} {k' : G E t} (hk' : V.x = (c'.map toAdele)⁻¹ * V₁.x * k'.toUnitary)
+    (α β : AutChar E) {F : Type} [SemilocalField F] {A : Set (FinPlace E)} {π : 𝔸f E →+* F}
+    (hπ : ReadsAt A π) (v : PairFock E s t) (Φ : Matrix a n F → ℂ) (g : G E s) (h : G E t) :
+    pairTheta W V α β (localDatum W V v Φ hπ) (g, h) =
+      (β.val k.det / α.val k'.det : Circle) *
+        pairTheta W₁ V₁ α β (localDatum W₁ V₁ v Φ hπ) (k * g, k' * h) := by
+  -- A space enters `θ` only through its rational vectors.
+  have θ_eq (f : 𝒮 ((W₁.move k).hom (V₁.move k'))) :
+      (W.hom V).θ f = ((W₁.move k).hom (V₁.move k')).θ f := by
+    simpa using theta_eq_theta_omega (g := 1)
+      (fun y hy ↦ by simpa using mem_ratVectors_hom_move hk hk' hy) f
+  -- The datum and the Weil representation depend on the spaces only through their signs.
+  have h_datum : localDatum W V v Φ hπ = localDatum W₁ V₁ v Φ hπ := by
+    delta localDatum schrodingerOp
+    rfl
+  calc pairTheta W V α β (localDatum W V v Φ hπ) (g, h)
+    _ = pairTheta (W₁.move k) (V₁.move k') α β (localDatum W₁ V₁ v Φ hπ) (g, h) := by
+      rw [h_datum]
+      exact θ_eq (pairWeil W V α β (g, h) (localDatum W₁ V₁ v Φ hπ))
+    _ = (β.val k.det / α.val k'.det : Circle) *
+          pairTheta W₁ V₁ α β (localDatum W₁ V₁ v Φ hπ) (k * g, k' * h) := by
+      rw [pairTheta_move, Circle.coe_div, div_eq_mul_inv]
+
 /-- Let the points of `W` and `W₁` differ by a rational matrix `c` on the left and by `k` in the
 adelic unitary group on the right, and let `V`, `V₁` have the same signs. Let the semilocal field
 `F` be read off from the finite adeles at the places `A` by `π` (`ReadsAt`). For any characters `α`,
@@ -158,25 +186,13 @@ lemma exists_circle_thetaIntegral_localDatum_eq_mul (W W₁ : Space E n s) (V V�
         V.x = (c'.map toAdele)⁻¹ * V₁.x * k'.toUnitary ∧
         ∀ γ : U V.J, V₁.ratEmbed (U.conj c' hc' γ) = k' * V.ratEmbed γ * k'⁻¹ :=
     V₁.exists_x_eq_and_ratEmbed_conj_eq V
-  -- A space enters `θ` only through its rational vectors.
-  have θ_eq (f : 𝒮 ((W₁.move k).hom (V₁.move k'))) :
-      (W.hom V).θ f = ((W₁.move k).hom (V₁.move k')).θ f := by
-    simpa using theta_eq_theta_omega (g := 1)
-      (fun y hy ↦ by simpa using mem_ratVectors_hom_move hk hk' hy) f
   let u : Circle := β.val k.det / α.val k'.det
   refine ⟨u, fun v Φ g ↦ ?_⟩
   let kernel₁ (h : G E t) : ℂ := pairTheta W₁ V₁ α β (localDatum W₁ V₁ v Φ hπ) (k * g, h)
-  -- The datum and the Weil representation depend on the spaces only through their signs.
-  have h_datum : localDatum W V v Φ hπ = localDatum W₁ V₁ v Φ hπ := by
-    delta localDatum schrodingerOp
-    rfl
+  -- Left translation by `(k, k')` carries the theta kernel to `u * kernel₁ (k' * h)`.
   have kernel_eq (h : G E t) :
       pairTheta W V α β (localDatum W V v Φ hπ) (g, h) = u * kernel₁ (k' * h) :=
-    calc pairTheta W V α β (localDatum W V v Φ hπ) (g, h)
-      _ = pairTheta (W₁.move k) (V₁.move k') α β (localDatum W₁ V₁ v Φ hπ) (g, h) := by
-        rw [h_datum]
-        exact θ_eq (pairWeil W V α β (g, h) (localDatum W₁ V₁ v Φ hπ))
-      _ = u * kernel₁ (k' * h) := by rw [pairTheta_move, Circle.coe_div, div_eq_mul_inv]
+    pairTheta_localDatum_eq_mul_move W W₁ V V₁ hk hk' α β hπ v Φ g h
   -- Translation by `k'` identifies the quotients by `V.Γ` and by `V₁.Γ = k' V.Γ k'⁻¹`.
   have Γ_conj (γ : G E t) : γ ∈ V.Γ ↔ MulAut.conj k' γ ∈ V₁.Γ := by
     simp [Γ, reindex_equiv (U.conj _ hc'), emb_conj]

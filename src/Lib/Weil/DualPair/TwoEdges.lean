@@ -240,6 +240,13 @@ lemma injective_arrowTensor :
 lemma leftInverse_arrowTensor : arrowTensor.leftInverse (arrowTensor t) = t :=
   leftInverse_apply_of_inj (LinearMap.ker_eq_bot.mpr injective_arrowTensor) t
 
+/-- Pointwise conjugation followed by multiplication by the unit `normNegOne` is surjective on
+functions `α → 𝔸f E`. -/
+private lemma surjective_normNegOne_mul_star {α : Type*} :
+    Function.Surjective fun (y : α → 𝔸f E) (q : α) ↦
+      ((normNegOne : (Ô E)ˣ) : 𝔸f E) * star (y q) :=
+  (starMulAut.toEquiv.trans (normNegOne.map (Ô E).subtype.toMonoidHom).mulLeft).surjective.comp_left
+
 /-- The range of `arrowTensor`, the linear map induced by `arrowProduct` from 𝒮_f(Hom(V,
 V')) ⊗ 𝒮_f(Hom(V', V'')) to 𝒮(Hom(V', V⁻ ⊕ V'')), is exactly the finite part 𝒮_f of the target. Here
 V⁻ ⊕ V'' = `flipSum V V''`, with V⁻ the opposite space of V. -/
@@ -265,8 +272,7 @@ lemma range_arrowTensor : arrowTensor.range = (V'.hom (flipSum V V'')).finitePar
   -- Conjugation followed by multiplication by the unit `normNegOne` is onto.
   obtain ⟨y, rfl⟩ :
       ∃ y : ι' × ι → 𝔸f E, (fun q ↦ ((normNegOne : (Ô E)ˣ) : 𝔸f E) * star (y q)) = x :=
-    (starMulAut.toEquiv.trans
-      (normNegOne.map (Ô E).subtype.toMonoidHom).mulLeft).surjective.comp_left x
+    surjective_normNegOne_mul_star x
   -- The witness has blocks `y` and `x'`; its generator is the given product times a nonzero scalar.
   let z₀ : (ι ⊕ ι'') × ι' → 𝔸f E := matrixToVec (flip y.curry ⊕ᵥ vecToMatrix x')
   exact (smul_mem_iff _ (by simp)).mp (subset_span ⟨z₀, rfl⟩)

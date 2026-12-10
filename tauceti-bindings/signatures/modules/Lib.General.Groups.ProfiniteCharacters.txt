@@ -35,8 +35,6 @@ New.QZChar.continuous_iff_forall_isOpen_ker_comp.{u_1, u_2} : ∀ {G : Type u_1}
   Continuous.{u_2, u_1} ⇑f ↔
     ∀ (χ : ↥(New.QZChar.{u_1} G)),
       Subgroup.IsOpen.{u_2} (MonoidHom.ker.{u_2, 0} (MonoidHom.comp.{u_2, u_1, 0} (New.QZChar.abelianLift.{u_1} χ) f))
-New.QZChar.continuous_val.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G] [inst_1 : TopologicalSpace.{u_1} G] (χ : ↥(New.QZChar.{u_1} G)),
-  Continuous.{u_1, 0} ↑χ
 New.QZChar.exists_apply_ne_zero_of_notMem_ker.{u_1, u_2} : ∀ {G : Type u_1} {C : Type u_2} [inst : Group.{u_1} G] [inst_1 : CommGroup.{u_2} C] [inst_2 : TopologicalSpace.{u_1} G]
   [NonarchimedeanGroup.{u_1} G] (f : MonoidHom.{u_1, u_2} G C) (σ : G),
   IsClosed.{u_1} ↑(MonoidHom.ker.{u_1, u_2} f) →

@@ -305,10 +305,40 @@ lemma letterPoly_highestVector_mem_holomorphicData (hO : IsPosFirstOrder s O) {o
       (h_cols τ)
       (by fin_cases c <;> simp) fun _ ↦ rfl) ?_
   -- Unfold the highest vector: it is the product of these minors.
-  fin_cases c <;>
-    simp [letterPoly, highestVector, weylKernel, highestPoly, tableauPoly, minor, permArray,
-      fockLetters, ite_and, sum_filter, rowSubst, apply_ite, decreasingPosition, AlgHom.map_det,
-      Matrix.map, staircaseBlock]
+  -- Only the sign `η = c` has nonzero exponents in the staircase product.
+  have h_only_c (τ : InfinitePlace E) :
+      ∏ η : ℤˣ, ∏ p : Fin (card n'),
+        (staircaseBlock s o (fun i : n' ↦ (c * equivFin n' i : ℤ)) η p).det ^
+          (Pi.single c (κ τ) : ℤˣ → ℕ → ℕ) η p =
+        ∏ p : Fin (card n'),
+          (staircaseBlock s o (fun i : n' ↦ (c * equivFin n' i : ℤ)) c p).det ^ κ τ p := by
+    rw [Fintype.prod_eq_single c fun η hη ↦ prod_eq_one fun p _ ↦ by
+      rw [Pi.single_eq_of_ne hη, Pi.zero_apply, pow_zero], Pi.single_eq_same]
+  -- Let `φ` be the composite substitution sending the generic highest polynomial to the Fock
+  -- variables at each place `τ`.
+  let rowMat : InfinitePlace E → Matrix (Fin (card n')) n' ℂ := fun τ ↦
+    of fun i a ↦ permArray (fun (_ : InfinitePlace E) (x : n') ↦
+      decreasingPosition (fun y : n' ↦ (equivFin n' y : ℤ)) x) (⟨τ, a⟩, i.val)
+  let φ := (fockLetters s o c).comp (rowSubst rowMat)
+  -- At each place `τ` and size `p`, `φ` sends the `p`-th principal minor to the staircase minor.
+  have h_minor (τ : InfinitePlace E) (p : Fin (card n')) :
+      φ (minor ℂ (Sigma.mk τ ∘ Fin.castLE p.is_le')) =
+        (staircaseBlock s o (fun i : n' ↦ (c * equivFin n' i : ℤ)) c p).det.rename
+          fun x : n' × n ↦ (τ, x) := by
+    have hc : (c.val • fun x : n' ↦ (c * equivFin n' x : ℤ)) =
+        fun x : n' ↦ (equivFin n' x : ℤ) :=
+      funext fun x ↦ by fin_cases c <;> simp
+    rw [minor, AlgHom.map_det, AlgHom.map_det]
+    congr 1
+    ext i j
+    simp [φ, rowMat, fockLetters, rowSubst, permArray, staircaseBlock, hc, ite_and, sum_filter,
+      apply_ite]
+  -- Compare both products over places `τ` and minor sizes `p`.
+  rw [letterPoly, LinearMap.comp_apply, AlgHom.toLinearMap_apply, highestVector, toPoly_weylEval,
+    weylKernel]
+  change φ (highestPoly ℂ κ (rankAt fun _ : InfinitePlace E ↦ n')) = _
+  simp_rw [h_only_c, highestPoly, tableauPoly, map_prod, map_pow, h_minor, prod_const,
+    Finset.card_fin]
 
 /-! ### The reproducing formula -/
 

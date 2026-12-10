@@ -215,6 +215,11 @@ lemma exists_chart_of_pow_mul_eq_neg (f : ℕ+) {x : OC} {e : ℕ} (v : OCˣ) (h
 instance {f : ℕ+} : Module.Finite ℤ_[p] (WittFq f) :=
   TauCeti.WittVector.instFinitePadicInt p (flatFq f)
 
+/-- The ring `WittFq f` is complete and separated for its maximal ideal `(p)`. -/
+instance {f : ℕ+} : IsAdicComplete (maximalIdeal (WittFq f)) (WittFq f) := by
+  rw [(irreducible p).maximalIdeal_eq]
+  infer_instance
+
 /-- Frobenius and the Galois group, acting through the monoid `FrobGal`, map the constants
 `WittFq f` of `Ainf` to constants. -/
 lemma WittFq.exists_smul_algebraMap_eq {f : ℕ+} (m : FrobGal) (c : WittFq f) :
@@ -367,8 +372,6 @@ instance : c.maxIdeal.IsMaximal := by
 
 /-- The ring `S` of a chart is complete and separated for its maximal ideal `(p, z)`. -/
 instance : IsAdicComplete c.maxIdeal c.S := by
-  have : IsAdicComplete (maximalIdeal (WittFq c.f)) (WittFq c.f) := by
-    rw [(irreducible p).maximalIdeal_eq]; infer_instance
   let e := c.seriesEquiv.toRingEquiv
   rw [← Ideal.map_comap_of_surjective e.toRingHom e.surjective c.maxIdeal,
     eq_maximalIdeal (c.maxIdeal.comap_isMaximal_of_surjective e.toRingHom e.surjective)]
@@ -601,9 +604,6 @@ lemma weierstrass_division (n : ℕ) {N : ℕ} (hN : p ^ n * c.e = N) (s : c.S) 
       ← aeval_algHom_apply, dvd_def, sub_eq_iff_eq_add,
       aeval_def X, eval₂_C_X_eq_coe]
   -- `WittFq c.f` is complete for its maximal ideal `(p)`, so Weierstrass division applies.
-  have h_complete : IsAdicComplete (maximalIdeal (WittFq c.f)) (WittFq c.f) := by
-    rw [(irreducible p).maximalIdeal_eq]
-    infer_instance
   obtain ⟨q, r, H⟩ := exists_isWeierstrassDivision (c.seriesEquiv.symm s) hG
   -- The remainder `r` works, and any other remainder is a second Weierstrass division.
   refine ⟨⟨r, mem_degreeLT.mpr H.degree_lt⟩, (h_iff r).mpr ⟨q, H.eq_mul_add⟩, fun r' hr' ↦ ?_⟩

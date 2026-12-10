@@ -681,6 +681,18 @@ lemma span_range_smul_single_eq_top {G : Type} [Monoid G] {ρ : G →* Matrix n 
   exact eq_top_of_stable_of_isUnit hρ (Set.forall_mem_range.2 h_stable)
     (subset_span ⟨1, by simp⟩ : Pi.single i 1 ∈ X) (j := i) (by simp)
 
+/-- A character `χ : CharacterModule X` lies in the `ε`-torsion of `CharacterModule X` if and only
+if it is the pullback along `X → X / ε X` of a character of `X / ε X`. -/
+private lemma mem_torsionBy_characterModule_iff_mem_range_opDual {X : Type} [AddCommGroup X]
+    [Module O X] (ε : O) (χ : CharacterModule X) :
+    χ ∈ torsionBy O (CharacterModule X) ε ↔
+      χ ∈ Set.range (CharacterModule.opDual (LinearMap.lsmul O X ε).range.mkQ) := by
+  -- Pullback identifies the characters of `X / ε X` with those that vanish on `ε X`.
+  have dual_lsmul : CharacterModule.opDual (LinearMap.lsmul O X ε) χ = ε • χ :=
+    DFunLike.ext _ _ (CharacterModule.opDual_apply (LinearMap.lsmul O X ε) χ)
+  simpa only [mem_torsionBy_iff, dual_lsmul] using
+    CharacterModule.exact_opDual (LinearMap.lsmul O X ε).exact_map_mkQ_range χ
+
 /-- Over a ring of `ℓ`-adic integers, the `ε`-torsion of a finite module and the
 `ε`-torsion of its character module have equal length. The latter is the dual of `X / ε X`. -/
 lemma length_torsionBy_characterModule_eq {ℓ : ℕ} [ThePrime ℓ] [PadicIntegerRing O ℓ] {X : Type}
@@ -688,13 +700,9 @@ lemma length_torsionBy_characterModule_eq {ℓ : ℕ} [ThePrime ℓ] [PadicInteg
     length O (torsionBy O (CharacterModule X) ε) = length O (torsionBy O X ε) := by
   let δ : X →ₗ[O] X := LinearMap.lsmul O X ε
   let pullback := CharacterModule.opDual δ.range.mkQ
-  -- Pullback identifies the characters of `X / ε X` with those that vanish on `ε X`.
   have descends (χ : CharacterModule X) :
-      χ ∈ torsionBy O (CharacterModule X) ε ↔ χ ∈ Set.range pullback := by
-    have dual_lsmul : CharacterModule.opDual δ χ = ε • χ :=
-      DFunLike.ext _ _ (CharacterModule.opDual_apply δ χ)
-    simpa only [mem_torsionBy_iff, dual_lsmul] using
-      CharacterModule.exact_opDual δ.exact_map_mkQ_range χ
+      χ ∈ torsionBy O (CharacterModule X) ε ↔ χ ∈ Set.range pullback :=
+    mem_torsionBy_characterModule_iff_mem_range_opDual ε χ
   have h_injective : Function.Injective pullback :=
     CharacterModule.opDual_injective_of_surjective _ δ.range.mkQ_surjective
   -- The dual has the same cardinality as the quotient, which has the cardinality of `X[ε]`.

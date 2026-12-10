@@ -167,6 +167,41 @@ private lemma eval_charpolyCoeffNewtonPoly_trace_pow {K : Type*} [Field K] [Char
     A.eval_integralNewtonPolynomial_trace_pow, h_coeff, ← mul_assoc, inv_mul_cancel₀ h_scale,
     one_mul]
 
+/-- Construct a continuous, trace-nondegenerate Galois representation `R` whose trace pairs with
+the `r i` lie in an approximating monoid `N`, from elements `d p ∈ N` matching the degree-`a - 1`
+characteristic polynomial coefficients `-ιℓ ((Q i p.place).coeff (a - 1))` at most Frobenii. -/
+private lemma New.GaloisRep.exists_galRep_trace_mem_of_isApproximatingMonoid {ℓ : ℕ} {E : Type}
+    {a : ℕ} [ThePrime ℓ] [PadicIso ℓ] [Field E] [EmbeddedNumberField E] [NeZero a]
+    {s : Set.Ioi (0 : ℝ) → ℕ} {t : (η : Set.Ioi 0) → Fin (s η) → PadicAlgCl ℓ}
+    {N : Submonoid (PadicAlgCl ℓ × ((η : Set.Ioi 0) × Fin (s η) → PadicAlgCl ℓ))}
+    (apx : IsApproximatingMonoid s t N)
+    {r : (Σ η : Set.Ioi (0 : ℝ), Fin (s η)) → GalRep ℓ E (Fin a)}
+    {Q : (Σ η : Set.Ioi (0 : ℝ), Fin (s η)) → FinPlace E → ℂ[X]}
+    (r_cont : ∀ i : (η : Set.Ioi 0) × Fin (s η), Continuous (r i))
+    (r_frob : ∀ i : (η : Set.Ioi 0) × Fin (s η), ∀ᶠ p : FrobeniusDatum E in mostFrobenii E,
+      (r i p.frob).val.charpoly = (Q i p.place).map ιℓ)
+    {L : Set (PadicAlgCl ℓ)} (hL : IsComplete L) (d : FrobeniusDatum E → N)
+    (hd : ∀ᶠ p : FrobeniusDatum E in mostFrobenii E,
+      (d p).val.fst ∈ L ∧
+      ∀ i : (η : Set.Ioi 0) × Fin (s η), (d p).val.snd i = -ιℓ ((Q i p.place).coeff (a - 1))) :
+    ∃ R : GalRep ℓ E (Fin a), Continuous R ∧ IsTraceNondeg R ∧
+      ∀ g : Gal(Ω/E),
+        ((R g).val.trace, fun i : (η : Set.Ioi 0) × Fin (s η) ↦ (r i g).val.trace) ∈ N := by
+  -- The trace of a matrix is minus the coefficient `a - 1` of its characteristic polynomial.
+  have trace_eq (i : (η : Set.Ioi 0) × Fin (s η)) : ∀ᶠ p : FrobeniusDatum E in mostFrobenii E,
+      (r i p.frob).val.trace = (d p).val.snd i := by
+    filter_upwards [r_frob i, hd] with p h_char ⟨_, h_snd⟩
+    simp [trace_eq_neg_charpoly_coeff, h_char, h_snd]
+  have fst_mem : ∀ᶠ p : FrobeniusDatum E in mostFrobenii E, (d p).val.fst ∈ L :=
+    hd.mono fun _ h ↦ h.1
+  have trace_tendsto (g : Gal(Ω/E)) (i : (η : Set.Ioi 0) × Fin (s η)) :
+      (mostFrobeniiAt E g).Tendsto (fun p : FrobeniusDatum E ↦ (d p).val.snd i)
+        (nhds (r i g).val.trace) :=
+    (tendsto_mostFrobeniiAt fun g ↦ (r i g).val.trace).congr' (mem_inf_of_left (trace_eq i))
+  exact exists_continuous_isTraceNondeg_of_tendsto_trace apx
+    (fun g ↦ (mostFrobeniiAt E g).map d) hL (fun _ ↦ mem_inf_of_left fst_mem) r_cont
+    fun g i ↦ tendsto_map' (trace_tendsto g i)
+
 /-- Let the continuous `r i` have characteristic polynomials `Q i` at most Frobenius elements. Let
 the monoid `N` of an approximation (`New.IsApproximatingMonoid`: on it the first component is the
 uniform limit of the combinations, with coefficients `t`, of the others) contain the pairs formed
@@ -196,21 +231,9 @@ lemma New.GaloisRep.exists_attached_of_isApproximatingMonoid {ℓ : ℕ} {E : Ty
       Attached P R ∧
       ∀ g : Gal(Ω/E),
         ((R g).val.trace, fun i : (η : Set.Ioi 0) × Fin (s η) ↦ (r i g).val.trace) ∈ N := by
-  -- The trace of a matrix is minus the coefficient `a - 1` of its characteristic polynomial.
-  have trace_eq (i : (η : Set.Ioi 0) × Fin (s η)) : ∀ᶠ p : FrobeniusDatum E in mostFrobenii E,
-      (r i p.frob).val.trace = (d p (a - 1)).val.snd i := by
-    filter_upwards [r_frob i, hd] with p h_char ⟨_, _, h_pair⟩
-    simp [trace_eq_neg_charpoly_coeff, h_char, h_pair]
-  have fst_mem : ∀ᶠ p : FrobeniusDatum E in mostFrobenii E, (d p (a - 1)).val.fst ∈ L :=
-    hd.mono fun p ⟨_, h_mem, h_pair⟩ ↦ by rwa [h_pair]
-  have trace_tendsto (g : Gal(Ω/E)) (i : (η : Set.Ioi 0) × Fin (s η)) :
-      (mostFrobeniiAt E g).Tendsto (fun p : FrobeniusDatum E ↦ (d p (a - 1)).val.snd i)
-        (nhds (r i g).val.trace) :=
-    (tendsto_mostFrobeniiAt fun g ↦ (r i g).val.trace).congr' (mem_inf_of_left (trace_eq i))
   obtain ⟨R, R_cont, R_nondeg, R_mem⟩ :=
-    exists_continuous_isTraceNondeg_of_tendsto_trace apx
-      (fun g ↦ (mostFrobeniiAt E g).map fun p ↦ d p (a - 1)) hL
-      (fun _ ↦ mem_inf_of_left fst_mem) r_cont fun g i ↦ tendsto_map' (trace_tendsto g i)
+    exists_galRep_trace_mem_of_isApproximatingMonoid apx r_cont r_frob hL (fun p ↦ d p (a - 1))
+      (hd.mono fun p ⟨_, h_mem, h_pair⟩ ↦ ⟨by rwa [h_pair], fun i ↦ by simp [h_pair]⟩)
   let tr (g : Gal(Ω/E)) : N := ⟨_, R_mem g⟩
   -- By Newton's identities the coefficient `i` of a characteristic polynomial is a polynomial in
   -- the traces of the powers. Add `d p i`: for each `r i` the sum is `0` at most Frobenius

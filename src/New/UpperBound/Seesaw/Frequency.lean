@@ -286,6 +286,27 @@ private lemma hasDegreeGe_latticeMatrix_sub_smul_stringMap
       simp [div_eq_mul_inv, mul_assoc]
     _ = 0 := by simp [h_entry, ← mul_assoc, ← star_mul]
 
+/-- If `f ∈ 𝒮 (V.hom V')` is fixed by finite Heisenberg translations in `b • stdLattice` and the
+finite zero term of `finHeisenbergOp z (ω (1, g) f)` along a splitting `D` does not vanish, then
+`z` agrees modulo the orthogonal of `D.isotropicBasisFin` with `(star b⁻¹ • g) *ᵥ l` for some
+`l ∈ stdLattice E (ι' × ι)`. -/
+private lemma exists_sub_orthogonal_of_zeroTermFin_omega_ne_zero
+    {m : ℕ} {s₀ : Fin m → ℤˣ} {V₀ : Space E (Fin m) s₀} {k : Type} [Fintype k] [DecidableEq k]
+    (D : (V.hom V').Splitting V₀ k) {f : 𝒮 (V.hom V')} {b : (𝔸f E)ˣ} {g : Gf E (ι' × ι)}
+    {z : ι' × ι → 𝔸f E}
+    (hf : ∀ y ∈ stdLattice E (ι' × ι), finHeisenbergOp (V.hom V') (b.val • y) f = f)
+    (h_zeroTerm : zeroTermFin D ((V.hom V').finHeisenbergOp z ((V.hom V').ω (1, g) f)) ≠ 0) :
+    ∃ l ∈ stdLattice E (ι' × ι),
+      D.isotropicBasisFinᴴ *ᵥ (z - (star b⁻¹.val • g.val.val) *ᵥ l) = 0 := by
+  have h_period (y : ι' × ι → 𝔸f E) (hy : y ∈ stdLattice E (ι' × ι)) :
+      (V.hom V').finHeisenbergOp ((b.val • g.val.val) *ᵥ y) ((V.hom V').ω (1, g) f) =
+        (V.hom V').ω (1, g) f := by
+    simpa [omega_finHeisenbergOp, smul_mulVec, mulVec_smul] using
+      congrArg ((V.hom V').ω (1, g)) (hf y hy)
+  have h_unitary : (b.val • g.val.val) * (star b⁻¹.val • g.val.val)ᴴ = 1 := by
+    simp [← U.inv_val_eq_conjTranspose, smul_smul]
+  exact exists_sub_orthogonal_of_zeroTermFin_ne_zero D _ _ h_zeroTerm h_unitary h_period
+
 section StringMapShift
 
 variable {μ : (n : Type) → [Fintype n] → AutChar E}
@@ -319,23 +340,16 @@ lemma exists_mapsTo_lattice_hasDegreeGe_sub_smul_stringMap :
         ∀ (F : 𝒮 (V.hom V')) (w : Matrix ι' ι (𝔸 E)),
           Y.constTerm Y'.gradeOf F w = V₀.θ (D.zeroTerm (homHeisenbergOp w F)) :=
     Y.exists_splitting_constTerm Y'.gradeOf_stringReversal
-  let g : Gf E (ι' × ι) := onHomFin x x'
-  have h_period (y : ι' × ι → 𝔸f E) (hy : y ∈ stdLattice E (ι' × ι)) :
-      (V.hom V').finHeisenbergOp ((b.val • g.val.val) *ᵥ y) ((V.hom V').ω (1, g) f) =
-        (V.hom V').ω (1, g) f := by
-    simpa [omega_finHeisenbergOp, smul_mulVec, mulVec_smul] using
-      congrArg ((V.hom V').ω (1, g)) (hf y hy)
-  have h_unitary : (b.val • g.val.val) * (star b⁻¹.val • g.val.val)ᴴ = 1 := by
-    simp [← U.inv_val_eq_conjTranspose, smul_smul]
   -- The finite coordinates `z` of `sh` are, up to the orthogonal of `D.k`, a vector `b̄⁻¹ g l` of
   -- the dual lattice. In rational coordinates `l` becomes `latticeMatrix`.
+  let g : Gf E (ι' × ι) := onHomFin x x'
   let z : ι' × ι → 𝔸f E := stringMapFinCoord Y Y'
   have h_zeroTerm : zeroTermFin D ((V.hom V').finHeisenbergOp z ((V.hom V').ω (1, g) f)) ≠ 0 :=
     zeroTermFin_finHeisenbergOp_stringMap_ne_zero h_theta h_ne
   obtain ⟨l, hl, h_supp⟩ :
       ∃ l ∈ stdLattice E (ι' × ι), D.isotropicBasisFinᴴ *ᵥ (z - (star b⁻¹.val • g.val.val) *ᵥ l) =
         0 :=
-    exists_sub_orthogonal_of_zeroTermFin_ne_zero D _ _ h_zeroTerm h_unitary h_period
+    exists_sub_orthogonal_of_zeroTermFin_omega_ne_zero D hf h_zeroTerm
   refine ⟨latticeMatrix V V' x x' l, fun y hy ↦ ?_,
     hasDegreeGe_latticeMatrix_sub_smul_stringMap h_proj b h_supp⟩
   rw [mem_lattice, ← mulVec_mulVec, ← mulVec_mulVec, mulVec_mulVec, Units.inv_mul, one_mulVec]

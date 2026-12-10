@@ -292,8 +292,6 @@ def IsOperatorOf (f : G → ℂ) : Prop :=
 
 variable {π K T}
 
-/-- Left `K`-invariance of the indicator of `K`, used in `CommutingHeckeFamilies.lean`
-and `StepMatchingPairs.lean` when verifying `leftTranslation` invariance. -/
 lemma indicator_subgroup_mul_left {k g : G} :
     k ∈ K → indicator K 1 (k * g) = (indicator K 1 g : ℂ) := by
   aesop (add simp [indicator, mul_mem_cancel_left])
@@ -466,6 +464,19 @@ private lemma commute_heckeSplit_of_supportedOn {w : FinPlace E} (hw : w.IsSplit
   obtain ⟨h_finite, -⟩ : HasFiniteCosets L₀ _ ∧ _ := hf
   exact map_heckeFun (heckeSplit π hw i) h_finite fun g ↦ LinearMap.congr_fun (h_sph g).eq v
 
+/-- If `levelSpace π L = levelSpace (π.comp a) L₀ ⊓ V` and `π (a g)` preserves `V` for every
+`g : A`, then the local Hecke operator `heckeFun (π.comp a) L₀ f` preserves `levelSpace π L` for
+every `L₀`-bi-invariant function `f`. -/
+private lemma heckeFun_mem_levelSpace_of_eq_inf {f : A → ℂ} (hf : IsHeckeFunction L₀ f)
+    {V : Submodule ℂ W} (h_fixed : levelSpace π L = levelSpace (π.comp a) L₀ ⊓ V)
+    (h_apply : ∀ g : A, ∀ v ∈ V, π (a g) v ∈ V) {v : W} (hv : v ∈ levelSpace π L) :
+    heckeFun (π.comp a) L₀ f v ∈ levelSpace π L := by
+  -- the local operator is a finite sum of multiples of `π (a g)`, which preserve `V`
+  rw [h_fixed] at hv ⊢
+  obtain ⟨hv_local, hv_off⟩ : v ∈ levelSpace (π.comp a) L₀ ∧ v ∈ V := Submodule.mem_inf.1 hv
+  refine Submodule.mem_inf.2 ⟨hf.heckeFun_mem hv_local, ?_⟩
+  simp [hf, sum_mem, V.smul_mem, fun g : A ↦ h_apply g v hv_off, heckeFun_eq_sum_toFinset]
+
 /-- Let `A` be a retract at `S`, and let `L ≤ New.stdLevel` be the level given by `L₀` through `r`
 and by a subgroup `N` that contains the image of `a`. Let `F j` be `L₀`-bi-invariant functions with
 commuting operators, and let `u x` be split places off `S ∪ S̄` where `L` is maximal. Then
@@ -496,11 +507,7 @@ lemma isCommutingHeckeFamily_of_isLocalRetraction {N : Subgroup (Gf E n)}
   have h_stable : ∀ i : J ⊕ X × ℕ,
       ∀ v ∈ levelSpace π L, heckeFamily π a L₀ F hu i v ∈ levelSpace π L := by
     rintro (j | ⟨x, i⟩) v hv
-    · -- the local operator is a finite sum of multiples of `π (a g)`, which preserve `V`
-      rw [h_fixed] at hv ⊢
-      obtain ⟨hv_local, hv_off⟩ : v ∈ levelSpace ρ L₀ ∧ v ∈ V := Submodule.mem_inf.1 hv
-      refine Submodule.mem_inf.2 ⟨(hF j).heckeFun_mem hv_local, ?_⟩
-      simp [hF, sum_mem, V.smul_mem, fun g : A ↦ h_apply_mem g v hv_off, heckeFun_eq_sum_toFinset]
+    · exact heckeFun_mem_levelSpace_of_eq_inf a L (hF j) h_fixed h_apply_mem hv
     · exact heckeSplit_mem_levelSpace (hu x) i (levelSpace_anti (h_max x) hv) hK hv
   have h_mixed (j : J) (x : X) (i : ℕ) (v : W) :
       heckeSplit π (hu x) i (heckeFun ρ L₀ (F j) v) =

@@ -1,5 +1,6 @@
 module
 
+import TauCeti.Analysis.Matrix.L2OpNorm
 import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Lib.DiscreteSeries.Haar.CayleyChart
 public import Lib.Adelic.QuotientMeasure.Basic
@@ -433,11 +434,8 @@ theorem inclMatrix_gram_mul_eq_self (h_inj : ∀ i j : m, e i = e j → i = j) :
 
 /-- The inclusion matrix of an injective map of indices has operator norm at most one. -/
 theorem norm_inclMatrix_le_one [DecidableEq m] {e : n → m} (h_inj : e.Injective) :
-    ‖inclMatrix ℂ e‖ ≤ 1 := by
-  -- `‖inclMatrix ℂ e‖ ^ 2` is the norm of `(inclMatrix ℂ e)ᴴ * inclMatrix ℂ e = 1`.
-  refine le_of_sq_le_sq ?_ zero_le_one
-  simp [sq, ← l2_opNorm_conjTranspose_mul_self, inclMatrix_gram_eq_one h_inj,
-    IsStarProjection.norm_le]
+    ‖inclMatrix ℂ e‖ ≤ 1 :=
+  (l2_opNorm_submatrix_le (1 : Matrix m m ℂ) Function.injective_id h_inj).trans l2_opNorm_one_le
 
 /-- The Gram matrix in terms of basis columns: `e_a` pairs with `e*_a`, the `x_i` are orthonormal
 and `z` has square `-1`. -/

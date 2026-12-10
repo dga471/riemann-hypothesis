@@ -20,7 +20,7 @@ public import Lib.General.Groups.CharacterTheory
 public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Basic
 public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Mackey
 import TauCeti.LinearAlgebra.Charpoly.Quotient
-import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Adjunction
+public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Adjunction
 
 /-!
 # Hall algebra of class functions: induction product, Mackey formula, Frobenius reciprocity
@@ -553,7 +553,7 @@ lemma blockAverage_simClassOf :
 
 omit [Finite k] in
 /-- Block averaging commutes with the equivalence of Hall algebras. -/
-private lemma hallEquiv_blockAverage [Fintype k] (F : Hall k) (a : SimClass k) :
+lemma hallEquiv_blockAverage [Fintype k] (F : Hall k) (a : SimClass k) :
     hallEquiv (F.blockAverage a) =
       TauCeti.HallAlgebra.blockAverage (hallEquiv F) (simClassEquiv a) :=
   TauCeti.HallAlgebra.ext_ofEnd fun _ _ ↦ by
@@ -637,7 +637,8 @@ lemma simClassOf_out_eq_one_iff :
   obtain ⟨e, he⟩ := exists_equiv_simClassOf_out a
   simp [e.surjective.forall, ← he, LinearMap.ext_iff]
 
-private lemma rankInner_eq_tauCeti [Fintype k] [DecidableEq k] (n : ℕ) (F H : Hall k) :
+/-- The Hall equivalence preserves the inner product in each rank. -/
+lemma rankInner_eq_tauCeti [Fintype k] [DecidableEq k] (n : ℕ) (F H : Hall k) :
     rankInner n F H = TauCeti.HallAlgebra.rankInner n (hallEquiv F) (hallEquiv H) := by
   rw [rankInner, TauCeti.HallAlgebra.rankInner_def,
     finMean_equiv Matrix.GeneralLinearGroup.toLin.toEquiv (fun _ ↦ rfl), finMean_eq,

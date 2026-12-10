@@ -918,6 +918,22 @@ private def compatibleRootsIso (c : PadicTest)
           (congrArg (PreTilt.map p f.toRingHom) (preTiltMap_baseOfHom_apply ϕ y))).symm
     exact Subtype.ext (Prod.ext (congrArg ULift.up h_sys_map) (congrArg ULift.up h_base_map))
 
+/-- Shifting a periodic sequence `x n` lifting `k ↦ c.epsChar n ^ k * r n` multiplies its untilt
+under any `O^♭`-algebra map `ϕ : periodicSeq c.TiltRing →ₐ[OFlat] D.TiltRing` by `(ε ^ n)^♯`, read
+in `D.ProdRing`. -/
+private lemma untilt_shift_eq_mul_rootSystemOfHom {c D : PadicTest}
+    {r : Multiplicative ℚ≥0 →* c.ProdRing} {x : Multiplicative ℚ≥0 → periodicSeq c.TiltRing}
+    (hx : ∀ (n : Multiplicative ℚ≥0) (k : ℕ), ((x n).val k).untilt = c.epsChar n ^ k * r n)
+    (ϕ : periodicSeq c.TiltRing →ₐ[OFlat] D.TiltRing) (n : Multiplicative ℚ≥0) :
+    (ϕ (shift _ (x n))).untilt =
+      algebraMap OC D.ProdRing (untilt (epsPowNNRat n)) * rootSystemOfHom hx ϕ n := by
+  have h_x_succ (k : ℕ) :
+      ((shift c.TiltRing (x n)).val k).untilt = c.epsChar n * ((x n).val k).untilt := by
+    simp [hx, _root_.pow_succ', mul_assoc]
+  exact (untilt_map_eq_mul_of_forall ϕ (c.epsChar n) (shift c.TiltRing (x n)) (x n)
+    h_x_succ).trans
+    (congrArg (· * rootSystemOfHom hx ϕ n) ((baseOfHom ϕ).commutes (untilt (epsPowNNRat n))))
+
 /-- Let the coefficients `B ↦ B^♭ ⊗ M` make `Hom(b, (-)^♭)` acyclic for every perfect `b`, and let
 `v` be a unit of the ring of a test `c`. The root systems of `v` (pairs of a character `u` of `ℚ≥0`
 and a map of tests `f : c ⟶ D` with `u 1 = f v`, the generator of `ℕ` multiplying `u` by
@@ -943,13 +959,8 @@ lemma isLine_compatibleRoots
   have h_shift {D : PadicTest} (ϕ : periodicSeq c.TiltRing →ₐ[OFlat] D.TiltRing)
       (n : Multiplicative ℚ≥0) :
       (ϕ (shift _ (x n))).untilt =
-        algebraMap OC D.ProdRing (untilt (epsPowNNRat n)) * rootSystemOfHom hx ϕ n := by
-    have h_x_succ (k : ℕ) :
-        ((shift c.TiltRing (x n)).val k).untilt = c.epsChar n * ((x n).val k).untilt := by
-      simp [hx, _root_.pow_succ', mul_assoc]
-    exact (untilt_map_eq_mul_of_forall ϕ (c.epsChar n) (shift c.TiltRing (x n)) (x n)
-      h_x_succ).trans
-      (congrArg (· * rootSystemOfHom hx ϕ n) ((baseOfHom ϕ).commutes (untilt (epsPowNNRat n))))
+        algebraMap OC D.ProdRing (untilt (epsPowNNRat n)) * rootSystemOfHom hx ϕ n :=
+    untilt_shift_eq_mul_rootSystemOfHom hx ϕ n
   let e := compatibleRootsIso c hv hx
   -- Flat base change: by `homTiltIso` the functor is that of points of an `OC`-algebra. The line:
   -- `IsLine.of_acyclic` asks for acyclicity, the actions of constants and shift, and

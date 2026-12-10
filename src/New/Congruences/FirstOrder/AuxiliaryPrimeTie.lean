@@ -102,6 +102,7 @@ section
 
 variable (Q : TaylorWilesPlaces E J (ℓ ^ ν))
 
+/-- Multiplication in `D.integralEnd Q.place` acts on `D.formsOfLevel Q.place` by composition. -/
 lemma integralEnd_mul_apply (s s' : D.integralEnd Q.place) (y : D.formsOfLevel Q.place) :
     (s * s').val y = s.val (s'.val y) := rfl
 

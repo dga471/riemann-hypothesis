@@ -57,6 +57,22 @@ private lemma integral_dotProduct_mul_conj {X I : Type*} [MeasurableSpace X] [Fi
     simp [dotProduct, Finset.mul_sum, Finset.sum_mul, mul_assoc, mul_comm (conj (W y _))]
   simp (disch := fun_prop) only [expand, integral_finsetSum, integral_mul_const, integral_const_mul]
 
+/-- If the coordinate integrals `∫ y, W y i * conj (W y j) ∂μ` form a real scalar multiple `c` of
+the identity matrix, then `∫ y, ‖⟪v, W y⟫‖ ^ 2 ∂μ = c * ‖v‖ ^ 2` for every vector `v`. -/
+private lemma integral_norm_inner_sq_eq_mul_norm_sq {X I : Type*} [MeasurableSpace X] [Fintype I]
+    [DecidableEq I] {μ : Measure X} {W : X → EuclideanSpace ℂ I} {c : ℝ}
+    (h_int : ∀ i j, Integrable (fun y ↦ W y i * conj (W y j)) μ)
+    (h_scalar : ∀ i j, ∫ y, W y i * conj (W y j) ∂μ = if i = j then (c : ℂ) else 0)
+    (v : EuclideanSpace ℂ I) :
+    ∫ y, ‖inner ℂ v (W y)‖ ^ 2 ∂μ = c * ‖v‖ ^ 2 := by
+  apply ofReal_injective
+  rw [← integral_complex_ofReal]
+  simp_rw [ofReal_pow, ← mul_conj', EuclideanSpace.inner_eq_star_dotProduct,
+    dotProduct_comm _ (star v.ofLp)]
+  rw [integral_dotProduct_mul_conj h_int]
+  simp [h_scalar, PiLp.norm_sq_eq_of_L2, Finset.mul_sum, mul_comm (c : ℂ),
+    mul_right_comm _ (c : ℂ), conj_mul']
+
 namespace New.IsBesselFunction
 
 variable {𝔰 : Shape} {I : Type} [Fintype I] [DecidableEq I]
@@ -202,14 +218,9 @@ theorem lintegral_sq_inner_cut_le (v : EuclideanSpace ℂ I) :
   obtain ⟨c, ⟨-, hc_le⟩, h_scalar⟩ : ∃ c ∈ Set.Icc (0 : ℝ) 1, ∀ i j : I,
       ∫ y : 𝔰.G₁, W .cut y i * conj (W .cut y j) ∂besselQuotMeasure =
         if i = j then (c : ℂ) else 0 := hW.exists_integral_cut_mul_conj_eq h_irred
-  have h_integral : ∫ y, ‖inner ℂ v (W .cut y)‖ ^ 2 ∂besselQuotMeasure = c * ‖v‖ ^ 2 := by
-    apply ofReal_injective
-    rw [← integral_complex_ofReal]
-    simp_rw [ofReal_pow, ← mul_conj', EuclideanSpace.inner_eq_star_dotProduct,
-      dotProduct_comm _ (star v.ofLp)]
-    rw [integral_dotProduct_mul_conj ((hW.isBesselFunction .cut).integrable_mul_conj h_int)]
-    simp [h_scalar, PiLp.norm_sq_eq_of_L2, Finset.mul_sum, mul_comm (c : ℂ),
-      mul_right_comm _ (c : ℂ), conj_mul']
+  have h_integral : ∫ y, ‖inner ℂ v (W .cut y)‖ ^ 2 ∂besselQuotMeasure = c * ‖v‖ ^ 2 :=
+    integral_norm_inner_sq_eq_mul_norm_sq ((hW.isBesselFunction .cut).integrable_mul_conj h_int)
+      h_scalar v
   grw [lintegral_enorm_sq (h_int.const_inner (𝕜 := ℂ) v) (h_memLp_top.const_inner (𝕜 := ℂ) v),
     h_integral, hc_le, one_mul, ENNReal.ofReal_pow (norm_nonneg v), ofReal_norm]
 

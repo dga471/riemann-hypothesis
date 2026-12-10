@@ -424,10 +424,6 @@ lemma filling_mainSecondMoment_eq :
   rw [mainSecondMoment, sourceDim, Nat.cast_mul, card_classes_eq_card_mul_pow_mul_mass, Shape.r,
     D.card_rowIndex]
 
-/-- Since the prime level `N` is at least `2`, the number `N ^ k - 1` is positive. -/
-lemma pow_sub_one_pos : (0 : ℝ) < D.N ^ D.k - 1 :=
-  sub_pos.mpr (one_lt_pow₀ (mod_cast D.N_prime.one_lt) D.k_pos.ne')
-
 /-- For the filling data of admissible data `D`, let `H̄` be the reduced image of `besselH`, `d_v`
 and `deg_v` the dimension and the degree of the Bessel system at `v`, `fr_v` the frame mass, `sph_k`
 the mass of the sphere in rank `k`, `mass_l` the mass `New.mass` in rank `l` and

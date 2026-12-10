@@ -154,12 +154,6 @@ lemma lintegral_cutoff_mul_le_of_average {G Γ Y : Type*} [Group G] [MeasurableS
     obtain ⟨k, rfl⟩ := e.surjective l
     exact F_inv k u
   let : HasOrbitCutoff (Measure.count : Measure Λ) G := hp.hasOrbitCutoff
-  let : MeasurableInv Λ := ⟨measurable_of_countable Inv.inv⟩
-  let : MeasurableSMul₂ Λ G := ⟨by
-    simp only [Subgroup.smul_def, smul_eq_mul, Function.uncurry_def]
-    exact (measurable_subtypeVal.comp measurable_fst).mul measurable_snd⟩
-  let : SMulInvariantMeasure Λ G ν :=
-    ⟨fun l _ hs ↦ (measurePreserving_mul_left ν (l : G)).measure_preimage hs.nullMeasurableSet⟩
   let : IsFiniteMeasure (m.restrict B) := isFiniteMeasure_restrict.mpr h_finite
   have hm : m.restrict B ≠ 0 := mt Measure.restrict_eq_zero.mp h_pos
   have hmean (u : G) : (∫⁻ x, F (u * t x) ∂m.restrict B) ≤ C * m.restrict B Set.univ := by

@@ -833,9 +833,12 @@ private lemma mem_kisinAinf_of_mem_kisinModule {x : L.Ambient} (hx : x ∈ L.kis
     x ∈ L.kisinAinf :=
   hx.left
 
+set_option doc.verso true in
+set_option doc.verso.suggestions false in
 /-- After inverting `tau`, the `Ainf`-span of the Kisin module and `ainfLattice` agree: they have
 the same saturation by the powers of `tau`. This is a case of the comparison over `A_inf[1/μ]` for
-Breuil–Kisin–Fargues modules (Bhatt–Morrow–Scholze 2018, Lemma 4.26), before the Frobenius twist. -/
+Breuil–Kisin–Fargues modules ({cite "bhatt-morrow-scholze2018"}[Bhatt, Morrow and Scholze,
+_Integral p-adic Hodge theory_ (Lemma 4.26)]), before the Frobenius twist. -/
 lemma saturateBy_tau_span_kisinModule :
     saturateBy (Submonoid.powers tau) (span Ainf (L.kisinModule : Set L.Ambient)) =
       saturateBy (Submonoid.powers tau) L.ainfLattice := by

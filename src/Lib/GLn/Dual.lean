@@ -118,14 +118,10 @@ noncomputable def columnComplement {N a b : ℕ} (hab : a + b = N) (I : Increasi
     simp [card_compl, card_image_of_injective _ I.property.injective, ← hab]
   ⟨(univ.image I.val)ᶜ.orderEmbOfFin h_card, OrderEmbedding.strictMono _⟩
 
-/-- Identifies the range of `columnComplement hab I` with the complement of `range I.val`,
-used in `columnComplement_injective` and `GL.exists_sign_minor_columnComplement`. -/
 lemma range_columnComplement {N a b : ℕ} (hab : a + b = N) (I : IncreasingMap N a) :
     Set.range (columnComplement hab I).val = (Set.range I.val)ᶜ := by
   simp [columnComplement]
 
-/-- Used in `fillingComplement_injective` in this file to show that the induced
-complement map on fillings is injective. -/
 lemma columnComplement_injective {N a b : ℕ} (hab : a + b = N) :
     (columnComplement hab : IncreasingMap N a → IncreasingMap N b).Injective := by
   intro I I' h_eq
@@ -483,8 +479,7 @@ lemma GL.exists_weylGram_mul_eq_hookNumber_dual_smul
   -- The duality `J` is unimodular and carries the Gram matrix of `κ` to that of `κ'`, which the
   -- matrix `F` of Fock pairings inverts up to the hook number of `κ'`.
   obtain ⟨J, K, hJK, -, h_gram, -⟩ := exists_dual_isometry (rowEquivFin n) _ rfl hκ
-  let F : Matrix (WeylIndexFamily n κ') (WeylIndexFamily n κ') ℤ :=
-    of fun i j ↦ fockPairing ℤ (nablaBasis ℤ n κ' i) (nablaBasis ℤ n κ' j)
+  let F := fockPairingMatrix n κ'
   have h_fock : weylGram n κ' * F = hookNumber κ' (rankAt n) • 1 := weylGram_mul_fockPairing
   have h_inv : Kᵀ * Jᵀ = 1 := by rw [← transpose_mul, hJK, transpose_one]
   refine ⟨J * F * Jᵀ, ?_⟩
@@ -1148,13 +1143,10 @@ lemma exists_isDualPairing_of_isHCParam [Nonempty n] (hl : IsHCParam κ e l)
       _ = η.val g ⬝ᵥ A.map (↑) *ᵥ conjWeylRep κ e x (highestVector κ l) := by simp
   case left_inverse =>
     -- The matrix `F` of Fock pairings inverts `G` up to the hook number, and `J'` inverts `J`.
-    let F : Matrix (WeylIndex n κ') (WeylIndex n κ') ℤ := of fun i j ↦
-      fockPairing ℤ (nablaBasis ℤ (fun _ ↦ n) κ' i) (nablaBasis ℤ (fun _ ↦ n) κ' j)
-    have h_fock : Fᵀ * G = hookNumber κ' (rankAt fun _ ↦ n) • 1 :=
-      transpose_injective (by simp [F, G, weylGram_isSymm.eq, weylGram_mul_fockPairing])
+    let F := fockPairingMatrix (fun _ ↦ n) κ'
     have h_left : J' * Fᵀ * A = hookNumber κ' (rankAt fun _ ↦ n) • 1 := by
-      rw [Matrix.mul_assoc, ← Fᵀ.mul_assoc, h_fock, smul_mul, Matrix.one_mul, J'.mul_smul,
-        h_left_inv]
+      rw [Matrix.mul_assoc, ← Fᵀ.mul_assoc, fockPairingMatrix_transpose_mul_weylGram,
+        smul_mul, Matrix.one_mul, J'.mul_smul, h_left_inv]
     refine ⟨J' * Fᵀ, fun v ↦ ?_⟩
     rw [← map_intCast_mul_mulVec, h_left]
     simp [← diagonal_intCast]

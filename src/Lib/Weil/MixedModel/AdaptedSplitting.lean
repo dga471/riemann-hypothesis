@@ -292,6 +292,17 @@ private def stageColEquiv (e : n₁ ⊕ q ≃ p) :
     (((sumSumSumComm n₁ n₁ q q).trans (e.sumCongr e)).sumCongr (Equiv.refl n))
 
 omit hD in
+/-- Reordering the columns of `ratFrame D` by `stageColEquiv e` produces the Gram matrix of
+`hyperbolicSum n₁ (hyperbolicSum q V)`. -/
+private lemma gram_submatrix_ratFrame_stageColEquiv (e : n₁ ⊕ q ≃ p) :
+    ((ratFrame D).submatrix id (stageColEquiv e))ᴴ * V'.J *
+        (ratFrame D).submatrix id (stageColEquiv e) =
+      (hyperbolicSum n₁ (hyperbolicSum q V)).J := by
+  -- It is the Gram matrix of `(l, k, i)`, with rows and columns reordered by `stageColEquiv e`.
+  rw [gram_submatrix_ratFrame]
+  simp [← ext_iff, stageColEquiv, sum, hyperbolicSum, Matrix.one_apply]
+
+omit hD in
 /-- Given a splitting `D` of `V'` over `V` with `p` planes and `e : n₁ ⊕ q ≃ p`, the staged
 splitting of `V'` over `hyperbolicSum q V` with `n₁` planes obtained by regrouping the columns of
 the frame `(l, k, i)` of `D` along `stageColEquiv e`. -/
@@ -300,10 +311,8 @@ private noncomputable def stageSplitting (e : n₁ ⊕ q ≃ p) :
   have h_gram :
       ((ratFrame D).submatrix id (stageColEquiv e))ᴴ * V'.J *
           (ratFrame D).submatrix id (stageColEquiv e) =
-        (hyperbolicSum n₁ (hyperbolicSum q V)).J := by
-    -- It is the Gram matrix of `(l, k, i)`, with rows and columns reordered by `stageColEquiv e`.
-    rw [gram_submatrix_ratFrame]
-    simp [← ext_iff, stageColEquiv, sum, hyperbolicSum, Matrix.one_apply]
+        (hyperbolicSum n₁ (hyperbolicSum q V)).J :=
+    gram_submatrix_ratFrame_stageColEquiv D e
   have h_card : card m = card ((q ⊕ q) ⊕ n) + 2 * card n₁ := by
     simp +arith [D.card_eq, ← card_congr e]
   exact splittingOfGram ((ratFrame D).submatrix id (stageColEquiv e)) h_gram h_card

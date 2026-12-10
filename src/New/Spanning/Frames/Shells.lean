@@ -186,6 +186,21 @@ theorem Gauge.IsShell.setLIntegral_le {S : Set T.G} {height : ℝ≥0∞}
         simp only [B, Gauge.shellPieceBound]
         exact le_of_eq (by ring)
 
+omit [F.groupMeasure.IsHaarMeasure] in
+/-- For a remote shell (`Γ.loss ^ (2400 * 𝔰.n ^ 2) < height`) with `τ ^ (800 * 𝔰.n ^ 2) = height⁻¹`,
+taking square roots gives `Γ.loss ^ (1200 * 𝔰.n ^ 2) ≤ τ ^ (400 * 𝔰.n ^ 2) * height`. -/
+private lemma Gauge.IsShell.loss_pow_le_mul_height {S : Set T.G} {height τ : ℝ≥0∞}
+    (hS : Γ.IsShell j p q W S height) (h_remote : Γ.loss ^ (2400 * 𝔰.n ^ 2) < height)
+    (hτ : τ ^ (800 * 𝔰.n ^ 2) = height⁻¹) :
+    Γ.loss ^ (1200 * 𝔰.n ^ 2) ≤ τ ^ (400 * 𝔰.n ^ 2) * height := by
+  rw [← ENNReal.pow_le_pow_left_iff two_ne_zero]
+  calc (Γ.loss ^ (1200 * 𝔰.n ^ 2)) ^ 2
+      = Γ.loss ^ (2400 * 𝔰.n ^ 2) := by ring
+    _ ≤ τ ^ (800 * 𝔰.n ^ 2) * height * height := by
+        rw [hτ, hS.inv_height_mul_height, one_mul]
+        exact h_remote.le
+    _ = (τ ^ (400 * 𝔰.n ^ 2) * height) ^ 2 := by ring
+
 /-- Let `S` be a shell of height `height` for the gauge `Γ` and `p`, `q`. Let `j ≤ 𝔰.ϱ`, and let
 `p`, `q` be heads of length `j` (`Γ.IsHead`). Let `W` be a cut Bessel function (`F.IsCut W`), and
 let `V ≥ 1` with `F.FloorMassLe j V 1`. Let `height > Γ.loss ^ (2400 * 𝔰.n ^ 2)`, and let
@@ -203,14 +218,8 @@ theorem Gauge.IsShell.setLIntegral_formMajorant_le {S : Set T.G} {height τ : �
     rw [hτ, one_pow, ENNReal.inv_lt_one]
     exact (one_le_pow₀ Γ.one_le_loss).trans_lt h_remote
   -- This inequality gives every active point a vector of depth at least `τ⁻²` after the head.
-  have h_root : Γ.loss ^ (1200 * 𝔰.n ^ 2) ≤ τ ^ (400 * 𝔰.n ^ 2) * height := by
-    rw [← ENNReal.pow_le_pow_left_iff two_ne_zero]
-    calc (Γ.loss ^ (1200 * 𝔰.n ^ 2)) ^ 2
-        = Γ.loss ^ (2400 * 𝔰.n ^ 2) := by ring
-      _ ≤ τ ^ (800 * 𝔰.n ^ 2) * height * height := by
-          rw [hτ, hS.inv_height_mul_height, one_mul]
-          exact h_remote.le
-      _ = (τ ^ (400 * 𝔰.n ^ 2) * height) ^ 2 := by ring
+  have h_root : Γ.loss ^ (1200 * 𝔰.n ^ 2) ≤ τ ^ (400 * 𝔰.n ^ 2) * height :=
+    hS.loss_pow_le_mul_height h_remote hτ
   refine hS.setLIntegral_le hW hj hq fun x hx ↦ ?_
   have h_deep : F.HasDeepVector j p q W x (τ ^ 2)⁻¹ := hS.hasDeepVector x hx τ τ_lt h_root
   grw [Γ.formMajorant_sq_le_of_hasDeepVector hW hj hp (hS.subset_positions hx) h_mass hV h_deep]

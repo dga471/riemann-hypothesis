@@ -884,6 +884,30 @@ private lemma exists_eichler_of_lift {p : Σ i : Fin 2, S.chosenPlaces i} {b : B
   · simp [actionAt_reduction, hu_red _ fun c ↦ h_star q (z c), comp_def,
       h_lift_ne (q, b) (by simpa using hq), ← Pi.zero_def]
 
+omit [HasEnoughRootsOfUnity E 5040] in
+/-- Two lattice stabilizers `u`, `u'` that act as `1 + c (f x) m` and `1 + c (f y) (m γ)` at
+`(p, b)` and trivially at other places `(q, b)` intertwine `k` modulo `M` whenever
+`f x = γ f y`, where `γ = S.actionAt (S.reduction k) (p, b)`. -/
+private lemma reduction_mul_eq_mul_reduction_of_actionAt {k u u' : S.latticeStabilizer}
+    {p : Σ i : Fin 2, S.chosenPlaces i} {b : Bool} {c : ResField p.2.val}
+    {m : 𝔰.BesselIndex → ResField p.2.val}
+    {x y : Fin (𝔰.ϱ + 1) → ResField p.2.val}
+    (hxy : frameImage 1 *ᵥ x = frameImage (S.actionAt (S.reduction k) (p, b)) *ᵥ y)
+    (hu_at : S.actionAt (S.reduction u) (p, b) =
+      1 + c • vecMulVec (frameImage 1 *ᵥ x) (m ᵥ* 1))
+    (hu'_at : S.actionAt (S.reduction u') (p, b) =
+      1 + c • vecMulVec (frameImage 1 *ᵥ y) (m ᵥ* S.actionAt (S.reduction k) (p, b)))
+    (hu_ne : ∀ q ≠ p, S.actionAt (S.reduction u) (q, b) = 1)
+    (hu'_ne : ∀ q ≠ p, S.actionAt (S.reduction u') (q, b) = 1) :
+    S.reduction u * S.reduction k = S.reduction k * S.reduction u' := by
+  refine eq_of_forall_actionAt_eq b fun q ↦ ?_
+  obtain rfl | hq := eq_or_ne q p
+  · -- Both sides are `γ + c (f x) (m γ)`.
+    have h_vec : S.actionAt (S.reduction k) (q, b) *ᵥ frameImage 1 *ᵥ y = frameImage 1 *ᵥ x := by
+      rw [hxy, ← frameImage_mulVec]
+    simp [actionAt_mul, hu_at, hu'_at, add_mul, mul_add, vecMulVec_mul, mul_vecMulVec, h_vec]
+  · simp [actionAt_mul, hu_ne q hq, hu'_ne q hq]
+
 /-- Work modulo a place `w` above `M`. Let `k` stabilize the lattice, let its reduction agree, and
 write `γ` for `S.actionAt (S.reduction k) w`, the matrix of `k` modulo `w`. Suppose that
 `f x = γ f y` for the frame `f`, where the coordinates `x` and `y` vanish from `a` on, and let the
@@ -908,7 +932,7 @@ lemma vecMul_frameImage_dotProduct_cons_init_eq_of_agrees {k : S.latticeStabiliz
       ∀ w' ≠ (p, b), ∀ t : ResField p.2.val, S.reduceAboveM w' (lift t) = 0 :=
     exists_lift_reduceAboveM_eq (p, b)
   set γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (ResField p.2.val) :=
-    S.actionAt (S.reduction k) (p, b) with hγ
+    S.actionAt (S.reduction k) (p, b)
   -- `liftPairing 1 x` and `liftPairing γ y` lift the two sides to `Ô`; it suffices that `M` divides
   -- their difference.
   let liftPairing := liftedFramePairing lift m
@@ -922,15 +946,8 @@ lemma vecMul_frameImage_dotProduct_cons_init_eq_of_agrees {k : S.latticeStabiliz
     exists_eichler_of_lift lift_zero h_lift h_lift_ne r m 1 x hx hm_frame
   obtain ⟨u', hu', hu'_sum, hu'_at, hu'_ne⟩ :=
     exists_eichler_of_lift lift_zero h_lift h_lift_ne r m γ y hy hm_image
-  have h_red : S.reduction u * S.reduction k = S.reduction k * S.reduction u' := by
-    refine eq_of_forall_actionAt_eq b fun q ↦ ?_
-    obtain rfl | hq := eq_or_ne q p
-    · -- Both sides are `γ + r (f x) (m γ)`.
-      have h_vec : γ *ᵥ frameImage 1 *ᵥ y = frameImage 1 *ᵥ x := by
-        rw [hxy, ← frameImage_mulVec]
-      simp [actionAt_mul, hu_at, hu'_at, ← hγ, add_mul, mul_add, vecMulVec_mul, mul_vecMulVec,
-        h_vec]
-    · simp [actionAt_mul, hu_ne q hq, hu'_ne q hq]
+  have h_red : S.reduction u * S.reduction k = S.reduction k * S.reduction u' :=
+    reduction_mul_eq_mul_reduction_of_actionAt hxy hu_at hu'_at hu_ne hu'_ne
   have h_char : S.selfDualChar (S.ideleM⁻¹.val * (r * liftPairing 1 x)) =
       S.selfDualChar (S.ideleM⁻¹.val * (r * liftPairing γ y)) := by
     simpa only [unipotentChar, hu_sum, hu'_sum] using hk u u' hu hu' h_red

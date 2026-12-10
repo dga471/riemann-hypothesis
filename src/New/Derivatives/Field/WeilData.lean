@@ -485,6 +485,15 @@ lemma ideleAbs_alpha_eq_prod :
     _ = ∏ v : P.Φ s, ‖x.val.fst v‖ ^ 2 := ideleAbs_eq_prod_of_v_eq_one h_unit
     _ = (∏ v : P.Φ s, v (P.relDifferentGen s).val) ^ 2 := by simp [x, a, y, prod_pow, ← apply]
 
+/-- If a positive power of `z : ℂ` lies in `K P`, then every automorphism `σ : Gal(ℂ/K P)`
+preserves `‖z‖`. -/
+private lemma norm_gal_eq_of_pow_mem (σ : Gal(ℂ/K P)) {z : ℂ} (hz : ∃ n : ℕ, 0 < n ∧ z ^ n ∈ K P) :
+    ‖σ z‖ = ‖z‖ := by
+  obtain ⟨n, hn_pos, h_mem⟩ := hz
+  have h_fixed : σ (z ^ n) = z ^ n := σ.commutes ⟨_, h_mem⟩
+  rw [← pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) hn_pos.ne', ← norm_pow, ← map_pow, h_fixed,
+    norm_pow]
+
 /-- Let `E = K(ζ)` with `K = ℚ(√-d)`, and let `f` be the number of infinite places of `E`. Let
 `α = P.α s` be the finite idele of `E` with component `1 / P'(ζ)` at the places dividing
 `(1 + √-d) / 2` and `1` elsewhere. The number `s₀ = vacuumRoot P s` is the principal `f`-th root of
@@ -493,11 +502,8 @@ square `‖σ s₀‖ ^ 2` is the root discriminant of `E` divided by `√d`. -/
 lemma norm_gal_vacuumRoot (σ : Gal(ℂ/K P)) :
     ‖σ (vacuumRoot P s)‖ ^ 2 = rootDiscr (P.E s) / √P.d := by
   -- A power of `s₀` lies in `K`, so `σ` fixes it and preserves the absolute value of `s₀`.
-  have h_norm : ‖σ (vacuumRoot P s)‖ = ‖vacuumRoot P s‖ := by
-    obtain ⟨n, hn_pos, h_mem⟩ := exists_vacuumRoot_pow_mem P s
-    have h_fixed : σ (vacuumRoot P s ^ n) = vacuumRoot P s ^ n := σ.commutes ⟨_, h_mem⟩
-    rw [← pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) hn_pos.ne', ← norm_pow, ← map_pow, h_fixed,
-      norm_pow]
+  have h_norm : ‖σ (vacuumRoot P s)‖ = ‖vacuumRoot P s‖ :=
+    norm_gal_eq_of_pow_mem P σ (exists_vacuumRoot_pow_mem P s)
   -- Raise both sides to the number `f` of infinite places. As `vacuumRoot ^ f = (chiFin α)⁻¹`, the
   -- left side becomes the idele norm of `α`; as `rootDiscr ^ f = ∏ v, v deltaE` and
   -- `v deltaE = v relDifferentGen * √d`, the right side becomes `∏ v, v relDifferentGen`.

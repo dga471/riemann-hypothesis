@@ -126,8 +126,7 @@ lemma absNorm_denIdeal_le {y : E} (hy : y ∈ ratIntegralOff T) :
   -- The denominator of `y` is the preimage of the local one under `𝓞 E → O`.
   let f : 𝓞 E →+ LocProd T := ((ratToPlaces T).comp (algebraMap (𝓞 E) E)).toAddMonoidHom
   let D : AddSubgroup (LocProd T) := O.toAddSubgroup.comap (.mulLeft (ratToPlaces T y))
-  have h_integral (a : 𝓞 E) : algebraMap E (𝔸f E) (algebraMap (𝓞 E) E a) ∈ Ô E :=
-    algebraMap_mem_Ô.2 a.isIntegral_coe
+  have h_integral (a : 𝓞 E) : algebraMap E (𝔸f E) (algebraMap (𝓞 E) E a) ∈ Ô E := coe_mem_Ô a
   have h_comap : (Algebra.denIdeal (R := 𝓞 E) E y).toAddSubgroup = D.comap f := by
     ext a
     have h_off : algebraMap E (𝔸f E) (algebraMap (𝓞 E) E a * y) ∈ integralOff T := by
@@ -827,7 +826,6 @@ noncomputable def decayConst : ℝ :=
   ∏ v : InfinitePlace E,
     𝔰.scaledVolumeRatio * (|S.realM v| ^ (2 * 𝔰.ϱ + 1) / (S.M * S.N)) ^ (𝔰.k - 𝔰.n ^ 7)
 
-/-- Nonnegativity of `S.decayConst`, used in `sieve` to apply the `BoundsDecay` estimate. -/
 lemma decayConst_nonneg : 0 ≤ S.decayConst := by
   have ratio_pos : 0 < 𝔰.scaledVolumeRatio := by simp [Shape.scaledVolumeRatio, pi_pos]
   unfold decayConst

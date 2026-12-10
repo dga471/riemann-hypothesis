@@ -314,6 +314,15 @@ lemma index_stabilizer_inclMatrix (u : r ↪ n) :
     card_linearIndependent h_le, Module.finrank_fintype_fun_eq_card, Nat.card_eq_fintype_card,
     Fin.prod_univ_eq_prod_range fun i ↦ Fintype.card k ^ Fintype.card n - Fintype.card k ^ i]
 
+/-- Factoring out `q ^ N` in `ℂ`: for `0 < q` and `i ≤ N`,
+`((q ^ N - q ^ i : ℕ) : ℂ) = q ^ N * (1 - (q : ℂ)⁻¹ ^ (N - i))`. -/
+private lemma cast_pow_sub_pow_eq {q N i : ℕ} (hq : 0 < q) (hi : i ≤ N) :
+    ((q ^ N - q ^ i : ℕ) : ℂ) = q ^ N * (1 - (q : ℂ)⁻¹ ^ (N - i)) := by
+  have hq_ne : (q : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hq.ne'
+  rw [Nat.cast_sub (Nat.pow_le_pow_right hq hi), inv_pow, pow_sub₀ _ hq_ne hi]
+  push_cast
+  field_simp
+
 /-- Over a finite field with `q` elements, the index of the group of the matrices in `GL_n` that fix
 the `r` basis vectors indexed by `u` is the complex number
 `q ^ (n r) ∏_{n - r < i ≤ n} (1 - q⁻¹ ^ i)`. -/
@@ -329,12 +338,8 @@ lemma cast_index_stabilizer_inclMatrix (u : r ↪ n) :
   set N := Fintype.card n
   set M := Fintype.card r
   have h_factor (i : ℕ) (hi : i ∈ Finset.range M) :
-      ((q ^ N - q ^ i : ℕ) : ℂ) = q ^ N * (1 - (q : ℂ)⁻¹ ^ (N - i)) := by
-    have hi_le : i ≤ N := (Finset.mem_range.1 hi).le.trans h_le
-    have hq_ne : (q : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hq_pos.ne'
-    rw [Nat.cast_sub (Nat.pow_le_pow_right hq_pos hi_le), inv_pow, pow_sub₀ _ hq_ne hi_le]
-    push_cast
-    field_simp
+      ((q ^ N - q ^ i : ℕ) : ℂ) = q ^ N * (1 - (q : ℂ)⁻¹ ^ (N - i)) :=
+    cast_pow_sub_pow_eq hq_pos ((Finset.mem_range.1 hi).le.trans h_le)
   have h_reindex : ∏ i ∈ Finset.range M, (1 - (q : ℂ)⁻¹ ^ (N - i)) =
       ∏ i ∈ Finset.Icc (N - M + 1) N, (1 - (q : ℂ)⁻¹ ^ i) :=
     Finset.prod_nbij' (N - ·) (N - ·) (by grind) (by grind) (by grind) (by grind) fun _ _ ↦ rfl

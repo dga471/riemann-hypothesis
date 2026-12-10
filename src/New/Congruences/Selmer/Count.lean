@@ -127,6 +127,14 @@ lemma mem_obeying_tieRelations_iff {q : ℕ} {x : FinPlace E → AuxPrimeData E 
   rw [mem_obeying, tieRelations, Set.forall_mem_range]
   simp [sub_eq_zero]
 
+/-- The slope gives the tame value from the Frobenius value at a tied prime and its conjugate. -/
+lemma apply_tameGenerator_eq {R : Finset (FinPlace E)} {c : Gal(Ω/E) → n → QuotSpan a}
+    (hc : c ∈ T.tiedSelmer R J x i a) {v : FinPlace E} (hv : v ∈ J) (b : Bool) :
+    c (idOrConjInv b (x v).1.tameGenerator) = (x v).2 i • c (idOrConjInv b (x v).1.frob) :=
+  mem_obeying_tieRelations_iff.1
+    (mem_selmerModule_iff.1 (mem_selmerModule_of_subset hc Set.subset_union_right .rfl)).2.2.1
+    v hv b
+
 /-- Let `J` be a set of tied primes, where each `g` with `V i g` acts trivially on `T / ℓ ^ M`, and
 let `a ∣ ℓ ^ M`. Then the coboundary of `b ∈ T / a` obeys the ties on `J`: the tame generators `γ_v`
 fix `T / a`, and so do the Frobenius elements `φ_v` at the primes whose slope `s_v` is not zero. -/
@@ -171,8 +179,7 @@ lemma apply_first_tameGenerator_eq_zero_of_mem_tiedSelmer (hp : IsTiedPrimes ℓ
     {R : Finset (FinPlace E)} {z : Gal(Ω/E) → n → QuotSpan a} (hz : z ∈ T.tiedSelmer R J x i a)
     (side : Bool) :
     z (idOrConjInv side (x P₀).1.tameGenerator) = 0 := by
-  obtain ⟨-, -, h_obeys, -⟩ := mem_selmerModule_iff.1 hz
-  simpa [hp.first_slope] using mem_obeying.1 h_obeys _ (.inr ⟨(⟨P₀, hp.first_mem⟩, side), rfl⟩)
+  simpa [hp.first_slope] using T.apply_tameGenerator_eq hz hp.first_mem side
 
 /-- Let `w` be an auxiliary prime away from `ℓ`, and let `v = w` or `v = star w` lie outside
 `T.places`. If a Selmer cocycle modulo `a ∣ ℓ ^ M` vanishes at the chosen tame generator of `w`

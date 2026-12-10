@@ -452,6 +452,30 @@ variable {N} {z : H (relFreeAbOfHom φ) (moduleCoeff (perfectAlmostCoeff N ⋙ t
 
 /-! ### Reduction to valuation rings -/
 
+/-- For a preordered family of perfect `S`-algebras, the submonoid of families in the product that
+are eventually `1`. -/
+private def eventuallyOneSubmonoid {ι : Type} [Preorder ι] (B : ι → PerfectAlg p S) :
+    Submonoid (∀ t, (B t).obj) where
+  carrier := {y | ∀ᶠ t in atTop, y t = 1}
+  mul_mem' hx hy := hx.mp (hy.mono (by simp +contextual))
+  one_mem' := by simp
+
+/-- The localization of a product of perfect `S`-algebras at `eventuallyOneSubmonoid` is perfect,
+as the `p`-th root of an eventually-one family is again eventually one. -/
+private lemma perfectRing_localization_eventuallyOne {ι : Type} [Preorder ι]
+    (B : ι → PerfectAlg p S) :
+    PerfectRing (Localization (eventuallyOneSubmonoid B)) p := by
+  have h_frob : Bijective fun y : ∀ t, (B t).obj ↦ y ^ p :=
+    Bijective.piMap fun t ↦ (B t).property.bijective_frobenius
+  have h_reduced : IsReduced (∀ t, (B t).obj) := isReduced_of_perfectRing ⟨h_frob⟩
+  refine perfectRing_of_pow_surjective natCast_eq_zero_of_algebra_oFlat fun x ↦ x.ind ?_
+  rintro ⟨y, s, hs⟩
+  obtain ⟨y, rfl⟩ : ∃ r : ∀ t, (B t).obj, r ^ p = y := h_frob.surjective y
+  obtain ⟨s, rfl⟩ : ∃ r : ∀ t, (B t).obj, r ^ p = s := h_frob.surjective s
+  have hs_mem : s ∈ eventuallyOneSubmonoid B :=
+    hs.mono fun t ↦ (powMulEquiv (B t).obj p).map_eq_one_iff.mp
+  exact ⟨.mk y ⟨s, hs_mem⟩, mk_pow ..⟩
+
 /-- Let z be a class in H^n(Q, D ↦ a ⊗_S D ⊗ N ⊗ 𝔪), Q = `New.Variety.relFreeAbOfHom φ`, and c a
 non-empty chain of relations on a, each t in c of the form f, g ↦ ψ_t(f) ∣ ψ_t(g) for a map
 ψ_t: a → B_t of perfect S-algebras whose push-forward keeps z nonzero. Then some map χ: a → L of
@@ -464,24 +488,10 @@ private lemma exists_tensorPush_ne_zero_of_isChain {c : Set (a.obj → a.obj →
       tensorPush χ.toLinearMap z ≠ 0 ∧ ∀ s ∈ c, s ≤ fun f g : a.obj ↦ χ f ∣ χ g := by
   classical
   -- `L` is the localisation of `∏ B t` at the families that are eventually one.
-  let M : Submonoid (∀ t, (B t).obj) :=
-    { carrier := {y | ∀ᶠ t in atTop, y t = 1}
-      mul_mem' hx hy := hx.mp (hy.mono (by simp +contextual))
-      one_mem' := by simp }
-  have h_frob : Bijective fun y : ∀ t, (B t).obj ↦ y ^ p :=
-    Bijective.piMap fun t ↦ (B t).property.bijective_frobenius
-  -- It is perfect, as the `p`-th root of an element of `M` is again eventually one.
-  have h_perf : PerfectRing (Localization M) p := by
-    have h_reduced : IsReduced (∀ t, (B t).obj) := isReduced_of_perfectRing ⟨h_frob⟩
-    refine perfectRing_of_pow_surjective natCast_eq_zero_of_algebra_oFlat fun x ↦ x.ind ?_
-    rintro ⟨y, s, hs⟩
-    obtain ⟨y, rfl⟩ : ∃ r : ∀ t, (B t).obj, r ^ p = y := h_frob.surjective y
-    obtain ⟨s, rfl⟩ : ∃ r : ∀ t, (B t).obj, r ^ p = s := h_frob.surjective s
-    have hs_mem : s ∈ M := hs.mono fun t ↦ (powMulEquiv (B t).obj p).map_eq_one_iff.mp
-    exact ⟨.mk y ⟨s, hs_mem⟩, mk_pow ..⟩
+  let M := eventuallyOneSubmonoid B
   let Ψ : a.obj →ₐ[S] ∀ t, (B t).obj := .pi ψ
-  refine ⟨⟨.of S (Localization M), h_perf⟩, (algHom S _ (Localization M)).comp Ψ,
-    fun h_zero ↦ ?_, fun s hs f g hfg ↦ ?_⟩
+  refine ⟨⟨.of S (Localization M), perfectRing_localization_eventuallyOne B⟩,
+    (algHom S _ (Localization M)).comp Ψ, fun h_zero ↦ ?_, fun s hs f g hfg ↦ ?_⟩
   · -- If `z` died, then by flat base change some `s ∈ M` would kill its image over the product;
     -- project to a factor where `s t = 1`.
     have h1 := one_tmul_eq_zero_of_tensorPush (Φ := perfectAlmostCoeff N)
@@ -640,7 +650,6 @@ lemma exists_perfect_valuationRing_factor {ψ : a.obj →ₐ[S] d.obj} {k : d.ob
   let f : a.obj →ₐ[S] d.obj ⧸ RingHom.ker k := (mkₐ S (RingHom.ker k)).comp ψ
   let V : Subalgebra S (d.obj ⧸ RingHom.ker k) :=
     f.range.saturation (f.range.toSubmonoid ⊓ nonZeroDivisors _) inf_le_left
-  have : PerfectRing a.obj p := a.property
   have hV_perf : PerfectRing V p :=
     perfectRing_saturation_range natCast_eq_zero_of_algebra_oFlat f
   have hV_val : ValuationRing V := valuationRing_saturation_range f fun x y ↦

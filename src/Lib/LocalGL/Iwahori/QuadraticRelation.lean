@@ -60,6 +60,8 @@ section ConjMonomial
 
 variable (t : Fin N → Fˣ) (σ : Perm (Fin N))
 
+/-- Entry `(a, b)` of `(permGL σ * diagGL t)⁻¹ * g * (permGL σ * diagGL t)` is
+`(t a)⁻¹ * g (σ a) (σ b) * t b`. -/
 private lemma conj_monomial_apply (a b : Fin N) :
     ((permGL σ * diagGL t)⁻¹ * g * (permGL σ * diagGL t) : GL (Fin N) F) a b =
       (t a).val⁻¹ * g (σ a) (σ b) * (t b).val := by

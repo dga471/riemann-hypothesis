@@ -231,13 +231,11 @@ lemma isNegligible_padicValNat_card_stdClasses :
     D.IsNegligible 30 fun l : ℕ ↦
       padicValNat l (Nat.card (StdClasses (n := Unit) D.chosenLevel)) := by
   refine ⟨fun T hT ↦ ?_⟩
-  have h_classes : (Nat.card (StdClasses (n := Unit) D.chosenLevel) : ℝ) ≤ exp (D.x ^ 30) :=
-    D.card_stdClasses_le_exp (D.principalLevel_le_chosenLevel (dvd_mul_right ..))
-      (Fintype.card_unit.trans_le D.nat_le_of_hasLogBound)
   calc ∑ l ∈ T, (padicValNat l (Nat.card (StdClasses (n := Unit) D.chosenLevel)) : ℝ) * log l
       ≤ log (Nat.card (StdClasses (n := Unit) D.chosenLevel)) :=
         sum_padicValNat_mul_log_le T hT le_rfl
-    _ ≤ D.x ^ 30 := (log_le_iff_le_exp (Nat.cast_pos.2 Nat.card_pos)).2 h_classes
+    _ ≤ D.x ^ 30 := (log_le_iff_le_exp (Nat.cast_pos.2 Nat.card_pos)).2
+      D.card_stdClasses_chosenLevel_le_exp
 
 /-- The number `clearingBound D l` is the bound for the exponent of `l` in the denominator of a
 projection to lifts, per dimension and per unit of rank of the source: a sum of the local loss

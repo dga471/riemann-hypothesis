@@ -569,8 +569,6 @@ lemma modelInner_heisenbergOp_vacElem : modelInner (heisenbergOp x vacElem) v = 
     TauCeti.ReproducingModel.innerSL_heisenbergRep_vacuum (he.toTauCetiEquiv v) x
 
 omit [μ.IsAddHaarMeasure] in
-/-- Expresses `modelInner v v` as the real `L²` integral `∫ x, ‖v x‖ ^ 2 ∂μ`, used in
-`eq_zero_of_modelInner_self` to prove definiteness. -/
 lemma modelInner_self : modelInner v v = ∫ x : W, ‖v x‖ ^ 2 ∂μ := by
   simpa only [modelInner_eq_innerSL, toTauCetiEquiv_apply] using
     TauCeti.ReproducingModel.innerSL_self (he.toTauCetiEquiv v)

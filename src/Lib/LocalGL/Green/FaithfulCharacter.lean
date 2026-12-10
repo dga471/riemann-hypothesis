@@ -48,6 +48,7 @@ section WittLift
 
 open WittVector Algebra IsIntegral RingHom
 
+/-- The characteristic of the finite field `k` is prime. -/
 local instance : Fact (ringChar k).Prime := ⟨CharP.prime_ringChar k⟩
 
 /-- The Teichmüller lift of every element of `AlgebraicClosure k` is integral over `ℤ` in

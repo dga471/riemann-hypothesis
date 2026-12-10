@@ -716,8 +716,6 @@ def formMap (S : EdgeTuple ϑ) (z : Bool) :
   | a, b, down p => transposedMove (S (columnEdge z a b)) ∘ₗ p.formMap S z
   | _, b, right (a := a) p => liftMove (S (rowEdge z a b)) ∘ₗ p.formMap S z
 
-/-- Concatenating grid paths takes the union of their edge sets, used to compute edge
-sets of paths through an inner corner for period transfer. -/
 lemma edges_append (p : GridPath a₀ b₀ a b) (q : GridPath a b a' b') :
     (p.append q).edges z = p.edges z ∪ q.edges z := by
   induction q with

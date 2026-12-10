@@ -315,6 +315,22 @@ lemma reducedOrder_aeval_translatedX_le {R : Polynomial ℂ} (hR : ∀ j : ℕ, 
     C.reducedOrder_translatedX, mul_comm]
   gcongr
 
+omit [PrimeSevenModEight d] in
+/-- Cancelling `θ ^ (2 ν)` from `σ(α z) ^ 2 = θ ^ (2 ν) R(x)` and `θ(α z) = θ ^ ν * v` gives the
+power-series identity `x(α z) * v ^ 2 = R(x)` for `x = taylorVia ιₚ C.translatedX`. -/
+private lemma rescale_translatedX_mul_sq_eq_aeval {α : ℂ} {ν : ℕ} {R : Polynomial ℂ}
+    {v : ℂ_[p]⟦X⟧}
+    (hR : rescale (ιₚ α) (taylorVia ιₚ (C.σ ^ 2)) =
+      taylorVia ιₚ C.θ ^ (2 * ν) * (R.map ιₚ).aeval (taylorVia ιₚ C.translatedX))
+    (hθ : rescale (ιₚ α) (taylorVia ιₚ C.θ) = taylorVia ιₚ C.θ ^ ν * v) :
+    rescale (ιₚ α) (taylorVia ιₚ C.translatedX) * (v * v) =
+      (R.map ιₚ).aeval (taylorVia ιₚ C.translatedX) := by
+  have hθ_unit : IsUnit (taylorVia ιₚ C.θ) :=
+    isUnit_iff_constantCoeff.2 (by simp [constantCoeff_taylorVia, theta_zero])
+  refine (hθ_unit.pow (2 * ν)).mul_left_cancel ?_
+  rw [← hR, taylorVia_sigma_sq, map_mul, map_pow, hθ]
+  ring
+
 /-- **Inseparable degree.** Let `d` be a prime ≡ 7 mod 8 and fix a `p`-adic place of ℂ. Let
 `C : CMLattice d` be a CM lattice: a lattice stable under the integers of ℚ(√-d), with a point `t`
 of order two scaled so that `℘''(t) = 2` and a square root of `12 ℘(t)`, and with neither `ω t` nor
@@ -330,12 +346,8 @@ lemma insepDegree_le {α : ℂ} (hα : α ∈ quadInt d) (hα₀ : α ≠ 0) {ν
   obtain ⟨v, hv, hv₀, hθ⟩ := C.exists_rescale_theta_eq_pow_mul_of_mem_quadInt (p := p) hα hν
   set x : ℂ_[p]⟦X⟧ := taylorVia ιₚ C.translatedX
   have hx : x ∈ C.integralSeriesRing := C.taylorVia_translatedX_mem_integralSeriesRing
-  have h_key : rescale (ιₚ α) x * (v * v) = (R.map ιₚ).aeval x := by
-    have hθ_unit : IsUnit (taylorVia ιₚ C.θ) :=
-      isUnit_iff_constantCoeff.2 (by simp [constantCoeff_taylorVia, theta_zero])
-    refine (hθ_unit.pow (2 * ν)).mul_left_cancel ?_
-    rw [← hR, taylorVia_sigma_sq, map_mul, map_pow, hθ]
-    ring
+  have h_key : rescale (ιₚ α) x * (v * v) = (R.map ιₚ).aeval x :=
+    C.rescale_translatedX_mul_sq_eq_aeval hR hθ
   have hv_order : C.reducedOrder (v * v) = 0 :=
     C.reducedOrder_eq_zero (mul_mem hv hv) (by simp [hv₀])
   have hx_rescale : rescale (ιₚ α) x ∈ C.integralSeriesRing :=

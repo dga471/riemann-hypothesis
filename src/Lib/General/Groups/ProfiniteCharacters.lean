@@ -183,10 +183,6 @@ section Character
 
 variable (χ : QZChar G)
 
-/-- The underlying function of a continuous `ℚ/ℤ`-character `χ : QZChar G` is continuous. -/
-lemma continuous_val : Continuous χ.val :=
-  χ.prop.1
-
 /-- The kernel of a continuous `ℚ/ℤ`-character `χ : QZChar G` is open. -/
 instance : Fact (toHom χ).ker.IsOpen :=
   ⟨(continuous_val χ).isOpen_preimage {0} (isOpen_discrete _)⟩

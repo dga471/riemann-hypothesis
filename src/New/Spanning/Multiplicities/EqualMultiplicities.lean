@@ -335,6 +335,7 @@ noncomputable def rallisOnGood : End ℂ (D.goodForms V) :=
     rw [← hp]
     exact (D.heckeOnGood V p ⟨y, hy⟩).prop
 
+/-- The operator `D.rallisOnGood V ϑ j` acts on a good form `y` as `D.rallisOperator ϑ j V y`. -/
 lemma coe_rallisOnGood_apply (y : D.goodForms V) :
     (D.rallisOnGood V ϑ j y : D.principalForms V) = D.rallisOperator ϑ j V y :=
   rfl

@@ -143,6 +143,16 @@ lemma Seesaw.IsSplitSquarefree.algebraMap_mem_Ô (hπ : IsSplitSquarefree P N π
   rw [hπ.v_algebraMap]
   split_ifs <;> simp [← WithZero.exp_zero]
 
+/-- If `v (y w) = v ((z * u.val) w)` at a place `w` for an idele unit `u`, then the valuation
+factors of `u` and `u⁻¹` cancel in `r * ((p * u)⁻¹ * (y * t))`. -/
+private lemma val_mul_inv_mul_cancel {w : FinPlace E} {p u : (𝔸f E)ˣ} {r y z t : 𝔸f E}
+    (hy : v (y w) = v ((z * u.val) w)) :
+    v ((r * ((p * u)⁻¹.val * (y * t))) w) = v ((r * z * (p⁻¹.val * t)) w) := by
+  simp only [FiniteAdeleRing.mul_apply, map_mul, hy, idele_inv_apply_and_ne_zero,
+    Units.val_mul, map_inv₀]
+  have h_ne : v (u.val w) ≠ 0 := by simp [idele_inv_apply_and_ne_zero]
+  field_simp
+
 omit [Fintype X] in
 /-- The grading `Y` indexes a basis of a hermitian space through `Y.indexEquiv`, with a string of
 `s` vectors `b : Fin s` of grade `s - 1 - 2 b`; `N` is the element of `E` in its Gram matrix, and
@@ -173,11 +183,8 @@ lemma Grading.lineIdele_inv_mul_stringSum_mem_iff
       v ((r * ((powerIdele a s b * (a * star a) ^ n)⁻¹.val *
           (algebraMap E (𝔸f E) (Y.powerCoeff b) * t b))) w) =
         v ((r * (if 2 * b.val < s then 1 else algebraMap E (𝔸f E) N) *
-          ((powerIdele a s b)⁻¹.val * t b)) w) := by
-    simp only [FiniteAdeleRing.mul_apply, map_mul, h_val, idele_inv_apply_and_ne_zero,
-      Units.val_mul, map_inv₀]
-    have h_ne : v (((a * star a) ^ n).val w) ≠ 0 := by simp [idele_inv_apply_and_ne_zero]
-    field_simp
+          ((powerIdele a s b)⁻¹.val * t b)) w) :=
+    val_mul_inv_mul_cancel (h_val w)
   simp only [mem_Ô, h_cancel]
 
 omit [DecidableEq ι] in

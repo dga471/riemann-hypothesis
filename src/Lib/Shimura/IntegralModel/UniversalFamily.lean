@@ -576,12 +576,18 @@ lemma New.ThetaObject.TorusModel.span_coordSection_eq_top_of_isPullbackAlong
     simpa [h_card] using h
   rwa [hwσ, SetLike.mem_coe, smul_mem_iff_of_isUnit _ (hc_unit.pow _)] at hw
 
+set_option doc.verso true in
+set_option doc.verso.suggestions false in
 /-- Rigidity of geometric fibres: let `O` be a valuation ring with fraction field ℂ, and `a` a model
 of the `O`-point `y` on the complex torus of `Y` (a uniformisation of its group scheme compatible
 with the `𝓞 E`-action, level points and theta coordinates). The pull-back `x₀` of `y` along
 `χ : O →+* k`, `k` algebraically closed, satisfies `HasSpanningCoords`: on its pull-backs to
 noetherian local rings, global functions are constant on fibres and the coordinates span the
-sections. A case of the spanning of the sections of an ample bundle by theta functions. -/
+sections. A case of the spanning of the sections of an ample bundle by theta functions.
+
+References:
+{cite "mumford1966"}[Mumford, _On the equations defining abelian varieties. I_ (§§1–2)];
+{cite "shin2012"}[Shin, _Abelian varieties and Weil representations_ (Proposition 2.12)]. -/
 lemma New.ThetaObject.TorusModel.hasSpanningCoords_of_specMap_comp_eq
     (a : y.TorusModel Y) {k : Type} [Field k] [IsAlgClosed k] (χ : O →+* k)
     {x₀ : ThetaObject X (Spec (CommRingCat.of k))} (hχ : specMap χ ≫ y = x₀) :

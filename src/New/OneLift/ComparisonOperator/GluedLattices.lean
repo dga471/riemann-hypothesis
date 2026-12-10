@@ -794,6 +794,24 @@ lemma exists_mul_glueMatrix_eq {B D : Matrix N N (Ô E)} (hBD : B * D = O.genInt
   · ext i j
     by_cases i ∈ Set.range z <;> simp_all [diagonal_apply, Matrix.one_apply]
 
+/-- If `L` is a divided lattice whose `reducedInverse` is `glueMatrix O z V.fixedEmb D` reindexed by
+`ε'` and `V.ε`, with `ε' (inr (z i)) = O.incl i`, and `L.reducedInverse * x = ϖ • ι_{O.incl}`, then
+the `z`-submatrix of `x` is `1` modulo `ϖ` and hence equals `Y⁻¹` for some `Y` in
+`V.congruenceGroup`. -/
+private lemma exists_congruenceGroup_inv_eq_submatrix {D : Matrix N N (Ô E)} {ε' : N ⊕ m ≃ n}
+    {L : DividedLattice O} (hε' : ∀ i : r, ε' (inr (z i)) = O.incl i)
+    (hL : L.reducedInverse =
+      (reindex ε' V.ε (glueMatrix O z V.fixedEmb D)).map O.chosenModulusSq.reduction)
+    {x : Matrix n r O.chosenModulusSq.ResidueRing}
+    (hx : L.reducedInverse * x = V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing O.incl) :
+    ∃ Y : V.congruenceGroup, Y⁻¹.val.val = x.submatrix (V.ε ∘ inr ∘ z) id := by
+  have h_one : V.genResidue • (1 - x.submatrix (V.ε ∘ inr ∘ z) id) = 0 := by
+    ext i j
+    simpa [glueMatrix, apply_ite, Matrix.mul_apply, inclMatrix, diagonal_apply, mul_sub,
+      Matrix.one_apply, sub_eq_zero] using
+      congrFun₂ ((V.reducedInverse_mul_eq_iff hε' hL x).1 hx).symm (inr (z i)) j
+  simpa only [sub_sub_cancel] using V.exists_congruenceGroup_inv_eq_one_sub h_one
+
 /-- Let `V.ε : N ⊕ m ≃ n` split the indices, let `ϖ` generate the product of the chosen places of
 `O`, and write `ι_e` for the inclusion matrix of `e`. For every `a × N` matrix `s` modulo `ϖ²` there
 is a divided lattice `L` (a unitary point `γ` at the chosen places with `ϖ γ⁻¹` integral) that is
@@ -837,14 +855,9 @@ lemma exists_isGlued [Fintype a] (s : Matrix a N O.chosenModulusSq.ResidueRing) 
       exists_cols_eq_zero := ?_ }⟩
   · -- The rows `z` show that the top block of `x` on `V°` is `1` modulo `ϖ`; `Y` is its inverse,
     -- and this determines it.
-    have h_one : V.genResidue • (1 - x.submatrix (V.ε ∘ inr ∘ z) id) = 0 := by
-      ext i j
-      simpa [G, glueMatrix, apply_ite, Matrix.mul_apply, inclMatrix, diagonal_apply, mul_sub,
-        Matrix.one_apply, sub_eq_zero] using
-        congrFun₂ ((V.reducedInverse_mul_eq_iff hε' hL x).1 hx).symm (inr (z i)) j
     obtain ⟨Y, hY⟩ : ∃ Y : V.congruenceGroup,
-        Y⁻¹.val.val = x.submatrix (V.ε ∘ inr ∘ z) id := by
-      simpa only [sub_sub_cancel] using V.exists_congruenceGroup_inv_eq_one_sub h_one
+        Y⁻¹.val.val = x.submatrix (V.ε ∘ inr ∘ z) id :=
+      V.exists_congruenceGroup_inv_eq_submatrix hε' hL hx
     refine ⟨Y, (h_blockNormalised_iff x Y).2 ⟨hY.symm, hx⟩,
       fun Y' hY' ↦ inv_injective (Subtype.ext (Units.ext ?_))⟩
     rw [hY, ((h_blockNormalised_iff x Y').1 hY').1]

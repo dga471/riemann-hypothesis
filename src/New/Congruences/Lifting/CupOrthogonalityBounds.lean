@@ -298,9 +298,8 @@ private lemma dualDefect_le_of_exists_submodule_le_cupOrthogonal [TopologicalSpa
     _ ≤ (n : ℕ) * finrank ℤ_[p] O := hV_len
 
 /-- Few low jumps. Let `Γ → Gp p` be an open embedding, let the chart be unramified, `p ≥ 5`,
-`η ≥ 1`, and at each letter `i` let `b i + W + η ≤ (p - 3) a`, `2 (a + η + W) < b i`, and let `p`
-divide no nonzero integer within `2 (a + η + W)` of `0` or `± b i` (`NoMultipleNear`). Let `L` be
-crystalline with jumps in `U'`, and at each letter let the jump sets of `U` and `U'` lie in
+`η ≥ 1`, and at each letter `i` let `[b i, b i + W]` be a generic window (`IsGenericWindow`). Let
+`L` be crystalline with jumps in `U'`, and at each letter let the jump sets of `U` and `U'` lie in
 `[-η, η]` and in far windows `[b i, b i + W]` of opposite signs. If `L` has at most `m` jumps in
 `[-η, η]` at each embedding, then the defect `dualDefect`, the length of the crystalline cocycles of
 `L` modulo those orthogonal to the crystalline lattices with jumps in `U`, is at most
@@ -308,9 +307,7 @@ crystalline with jumps in `U'`, and at each letter let the jump sets of `U` and 
 lemma KummerChart.dualDefect_le_of_few_low_weights [TopologicalSpace Γ] (k : KummerChart Γ)
     (ζ : k.LetterRoot O) (ho : IsOpenEmbedding Γ.overGp.toGp) (hk : k.IsUnramified) (hp : 5 ≤ p)
     {a η W m : ℕ} {b : k.Letter → ℕ} {ε : k.Letter → ℤˣ}
-    (h_height : ∀ i : k.Letter, b i + W + η ≤ (p - 3) * a) (hη : 1 ≤ η)
-    (h_far : ∀ i : k.Letter, 2 * (a + η + W) < b i)
-    (h_gap : ∀ i : k.Letter, NoMultipleNear p (2 * (a + η + W)) (b i)) (hL : InClass ⊤ ⊥ U' L)
+    (hb : ∀ i : k.Letter, IsGenericWindow p a η W (b i)) (hη : 1 ≤ η) (hL : InClass ⊤ ⊥ U' L)
     (hU : ∀ i : k.Letter, FitsWindows η (-ε i) (b i) W (k.letterJumps ζ U i))
     (hU' : ∀ i : k.Letter, FitsWindows η (ε i) (b i) W (k.letterJumps ζ U' i))
     (hm : ∀ g : O →ₐ[ℤ_[p]] ℂ_[p], ∑ u ∈ Icc (-η : ℤ) η, jump L.ρ g u ≤ m) :
@@ -329,7 +326,7 @@ lemma KummerChart.dualDefect_le_of_few_low_weights [TopologicalSpace Γ] (k : Ku
       (i : k.Letter) : ∑ u ∈ J, k.f * S.jumpMultiplicity i u ≤ k.f * (d i * n) := by
     grw [← mul_sum, k.sum_jumpMultiplicity_le ζ le_top hL hn i]
   obtain ⟨V, V_length, V_cup⟩ :=
-    S.exists_relLength_le_and_isScaledCupCoboundary hk hp h_height h_far h_gap hU'
+    S.exists_relLength_le_and_isScaledCupCoboundary hk hp hb hU'
       (n := fun i ↦ k.f * (d i * m)) (r := fun i ↦ k.f * (d i * finrank O L))
       (sum_le hm) (fun i ↦ sum_le (hL.sum_jump_le_finrank _) i) hη
   refine dualDefect_le_of_exists_submodule_le_cupOrthogonal (V := V) (fun x hx ↦ ?_) ?_
@@ -345,10 +342,9 @@ lemma KummerChart.dualDefect_le_of_few_low_weights [TopologicalSpace Γ] (k : Ku
 
 /-- The defect at generic primes. Let `Γ → Gp p` be an open embedding, and let the root `ζ` assign
 the embeddings of `O` to the letters of the chart `k`. Let `k` be unramified, `p ≥ 5`, `η ≥ 1`, and
-at each letter `i` let `b i + W + η ≤ (p - 3) a`, `2 (a + η + W) < b i`, and let `p` divide no
-nonzero integer within `2 (a + η + W)` of `0` or `± b i`. Let `L` be crystalline with jumps in `U'`,
-where `U` and `U'` lie at each letter in `[-η, η]` and in the opposite far windows
-`∓ε i [b i, b i + W]`.
+at each letter `i` let `[b i, b i + W]` be a generic window (`IsGenericWindow`). Let `L` be
+crystalline with jumps in `U'`, where `U` and `U'` lie at each letter in `[-η, η]` and in the
+opposite far windows `∓ε i [b i, b i + W]`.
 
 The defect `dualDefect` is the length of the crystalline cocycles of `L` modulo those orthogonal to
 the crystalline lattices with jumps in `U`. It vanishes if `U` and `U'` avoid `[-a, 0)` or `U'` lies
@@ -357,9 +353,7 @@ in `[-η, 0]`. If `L` has at most `m` jumps in `[-η, η]` at each embedding, it
 lemma KummerChart.dualDefect_eq_zero_and_dualDefect_le [TopologicalSpace Γ] (k : KummerChart Γ)
     (ζ : k.LetterRoot O) (ho : IsOpenEmbedding Γ.overGp.toGp) (hk : k.IsUnramified) (hp : 5 ≤ p)
     {a η W : ℕ} {b : k.Letter → ℕ} {ε : k.Letter → ℤˣ}
-    (h_height : ∀ i : k.Letter, b i + W + η ≤ (p - 3) * a) (hη : 1 ≤ η)
-    (h_far : ∀ i : k.Letter, 2 * (a + η + W) < b i)
-    (h_gap : ∀ i : k.Letter, NoMultipleNear p (2 * (a + η + W)) (b i)) (hL : InClass ⊤ ⊥ U' L)
+    (hb : ∀ i : k.Letter, IsGenericWindow p a η W (b i)) (hη : 1 ≤ η) (hL : InClass ⊤ ⊥ U' L)
     (hU : ∀ i : k.Letter, FitsWindows η (-ε i) (b i) W (k.letterJumps ζ U i))
     (hU' : ∀ i : k.Letter, FitsWindows η (ε i) (b i) W (k.letterJumps ζ U' i)) :
     -- (a) the defect vanishes, if `U` and `U'` avoid `[-a, 0)` or `U'` lies in `[-η, 0]`
@@ -372,8 +366,8 @@ lemma KummerChart.dualDefect_eq_zero_and_dualDefect_le [TopologicalSpace Γ] (k 
         (k.f * (m * (8 * a + 1) + finrank O L * (3 * (W + 1))) : ℕ) *
           length O (O ⧸ Ideal.span {(p : O)}) :=
   ⟨fun h_small ↦ dualDefect_eq_zero_iff.2 (k.crysCocycles_le_cupOrthogonal_of_no_small_neg_jump
-      ζ ho hk hp h_height h_gap (by omega) hL hU hU' h_small),
-    fun _ hm ↦ k.dualDefect_le_of_few_low_weights ζ ho hk hp h_height hη h_far h_gap hL hU hU' hm⟩
+      ζ ho hk hp (fun i ↦ (hb i).le) (fun i ↦ (hb i).gap) (by omega) hL hU hU' h_small),
+    fun _ hm ↦ k.dualDefect_le_of_few_low_weights ζ ho hk hp hb hη hL hU hU' hm⟩
 
 /-- Let `Γ → Gp p` be an open embedding, and let the root `ζ` assign the embeddings of `O` to the
 letters of the chart `k`. Let `k` be unramified, `p ≥ 7`, `η ≥ 1` and `V + 4 η ≤ M`. Let `L` be

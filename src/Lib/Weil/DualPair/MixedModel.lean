@@ -170,14 +170,10 @@ lemma homSource_lAdelic : (D.homSource T).lAdelic = ↑T.x⁻¹ ⊗ₖ D.kCoord�
   simp [lAdelic, hom, homSource, Matrix.mul_assoc, map_kronecker, transpose_map, map_J,
     ← mul_kronecker_mul, ← transpose_mul, kCoord]
 
-/-- Kronecker-product formula for `(D.homSource T).iAdelic`, used in
-`zeroTerm_isometrySplitting`, `homSlice_rho`, and `AdaptedSplitting.lean`. -/
 lemma homSource_iAdelic : (D.homSource T).iAdelic = 1 ⊗ₖ D.iCoordᵀ := by
   simp [iAdelic, ratMap, hom, homSource, Matrix.mul_assoc, map_kronecker, transpose_map, map_J_inv,
     map_J, ← mul_kronecker_mul, ← transpose_mul, iCoord]
 
-/-- Kronecker-product formula for `(D.homTarget T).kAdelic`, used in
-`constTermAt_smul_k`, `homTarget_zeroTerm_pairWeil`, and `RemovingPlanes.lean`. -/
 lemma homTarget_kAdelic : (D.homTarget T).kAdelic = D.kAdelic ⊗ₖ T.dualFrameᵀ := by
   simp [kAdelic, hom, homTarget, map_kronecker, transpose_map, map_J, ← mul_kronecker_mul,
     ← transpose_mul, dualFrame]
@@ -212,6 +208,18 @@ lemma hasSum_theta_homSlice (f : 𝒮 (V.hom T)) :
   simp_rw [homSlice_eq_slice]
   exact (Equiv.curry n' p E).hasSum_iff.mp ((D.homSource T).hasSum_theta_slice f)
 
+/-- For a splitting `D` of `V` over `V₀`, a datum `f : 𝒮 V`, and adelic vectors `y : n₀ → 𝔸 E` and
+`x : p → 𝔸 E`, summing the slices `D.slice (ξ +ᵥ x) f y` over rational vectors
+`ξ : New.ratVectors E p` yields `f (D.iAdelic *ᵥ y + D.lAdelic *ᵥ x)`. -/
+private lemma hasSum_slice_ratVectors_vadd (f : 𝒮 V) (y : n₀ → 𝔸 E) (x : p → 𝔸 E) :
+    HasSum (fun ξ : New.ratVectors E p ↦ D.slice (ξ +ᵥ x) f y)
+      (f (D.iAdelic *ᵥ y + D.lAdelic *ᵥ x)) := by
+  refine (Equiv.ofInjective _ (toAdele (E := E)).injective.comp_left).hasSum_iff.mp ?_
+  -- After reindexing, the index is a rational vector ξ, which acts by adding `toAdele ∘ ξ`.
+  change HasSum (fun ξ : p → E ↦ D.slice (toAdele ∘ ξ + x) f y) _
+  simpa [mulVec_add] using
+    D.hasSum_theta_slice (V.ϱ (D.iAdelic *ᵥ y + D.lAdelic *ᵥ x) f)
+
 /-- For any splitting `D` of `V` over `V₀`, the zero term of the swapped splitting `D.symm` equals
 the integral of the slices `D.slice x f` over adelic vectors `x`. -/
 private lemma symm_zeroTerm_eq_integral (f : 𝒮 V) :
@@ -221,12 +229,8 @@ private lemma symm_zeroTerm_eq_integral (f : 𝒮 V) :
   -- `f` at `ι y + l x`: the expansion `hasSum_theta_slice` of θ at the translate of `f`.
   have h_sum (x : p → 𝔸 E) :
       HasSum (fun ξ : New.ratVectors E p ↦ D.slice (ξ +ᵥ x) f y)
-        (f (D.iAdelic *ᵥ y + D.lAdelic *ᵥ x)) := by
-    refine (Equiv.ofInjective _ (toAdele (E := E)).injective.comp_left).hasSum_iff.mp ?_
-    -- After reindexing, the index is a rational vector ξ, which acts by adding `toAdele ∘ ξ`.
-    change HasSum (fun ξ : p → E ↦ D.slice (toAdele ∘ ξ + x) f y) _
-    simpa [mulVec_add] using
-      D.hasSum_theta_slice (V.ϱ (D.iAdelic *ᵥ y + D.lAdelic *ᵥ x) f)
+        (f (D.iAdelic *ᵥ y + D.lAdelic *ᵥ x)) :=
+    D.hasSum_slice_ratVectors_vadd f y x
   -- Evaluation at `y` is the continuous linear map `evalAt`, so it commutes with the integral.
   let evalAt := V₀.rawTheta ∘L V₀.ϱ y
   have h_int := D.integrable_slice f

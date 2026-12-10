@@ -522,8 +522,6 @@ the units of the residue field. -/
 def scalingGenerator {P : Parameters} (D : Data P) (w : D.piNPlaces) : unitary (𝔸f D.E) :=
   (D.exists_isScalingAt_valuation_pow_iff w).choose
 
-/-- Verifies the chosen scaling `D.scalingGenerator w` satisfies `D.IsScalingAt w`, used in
-`SetupAtLevel.lean`, `CharactersAtLevel.lean`, and `UnfoldingStages.lean`. -/
 lemma isScalingAt_scalingGenerator {P : Parameters} (D : Data P) (w : D.piNPlaces) :
     D.IsScalingAt w (D.scalingGenerator w) :=
   (D.exists_isScalingAt_valuation_pow_iff w).choose_spec.1
@@ -619,8 +617,6 @@ lemma algFormCentralRep_scalingGenerator_pow {P : Parameters} (D : Data P) {j : 
   rw [coe_algFormCentralRep_apply]
   simpa using mem_levelSpace.1 φ.property ⟨_, h_mem⟩
 
-/-- Shows `D.centralRep (D.scalingGenerator w)` has order dividing `D.N - 1`, used in
-`ramifiedSourceForms_eq_range` and `le_finrank_ramifiedSourceForms`. -/
 lemma centralRep_scalingGenerator_pow_eq_one {P : Parameters} (D : Data P) (w : D.piNPlaces) :
     D.centralRep (D.scalingGenerator w) ^ (D.N - 1) = 1 :=
   D.algFormCentralRep_scalingGenerator_pow w
@@ -852,10 +848,9 @@ lemma span_isShort_eq_top :
       (6 * (D.k * D.f + D.f * D.a)) ≤ D.errorUnit.exp :=
     Real.le_exp_of_log_le <| D.le_of_hasLogBound (h_exp := by
       scale_grind D)
-  have h_rank : Fintype.card (D.X 0) = D.k := by rw [card_X, n, zero_mul, add_zero]
   refine New.span_isShort_eq_top D.classAut_levelX_zero_eq_bot P.conductor_mem_differentIdeal
     (Nat.add_le_add_left h_boxes _) ?_
-  rw [le_div_iff₀' (by positivity), h_const, h_rank]
+  rw [le_div_iff₀' (by positivity), h_const, D.card_X₀]
   exact h_bound
 
 /-- The ramified source forms `D.ramifiedSourceForms` are spanned by those that are `B`-short for

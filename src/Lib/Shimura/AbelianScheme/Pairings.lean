@@ -382,6 +382,16 @@ private lemma New.Variety.mul_inverse_zero_section_eq_of_isFrame {i j : ι}
 
 end PullbackFrame
 
+/-- Pulling a frame `u` of `L.pull (f ▷ A').left` back along `A ◁ g` gives a frame of
+`(L.pull (A₁ ◁ g).left).pull (f ▷ A').left`, by the interchange law `whisker_exchange`. -/
+private lemma isFrame_pull_whiskerLeft {S : Scheme} {A A₁ A' : Over S} {f : A ⟶ A₁} {g : A' ⟶ A'}
+    {ι : Type} {L : LineBundle (A₁ ⊗ A').left ι} {u : ι → PointFn (A ⊗ A').left}
+    (hu : (L.pull (f ▷ A').left).IsFrame u) :
+    ((L.pull (A₁ ◁ g).left).pull (f ▷ A').left).IsFrame fun j : ι ↦ (u j).pull (A ◁ g).left := by
+  rw [← LineBundle.pull_comp, ← comp_left, ← whisker_exchange f g, comp_left,
+    LineBundle.pull_comp]
+  exact hu.pull _
+
 /-- Let A' be the base change along q : S → Spec k of an integral abelian variety A₀ over a field k
 (`hp`), and let f : A → A₁ be flat, surjective and quasi-compact over S. A class in Pic(A₁ × A')
 that is trivial on A × A' equals its pull-back along (x, a) ↦ (x, 0). -/
@@ -397,10 +407,8 @@ lemma New.Variety.eq_pull_zero_section (hp : IsPullback p A'.hom A₀.hom q) (f 
   obtain ⟨u, hu⟩ : ∃ u : ι → PointFn (A ⊗ A').left, (L.pull (f ▷ A').left).IsFrame u :=
     exists_isFrame_of_picClass_eq_zero hc
   have zero_frame : ((L.pull (A₁ ◁ (0 : A' ⟶ A')).left).pull (f ▷ A').left).IsFrame
-      fun j : ι ↦ (u j).pull (A ◁ (0 : A' ⟶ A')).left := by
-    rw [← LineBundle.pull_comp, ← comp_left, ← whisker_exchange f 0, comp_left,
-      LineBundle.pull_comp]
-    exact hu.pull _
+      fun j : ι ↦ (u j).pull (A ◁ (0 : A' ⟶ A')).left :=
+    isFrame_pull_whiskerLeft hu
   -- `u (x, z) / u (x, 0)` is a frame of the pullback of `L ⊗ ((A₁ ◁ 0)^* L)⁻¹`
   have normalised := hu.mul zero_frame.inv
   have h_flat : Flat (f ▷ A').left := MorphismProperty.overPullbackMap A'.hom f inferInstance

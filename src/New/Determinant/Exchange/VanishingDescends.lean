@@ -181,6 +181,14 @@ lemma ThetaLargeVanishesOnDetVectors.congr_spaces {k : ℕ} {W : Space E n s} {V
 
 variable [Fintype b]
 
+/-- Every integer `d` satisfies `(d + 1 : ℝ) = cond β (z + 1 : ℝ) (1 - (z + 1))` for some
+`β : Bool` and `z : ℕ`. -/
+private lemma exists_cond_eq_int_add_one (d : ℤ) :
+    ∃ (β : Bool) (z : ℕ), ((d : ℝ) + 1) = cond β (z + 1 : ℝ) (1 - (z + 1)) := by
+  cases d with
+  | ofNat z => exact ⟨true, z, by simp⟩
+  | negSucc z => exact ⟨false, z, by simp [Int.negSucc_eq]⟩
+
 /-- Descent along one hyperbolic plane `H`. Let `A` and `X` be adapted splittings (orthonormal at
 the infinite and integral at the finite places) `W' = W ⊕ H` and `V' = V ⊕ H` of hermitian spaces.
 Let `W` be of even rank and `W'` of rank `2 (k + q')`, where `q'` is its number of negative signs
@@ -207,10 +215,8 @@ theorem ThetaLargeVanishesOnDetVectors.of_add_plane {k : ℕ} {W : Space E n s} 
   -- The sign of `rk V - rk W / 2` decides on which side of the summation formula on the line the
   -- cone is formed.
   obtain ⟨β, z, hz⟩ : ∃ (β : Bool) (z : ℕ),
-      ((card r - card n / 2 : ℤ) + 1 : ℝ) = cond β (z + 1 : ℝ) (1 - (z + 1)) := by
-    cases (card r - card n / 2 : ℤ) with
-    | ofNat z => exact ⟨true, z, by simp⟩
-    | negSucc z => exact ⟨false, z, by simp [Int.negSucc_eq]⟩
+      ((card r - card n / 2 : ℤ) + 1 : ℝ) = cond β (z + 1 : ℝ) (1 - (z + 1)) :=
+    exists_cond_eq_int_add_one (card r - card n / 2 : ℤ)
   -- The constant term of the theta integral of `(W', V')` is `γ ≠ 0` times the theta integral of
   -- `(W, V)` at the cone integral, and `c • detVector s t k m F` is such a cone integral.
   obtain ⟨C, hC_pos, h_plane⟩ := exists_planeConstantTerm_eq_thetaLarge A X σ' σ hn_even μ β hz
